@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { RESEPI, resepiByKategori } from '../data';
+import { RESEPI, resepiById, resepiByKategori } from '../data';
+import { WAKTU, kunci, useMenu } from '../lib/menu';
 import { KATEGORI } from '../data/kategori';
 import { paparMasa } from '../lib/format';
 import { Foto } from '../components/Foto';
@@ -27,6 +28,8 @@ function pilihanHariIni() {
 
 export default function Utama() {
   const nav = useNavigate();
+  const [menu] = useMenu();
+  const menuHariIni = WAKTU.flatMap((w) => (menu[kunci(new Date())]?.[w.id] ?? []).map((id) => ({ w, r: resepiById(id) }))).filter((x) => x.r);
   const [q, setQ] = useState('');
   const pilihan = pilihanHariIni();
   // Satu resepi untuk setiap peringkat umur, bertukar setiap hari
@@ -115,6 +118,22 @@ export default function Utama() {
             </Link>
           </div>
         </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Menu hari ini</h2>
+          <Link to="/menu">Minggu ini</Link>
+        </div>
+        {menuHariIni.length > 0 ? (
+          <div className="senarai-baris">
+            {menuHariIni.map(({ w, r }, i) => (
+              <BarisResepi key={i} r={r!} label={w.nama} />
+            ))}
+          </div>
+        ) : (
+          <KadPanduan ke="/menu" tajuk="Rancang menu minggu ini" teks="Isi automatik 7 hari, kemudian jana senarai barang sekali tekan" ikon="kalendar" />
+        )}
       </section>
 
       <section className="seksyen">

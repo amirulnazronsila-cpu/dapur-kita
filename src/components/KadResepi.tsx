@@ -33,12 +33,12 @@ export function KadResepi({ r }: { r: Resepi }) {
   );
 }
 
-export function BarisResepi({ r }: { r: Resepi }) {
+export function BarisResepi({ r, label }: { r: Resepi; label?: string }) {
   return (
     <Link to={`/resepi/${r.id}`} className="baris-resepi">
       <Foto resepi={r} className="baris-foto" />
       <div className="baris-isi">
-        {r.umur && <div className="eyebrow cili">{r.umur}</div>}
+        {(label ?? r.umur) && <div className="eyebrow cili">{label ?? r.umur}</div>}
         <div className="baris-nama">{r.nama}</div>
         <div className="baris-meta">
           {paparMasa(r.masa)} · {r.tahap}

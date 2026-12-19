@@ -6,6 +6,7 @@ import { paparMasa, skalaBahan } from '../lib/format';
 import { useKegemaran, useNota, useSenarai, useSudahCuba } from '../lib/storage';
 import { Foto } from '../components/Foto';
 import { Ikon, MeterPedas } from '../components/Ikon';
+import { TambahKeMenu } from '../components/Lembaran';
 
 export default function Resepi() {
   const { id = '' } = useParams();
@@ -18,6 +19,7 @@ export default function Resepi() {
   const [, setSenarai] = useSenarai();
   const [nota, setNota] = useNota(id);
   const [ditambah, setDitambah] = useState(false);
+  const [keMenu, setKeMenu] = useState(false);
 
   if (!r) return <main className="halaman"><p>Resepi tidak dijumpai.</p></main>;
 
@@ -99,6 +101,9 @@ export default function Resepi() {
           </Link>
           <button className={`btn btn-garis ${isCuba ? 'aktif' : ''}`} onClick={() => togol(cuba, setCuba)} aria-pressed={isCuba}>
             <Ikon n="tick" size={18} /> {isCuba ? 'Sudah cuba' : 'Tanda sudah cuba'}
+          </button>
+          <button className="btn btn-garis" onClick={() => setKeMenu(true)}>
+            <Ikon n="kalendar" size={18} /> Tambah ke menu
           </button>
         </div>
       </div>
@@ -231,6 +236,7 @@ export default function Resepi() {
           </div>
         </section>
       </div>
+      {keMenu && <TambahKeMenu resepi={r} tutup={() => setKeMenu(false)} />}
     </main>
   );
 }

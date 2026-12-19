@@ -5,8 +5,9 @@ import { Ikon, type NamaIkon } from './Ikon';
 const ITEM: { to: string; label: string; ikon: NamaIkon }[] = [
   { to: '/', label: 'Utama', ikon: 'rumah' },
   { to: '/kategori', label: 'Kategori', ikon: 'senarai' },
+  { to: '/menu', label: 'Menu', ikon: 'kalendar' },
   { to: '/simpanan', label: 'Simpanan', ikon: 'simpan' },
-  { to: '/senarai', label: 'Senarai Barang', ikon: 'beg' }
+  { to: '/senarai', label: 'Barang', ikon: 'beg' }
 ];
 
 export function NavBawah() {
