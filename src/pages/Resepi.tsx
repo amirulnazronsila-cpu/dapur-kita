@@ -10,10 +10,15 @@ import { TambahKeMenu } from '../components/Lembaran';
 import { SeksyenFotoKita } from '../components/FotoKita';
 import { useFotoUtama } from '../lib/fotoSaya';
 import { tarikhPenuh } from '../lib/menu';
+import { LembaranKongsi } from '../components/Kongsi';
+import { pautanResepi, teksResepi } from '../lib/kongsi';
+import { pakejResepi } from '../lib/gabung';
+import { dariTikTok, namaAsal, useResepiSendiri } from '../lib/resepiSendiri';
 
 export default function Resepi() {
   const { id = '' } = useParams();
   const nav = useNavigate();
+  useResepiSendiri(); // papar semula selepas resepi kita disunting
   const r = resepiById(id);
   const [hidangan, setHidangan] = useState(r?.hidangan ?? 4);
   const [ditanda, setDitanda] = useState<Set<string>>(new Set());
@@ -23,6 +28,7 @@ export default function Resepi() {
   const [nota, setNota] = useNota(id);
   const [ditambah, setDitambah] = useState(false);
   const [keMenu, setKeMenu] = useState(false);
+  const [kongsi, setKongsi] = useState(false);
   const fotoSendiri = useFotoUtama(id);
 
   if (!r) return <main className="halaman"><p>Resepi tidak dijumpai.</p></main>;
@@ -31,6 +37,8 @@ export default function Resepi() {
   const isFav = fav.includes(r.id);
   const isCuba = cuba.includes(r.id);
   const kat = kategoriById(r.kategori);
+  const sendiri = r.kategori === 'sendiri';
+  const adaLangkah = r.langkah.length > 0;
 
   const togol = (list: string[], set: (v: string[]) => void) =>
     set(list.includes(r.id) ? list.filter((x) => x !== r.id) : [...list, r.id]);
@@ -51,6 +59,15 @@ export default function Resepi() {
           <button className="btn-bulat" onClick={() => nav(-1)} aria-label="Kembali">
             <Ikon n="kiri" />
           </button>
+          <span className="hero-kanan">
+          {sendiri && (
+            <Link to={`/resepi-kita/${r.id}/sunting`} className="btn-bulat" aria-label="Sunting resepi">
+              <Ikon n="pensel" />
+            </Link>
+          )}
+          <button className="btn-bulat" onClick={() => setKongsi(true)} aria-label="Kongsi resepi">
+            <Ikon n="kongsi" />
+          </button>
           <button
             className={`btn-bulat ${isFav ? 'aktif' : ''}`}
             onClick={() => togol(fav, setFav)}
@@ -59,6 +76,7 @@ export default function Resepi() {
           >
             <Ikon n="hati" fill={isFav ? 'currentColor' : 'none'} />
           </button>
+          </span>
         </div>
       </div>
       {fotoSendiri ? (
@@ -79,17 +97,40 @@ export default function Resepi() {
       )}
 
       <div className="resepi-kepala">
-        <Link to={`/kategori/${r.kategori}`} className="eyebrow cili">
+        <Link to={sendiri ? '/resepi-kita' : `/kategori/${r.kategori}`} className="eyebrow cili">
           {kat?.nama}
+          {sendiri ? ` · ${namaAsal(r.asal)}${r.dariSiapa ? ` (${r.dariSiapa})` : ''}` : ''}
           {r.umur ? ` · ${r.umur}` : ''}
           {r.negeri ? ` · ${r.negeri}` : ''}
         </Link>
         <h1>{r.nama}</h1>
-        <p className="ringkasan">{r.ringkasan}</p>
+        {r.ringkasan && <p className="ringkasan">{r.ringkasan}</p>}
+        {r.pautan && (
+          <a href={r.pautan} target="_blank" rel="noreferrer" className="kad-video">
+            <span className="pilihan-ikon kunyit">
+              <Ikon n="video" />
+            </span>
+            <span>
+              <strong>{dariTikTok(r.pautan) ? 'Tonton video di TikTok' : 'Buka sumber asal'}</strong>
+              <small>{r.pautan.replace(/^https?:\/\//, '').slice(0, 42)}</small>
+            </span>
+            <Ikon n="kanan" size={18} />
+          </a>
+        )}
+        {r.draf && (
+          <div className="kotak-draf">
+            <p>
+              <strong>Baru pautan sahaja.</strong> Lepas tonton, tulis bahan & langkah supaya boleh guna Mod Masak, tambah ke menu dan senarai barang.
+            </p>
+            <Link to={`/resepi-kita/${r.id}/sunting`} className="btn btn-kunyit">
+              <Ikon n="pensel" size={18} /> Tulis bahan & langkah
+            </Link>
+          </div>
+        )}
         <div className="fakta">
           <div>
             <span className="fakta-label">Masa</span>
-            <span className="fakta-nilai">{paparMasa(r.masa)}</span>
+            <span className="fakta-nilai">{r.masa ? paparMasa(r.masa) : '—'}</span>
           </div>
           <div>
             <span className="fakta-label">Tahap</span>
@@ -103,9 +144,11 @@ export default function Resepi() {
           </div>
         </div>
         <div className="aksi-baris">
-          <Link to={`/resepi/${r.id}/masak`} className="btn btn-pandan btn-besar">
-            <Ikon n="periuk" /> Mula Masak
-          </Link>
+          {adaLangkah && (
+            <Link to={`/resepi/${r.id}/masak`} className="btn btn-pandan btn-besar">
+              <Ikon n="periuk" /> Mula Masak
+            </Link>
+          )}
           <button className={`btn btn-garis ${isCuba ? 'aktif' : ''}`} onClick={() => togol(cuba, setCuba)} aria-pressed={isCuba}>
             <Ikon n="tick" size={18} /> {isCuba ? 'Sudah cuba' : 'Tanda sudah cuba'}
           </button>
@@ -127,6 +170,7 @@ export default function Resepi() {
       )}
 
       <div className="resepi-badan">
+        {r.bahan.length > 0 && (
         <section className="bahan" aria-labelledby="t-bahan">
           <div className="seksyen-kepala">
             <h2 id="t-bahan">Bahan-bahan</h2>
@@ -178,9 +222,10 @@ export default function Resepi() {
             <Ikon n="beg" size={18} /> {ditambah ? 'Ditambah ke senarai barang' : 'Tambah ke senarai barang'}
           </button>
         </section>
+        )}
 
         <section className="langkah" aria-labelledby="t-langkah">
-          <h2 id="t-langkah">Cara memasak</h2>
+          {adaLangkah && <h2 id="t-langkah">Cara memasak</h2>}
           <ol>
             {r.langkah.map((l, i) => (
               <li key={i}>
@@ -188,7 +233,7 @@ export default function Resepi() {
                   {i + 1}
                 </span>
                 <div>
-                  <h3>
+                  <h3 className={l.tajuk ? '' : 'tanpa-tajuk'}>
                     {l.tajuk}
                     {l.minit && (
                       <span className="minit">
@@ -246,6 +291,15 @@ export default function Resepi() {
         </section>
       </div>
       {keMenu && <TambahKeMenu resepi={r} tutup={() => setKeMenu(false)} />}
+      {kongsi && (
+        <LembaranKongsi
+          tajuk="Kongsi resepi"
+          nama={r.nama}
+          teks={() => teksResepi(r, hidangan) + (sendiri ? '' : `\n${pautanResepi(r.id)}`)}
+          pakej={sendiri ? (kecil) => pakejResepi(r, !kecil) : undefined}
+          tutup={() => setKongsi(false)}
+        />
+      )}
     </main>
   );
 }

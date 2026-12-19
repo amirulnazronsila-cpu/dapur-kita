@@ -27,6 +27,12 @@ const P = {
   kalendar: 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2',
   kamera: 'M4 8h3l2-3h6l2 3h3v11H4zM12 10a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7z',
   kongsi: 'M12 3v12M8 7l4-4 4 4M5 12v8h14v-8',
+  mesej: 'M4 5h16v11H9l-5 4z',
+  pautan: 'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',
+  fail: 'M6 3h8l4 4v14H6zM14 3v4h4M9 13h6M9 17h6',
+  pensel: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
+  terima: 'M12 3v12M8 11l4 4 4-4M5 15v5h14v-5',
+  video: 'M4 6h16v12H4zM10 9v6l5-3z',
   periuk: 'M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2'
 } as const;
 

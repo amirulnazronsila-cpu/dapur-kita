@@ -18,6 +18,12 @@ export default defineConfig({
         scope: './',
         display: 'standalone',
         orientation: 'portrait',
+        // Muncul dalam menu "Kongsi" telefon Android (cth. dari TikTok)
+        share_target: {
+          action: './',
+          method: 'GET',
+          params: { title: 'tajuk', text: 'teks', url: 'url' }
+        },
         background_color: '#F7F0E1',
         theme_color: '#2F5D3A',
         icons: [

@@ -1,5 +1,7 @@
 import { Link } from 'react-router-dom';
-import { RESEPI } from '../data';
+import { semuaResepi } from '../data';
+import { useResepiSendiri } from '../lib/resepiSendiri';
+import { KadPanduan } from '../components/KadPanduan';
 import { useKegemaran, useSudahCuba } from '../lib/storage';
 import { KadResepi } from '../components/KadResepi';
 import { Ikon } from '../components/Ikon';
@@ -9,12 +11,20 @@ import { GaleriKita } from '../components/FotoKita';
 export default function Simpanan() {
   const [fav] = useKegemaran();
   const [cuba] = useSudahCuba();
-  const disimpan = RESEPI.filter((r) => fav.includes(r.id));
-  const dicuba = RESEPI.filter((r) => cuba.includes(r.id));
+  const [sendiri] = useResepiSendiri();
+  const semua = semuaResepi();
+  const disimpan = semua.filter((r) => fav.includes(r.id));
+  const dicuba = semua.filter((r) => cuba.includes(r.id));
   return (
     <main className="halaman">
       <Batik tinggi={160} />
       <h1 className="tajuk-halaman">Simpanan</h1>
+      <KadPanduan
+        ke="/resepi-kita"
+        tajuk="Resepi Kita"
+        teks={sendiri.length ? `${sendiri.length} resepi mak, TikTok & ciptaan sendiri` : 'Tulis resepi mak atau simpan pautan TikTok'}
+        ikon="pensel"
+      />
       {disimpan.length ? (
         <div className="grid-kad">
           {disimpan.map((r) => (
@@ -43,6 +53,7 @@ export default function Simpanan() {
           </div>
         </section>
       )}
+      <KadPanduan ke="/data-kita" tajuk="Pindah & sandar data" teks="Salin semua ke telefon pasangan atau telefon baru" ikon="kongsi" />
     </main>
   );
 }

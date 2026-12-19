@@ -13,6 +13,16 @@ export interface FotoSaya {
   kecil: Blob;
 }
 
+/** Foto dalam bentuk teks (data URL) untuk dihantar dalam fail. */
+export interface FotoEksport {
+  id: string;
+  resepi: string;
+  tarikh: string;
+  kapsyen: string;
+  besar: string;
+  kecil: string;
+}
+
 export interface FotoPapar extends FotoSaya {
   url: string;
   urlKecil: string;
@@ -198,4 +208,51 @@ export async function kongsiFoto(f: FotoPapar, nama: string): Promise<'kongsi' |
   a.click();
   a.remove();
   return 'muat-turun';
+}
+
+// ---------- Eksport / import (pindah ke telefon lain) ----------
+const keDataUrl = (b: Blob) =>
+  new Promise<string>((ok, gagal) => {
+    const r = new FileReader();
+    r.onload = () => ok(r.result as string);
+    r.onerror = () => gagal(r.error);
+    r.readAsDataURL(b);
+  });
+
+/** Foto untuk resepi tertentu (atau semua) sebagai teks. */
+export async function eksportFoto(resepi?: string[], had = Infinity): Promise<FotoEksport[]> {
+  await muat();
+  const pilih = (resepi ? semua.filter((f) => resepi.includes(f.resepi)) : semua).slice(0, had);
+  return Promise.all(
+    pilih.map(async (f) => ({
+      id: f.id,
+      resepi: f.resepi,
+      tarikh: f.tarikh,
+      kapsyen: f.kapsyen,
+      besar: await keDataUrl(f.besar),
+      kecil: await keDataUrl(f.kecil)
+    }))
+  );
+}
+
+/** Masukkan foto yang diterima. Foto yang sudah ada (id sama) dilangkau. Pulangkan bilangan foto baru. */
+export async function importFoto(list: FotoEksport[]): Promise<number> {
+  await muat();
+  const baru: FotoPapar[] = [];
+  for (const e of list) {
+    if (semua.some((f) => f.id === e.id)) continue;
+    try {
+      const [besar, kecil] = await Promise.all([fetch(e.besar).then((r) => r.blob()), fetch(e.kecil).then((r) => r.blob())]);
+      const rekod: FotoSaya = { id: e.id, resepi: e.resepi, tarikh: e.tarikh, kapsyen: e.kapsyen, besar, kecil };
+      await jalan('readwrite', (s) => s.put(rekod));
+      baru.push(papar(rekod));
+    } catch {
+      /* langkau foto rosak */
+    }
+  }
+  if (baru.length) {
+    semua = [...baru, ...semua].sort(susun);
+    umum();
+  }
+  return baru.length;
 }

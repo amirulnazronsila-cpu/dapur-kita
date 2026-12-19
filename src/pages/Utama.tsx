@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { RESEPI, resepiById, resepiByKategori } from '../data';
 import { WAKTU, kunci, useMenu } from '../lib/menu';
-import { KATEGORI } from '../data/kategori';
+import { KATEGORI, pautanKategori } from '../data/kategori';
 import { paparMasa } from '../lib/format';
 import { Foto } from '../components/Foto';
 import { Ikon, MeterPedas } from '../components/Ikon';
@@ -10,6 +10,7 @@ import { BarisResepi, KadResepi } from '../components/KadResepi';
 import { Batik } from '../components/Batik';
 import { KadPanduan, PANDUAN_BAYI, PANDUAN_PANTANG } from '../components/KadPanduan';
 import { PERINGKAT } from './Kategori';
+import { useResepiSendiri } from '../lib/resepiSendiri';
 
 function salam() {
   const j = new Date().getHours();
@@ -31,6 +32,7 @@ export default function Utama() {
   const [menu] = useMenu();
   const menuHariIni = WAKTU.flatMap((w) => (menu[kunci(new Date())]?.[w.id] ?? []).map((id) => ({ w, r: resepiById(id) }))).filter((x) => x.r);
   const [q, setQ] = useState('');
+  const [sendiri] = useResepiSendiri();
   const pilihan = pilihanHariIni();
   // Satu resepi untuk setiap peringkat umur, bertukar setiap hari
   const hari = Math.floor(Date.now() / 86400000);
@@ -88,7 +90,7 @@ export default function Utama() {
 
       <div className="cip-baris" aria-label="Kategori">
         {KATEGORI.map((k) => (
-          <Link key={k.id} to={`/kategori/${k.id}`} className="cip">
+          <Link key={k.id} to={pautanKategori(k.id)} className="cip">
             {k.nama}
           </Link>
         ))}
@@ -137,6 +139,22 @@ export default function Utama() {
           </div>
         ) : (
           <KadPanduan ke="/menu" tajuk="Rancang menu minggu ini" teks="Isi automatik 7 hari, kemudian jana senarai barang sekali tekan" ikon="kalendar" />
+        )}
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Resepi kita</h2>
+          <Link to="/resepi-kita">{sendiri.length ? 'Semua' : 'Buka'}</Link>
+        </div>
+        {sendiri.length > 0 ? (
+          <div className="grid-kad">
+            {sendiri.slice(0, 4).map((r) => (
+              <KadResepi key={r.id} r={r} />
+            ))}
+          </div>
+        ) : (
+          <KadPanduan ke="/resepi-kita" tajuk="Simpan resepi mak & TikTok" teks="Tulis resepi keluarga atau tampal pautan video — semua dalam satu tempat" ikon="pensel" />
         )}
       </section>
 

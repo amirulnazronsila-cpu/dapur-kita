@@ -1,13 +1,15 @@
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import type { Resepi } from '../data/types';
 import { resepiByKategori } from '../data';
-import { KATEGORI, NEGERI_SUSUNAN, kategoriById } from '../data/kategori';
+import { KATEGORI, NEGERI_SUSUNAN, kategoriById, pautanKategori } from '../data/kategori';
+import { useResepiSendiri } from '../lib/resepiSendiri';
 import { KadResepi } from '../components/KadResepi';
 import { Ikon } from '../components/Ikon';
 import { Batik } from '../components/Batik';
 import { KadPanduan, PANDUAN_BAYI, PANDUAN_PANTANG } from '../components/KadPanduan';
 
 export function SemuaKategori() {
+  useResepiSendiri();
   return (
     <main className="halaman">
       <Batik tinggi={160} />
@@ -16,7 +18,7 @@ export function SemuaKategori() {
         {KATEGORI.map((k) => {
           const n = resepiByKategori(k.id).length;
           return (
-            <Link key={k.id} to={`/kategori/${k.id}`} className={`kad-kategori ${k.akanDatang ? 'kabur' : ''}`}>
+            <Link key={k.id} to={pautanKategori(k.id)} className={`kad-kategori ${k.akanDatang ? 'kabur' : ''} ${k.id === 'sendiri' ? 'kad-kategori-kita' : ''}`}>
               <div>
                 <h2>{k.nama}</h2>
                 <p>{k.keterangan}</p>
@@ -42,6 +44,7 @@ export function SatuKategori() {
   const { id = '' } = useParams();
   const [params, setParams] = useSearchParams();
   const k = kategoriById(id);
+  if (id === 'sendiri') return <Navigate to="/resepi-kita" replace />;
   const semua = resepiByKategori(id);
   const bayi = id === 'bayi-anak';
   const peringkat = bayi ? PERINGKAT.find((p) => p.id === params.get('umur')) : undefined;

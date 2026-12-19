@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { resepiById } from '../data';
+import { useResepiSendiri } from '../lib/resepiSendiri';
 import { useSudahCuba } from '../lib/storage';
 import { Foto } from '../components/Foto';
 import { ButangTambahFoto } from '../components/FotoKita';
@@ -93,6 +94,7 @@ function Pemasa({ minit, kunci }: { minit: number; kunci: string }) {
 export default function MasakMode() {
   const { id = '' } = useParams();
   const nav = useNavigate();
+  useResepiSendiri();
   const r = resepiById(id);
   const [i, setI] = useState(0);
   const [fotoBaru, setFotoBaru] = useState(0);
@@ -125,7 +127,7 @@ export default function MasakMode() {
     if (!r || siap || !('speechSynthesis' in window)) return;
     speechSynthesis.cancel();
     const l = r.langkah[i];
-    const u = new SpeechSynthesisUtterance(`Langkah ${i + 1}. ${l.tajuk}. ${l.teks} ${l.petua ?? ''}`);
+    const u = new SpeechSynthesisUtterance(`Langkah ${i + 1}. ${l.tajuk ? `${l.tajuk}. ` : ''}${l.teks} ${l.petua ?? ''}`);
     u.lang = 'ms-MY';
     const suara = speechSynthesis.getVoices().find((v) => v.lang.startsWith('ms') || v.lang.startsWith('id'));
     if (suara) u.voice = suara;
@@ -201,8 +203,8 @@ export default function MasakMode() {
           <div className="mm-nombor" aria-hidden="true">
             {String(i + 1).padStart(2, '0')}
           </div>
-          <h1>{l.tajuk}</h1>
-          <p className="mm-teks">{l.teks}</p>
+          {l.tajuk ? <h1>{l.tajuk}</h1> : null}
+          <p className={`mm-teks ${l.tajuk ? '' : 'mm-teks-utama'}`}>{l.teks}</p>
           {l.petua && (
             <p className="mm-petua">
               <Ikon n="mentol" size={20} /> {l.petua}

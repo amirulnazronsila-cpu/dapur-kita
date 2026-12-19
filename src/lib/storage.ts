@@ -5,6 +5,13 @@ const PREFIX = 'dapurkita:';
 const listeners = new Set<() => void>();
 const cache = new Map<string, unknown>();
 
+export function bacaStor<T>(key: string, fallback: T): T {
+  return read(key, fallback);
+}
+export function tulisStor<T>(key: string, val: T) {
+  write(key, val);
+}
+
 function read<T>(key: string, fallback: T): T {
   if (cache.has(key)) return cache.get(key) as T;
   let val = fallback;

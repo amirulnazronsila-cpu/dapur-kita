@@ -1,6 +1,7 @@
 import type { Kategori } from './types';
 
 export const KATEGORI: Kategori[] = [
+  { id: 'sendiri', nama: 'Resepi Kita', keterangan: 'Resepi mak, simpanan TikTok & ciptaan kita sendiri' },
   { id: 'melayu', nama: 'Melayu', keterangan: 'Lauk harian & klasik kenduri' },
   { id: 'negeri', nama: 'Warisan Negeri', keterangan: 'Laksa, nasi dagang, rendang tok, pansuh — dari Perlis ke Sabah' },
   { id: 'berpantang', nama: 'Ibu Berpantang', keterangan: 'Sup, halia & lauk berkhasiat selepas bersalin' },
@@ -21,3 +22,6 @@ export const NEGERI_SUSUNAN = [
 ];
 
 export const kategoriById = (id: string) => KATEGORI.find((k) => k.id === id);
+
+/** Resepi Kita ada halaman sendiri (tulis, simpan pautan, import). */
+export const pautanKategori = (id: string) => (id === 'sendiri' ? '/resepi-kita' : `/kategori/${id}`);

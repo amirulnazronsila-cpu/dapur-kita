@@ -5,6 +5,9 @@ import { Batik } from '../components/Batik';
 import { Foto } from '../components/Foto';
 import { Ikon } from '../components/Ikon';
 import { PemilihResepi } from '../components/Lembaran';
+import { LembaranKongsi } from '../components/Kongsi';
+import { bungkus, teksMenu } from '../lib/kongsi';
+import { bacaResepiSendiri, useResepiSendiri } from '../lib/resepiSendiri';
 import { useSenarai, useStored } from '../lib/storage';
 import {
   WAKTU,
@@ -32,6 +35,8 @@ export default function Menu() {
   const [anjakan, setAnjakan] = useState(0);
   const [pilih, setPilih] = useState<{ tarikh: string; waktu: Waktu } | null>(null);
   const [mesej, setMesej] = useState('');
+  const [kongsi, setKongsi] = useState(false);
+  useResepiSendiri();
 
   const hariIni = new Date();
   const isnin = tambahHari(isninMinggu(hariIni), anjakan * 7);
@@ -176,11 +181,37 @@ export default function Menu() {
           <Ikon n="beg" size={18} /> Jana senarai barang
         </button>
         {jumlah > 0 && (
+          <button className="btn btn-garis penuh" onClick={() => setKongsi(true)}>
+            <Ikon n="kongsi" size={18} /> Kongsi menu minggu ini
+          </button>
+        )}
+        {jumlah > 0 && (
           <button className="pautan-butang" onClick={kosongkan}>
             Kosongkan minggu ini
           </button>
         )}
       </section>
+
+      {kongsi && (
+        <LembaranKongsi
+          tajuk="Kongsi menu"
+          nama={`Menu ${labelMinggu(isnin)}`}
+          teks={() => teksMenu(menu, hari, labelMinggu(isnin), (id) => resepiById(id)?.nama)}
+          pakej={() => {
+            const minggu: typeof menu = {};
+            for (const d of hari) if (menu[kunci(d)]) minggu[kunci(d)] = menu[kunci(d)];
+            const ids = new Set(Object.values(minggu).flatMap((h) => Object.values(h).flat() as string[]));
+            return bungkus({
+              jenis: 'menu',
+              label: `Menu ${labelMinggu(isnin)}`,
+              menu: minggu,
+              // Resepi kita yang ada dalam menu dihantar sekali supaya pasangan boleh buka
+              resepi: bacaResepiSendiri().filter((r) => ids.has(r.id))
+            });
+          }}
+          tutup={() => setKongsi(false)}
+        />
+      )}
 
       {pilih && (
         <PemilihResepi

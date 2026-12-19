@@ -4,6 +4,10 @@ import { paparMasa } from '../lib/format';
 import { useKegemaran } from '../lib/storage';
 import { Foto } from './Foto';
 import { Ikon, MeterPedas } from './Ikon';
+import { namaAsal } from '../lib/resepiSendiri';
+
+/** Label kecil pada kad: umur bayi, negeri, atau asal resepi kita. */
+const lencana = (r: Resepi) => r.umur ?? r.negeri ?? (r.kategori === 'sendiri' ? (r.draf ? 'Pautan video' : r.dariSiapa || namaAsal(r.asal)) : undefined);
 
 export function KadResepi({ r }: { r: Resepi }) {
   const [fav] = useKegemaran();
@@ -11,23 +15,38 @@ export function KadResepi({ r }: { r: Resepi }) {
     <Link to={`/resepi/${r.id}`} className="kad-resepi">
       <div className="kad-foto">
         <Foto resepi={r} />
+        {r.draf && (
+          <span className="kad-foto-ikon" aria-hidden="true">
+            <Ikon n="video" size={34} />
+          </span>
+        )}
         {fav.includes(r.id) && (
           <span className="lencana-fav" aria-label="Dalam simpanan">
             <Ikon n="hati" size={16} fill="currentColor" />
           </span>
         )}
-        {(r.umur ?? r.negeri) && <span className="lencana-umur">{r.umur ?? r.negeri}</span>}
+        {lencana(r) && <span className={`lencana-umur ${r.draf ? 'draf' : ''}`}>{lencana(r)}</span>}
       </div>
       <div className="kad-isi">
         <h3>{r.nama}</h3>
-        <div className="meta">
-          <span className="meta-i">
-            <Ikon n="jam" size={14} />
-            {paparMasa(r.masa)}
-          </span>
-          <span>{r.tahap}</span>
-          {r.pedas > 0 ? <MeterPedas tahap={r.pedas} /> : <span className="tak-pedas">Tak pedas</span>}
-        </div>
+        {r.draf ? (
+          <div className="meta">
+            <span className="meta-i">
+              <Ikon n="video" size={14} /> Belum tulis bahan
+            </span>
+          </div>
+        ) : (
+          <div className="meta">
+            {r.masa > 0 && (
+              <span className="meta-i">
+                <Ikon n="jam" size={14} />
+                {paparMasa(r.masa)}
+              </span>
+            )}
+            <span>{r.tahap}</span>
+            {r.pedas > 0 ? <MeterPedas tahap={r.pedas} /> : <span className="tak-pedas">Tak pedas</span>}
+          </div>
+        )}
       </div>
     </Link>
   );
@@ -38,10 +57,10 @@ export function BarisResepi({ r, label }: { r: Resepi; label?: string }) {
     <Link to={`/resepi/${r.id}`} className="baris-resepi">
       <Foto resepi={r} className="baris-foto" />
       <div className="baris-isi">
-        {(label ?? r.umur ?? r.negeri) && <div className="eyebrow cili">{label ?? r.umur ?? r.negeri}</div>}
+        {(label ?? lencana(r)) && <div className="eyebrow cili">{label ?? lencana(r)}</div>}
         <div className="baris-nama">{r.nama}</div>
         <div className="baris-meta">
-          {paparMasa(r.masa)} · {r.tahap}
+          {r.draf ? 'Pautan video' : r.masa > 0 ? `${paparMasa(r.masa)} · ${r.tahap}` : r.tahap}
         </div>
       </div>
       <Ikon n="kanan" size={20} />

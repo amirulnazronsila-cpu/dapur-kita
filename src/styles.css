@@ -547,3 +547,116 @@ label.btn:focus-within, label.petak-foto:focus-within { outline: 3px solid var(-
 .btn-garis-terang.bahaya:hover { border-color: #f08a73; color: #f08a73; }
 .pf-mesej { margin: 0; font-size: 14px; font-weight: 600; color: var(--kunyit); }
 .mm-ok { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 99px; background: rgba(247, 240, 225, .1); color: var(--kunyit-lembut) !important; font-weight: 700; font-size: 15px !important; }
+
+/* ---------- Fasa 10: Resepi Kita & kongsi ---------- */
+.kad-kategori.kad-kategori-kita { background: var(--cili); color: var(--santan); }
+.kad-kategori.kad-kategori-kita:hover { background: #9c2918; color: var(--santan); }
+
+.aksi-kita { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.aksi-besar {
+  display: flex; flex-direction: column; gap: 4px; padding: 18px 16px; border-radius: 22px; text-decoration: none; min-height: 132px;
+}
+.aksi-besar svg { margin-bottom: 6px; }
+.aksi-besar strong { font-family: var(--serif); font-size: 19px; line-height: 1.15; }
+.aksi-besar small { font-size: 13px; opacity: .85; }
+.aksi-besar.pandan { background: var(--pandan); color: var(--santan); }
+.aksi-besar.pandan:hover { background: var(--pandan-gelap); color: var(--santan); }
+.aksi-besar.kunyit { background: var(--kunyit); color: var(--dakwat); }
+.aksi-besar.kunyit:hover { background: #f0b231; color: var(--dakwat); }
+
+.kotak-panduan-kongsi { background: var(--kertas); border: 1.5px dashed var(--garis); border-radius: 20px; padding: 16px 18px; }
+.kotak-panduan-kongsi h2 { font-size: 20px; }
+.kotak-panduan-kongsi ol { margin: 8px 0 10px; padding-left: 20px; font-size: 14.5px; display: flex; flex-direction: column; gap: 4px; }
+.pautan-anak-panah { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 14px; }
+
+/* Borang tulis resepi */
+.borang { display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
+fieldset.medan { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset.medan legend { padding: 0; margin-bottom: 6px; }
+.medan textarea {
+  font: inherit; font-size: 16px; line-height: 1.5; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--garis);
+  background: var(--kertas); color: var(--dakwat); resize: vertical; font-weight: 500;
+}
+.medan input { font-weight: 500; }
+.medan input:focus, .medan textarea:focus { border-color: var(--pandan); outline: none; box-shadow: 0 0 0 3px var(--pandan-lembut); }
+.medan-baris { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.medan-baris .medan input { min-width: 0; width: 100%; }
+.bantuan { font-weight: 500; font-size: 13px; color: var(--coklat); }
+.semak-bacaan { background: var(--kertas); border: 1.5px solid var(--garis); border-radius: 14px; padding: 10px 14px; font-size: 14px; margin-top: -8px; }
+.semak-bacaan summary { cursor: pointer; font-weight: 700; color: var(--pandan); }
+.semak-bacaan ul { margin: 6px 0; padding-left: 18px; }
+.semak-bacaan strong { display: block; margin-top: 8px; font-size: 13px; color: var(--cili); }
+.sukatan { font-weight: 700; background: var(--kunyit-lembut); padding: 0 6px; border-radius: 6px; }
+.tiada-sukatan { color: var(--coklat); }
+.btn.bahaya { color: var(--cili); border-color: #e3b3a8; }
+.btn.bahaya:hover { background: #fbe9e4; }
+.toast.amaran { background: #fbe1da; color: #8a2414; }
+
+/* Halaman resepi */
+.hero-kanan { display: flex; gap: 8px; }
+.kad-video {
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; text-decoration: none;
+  background: var(--dakwat); color: var(--santan);
+}
+.kad-video:hover { color: var(--santan); background: #2c3a2a; }
+.kad-video > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.kad-video small { font-size: 12px; opacity: .7; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kotak-draf { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; padding: 14px 16px; border-radius: 18px; background: var(--kunyit-lembut); }
+.kotak-draf p { margin: 0; font-size: 14.5px; }
+.langkah li h3.tanpa-tajuk:empty { display: none; }
+.langkah li h3.tanpa-tajuk + p { margin-top: 6px; }
+.mm-teks-utama { font-size: clamp(24px, 6vw, 32px); }
+.lencana-umur.draf { background: var(--kunyit); color: var(--dakwat); }
+
+/* Lembaran kongsi */
+.pilihan-kongsi { display: flex; flex-direction: column; gap: 10px; }
+.pilihan {
+  display: flex; align-items: center; gap: 12px; text-align: left; padding: 14px; border-radius: 16px;
+  background: var(--kertas); border: 1.5px solid var(--garis);
+}
+.pilihan:hover:not(:disabled) { border-color: var(--pandan); }
+.pilihan > span:last-child { display: flex; flex-direction: column; gap: 2px; }
+.pilihan strong { font-size: 16px; }
+.pilihan small { font-size: 13px; color: var(--coklat); }
+.pilihan-ikon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--pandan); color: var(--santan); flex: none; }
+.pilihan-ikon.kunyit { background: var(--kunyit); color: var(--dakwat); }
+.pilihan-kongsi .pautan-butang { align-self: center; color: var(--pandan); }
+
+/* Terima */
+.senarai-terima { display: flex; flex-direction: column; gap: 8px; }
+.senarai-terima.ringkas { margin: 0; padding: 12px 14px 12px 30px; background: var(--kertas); border-radius: 16px; border: 1.5px solid var(--garis); }
+.baris-terima { display: flex; align-items: center; gap: 12px; padding: 12px 14px; background: var(--kertas); border: 1.5px solid var(--garis); border-radius: 16px; }
+.baris-terima > div { flex: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.baris-terima strong { font-family: var(--serif); font-size: 17px; }
+.baris-terima small { font-size: 13px; color: var(--coklat); }
+.lencana-status { flex: none; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--pandan-lembut); color: var(--pandan-gelap); }
+.lencana-status.lebih-baru { background: var(--kunyit-lembut); color: var(--dakwat); }
+.lencana-status.sama { background: #ece4d3; color: var(--coklat); }
+.tajuk-kecil { font-size: 22px; }
+.pilih-semua { border: 1.5px solid var(--garis); border-radius: 18px; padding: 10px 16px 12px; margin: 0; background: var(--kertas); }
+.pilih-semua legend { font-weight: 700; font-size: 14px; padding: 0 6px; color: var(--coklat); }
+.suis.gelap small { color: var(--coklat); }
+.kotak-berjaya { display: flex; gap: 12px; align-items: flex-start; padding: 16px; border-radius: 18px; background: var(--pandan-lembut); color: var(--pandan-gelap); }
+.kotak-berjaya svg { flex: none; }
+.kotak-berjaya ul { margin: 6px 0 0; padding-left: 18px; }
+
+/* Data kita */
+.kotak-data { display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: 22px; background: var(--kertas); border: 1.5px solid var(--garis); max-width: 640px; }
+.kotak-data h2 { font-size: 22px; }
+.statistik { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.statistik li { display: flex; flex-direction: column; align-items: center; padding: 10px 4px; border-radius: 14px; background: var(--santan); font-size: 12px; font-weight: 600; color: var(--coklat); text-align: center; }
+.statistik strong { font-family: var(--serif); font-size: 26px; color: var(--pandan); line-height: 1.1; }
+
+/* Senarai barang: togol & kongsi */
+.baris-alat { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.togol { display: inline-flex; padding: 4px; border-radius: 999px; background: var(--kertas); border: 1.5px solid var(--garis); }
+.togol button { border: 0; background: transparent; padding: 8px 14px; border-radius: 999px; font-size: 14px; font-weight: 700; color: var(--coklat); }
+.togol button.aktif { background: var(--dakwat); color: var(--santan); }
+.dari-resepi { color: var(--coklat); font-size: 12.5px; }
+
+/* Kad tanpa gambar: nama sudah ada di bawah, jadi tak perlu ulang di atas blok batik */
+.kad-foto .foto-kosong { font-size: 0; }
+.kad-foto-ikon {
+  position: absolute; inset: 0; display: none; place-items: center; color: rgba(31, 42, 30, .55); pointer-events: none;
+}
+.foto-kosong + .kad-foto-ikon { display: grid; }

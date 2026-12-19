@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { RESEPI, cariResepi, resepiById } from '../data';
+import { RESEPI, cariResepi, resepiById, resepiByKategori, semuaResepi } from '../data';
+import { useResepiSendiri } from '../lib/resepiSendiri';
 import type { Resepi } from '../data/types';
 import { KATEGORI } from '../data/kategori';
 import { useKegemaran } from '../lib/storage';
@@ -41,12 +42,14 @@ export function PemilihResepi({ waktu, tajuk, pilih, tutup }: { waktu: Waktu; ta
   const [q, setQ] = useState('');
   const [tapis, setTapis] = useState<string>('cadangan');
   const [fav] = useKegemaran();
+  const [sendiri] = useResepiSendiri();
   const senarai = useMemo(() => {
     if (q.trim()) return cariResepi(q);
     if (tapis === 'cadangan') return RESEPI.filter((r) => sesuaiUntuk(r, waktu));
-    if (tapis === 'kegemaran') return RESEPI.filter((r) => fav.includes(r.id));
-    return RESEPI.filter((r) => r.kategori === tapis);
-  }, [q, tapis, waktu, fav]);
+    if (tapis === 'kegemaran') return semuaResepi().filter((r) => fav.includes(r.id));
+    return resepiByKategori(tapis);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [q, tapis, waktu, fav, sendiri]);
 
   const cip = [
     { id: 'cadangan', nama: 'Sesuai' },

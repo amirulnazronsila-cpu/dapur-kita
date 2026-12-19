@@ -2,6 +2,7 @@
 // Semua teks dalam Bahasa Melayu. Semua bahan mesti halal.
 
 export type KategoriId =
+  | 'sendiri'
   | 'melayu'
   | 'berpantang'
   | 'bayi-anak'
@@ -75,7 +76,20 @@ export interface Resepi {
   /** Amaran keselamatan (tercekik, alahan, nasihat doktor…). */
   amaran?: string[];
   tag?: string[];
+  // ---- Untuk resepi kita sendiri (disimpan dalam telefon) ----
+  /** Dari mana resepi ini: mak, TikTok, ciptaan sendiri… */
+  asal?: AsalResepi;
+  /** Siapa yang beri resepi, cth. "Mak", "Mak mertua", "@akaun TikTok". */
+  dariSiapa?: string;
+  /** Pautan video/laman asal (TikTok, YouTube, blog). */
+  pautan?: string;
+  /** Pautan sahaja, belum ditulis bahan & langkah. */
+  draf?: boolean;
+  dibuat?: string;
+  dikemas?: string;
 }
+
+export type AsalResepi = 'mak' | 'tiktok' | 'sendiri' | 'kawan' | 'buku';
 
 export interface Kategori {
   id: KategoriId;

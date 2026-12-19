@@ -14,6 +14,7 @@ import { BARAT } from './resepi/barat';
 import { JEPUN } from './resepi/jepun';
 import { NEGERI_SUSUNAN } from './kategori';
 import { GAMBAR } from './gambar';
+import { bacaResepiSendiri } from '../lib/resepiSendiri';
 
 export const RESEPI: Resepi[] = [
   ...MELAYU,
@@ -33,8 +34,10 @@ export const RESEPI: Resepi[] = [
   gambar: r.gambar ?? GAMBAR[r.id]
 }));
 
-export const resepiById = (id: string) => RESEPI.find((r) => r.id === id);
-export const resepiByKategori = (k: string) => RESEPI.filter((r) => r.kategori === k);
+/** Resepi terbina + resepi kita sendiri (dari telefon ini). */
+export const semuaResepi = (): Resepi[] => [...bacaResepiSendiri(), ...RESEPI];
+export const resepiById = (id: string) => RESEPI.find((r) => r.id === id) ?? bacaResepiSendiri().find((r) => r.id === id);
+export const resepiByKategori = (k: string) => (k === 'sendiri' ? bacaResepiSendiri() : RESEPI.filter((r) => r.kategori === k));
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
@@ -42,9 +45,9 @@ const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u
 export function cariResepi(q: string): Resepi[] {
   const kata = norm(q).split(/\s+/).filter(Boolean);
   if (!kata.length) return [];
-  return RESEPI.filter((r) => {
+  return semuaResepi().filter((r) => {
     const teks = norm(
-      [r.nama, r.ringkasan, r.negeri ?? '', ...(r.tag ?? []), ...r.bahan.flatMap((k) => k.bahan.map((b) => b.nama))].join(' ')
+      [r.nama, r.ringkasan, r.negeri ?? '', r.dariSiapa ?? '', ...(r.tag ?? []), ...r.bahan.flatMap((k) => k.bahan.map((b) => b.nama))].join(' ')
     );
     return kata.every((k) => teks.includes(k));
   });

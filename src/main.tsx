@@ -15,7 +15,22 @@ import Cari from './pages/Cari';
 import PanduanBayi from './pages/PanduanBayi';
 import PanduanBerpantang from './pages/PanduanBerpantang';
 import Menu from './pages/Menu';
+import ResepiKita from './pages/ResepiKita';
+import TulisResepi from './pages/TulisResepi';
+import Terima from './pages/Terima';
+import DataKita from './pages/DataKita';
 import { NavBawah } from './components/NavBawah';
+
+// Dikongsi dari app lain (cth. TikTok → Kongsi → Dapur Kita, Android sahaja).
+// Pelayar buka "./?tajuk=…&teks=…&url=…"; alih ke borang simpan pautan.
+{
+  const q = new URLSearchParams(window.location.search);
+  if (q.has('teks') || q.has('url') || q.has('tajuk')) {
+    const p = new URLSearchParams({ jenis: 'pautan' });
+    for (const k of ['tajuk', 'teks', 'url']) if (q.get(k)) p.set(k, q.get(k)!);
+    window.history.replaceState(null, '', `${window.location.pathname}#/resepi-kita/baru?${p}`);
+  }
+}
 
 function Aplikasi() {
   const loc = useLocation();
@@ -37,6 +52,11 @@ function Aplikasi() {
         <Route path="/panduan-bayi" element={<PanduanBayi />} />
         <Route path="/panduan-berpantang" element={<PanduanBerpantang />} />
         <Route path="/menu" element={<Menu />} />
+        <Route path="/resepi-kita" element={<ResepiKita />} />
+        <Route path="/resepi-kita/baru" element={<TulisResepi />} />
+        <Route path="/resepi-kita/:id/sunting" element={<TulisResepi />} />
+        <Route path="/terima" element={<Terima />} />
+        <Route path="/data-kita" element={<DataKita />} />
       </Routes>
       {!modMasak && <NavBawah />}
     </>
