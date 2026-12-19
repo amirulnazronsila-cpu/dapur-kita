@@ -1,4 +1,5 @@
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import type { Resepi } from '../data/types';
 import { resepiByKategori } from '../data';
 import { KATEGORI, kategoriById } from '../data/kategori';
 import { KadResepi } from '../components/KadResepi';
@@ -28,10 +29,22 @@ export function SemuaKategori() {
   );
 }
 
+/** Peringkat umur untuk seksyen Bayi & Anak (umur dalam bulan). */
+export const PERINGKAT = [
+  { id: '6', nama: '6–8 bulan', padan: (m: number) => m < 9 },
+  { id: '9', nama: '9–11 bulan', padan: (m: number) => m >= 9 && m < 12 },
+  { id: '12', nama: '1 tahun+', padan: (m: number) => m >= 12 && m < 24 },
+  { id: '24', nama: '2 tahun+', padan: (m: number) => m >= 24 }
+];
+
 export function SatuKategori() {
   const { id = '' } = useParams();
+  const [params, setParams] = useSearchParams();
   const k = kategoriById(id);
-  const senarai = resepiByKategori(id);
+  const semua = resepiByKategori(id);
+  const bayi = id === 'bayi-anak';
+  const peringkat = bayi ? PERINGKAT.find((p) => p.id === params.get('umur')) : undefined;
+  const senarai: Resepi[] = peringkat ? semua.filter((r) => peringkat.padan(r.umurMin ?? 0)) : semua;
   if (!k) return <main className="halaman"><p>Kategori tidak dijumpai.</p></main>;
   return (
     <main className="halaman">
@@ -41,6 +54,41 @@ export function SatuKategori() {
       </Link>
       <h1 className="tajuk-halaman">{k.nama}</h1>
       <p className="sub-halaman">{k.keterangan}</p>
+      {bayi && (
+        <>
+          <Link to="/panduan-bayi" className="kad-panduan">
+            <span className="kad-panduan-ikon">
+              <Ikon n="budak" size={26} />
+            </span>
+            <span>
+              <strong>Panduan Makan Bayi</strong>
+              <small>Bila mula, tekstur ikut umur, makanan dilarang & bahaya tercekik</small>
+            </span>
+            <Ikon n="kanan" size={20} />
+          </Link>
+          <div className="cip-baris" role="group" aria-label="Tapis ikut umur">
+            <button
+              type="button"
+              className={`cip ${!peringkat ? 'cip-aktif' : ''}`}
+              aria-pressed={!peringkat}
+              onClick={() => setParams({}, { replace: true })}
+            >
+              Semua umur
+            </button>
+            {PERINGKAT.map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                className={`cip ${peringkat?.id === p.id ? 'cip-aktif' : ''}`}
+                aria-pressed={peringkat?.id === p.id}
+                onClick={() => setParams({ umur: p.id }, { replace: true })}
+              >
+                {p.nama} <span className="cip-n">{semua.filter((r) => p.padan(r.umurMin ?? 0)).length}</span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
       {senarai.length ? (
         <div className="grid-kad">
           {senarai.map((r) => (

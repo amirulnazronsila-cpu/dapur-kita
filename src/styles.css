@@ -365,3 +365,46 @@ h1, h2, h3 { font-family: var(--serif); margin: 0; line-height: 1.15; }
   border-radius: 999px; background: var(--cili); color: #fff; font-size: 10px; font-weight: 800;
   display: flex; align-items: center; justify-content: center;
 }
+
+/* ---------- Bayi & Anak ---------- */
+.cip { font: inherit; cursor: pointer; }
+.cip-n { display: inline-block; min-width: 20px; padding: 0 6px; margin-left: 4px; border-radius: 99px; background: var(--kunyit-lembut); color: var(--coklat); font-size: 12px; font-weight: 700; }
+.cip-aktif .cip-n { background: var(--kunyit); color: var(--dakwat); }
+.kad-panduan {
+  display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 18px; text-decoration: none;
+  background: var(--pandan); color: var(--santan); box-shadow: 0 6px 18px -10px rgba(31, 63, 39, .7);
+}
+.kad-panduan:hover { color: var(--santan); background: var(--pandan-gelap); }
+.kad-panduan > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.kad-panduan strong { font-family: var(--serif); font-size: 18px; }
+.kad-panduan small { font-size: 13px; opacity: .85; }
+.kad-panduan-ikon { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--kunyit); color: var(--dakwat); flex: none; }
+.seksyen .kad-panduan { margin-top: 12px; }
+
+.panduan { max-width: 760px; }
+.kad-umur { background: var(--kertas); border: 1.5px solid var(--garis); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.kad-umur h2 { font-size: 22px; }
+.medan { display: flex; flex-direction: column; gap: 6px; font-weight: 700; font-size: 13px; color: var(--coklat); }
+.medan input { font: inherit; font-size: 16px; padding: 12px 14px; border-radius: 12px; border: 1.5px solid var(--garis); background: var(--santan); color: var(--dakwat); }
+.umur-hasil { display: flex; flex-direction: column; gap: 10px; }
+.umur-hasil p { margin: 0; }
+.umur-besar { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--pandan); }
+.nota-kecil { margin: 0; font-size: 12.5px; color: var(--coklat); }
+.seksyen-panduan { display: flex; flex-direction: column; gap: 10px; }
+.seksyen-panduan h2 { font-size: 24px; }
+.seksyen-panduan h3 { font-family: var(--sans); font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--cili); margin-top: 4px; }
+.seksyen-panduan p { margin: 0; line-height: 1.6; }
+.senarai-tanda { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.senarai-tanda li { position: relative; padding-left: 28px; line-height: 1.5; }
+.senarai-tanda li::before { content: ''; position: absolute; left: 4px; top: 6px; width: 12px; height: 7px; border-left: 2.5px solid var(--pandan); border-bottom: 2.5px solid var(--pandan); transform: rotate(-45deg); }
+.garis-masa { list-style: none; margin: 0; padding: 0 0 0 18px; border-left: 3px solid var(--kunyit-lembut); display: flex; flex-direction: column; gap: 16px; }
+.garis-masa li { position: relative; display: flex; flex-direction: column; gap: 2px; }
+.garis-masa li::before { content: ''; position: absolute; left: -27px; top: 3px; width: 15px; height: 15px; border-radius: 50%; background: var(--kunyit); border: 3px solid var(--santan); }
+.garis-masa strong { font-family: var(--serif); font-size: 18px; color: var(--pandan); }
+.grid-larangan { display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 600px) { .grid-larangan { grid-template-columns: 1fr 1fr; } }
+.larangan { display: flex; gap: 10px; padding: 12px 14px; border-radius: 14px; background: var(--kertas); border: 1.5px solid var(--garis); }
+.larangan svg { color: var(--cili); flex: none; margin-top: 2px; }
+.larangan div { display: flex; flex-direction: column; gap: 2px; }
+.larangan span { font-size: 14px; color: var(--coklat); line-height: 1.45; }
+.tak-pedas { color: var(--pandan); font-weight: 700; }

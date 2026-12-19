@@ -19,7 +19,21 @@ export const CARIAN = {
   'ayam-masak-halia': ['ayam masak halia', 'ginger chicken'],
   'puri-labu': ['pumpkin puree', 'mashed pumpkin', 'baby food puree'],
   'bubur-nasi-ayam-labu': ['bubur ayam', 'chicken porridge'],
-  'nuget-ayam': ['homemade chicken nuggets', 'chicken nuggets']
+  'nuget-ayam': ['homemade chicken nuggets', 'chicken nuggets'],
+  'puri-ubi-keledek': ['sweet potato puree', 'mashed sweet potato'],
+  'puri-epal': ['apple puree', 'applesauce'],
+  'puri-avokado-pisang': ['mashed avocado', 'avocado banana'],
+  'bubur-nasi-pertama': ['plain rice porridge', 'congee plain', 'bubur nasi'],
+  'bubur-ikan-bayam': ['fish porridge', 'fish congee'],
+  'lenyek-kentang-ayam': ['mashed potatoes carrots', 'mashed potato'],
+  'pancake-pisang': ['banana pancakes', 'banana oat pancakes'],
+  'telur-dadar-sayur': ['telur dadar', 'vegetable omelette'],
+  'mi-sup-ayam': ['mee sup ayam', 'chicken noodle soup'],
+  'sup-bebola-ayam': ['chicken meatball soup', 'meatball soup'],
+  'muffin-pisang': ['banana muffins', 'banana muffin'],
+  'sandwich-telur': ['egg mayonnaise sandwich', 'egg salad sandwich'],
+  'bihun-goreng-anak': ['bihun goreng', 'fried rice vermicelli'],
+  'ayam-goreng-madu': ['ayam goreng madu', 'honey chicken']
 };
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 async function ambil(url) {

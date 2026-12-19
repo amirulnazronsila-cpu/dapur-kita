@@ -12,6 +12,7 @@ import MasakMode from './pages/MasakMode';
 import Simpanan from './pages/Simpanan';
 import Senarai from './pages/Senarai';
 import Cari from './pages/Cari';
+import PanduanBayi from './pages/PanduanBayi';
 import { NavBawah } from './components/NavBawah';
 
 function Aplikasi() {
@@ -31,6 +32,7 @@ function Aplikasi() {
         <Route path="/simpanan" element={<Simpanan />} />
         <Route path="/senarai" element={<Senarai />} />
         <Route path="/cari" element={<Cari />} />
+        <Route path="/panduan-bayi" element={<PanduanBayi />} />
       </Routes>
       {!modMasak && <NavBawah />}
     </>

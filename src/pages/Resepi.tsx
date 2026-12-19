@@ -89,7 +89,7 @@ export default function Resepi() {
           <div>
             <span className="fakta-label">Pedas</span>
             <span className="fakta-nilai">
-              <MeterPedas tahap={r.pedas} />
+              {r.pedas > 0 ? <MeterPedas tahap={r.pedas} /> : <span className="tak-pedas">Tiada</span>}
             </span>
           </div>
         </div>

@@ -56,8 +56,10 @@ export interface Resepi {
   /** Tahap pedas 0–3. */
   pedas: 0 | 1 | 2 | 3;
   hidangan: number;
-  /** Untuk resepi bayi/anak: umur yang sesuai. */
+  /** Untuk resepi bayi/anak: umur yang sesuai (teks paparan). */
   umur?: string;
+  /** Umur minimum dalam bulan — untuk penapis peringkat. */
+  umurMin?: number;
   gambar?: Gambar;
   bahan: KumpulanBahan[];
   langkah: Langkah[];

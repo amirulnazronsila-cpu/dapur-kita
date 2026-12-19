@@ -7,6 +7,7 @@ import { Foto } from '../components/Foto';
 import { Ikon, MeterPedas } from '../components/Ikon';
 import { BarisResepi, KadResepi } from '../components/KadResepi';
 import { Batik } from '../components/Batik';
+import { PERINGKAT } from './Kategori';
 
 function salam() {
   const j = new Date().getHours();
@@ -27,7 +28,11 @@ export default function Utama() {
   const nav = useNavigate();
   const [q, setQ] = useState('');
   const pilihan = pilihanHariIni();
-  const kecil = resepiByKategori('bayi-anak');
+  // Satu resepi untuk setiap peringkat umur, bertukar setiap hari
+  const hari = Math.floor(Date.now() / 86400000);
+  const kecil = PERINGKAT.map((p) => resepiByKategori('bayi-anak').filter((r) => p.padan(r.umurMin ?? 0)))
+    .filter((l) => l.length)
+    .map((l) => l[hari % l.length]);
   const pantang = resepiByKategori('berpantang');
   const melayu = resepiByKategori('melayu').filter((r) => r.id !== pilihan.id);
 
@@ -115,6 +120,16 @@ export default function Utama() {
             <BarisResepi key={r.id} r={r} />
           ))}
         </div>
+        <Link to="/panduan-bayi" className="kad-panduan">
+          <span className="kad-panduan-ikon">
+            <Ikon n="budak" size={26} />
+          </span>
+          <span>
+            <strong>Panduan Makan Bayi</strong>
+            <small>Bila mula, tekstur ikut umur & makanan dilarang</small>
+          </span>
+          <Ikon n="kanan" size={20} />
+        </Link>
       </section>
 
       <section className="seksyen">

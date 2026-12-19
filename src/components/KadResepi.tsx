@@ -26,7 +26,7 @@ export function KadResepi({ r }: { r: Resepi }) {
             {paparMasa(r.masa)}
           </span>
           <span>{r.tahap}</span>
-          <MeterPedas tahap={r.pedas} />
+          {r.pedas > 0 ? <MeterPedas tahap={r.pedas} /> : <span className="tak-pedas">Tak pedas</span>}
         </div>
       </div>
     </Link>

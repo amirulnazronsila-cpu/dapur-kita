@@ -2,9 +2,16 @@ import type { Resepi } from './types';
 import { MELAYU } from './resepi/melayu';
 import { BERPANTANG } from './resepi/berpantang';
 import { BAYI_ANAK } from './resepi/bayiAnak';
+import { BAYI } from './resepi/bayi';
+import { ANAK } from './resepi/anak';
 import { GAMBAR } from './gambar';
 
-export const RESEPI: Resepi[] = [...MELAYU, ...BERPANTANG, ...BAYI_ANAK].map((r) => ({
+export const RESEPI: Resepi[] = [
+  ...MELAYU,
+  ...BERPANTANG,
+  // Bayi & anak disusun ikut umur minimum
+  ...[...BAYI_ANAK, ...BAYI, ...ANAK].sort((a, b) => (a.umurMin ?? 0) - (b.umurMin ?? 0))
+].map((r) => ({
   ...r,
   gambar: r.gambar ?? GAMBAR[r.id]
 }));
