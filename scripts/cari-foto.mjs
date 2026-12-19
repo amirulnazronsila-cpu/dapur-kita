@@ -33,7 +33,23 @@ export const CARIAN = {
   'muffin-pisang': ['banana muffins', 'banana muffin'],
   'sandwich-telur': ['egg mayonnaise sandwich', 'egg salad sandwich'],
   'bihun-goreng-anak': ['bihun goreng', 'fried rice vermicelli'],
-  'ayam-goreng-madu': ['honey chicken', 'honey garlic chicken', 'ayam goreng madu']
+  'ayam-goreng-madu': ['honey chicken', 'honey garlic chicken', 'ayam goreng madu'],
+  'seri-muka': ['kuih seri muka', 'seri muka', 'kuih salat'],
+  'kuih-lapis': ['kuih lapis', 'kue lapis'],
+  'onde-onde': ['onde-onde', 'klepon'],
+  'kuih-ketayap': ['kuih ketayap', 'kuih dadar', 'dadar gulung'],
+  'cucur-udang': ['cucur udang', 'prawn fritters'],
+  'bingka-ubi-kayu': ['bingka ubi', 'kuih bingka', 'cassava cake'],
+  'karipap-kentang': ['karipap', 'curry puff'],
+  'apam-balik': ['apam balik', 'martabak manis', 'terang bulan'],
+  'bubur-kacang-hijau': ['bubur kacang hijau', 'mung bean porridge'],
+  'pengat-pisang': ['pengat pisang', 'kolak pisang'],
+  'sago-gula-melaka': ['sagu gula melaka', 'gula melaka sago', 'sago pudding gula melaka', 'sago pudding'],
+  'bubur-cha-cha': ['bubur cha cha', 'bubur caca'],
+  'puding-roti': ['bread pudding', 'bread and butter pudding'],
+  'kek-batik': ['kek batik', 'chocolate biscuit cake'],
+  'cendol': ['cendol', 'chendol'],
+  'agar-agar-santan': ['agar-agar gula melaka', 'coconut agar agar', 'agar-agar dessert', 'kuih agar-agar', 'jelly dessert coconut']
 };
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 async function ambil(url) {

@@ -35,6 +35,10 @@ export default function Utama() {
     .map((l) => l[hari % l.length]);
   const pantang = resepiByKategori('berpantang');
   const melayu = resepiByKategori('melayu').filter((r) => r.id !== pilihan.id);
+  // Empat kuih / pencuci mulut, bertukar setiap hari
+  const giliran = <T,>(l: T[], n: number) => l.map((_, i) => l[(hari + i) % l.length]).slice(0, n);
+  const kuih = giliran(resepiByKategori('kuih'), 4);
+  const manis = giliran(resepiByKategori('pencuci-mulut'), 4);
 
   return (
     <main className="halaman utama">
@@ -139,6 +143,30 @@ export default function Utama() {
         </div>
         <div className="grid-kad">
           {pantang.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Kuih minum petang</h2>
+          <Link to="/kategori/kuih">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {kuih.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Pencuci mulut</h2>
+          <Link to="/kategori/pencuci-mulut">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {manis.map((r) => (
             <KadResepi key={r.id} r={r} />
           ))}
         </div>

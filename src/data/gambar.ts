@@ -164,5 +164,101 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Midori",
     "lesen": "CC BY-SA 3.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Bihun_goreng.JPG"
+  },
+  "seri-muka": {
+    "src": "img/seri-muka.webp",
+    "kredit": "SimonLyall",
+    "lesen": "Domain awam",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Seri_Muka1.JPG"
+  },
+  "kuih-lapis": {
+    "src": "img/kuih-lapis.webp",
+    "kredit": "AishahVimala",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kuih_Lapis.jpg"
+  },
+  "onde-onde": {
+    "src": "img/onde-onde.webp",
+    "kredit": "Robijuniarta",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Klepon_Khas_Tulungagung.jpg"
+  },
+  "kuih-ketayap": {
+    "src": "img/kuih-ketayap.webp",
+    "kredit": "Sitt Mulya",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Indonesian_Food%2C_Dadar_Gulung_Cake.jpg"
+  },
+  "cucur-udang": {
+    "src": "img/cucur-udang.webp",
+    "kredit": "Dr.Francostein1975",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Cucur_Udang.jpg"
+  },
+  "bingka-ubi-kayu": {
+    "src": "img/bingka-ubi-kayu.webp",
+    "kredit": "Obsidian Soul",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Cassava_cake_(Philippines)_-_Bibingkang_kamoteng_kahoy_01.jpg"
+  },
+  "karipap-kentang": {
+    "src": "img/karipap-kentang.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Karipap_Daging.jpg"
+  },
+  "apam-balik": {
+    "src": "img/apam-balik.webp",
+    "kredit": "Yosri at ms.wikipedia",
+    "lesen": "Lesen bebas Commons",
+    "sumber": "https://commons.wikimedia.org/wiki/File:YosriApamBalik2.jpg"
+  },
+  "bubur-kacang-hijau": {
+    "src": "img/bubur-kacang-hijau.webp",
+    "kredit": "Irhanz",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Bubur_kacang_Hijau.jpg"
+  },
+  "pengat-pisang": {
+    "src": "img/pengat-pisang.webp",
+    "kredit": "Dr.Francostein1975",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Pengat_Pisang.jpg"
+  },
+  "sago-gula-melaka": {
+    "src": "img/sago-gula-melaka.webp",
+    "kredit": "mccheng",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sago_Soup.jpg"
+  },
+  "bubur-cha-cha": {
+    "src": "img/bubur-cha-cha.webp",
+    "kredit": "Alpha",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Peter's_Mum's_Bubur_Cha_Cha.jpg"
+  },
+  "puding-roti": {
+    "src": "img/puding-roti.webp",
+    "kredit": "Roly Williams",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Rew13c05-745a_Bread_Pudding.JPG"
+  },
+  "kek-batik": {
+    "src": "img/kek-batik.webp",
+    "kredit": "Night Lantern",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Malaysian_batik_cake.jpg"
+  },
+  "cendol": {
+    "src": "img/cendol.webp",
+    "kredit": "Xlr8ion",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Cendol_in_Penang.jpg"
+  },
+  "agar-agar-santan": {
+    "src": "img/agar-agar-santan.webp",
+    "kredit": "Affaf Ali",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mango_Agar_Agar_Pudding.jpg"
   }
 };
