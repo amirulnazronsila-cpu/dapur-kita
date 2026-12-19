@@ -48,6 +48,17 @@ export const CARIAN = {
   'bubur-cha-cha': ['bubur cha cha', 'bubur caca'],
   'puding-roti': ['bread pudding', 'bread and butter pudding'],
   'kek-batik': ['kek batik', 'chocolate biscuit cake'],
+  'ikan-kukus-halia': ['steamed fish ginger', 'ikan kukus', 'steamed fish'],
+  'ikan-bakar-kunyit': ['ikan bakar', 'grilled fish turmeric', 'grilled fish'],
+  'ikan-masak-kicap-halia': ['ikan masak kicap', 'fish in soy sauce', 'braised fish ginger'],
+  'sup-daging-lada-hitam': ['sup daging', 'sup tulang', 'beef soup'],
+  'hati-ayam-kicap': ['chicken livers onions', 'sauteed chicken livers', 'hati ayam kecap'],
+  'bayam-masak-air': ['sayur bening bayam', 'sayur bening', 'spinach soup'],
+  'sawi-tumis-halia': ['sawi tumis', 'stir fried choy sum', 'stir fried greens garlic'],
+  'telur-dadar-halia': ['omelette spring onion', 'telur dadar', 'scallion omelette'],
+  'bubur-nasi-ikan-halia': ['fish porridge', 'fish congee ginger', 'sliced fish congee'],
+  'air-halia-kurma': ['ginger tea', 'air halia', 'ginger drink'],
+  'sup-sayur-campur': ['sayur sop', 'sop sayur', 'vegetable soup', 'cabbage carrot soup'],
   'cendol': ['cendol', 'chendol'],
   'agar-agar-santan': ['agar-agar gula melaka', 'coconut agar agar', 'agar-agar dessert', 'kuih agar-agar', 'jelly dessert coconut']
 };

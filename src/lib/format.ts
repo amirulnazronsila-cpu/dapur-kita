@@ -22,7 +22,7 @@ export function paparQty(n: number): string {
 }
 
 /** Bilangan yang dikira (biji, ulas…) dibundarkan; sukatan lain kekal pecahan. */
-const UNIT_BULAT = ['biji', 'ulas', 'tangkai', 'helai', 'batang', 'ekor', 'keping', 'kuntum', 'g'];
+const UNIT_BULAT = ['biji', 'ulas', 'tangkai', 'helai', 'batang', 'ekor', 'keping', 'kuntum', 'potong', 'ikat', 'g'];
 
 export function skalaBahan(b: Bahan, faktor: number): string {
   if (b.qty == null) return b.nama;

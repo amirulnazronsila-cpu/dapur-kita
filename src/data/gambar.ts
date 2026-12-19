@@ -260,5 +260,71 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Affaf Ali",
     "lesen": "CC BY-SA 4.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Mango_Agar_Agar_Pudding.jpg"
+  },
+  "ikan-kukus-halia": {
+    "src": "img/ikan-kukus-halia.webp",
+    "kredit": "Pingbaoseimhuo",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:HK_food_dinner_streamed_fish_July-2012.JPG"
+  },
+  "ikan-bakar-kunyit": {
+    "src": "img/ikan-bakar-kunyit.webp",
+    "kredit": "Gunawan Kartapranata",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gurame_bakar_kecap_2.JPG"
+  },
+  "ikan-masak-kicap-halia": {
+    "src": "img/ikan-masak-kicap-halia.webp",
+    "kredit": "Fumikas Sagisavas",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Deep-fried_fish_fillets_with_sweet_soy_sauce_(2).jpg"
+  },
+  "sup-daging-lada-hitam": {
+    "src": "img/sup-daging-lada-hitam.webp",
+    "kredit": "Onyaso",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sup_daging.jpg"
+  },
+  "hati-ayam-kicap": {
+    "src": "img/hati-ayam-kicap.webp",
+    "kredit": "Joe Foodie",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_Livers.jpg"
+  },
+  "bayam-masak-air": {
+    "src": "img/bayam-masak-air.webp",
+    "kredit": "Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sayur_bening_bayam_jagung.JPG"
+  },
+  "sawi-tumis-halia": {
+    "src": "img/sawi-tumis-halia.webp",
+    "kredit": "Daderot",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Greens_with_garlic_-_San_Francisco%2C_CA.jpg"
+  },
+  "telur-dadar-halia": {
+    "src": "img/telur-dadar-halia.webp",
+    "kredit": "Renee Comet (photographer)",
+    "lesen": "Domain awam",
+    "sumber": "https://commons.wikimedia.org/wiki/File:FoodOmelete.jpg"
+  },
+  "bubur-nasi-ikan-halia": {
+    "src": "img/bubur-nasi-ikan-halia.webp",
+    "kredit": "Apeach316",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Fish_congee_in_home.jpg"
+  },
+  "air-halia-kurma": {
+    "src": "img/air-halia-kurma.webp",
+    "kredit": "Trupti.gauns",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ginger_Tea_.jpg"
+  },
+  "sup-sayur-campur": {
+    "src": "img/sup-sayur-campur.webp",
+    "kredit": "Luxbane",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sopa_de_vegetales.jpg"
   }
 };

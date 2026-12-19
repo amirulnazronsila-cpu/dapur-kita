@@ -7,6 +7,7 @@ import { Foto } from '../components/Foto';
 import { Ikon, MeterPedas } from '../components/Ikon';
 import { BarisResepi, KadResepi } from '../components/KadResepi';
 import { Batik } from '../components/Batik';
+import { KadPanduan, PANDUAN_BAYI, PANDUAN_PANTANG } from '../components/KadPanduan';
 import { PERINGKAT } from './Kategori';
 
 function salam() {
@@ -33,7 +34,7 @@ export default function Utama() {
   const kecil = PERINGKAT.map((p) => resepiByKategori('bayi-anak').filter((r) => p.padan(r.umurMin ?? 0)))
     .filter((l) => l.length)
     .map((l) => l[hari % l.length]);
-  const pantang = resepiByKategori('berpantang');
+  const pantang = resepiByKategori('berpantang').map((_, i, l) => l[(hari + i) % l.length]).slice(0, 4);
   const melayu = resepiByKategori('melayu').filter((r) => r.id !== pilihan.id);
   // Empat kuih / pencuci mulut, bertukar setiap hari
   const giliran = <T,>(l: T[], n: number) => l.map((_, i) => l[(hari + i) % l.length]).slice(0, n);
@@ -124,16 +125,7 @@ export default function Utama() {
             <BarisResepi key={r.id} r={r} />
           ))}
         </div>
-        <Link to="/panduan-bayi" className="kad-panduan">
-          <span className="kad-panduan-ikon">
-            <Ikon n="budak" size={26} />
-          </span>
-          <span>
-            <strong>Panduan Makan Bayi</strong>
-            <small>Bila mula, tekstur ikut umur & makanan dilarang</small>
-          </span>
-          <Ikon n="kanan" size={20} />
-        </Link>
+        <KadPanduan {...PANDUAN_BAYI} teks="Bila mula, tekstur ikut umur & makanan dilarang" />
       </section>
 
       <section className="seksyen">
@@ -146,6 +138,7 @@ export default function Utama() {
             <KadResepi key={r.id} r={r} />
           ))}
         </div>
+        <KadPanduan {...PANDUAN_PANTANG} />
       </section>
 
       <section className="seksyen">

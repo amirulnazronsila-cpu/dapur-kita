@@ -5,6 +5,7 @@ import { KATEGORI, kategoriById } from '../data/kategori';
 import { KadResepi } from '../components/KadResepi';
 import { Ikon } from '../components/Ikon';
 import { Batik } from '../components/Batik';
+import { KadPanduan, PANDUAN_BAYI, PANDUAN_PANTANG } from '../components/KadPanduan';
 
 export function SemuaKategori() {
   return (
@@ -54,18 +55,10 @@ export function SatuKategori() {
       </Link>
       <h1 className="tajuk-halaman">{k.nama}</h1>
       <p className="sub-halaman">{k.keterangan}</p>
+      {id === 'berpantang' && <KadPanduan {...PANDUAN_PANTANG} />}
       {bayi && (
         <>
-          <Link to="/panduan-bayi" className="kad-panduan">
-            <span className="kad-panduan-ikon">
-              <Ikon n="budak" size={26} />
-            </span>
-            <span>
-              <strong>Panduan Makan Bayi</strong>
-              <small>Bila mula, tekstur ikut umur, makanan dilarang & bahaya tercekik</small>
-            </span>
-            <Ikon n="kanan" size={20} />
-          </Link>
+          <KadPanduan {...PANDUAN_BAYI} />
           <div className="cip-baris" role="group" aria-label="Tapis ikut umur">
             <button
               type="button"

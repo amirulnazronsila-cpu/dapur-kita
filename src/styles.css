@@ -408,3 +408,10 @@ h1, h2, h3 { font-family: var(--serif); margin: 0; line-height: 1.15; }
 .larangan div { display: flex; flex-direction: column; gap: 2px; }
 .larangan span { font-size: 14px; color: var(--coklat); line-height: 1.45; }
 .tak-pedas { color: var(--pandan); font-weight: 700; }
+
+/* ---------- Panduan berpantang ---------- */
+.umur-besar small { font-family: var(--sans); font-size: 15px; font-weight: 600; color: var(--coklat); }
+.bar-hari { height: 12px; border-radius: 99px; background: var(--kunyit-lembut); overflow: hidden; }
+.bar-hari span { display: block; height: 100%; border-radius: 99px; background: var(--pandan); }
+.larangan.baik svg { color: var(--pandan); }
+.seksyen .kad-panduan, .halaman > .kad-panduan { margin-top: 4px; }

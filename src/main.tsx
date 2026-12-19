@@ -13,6 +13,7 @@ import Simpanan from './pages/Simpanan';
 import Senarai from './pages/Senarai';
 import Cari from './pages/Cari';
 import PanduanBayi from './pages/PanduanBayi';
+import PanduanBerpantang from './pages/PanduanBerpantang';
 import { NavBawah } from './components/NavBawah';
 
 function Aplikasi() {
@@ -33,6 +34,7 @@ function Aplikasi() {
         <Route path="/senarai" element={<Senarai />} />
         <Route path="/cari" element={<Cari />} />
         <Route path="/panduan-bayi" element={<PanduanBayi />} />
+        <Route path="/panduan-berpantang" element={<PanduanBerpantang />} />
       </Routes>
       {!modMasak && <NavBawah />}
     </>
