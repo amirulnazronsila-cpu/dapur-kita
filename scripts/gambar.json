@@ -544,5 +544,341 @@
     "kredit": "Alpha",
     "lesen": "CC BY-SA 2.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Vegetable_and_Beancurd_Claypot_Rice_-_Wonton_House_(608402941).jpg"
+  },
+  "tomyam-campur": {
+    "fail": "File:Tom yam kung maenam.jpg",
+    "src": "img/tomyam-campur.webp",
+    "kredit": "Takeaway",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Tom_yam_kung_maenam.jpg"
+  },
+  "nasi-goreng-tomyam": {
+    "fail": "File:Tom Yum Seafood Fried Rice - Thai Pad Thai 2023-06-04.jpg",
+    "src": "img/nasi-goreng-tomyam.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Tom_Yum_Seafood_Fried_Rice_-_Thai_Pad_Thai_2023-06-04.jpg"
+  },
+  "nasi-goreng-pattaya": {
+    "fail": "File:Nasi Goreng Pattaya.jpg",
+    "src": "img/nasi-goreng-pattaya.webp",
+    "kredit": "MalayanGuard",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nasi_Goreng_Pattaya.jpg"
+  },
+  "ayam-paprik": {
+    "fail": "File:Nasi goreng paprik.jpg",
+    "src": "img/ayam-paprik.webp",
+    "kredit": "Wee Hong",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nasi_goreng_paprik.jpg"
+  },
+  "kailan-ikan-masin": {
+    "fail": "File:Garlic gai-lan stir-fry.jpg",
+    "src": "img/kailan-ikan-masin.webp",
+    "kredit": "lazy fri13th",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Garlic_gai-lan_stir-fry.jpg"
+  },
+  "nasi-daging-merah": {
+    "fail": "File:Nasi goreng daging merah (Amarika).jpg",
+    "src": "img/nasi-daging-merah.webp",
+    "kredit": "Malayan Law",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nasi_goreng_daging_merah_(Amarika).jpg"
+  },
+  "ayam-kra-pao": {
+    "fail": "File:Kao Rad Pad Kra-pao with chicken and fried egg - Unithai 2025-07-30.jpg",
+    "src": "img/ayam-kra-pao.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kao_Rad_Pad_Kra-pao_with_chicken_and_fried_egg_-_Unithai_2025-07-30.jpg"
+  },
+  "somtam": {
+    "fail": "File:Som tam thai.JPG",
+    "src": "img/somtam.webp",
+    "kredit": "Takeaway",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Som_tam_thai.JPG"
+  },
+  "siakap-stim-limau": {
+    "fail": "File:Thai steamed fish with lime juice.jpg",
+    "src": "img/siakap-stim-limau.webp",
+    "kredit": "User:Mattes",
+    "lesen": "Domain awam",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Thai_steamed_fish_with_lime_juice.jpg"
+  },
+  "pad-thai-ayam": {
+    "fail": "File:Phat Thai kung Chang Khien street stall.jpg",
+    "src": "img/pad-thai-ayam.webp",
+    "kredit": "Takeaway",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Phat_Thai_kung_Chang_Khien_street_stall.jpg"
+  },
+  "pulut-mangga": {
+    "fail": "File:Mango sticy rice (3859549574).jpg",
+    "src": "img/pulut-mangga.webp",
+    "kredit": "Dennis Wong",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mango_sticy_rice_(3859549574).jpg"
+  },
+  "laksa-perlis": {
+    "fail": "File:Laksa Perlis.jpg",
+    "src": "img/laksa-perlis.webp",
+    "kredit": "azuanrazali",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Laksa_Perlis.jpg"
+  },
+  "nasi-daging-kedah": {
+    "fail": "File:Nasi Daging Utara.jpg",
+    "src": "img/nasi-daging-kedah.webp",
+    "kredit": "Miss Izzah",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nasi_Daging_Utara.jpg"
+  },
+  "asam-laksa-penang": {
+    "fail": "File:Penang laksa.jpg",
+    "src": "img/asam-laksa-penang.webp",
+    "kredit": "MichaelJLowe (Michael J. Lowe).",
+    "lesen": "CC BY-SA 2.5",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Penang_laksa.jpg"
+  },
+  "rendang-tok": {
+    "fail": "File:Rendang Tok & Ketupat Palas.jpg",
+    "src": "img/rendang-tok.webp",
+    "kredit": "azuanrazali",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Rendang_Tok_%26_Ketupat_Palas.jpg"
+  },
+  "satay-ayam": {
+    "fail": "File:CHICKEN SATAY.jpg",
+    "src": "img/satay-ayam.webp",
+    "kredit": "Elly Suhailee",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:CHICKEN_SATAY.jpg"
+  },
+  "masak-lemak-cili-api": {
+    "fail": "File:Ayam Salai Masak Lemak Cili Api.jpg",
+    "src": "img/masak-lemak-cili-api.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ayam_Salai_Masak_Lemak_Cili_Api.jpg"
+  },
+  "ayam-pongteh": {
+    "fail": "File:Ayam pongteh (cropped).jpg",
+    "src": "img/ayam-pongteh.webp",
+    "kredit": "Shaun@KL",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ayam_pongteh_(cropped).jpg"
+  },
+  "laksa-johor": {
+    "fail": "File:Laksa Johor Roza Roslan 2.jpg",
+    "src": "img/laksa-johor.webp",
+    "kredit": "OreosDippedwithMilk",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Laksa_Johor_Roza_Roslan_2.jpg"
+  },
+  "mee-rebus": {
+    "fail": "File:Mee rebus and Bandung drink.jpg",
+    "src": "img/mee-rebus.webp",
+    "kredit": "مانفی",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mee_rebus_and_Bandung_drink.jpg"
+  },
+  "gulai-tempoyak-patin": {
+    "fail": "File:Tempoyak Ikan Patin 5.JPG",
+    "src": "img/gulai-tempoyak-patin.webp",
+    "kredit": "Gunawan Kartapranata",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Tempoyak_Ikan_Patin_5.JPG"
+  },
+  "nasi-dagang": {
+    "fail": "File:Nasi Dagang PSU.jpg",
+    "src": "img/nasi-dagang.webp",
+    "kredit": "Amirudin Mohd Zani",
+    "lesen": "CC BY 2.5",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nasi_Dagang_PSU.jpg"
+  },
+  "nasi-kerabu": {
+    "fail": "File:Nasi kerabu dan ulam-ulaman.jpg",
+    "src": "img/nasi-kerabu.webp",
+    "kredit": "Puiyean88",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nasi_kerabu_dan_ulam-ulaman.jpg"
+  },
+  "ayam-percik": {
+    "fail": "File:Ayam Percik.jpg",
+    "src": "img/ayam-percik.webp",
+    "kredit": "Unilokman25",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ayam_Percik.jpg"
+  },
+  "hinava": {
+    "fail": "File:Hinava Sabah.jpg",
+    "src": "img/hinava.webp",
+    "kredit": "Terencetulus",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Hinava_Sabah.jpg"
+  },
+  "laksa-sarawak": {
+    "fail": "File:Laksa Sarawak - YF.jpg",
+    "src": "img/laksa-sarawak.webp",
+    "kredit": "Sweizhong",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Laksa_Sarawak_-_YF.jpg"
+  },
+  "ayam-pansuh": {
+    "fail": "File:Manuk pansuh.jpg",
+    "src": "img/ayam-pansuh.webp",
+    "kredit": "Song GK",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Manuk_pansuh.jpg"
+  },
+  "kentang-goreng": {
+    "fail": "File:French Fries.JPG",
+    "src": "img/kentang-goreng.webp",
+    "kredit": "StockSnap",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:French_Fries.JPG"
+  },
+  "chicken-chop": {
+    "fail": "File:Chicken Chops and Chips Red Tea House.jpg",
+    "src": "img/chicken-chop.webp",
+    "kredit": "Alpha",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_Chops_and_Chips_Red_Tea_House.jpg"
+  },
+  "fish-and-chips": {
+    "fail": "File:Fish and chips blackpool.jpg",
+    "src": "img/fish-and-chips.webp",
+    "kredit": "Matthias Meckel",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Fish_and_chips_blackpool.jpg"
+  },
+  "spaghetti-bolognese": {
+    "fail": "File:Spaghetti Bolognese.jpg",
+    "src": "img/spaghetti-bolognese.webp",
+    "kredit": "No machine-readable author provided. Chingon assum",
+    "lesen": "Domain awam",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese.jpg"
+  },
+  "aglio-olio-udang": {
+    "fail": "File:Aglio olio.jpg",
+    "src": "img/aglio-olio-udang.webp",
+    "kredit": "ProjectManhattan",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Aglio_olio.jpg"
+  },
+  "carbonara-ayam": {
+    "fail": "File:Fettuccine Alfredo Chicken.jpg",
+    "src": "img/carbonara-ayam.webp",
+    "kredit": "Akshat S. Chaturvedi",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Fettuccine_Alfredo_Chicken.jpg"
+  },
+  "burger-daging": {
+    "fail": "File:Homemade cheeseburger.jpg",
+    "src": "img/burger-daging.webp",
+    "kredit": "Thogru",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Homemade_cheeseburger.jpg"
+  },
+  "sup-cendawan": {
+    "fail": "File:Cream Mushroom soup 2.jpg",
+    "src": "img/sup-cendawan.webp",
+    "kredit": "Redeemer|Vodesnet",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Cream_Mushroom_soup_2.jpg"
+  },
+  "mac-and-cheese": {
+    "fail": "File:Macaroni and cheese (2) (cropped).jpg",
+    "src": "img/mac-and-cheese.webp",
+    "kredit": "Sumeet Jain",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Macaroni_and_cheese_(2)_(cropped).jpg"
+  },
+  "lamb-chop": {
+    "fail": "File:Liat Portal for Foodie Disorder – Lamb chops with asparagus.jpg",
+    "src": "img/lamb-chop.webp",
+    "kredit": "HaJunkiyada",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_%E2%80%93_Lamb_chops_with_asparagus.jpg"
+  },
+  "ayam-teriyaki": {
+    "fail": "File:Chicken Teriyaki Nairobi Kenya May19 R1600852.jpg",
+    "src": "img/ayam-teriyaki.webp",
+    "kredit": "This Photo was taken by Timothy A. Gonsalves. Feel",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_Teriyaki_Nairobi_Kenya_May19_R1600852.jpg"
+  },
+  "ayam-katsu-kari": {
+    "fail": "File:Katsu Curry Wagamama.jpg",
+    "src": "img/ayam-katsu-kari.webp",
+    "kredit": "Triplecaña",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Katsu_Curry_Wagamama.jpg"
+  },
+  "oyakodon": {
+    "fail": "File:Oyako-don (M) - MOGUMOGU 2024-08-16.jpg",
+    "src": "img/oyakodon.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Oyako-don_(M)_-_MOGUMOGU_2024-08-16.jpg"
+  },
+  "gyudon": {
+    "fail": "File:Gyuu-don 001.jpg",
+    "src": "img/gyudon.webp",
+    "kredit": "Ocdp",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gyuu-don_001.jpg"
+  },
+  "ramen-ayam": {
+    "fail": "File:Chicken ramen - London, UK.jpg",
+    "src": "img/ramen-ayam.webp",
+    "kredit": "Daderot",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_ramen_-_London%2C_UK.jpg"
+  },
+  "tamagoyaki": {
+    "fail": "File:Tamagoyaki 01.JPG",
+    "src": "img/tamagoyaki.webp",
+    "kredit": "Asacyan",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Tamagoyaki_01.JPG"
+  },
+  "onigiri-tuna": {
+    "fail": "File:Onigiri 002.jpg",
+    "src": "img/onigiri-tuna.webp",
+    "kredit": "Ocdp",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Onigiri_002.jpg"
+  },
+  "sup-miso": {
+    "fail": "File:Miso Soup 001.jpg",
+    "src": "img/sup-miso.webp",
+    "kredit": "Ocdp",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Miso_Soup_001.jpg"
+  },
+  "ebi-tempura": {
+    "fail": "File:Ebi & Vegetable Tempura (6737805387).jpg",
+    "src": "img/ebi-tempura.webp",
+    "kredit": "Jen Arrr",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ebi_%26_Vegetable_Tempura_(6737805387).jpg"
+  },
+  "yakisoba-ayam": {
+    "fail": "File:Nagata Honjoken Bokkake Yakisoba.jpg",
+    "src": "img/yakisoba-ayam.webp",
+    "kredit": "Tokumeigakarinoaoshima",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nagata_Honjoken_Bokkake_Yakisoba.jpg"
+  },
+  "chawanmushi": {
+    "fail": "File:Chawanmushi 001.jpg",
+    "src": "img/chawanmushi.webp",
+    "kredit": "Toukou Sousui 淙穂鶫箜",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chawanmushi_001.jpg"
   }
 }

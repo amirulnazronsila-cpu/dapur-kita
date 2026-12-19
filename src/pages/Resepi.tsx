@@ -82,6 +82,7 @@ export default function Resepi() {
         <Link to={`/kategori/${r.kategori}`} className="eyebrow cili">
           {kat?.nama}
           {r.umur ? ` · ${r.umur}` : ''}
+          {r.negeri ? ` · ${r.negeri}` : ''}
         </Link>
         <h1>{r.nama}</h1>
         <p className="ringkasan">{r.ringkasan}</p>

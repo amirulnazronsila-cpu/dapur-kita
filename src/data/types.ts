@@ -7,6 +7,10 @@ export type KategoriId =
   | 'bayi-anak'
   | 'mamak-india'
   | 'cina-halal'
+  | 'negeri'
+  | 'thai'
+  | 'barat'
+  | 'jepun'
   | 'kuih'
   | 'pencuci-mulut';
 
@@ -60,6 +64,8 @@ export interface Resepi {
   umur?: string;
   /** Umur minimum dalam bulan — untuk penapis peringkat. */
   umurMin?: number;
+  /** Untuk resepi warisan negeri: nama negeri asal. */
+  negeri?: string;
   gambar?: Gambar;
   bahan: KumpulanBahan[];
   langkah: Langkah[];

@@ -45,6 +45,10 @@ export default function Utama() {
   const manis = giliran(resepiByKategori('pencuci-mulut'), 4);
   const mamak = giliran(resepiByKategori('mamak-india'), 4);
   const cina = giliran(resepiByKategori('cina-halal'), 4);
+  const negeri = giliran(resepiByKategori('negeri'), 4);
+  const thai = giliran(resepiByKategori('thai'), 4);
+  const jepun = giliran(resepiByKategori('jepun'), 4);
+  const barat = giliran(resepiByKategori('barat'), 4);
 
   return (
     <main className="halaman utama">
@@ -164,6 +168,18 @@ export default function Utama() {
 
       <section className="seksyen">
         <div className="seksyen-kepala">
+          <h2>Warisan negeri</h2>
+          <Link to="/kategori/negeri">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {negeri.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
           <h2>Mamak & India</h2>
           <Link to="/kategori/mamak-india">Semua</Link>
         </div>
@@ -181,6 +197,42 @@ export default function Utama() {
         </div>
         <div className="grid-kad">
           {cina.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Kedai tomyam</h2>
+          <Link to="/kategori/thai">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {thai.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Jepun halal</h2>
+          <Link to="/kategori/jepun">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {jepun.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Barat halal</h2>
+          <Link to="/kategori/barat">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {barat.map((r) => (
             <KadResepi key={r.id} r={r} />
           ))}
         </div>

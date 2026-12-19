@@ -8,6 +8,11 @@ import { KUIH } from './resepi/kuih';
 import { PENCUCI_MULUT } from './resepi/pencuciMulut';
 import { MAMAK } from './resepi/mamak';
 import { CINA } from './resepi/cina';
+import { NEGERI } from './resepi/negeri';
+import { THAI } from './resepi/thai';
+import { BARAT } from './resepi/barat';
+import { JEPUN } from './resepi/jepun';
+import { NEGERI_SUSUNAN } from './kategori';
 import { GAMBAR } from './gambar';
 
 export const RESEPI: Resepi[] = [
@@ -18,7 +23,11 @@ export const RESEPI: Resepi[] = [
   ...KUIH,
   ...PENCUCI_MULUT,
   ...MAMAK,
-  ...CINA
+  ...CINA,
+  ...[...NEGERI].sort((a, b) => NEGERI_SUSUNAN.indexOf(a.negeri ?? '') - NEGERI_SUSUNAN.indexOf(b.negeri ?? '')),
+  ...THAI,
+  ...JEPUN,
+  ...BARAT
 ].map((r) => ({
   ...r,
   gambar: r.gambar ?? GAMBAR[r.id]
@@ -35,7 +44,7 @@ export function cariResepi(q: string): Resepi[] {
   if (!kata.length) return [];
   return RESEPI.filter((r) => {
     const teks = norm(
-      [r.nama, r.ringkasan, ...(r.tag ?? []), ...r.bahan.flatMap((k) => k.bahan.map((b) => b.nama))].join(' ')
+      [r.nama, r.ringkasan, r.negeri ?? '', ...(r.tag ?? []), ...r.bahan.flatMap((k) => k.bahan.map((b) => b.nama))].join(' ')
     );
     return kata.every((k) => teks.includes(k));
   });

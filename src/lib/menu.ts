@@ -57,19 +57,25 @@ export function hariPantang(lahir: string, hariIni = new Date()) {
 const SARAPAN = new Set([
   'nasi-lemak', 'roti-canai', 'thosai', 'capati', 'pau-ayam', 'nasi-goreng-kampung', 'nasi-goreng-cina',
   'mi-goreng-mamak', 'bihun-goreng-anak', 'pancake-pisang', 'sandwich-telur', 'murtabak-ayam',
-  'siu-mai-ayam', 'bubur-nasi-ikan-halia', 'kuah-dal'
+  'siu-mai-ayam', 'bubur-nasi-ikan-halia', 'kuah-dal', 'nasi-dagang', 'nasi-kerabu', 'mee-rebus',
+  'laksa-sarawak', 'onigiri-tuna', 'tamagoyaki'
 ]);
-const SAYUR = new Set(['sayur-lemak-labu', 'bayam-masak-air', 'sawi-tumis-halia', 'sup-sayur-campur', 'sayur-campur-sos-tiram', 'telur-tomato']);
+const SAYUR = new Set(['sayur-lemak-labu', 'bayam-masak-air', 'sawi-tumis-halia', 'sup-sayur-campur', 'sayur-campur-sos-tiram', 'telur-tomato',
+  'kailan-ikan-masin', 'somtam', 'sup-miso']);
 const SAYUR_PANTANG = ['bayam-masak-air', 'sawi-tumis-halia', 'sup-sayur-campur'];
 const MINUMAN = new Set(['teh-tarik', 'air-halia-kurma']);
 /** Kategori untuk hidangan utama tengah hari / malam. */
-const KAT_LAUK = new Set(['melayu', 'berpantang', 'mamak-india', 'cina-halal']);
+const KAT_LAUK = new Set(['melayu', 'berpantang', 'mamak-india', 'cina-halal', 'negeri', 'thai', 'jepun', 'barat']);
+/** Sampingan / snek / manisan — bukan lauk utama. */
+const BUKAN_LAUK = new Set(['kentang-goreng', 'sup-cendawan', 'chawanmushi', 'pulut-mangga', 'hinava']);
+/** Snek atau manisan yang sesuai untuk minum petang. */
+const PETANG_LAIN = new Set(['rojak-mamak', 'pulut-mangga', 'kentang-goreng', 'onigiri-tuna', 'satay-ayam', 'chawanmushi']);
 
 /** Resepi yang sesuai untuk satu waktu (untuk cadangan dalam pemilih). */
 export function sesuaiUntuk(r: Resepi, w: Waktu) {
   if (w === 'sarapan') return SARAPAN.has(r.id) || (r.kategori === 'bayi-anak' && (r.umurMin ?? 0) >= 12);
-  if (w === 'petang') return r.kategori === 'kuih' || r.kategori === 'pencuci-mulut' || MINUMAN.has(r.id) || r.id === 'rojak-mamak';
-  return KAT_LAUK.has(r.kategori) && !MINUMAN.has(r.id) && !['roti-canai', 'thosai', 'capati'].includes(r.id);
+  if (w === 'petang') return r.kategori === 'kuih' || r.kategori === 'pencuci-mulut' || MINUMAN.has(r.id) || PETANG_LAIN.has(r.id);
+  return KAT_LAUK.has(r.kategori) && !MINUMAN.has(r.id) && !BUKAN_LAUK.has(r.id) && !['roti-canai', 'thosai', 'capati'].includes(r.id);
 }
 
 const kocok = <T,>(l: T[]) => {
@@ -93,6 +99,7 @@ export function isiAutomatik(menu: Menu, hari: Date[], opsyen: { pantang: boolea
       !SAYUR.has(r.id) &&
       !MINUMAN.has(r.id) &&
       !SARAPAN.has(r.id) &&
+      !BUKAN_LAUK.has(r.id) &&
       (opsyen.pantang ? r.kategori === 'berpantang' : KAT_LAUK.has(r.kategori) && r.kategori !== 'berpantang')
   ).map((r) => r.id);
   const sayur = opsyen.pantang ? SAYUR_PANTANG : [...SAYUR];

@@ -16,7 +16,7 @@ export function KadResepi({ r }: { r: Resepi }) {
             <Ikon n="hati" size={16} fill="currentColor" />
           </span>
         )}
-        {r.umur && <span className="lencana-umur">{r.umur}</span>}
+        {(r.umur ?? r.negeri) && <span className="lencana-umur">{r.umur ?? r.negeri}</span>}
       </div>
       <div className="kad-isi">
         <h3>{r.nama}</h3>
@@ -38,7 +38,7 @@ export function BarisResepi({ r, label }: { r: Resepi; label?: string }) {
     <Link to={`/resepi/${r.id}`} className="baris-resepi">
       <Foto resepi={r} className="baris-foto" />
       <div className="baris-isi">
-        {(label ?? r.umur) && <div className="eyebrow cili">{label ?? r.umur}</div>}
+        {(label ?? r.umur ?? r.negeri) && <div className="eyebrow cili">{label ?? r.umur ?? r.negeri}</div>}
         <div className="baris-nama">{r.nama}</div>
         <div className="baris-meta">
           {paparMasa(r.masa)} · {r.tahap}

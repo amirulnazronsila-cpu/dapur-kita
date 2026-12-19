@@ -1,7 +1,7 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import type { Resepi } from '../data/types';
 import { resepiByKategori } from '../data';
-import { KATEGORI, kategoriById } from '../data/kategori';
+import { KATEGORI, NEGERI_SUSUNAN, kategoriById } from '../data/kategori';
 import { KadResepi } from '../components/KadResepi';
 import { Ikon } from '../components/Ikon';
 import { Batik } from '../components/Batik';
@@ -45,7 +45,12 @@ export function SatuKategori() {
   const semua = resepiByKategori(id);
   const bayi = id === 'bayi-anak';
   const peringkat = bayi ? PERINGKAT.find((p) => p.id === params.get('umur')) : undefined;
-  const senarai: Resepi[] = peringkat ? semua.filter((r) => peringkat.padan(r.umurMin ?? 0)) : semua;
+  const negeriPilih = id === 'negeri' ? params.get('negeri') : null;
+  const senarai: Resepi[] = peringkat
+    ? semua.filter((r) => peringkat.padan(r.umurMin ?? 0))
+    : negeriPilih
+      ? semua.filter((r) => r.negeri === negeriPilih)
+      : semua;
   if (!k) return <main className="halaman"><p>Kategori tidak dijumpai.</p></main>;
   return (
     <main className="halaman">
@@ -81,6 +86,29 @@ export function SatuKategori() {
             ))}
           </div>
         </>
+      )}
+      {id === 'negeri' && (
+        <div className="cip-baris" role="group" aria-label="Tapis ikut negeri">
+          <button
+            type="button"
+            className={`cip ${!negeriPilih ? 'cip-aktif' : ''}`}
+            aria-pressed={!negeriPilih}
+            onClick={() => setParams({}, { replace: true })}
+          >
+            Semua negeri
+          </button>
+          {NEGERI_SUSUNAN.filter((n) => semua.some((r) => r.negeri === n)).map((n) => (
+            <button
+              key={n}
+              type="button"
+              className={`cip ${negeriPilih === n ? 'cip-aktif' : ''}`}
+              aria-pressed={negeriPilih === n}
+              onClick={() => setParams({ negeri: n }, { replace: true })}
+            >
+              {n} <span className="cip-n">{semua.filter((r) => r.negeri === n).length}</span>
+            </button>
+          ))}
+        </div>
       )}
       {senarai.length ? (
         <div className="grid-kad">

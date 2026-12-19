@@ -2,12 +2,22 @@ import type { Kategori } from './types';
 
 export const KATEGORI: Kategori[] = [
   { id: 'melayu', nama: 'Melayu', keterangan: 'Lauk harian & klasik kenduri' },
+  { id: 'negeri', nama: 'Warisan Negeri', keterangan: 'Laksa, nasi dagang, rendang tok, pansuh — dari Perlis ke Sabah' },
   { id: 'berpantang', nama: 'Ibu Berpantang', keterangan: 'Sup, halia & lauk berkhasiat selepas bersalin' },
   { id: 'bayi-anak', nama: 'Bayi & Anak', keterangan: 'Bayi 6 bulan+, budak 2 & 5 tahun' },
   { id: 'mamak-india', nama: 'Mamak & India', keterangan: 'Roti canai, kari, briyani, thosai, teh tarik' },
   { id: 'cina-halal', nama: 'Cina Halal', keterangan: 'Nasi ayam, kuey teow, dim sum, pau' },
+  { id: 'thai', nama: 'Thai & Kedai Tomyam', keterangan: 'Tomyam, pattaya, paprik, daging merah, kailan' },
+  { id: 'jepun', nama: 'Jepun Halal', keterangan: 'Teriyaki, katsu, ramen, donburi — tanpa mirin & sake' },
+  { id: 'barat', nama: 'Barat Halal', keterangan: 'Chicken chop, fries, spaghetti, burger, mac & cheese' },
   { id: 'kuih', nama: 'Kuih-muih', keterangan: 'Seri muka, lapis, onde-onde, karipap' },
   { id: 'pencuci-mulut', nama: 'Pencuci Mulut', keterangan: 'Bubur, cendol, agar-agar, kek batik' },
+];
+
+/** Susunan negeri dari utara ke selatan, kemudian Borneo. */
+export const NEGERI_SUSUNAN = [
+  'Perlis', 'Kedah', 'Pulau Pinang', 'Perak', 'Selangor', 'Negeri Sembilan', 'Melaka', 'Johor',
+  'Pahang', 'Terengganu', 'Kelantan', 'Sabah', 'Sarawak'
 ];
 
 export const kategoriById = (id: string) => KATEGORI.find((k) => k.id === id);

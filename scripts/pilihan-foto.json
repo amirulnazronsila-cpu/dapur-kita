@@ -388,5 +388,245 @@
     "fail": "File:Vegetable and Beancurd Claypot Rice - Wonton House (608402941).jpg",
     "nama": "Vegetable_and_Beancurd_Claypot_Rice_-_Wonton_House_%28608402941%29.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Vegetable_and_Beancurd_Claypot_Rice_-_Wonton_House_%28608402941%29.jpg/960px-Vegetable_and_Beancurd_Claypot_Rice_-_Wonton_House_%28608402941%29.jpg"
+  },
+  "tomyam-campur": {
+    "fail": "File:Tom yam kung maenam.jpg",
+    "nama": "Tom_yam_kung_maenam.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Tom_yam_kung_maenam.jpg/960px-Tom_yam_kung_maenam.jpg"
+  },
+  "nasi-goreng-tomyam": {
+    "fail": "File:Tom Yum Seafood Fried Rice - Thai Pad Thai 2023-06-04.jpg",
+    "nama": "Tom_Yum_Seafood_Fried_Rice_-_Thai_Pad_Thai_2023-06-04.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Tom_Yum_Seafood_Fried_Rice_-_Thai_Pad_Thai_2023-06-04.jpg/960px-Tom_Yum_Seafood_Fried_Rice_-_Thai_Pad_Thai_2023-06-04.jpg"
+  },
+  "nasi-goreng-pattaya": {
+    "fail": "File:Nasi Goreng Pattaya.jpg",
+    "nama": "Nasi_Goreng_Pattaya.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Nasi_Goreng_Pattaya.jpg/960px-Nasi_Goreng_Pattaya.jpg"
+  },
+  "ayam-paprik": {
+    "fail": "File:Nasi goreng paprik.jpg",
+    "nama": "Nasi_goreng_paprik.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Nasi_goreng_paprik.jpg/960px-Nasi_goreng_paprik.jpg"
+  },
+  "kailan-ikan-masin": {
+    "fail": "File:Garlic gai-lan stir-fry.jpg",
+    "nama": "Garlic_gai-lan_stir-fry.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Garlic_gai-lan_stir-fry.jpg/960px-Garlic_gai-lan_stir-fry.jpg"
+  },
+  "nasi-daging-merah": {
+    "fail": "File:Nasi goreng daging merah (Amarika).jpg",
+    "nama": "Nasi_goreng_daging_merah_%28Amarika%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Nasi_goreng_daging_merah_%28Amarika%29.jpg/960px-Nasi_goreng_daging_merah_%28Amarika%29.jpg"
+  },
+  "ayam-kra-pao": {
+    "fail": "File:Kao Rad Pad Kra-pao with chicken and fried egg - Unithai 2025-07-30.jpg",
+    "nama": "Kao_Rad_Pad_Kra-pao_with_chicken_and_fried_egg_-_Unithai_2025-07-30.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Kao_Rad_Pad_Kra-pao_with_chicken_and_fried_egg_-_Unithai_2025-07-30.jpg/960px-Kao_Rad_Pad_Kra-pao_with_chicken_and_fried_egg_-_Unithai_2025-07-30.jpg"
+  },
+  "somtam": {
+    "fail": "File:Som tam thai.JPG",
+    "nama": "Som_tam_thai.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Som_tam_thai.JPG/960px-Som_tam_thai.JPG"
+  },
+  "siakap-stim-limau": {
+    "fail": "File:Thai steamed fish with lime juice.jpg",
+    "nama": "Thai_steamed_fish_with_lime_juice.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Thai_steamed_fish_with_lime_juice.jpg/960px-Thai_steamed_fish_with_lime_juice.jpg"
+  },
+  "pad-thai-ayam": {
+    "fail": "File:Phat Thai kung Chang Khien street stall.jpg",
+    "nama": "Phat_Thai_kung_Chang_Khien_street_stall.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Phat_Thai_kung_Chang_Khien_street_stall.jpg/960px-Phat_Thai_kung_Chang_Khien_street_stall.jpg"
+  },
+  "pulut-mangga": {
+    "fail": "File:Mango sticy rice (3859549574).jpg",
+    "nama": "Mango_sticy_rice_%283859549574%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Mango_sticy_rice_%283859549574%29.jpg/960px-Mango_sticy_rice_%283859549574%29.jpg"
+  },
+  "laksa-perlis": {
+    "fail": "File:Laksa Perlis.jpg",
+    "nama": "Laksa_Perlis.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Laksa_Perlis.jpg/960px-Laksa_Perlis.jpg"
+  },
+  "nasi-daging-kedah": {
+    "fail": "File:Nasi Daging Utara.jpg",
+    "nama": "Nasi_Daging_Utara.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Nasi_Daging_Utara.jpg/960px-Nasi_Daging_Utara.jpg"
+  },
+  "asam-laksa-penang": {
+    "fail": "File:Penang laksa.jpg",
+    "nama": "Penang_laksa.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Penang_laksa.jpg/960px-Penang_laksa.jpg"
+  },
+  "rendang-tok": {
+    "fail": "File:Rendang Tok & Ketupat Palas.jpg",
+    "nama": "Rendang_Tok_%26_Ketupat_Palas.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Rendang_Tok_%26_Ketupat_Palas.jpg/960px-Rendang_Tok_%26_Ketupat_Palas.jpg"
+  },
+  "satay-ayam": {
+    "fail": "File:CHICKEN SATAY.jpg",
+    "nama": "CHICKEN_SATAY.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/CHICKEN_SATAY.jpg/960px-CHICKEN_SATAY.jpg"
+  },
+  "masak-lemak-cili-api": {
+    "fail": "File:Ayam Salai Masak Lemak Cili Api.jpg",
+    "nama": "Ayam_Salai_Masak_Lemak_Cili_Api.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Ayam_Salai_Masak_Lemak_Cili_Api.jpg/960px-Ayam_Salai_Masak_Lemak_Cili_Api.jpg"
+  },
+  "ayam-pongteh": {
+    "fail": "File:Ayam pongteh (cropped).jpg",
+    "nama": "Ayam_pongteh_%28cropped%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Ayam_pongteh_%28cropped%29.jpg/960px-Ayam_pongteh_%28cropped%29.jpg"
+  },
+  "laksa-johor": {
+    "fail": "File:Laksa Johor Roza Roslan 2.jpg",
+    "nama": "Laksa_Johor_Roza_Roslan_2.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Laksa_Johor_Roza_Roslan_2.jpg/960px-Laksa_Johor_Roza_Roslan_2.jpg"
+  },
+  "mee-rebus": {
+    "fail": "File:Mee rebus and Bandung drink.jpg",
+    "nama": "Mee_rebus_and_Bandung_drink.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Mee_rebus_and_Bandung_drink.jpg/960px-Mee_rebus_and_Bandung_drink.jpg"
+  },
+  "gulai-tempoyak-patin": {
+    "fail": "File:Tempoyak Ikan Patin 5.JPG",
+    "nama": "Tempoyak_Ikan_Patin_5.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Tempoyak_Ikan_Patin_5.JPG/960px-Tempoyak_Ikan_Patin_5.JPG"
+  },
+  "nasi-dagang": {
+    "fail": "File:Nasi Dagang PSU.jpg",
+    "nama": "Nasi_Dagang_PSU.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Nasi_Dagang_PSU.jpg/960px-Nasi_Dagang_PSU.jpg"
+  },
+  "nasi-kerabu": {
+    "fail": "File:Nasi kerabu dan ulam-ulaman.jpg",
+    "nama": "Nasi_kerabu_dan_ulam-ulaman.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Nasi_kerabu_dan_ulam-ulaman.jpg/960px-Nasi_kerabu_dan_ulam-ulaman.jpg"
+  },
+  "ayam-percik": {
+    "fail": "File:Ayam Percik.jpg",
+    "nama": "Ayam_Percik.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Ayam_Percik.jpg/960px-Ayam_Percik.jpg"
+  },
+  "hinava": {
+    "fail": "File:Hinava Sabah.jpg",
+    "nama": "Hinava_Sabah.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Hinava_Sabah.jpg/960px-Hinava_Sabah.jpg"
+  },
+  "laksa-sarawak": {
+    "fail": "File:Laksa Sarawak - YF.jpg",
+    "nama": "Laksa_Sarawak_-_YF.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Laksa_Sarawak_-_YF.jpg/960px-Laksa_Sarawak_-_YF.jpg"
+  },
+  "ayam-pansuh": {
+    "fail": "File:Manuk pansuh.jpg",
+    "nama": "Manuk_pansuh.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Manuk_pansuh.jpg/960px-Manuk_pansuh.jpg"
+  },
+  "kentang-goreng": {
+    "fail": "File:French Fries.JPG",
+    "nama": "French_Fries.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/French_Fries.JPG/960px-French_Fries.JPG"
+  },
+  "chicken-chop": {
+    "fail": "File:Chicken Chops and Chips Red Tea House.jpg",
+    "nama": "Chicken_Chops_and_Chips_Red_Tea_House.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Chicken_Chops_and_Chips_Red_Tea_House.jpg/960px-Chicken_Chops_and_Chips_Red_Tea_House.jpg"
+  },
+  "fish-and-chips": {
+    "fail": "File:Fish and chips blackpool.jpg",
+    "nama": "Fish_and_chips_blackpool.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Fish_and_chips_blackpool.jpg/960px-Fish_and_chips_blackpool.jpg"
+  },
+  "spaghetti-bolognese": {
+    "fail": "File:Spaghetti Bolognese.jpg",
+    "nama": "Spaghetti_Bolognese.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Spaghetti_Bolognese.jpg/960px-Spaghetti_Bolognese.jpg"
+  },
+  "aglio-olio-udang": {
+    "fail": "File:Aglio olio.jpg",
+    "nama": "Aglio_olio.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Aglio_olio.jpg/960px-Aglio_olio.jpg"
+  },
+  "carbonara-ayam": {
+    "fail": "File:Fettuccine Alfredo Chicken.jpg",
+    "nama": "Fettuccine_Alfredo_Chicken.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Fettuccine_Alfredo_Chicken.jpg/960px-Fettuccine_Alfredo_Chicken.jpg"
+  },
+  "burger-daging": {
+    "fail": "File:Homemade cheeseburger.jpg",
+    "nama": "Homemade_cheeseburger.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Homemade_cheeseburger.jpg/960px-Homemade_cheeseburger.jpg"
+  },
+  "sup-cendawan": {
+    "fail": "File:Cream Mushroom soup 2.jpg",
+    "nama": "Cream_Mushroom_soup_2.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Cream_Mushroom_soup_2.jpg/960px-Cream_Mushroom_soup_2.jpg"
+  },
+  "mac-and-cheese": {
+    "fail": "File:Macaroni and cheese (2) (cropped).jpg",
+    "nama": "Macaroni_and_cheese_%282%29_%28cropped%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Macaroni_and_cheese_%282%29_%28cropped%29.jpg/960px-Macaroni_and_cheese_%282%29_%28cropped%29.jpg"
+  },
+  "lamb-chop": {
+    "fail": "File:Liat Portal for Foodie Disorder – Lamb chops with asparagus.jpg",
+    "nama": "Liat_Portal_for_Foodie_Disorder_%E2%80%93_Lamb_chops_with_asparagus.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Liat_Portal_for_Foodie_Disorder_%E2%80%93_Lamb_chops_with_asparagus.jpg/960px-Liat_Portal_for_Foodie_Disorder_%E2%80%93_Lamb_chops_with_asparagus.jpg"
+  },
+  "ayam-teriyaki": {
+    "fail": "File:Chicken Teriyaki Nairobi Kenya May19 R1600852.jpg",
+    "nama": "Chicken_Teriyaki_Nairobi_Kenya_May19_R1600852.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Chicken_Teriyaki_Nairobi_Kenya_May19_R1600852.jpg/960px-Chicken_Teriyaki_Nairobi_Kenya_May19_R1600852.jpg"
+  },
+  "ayam-katsu-kari": {
+    "fail": "File:Katsu Curry Wagamama.jpg",
+    "nama": "Katsu_Curry_Wagamama.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Katsu_Curry_Wagamama.jpg/960px-Katsu_Curry_Wagamama.jpg"
+  },
+  "oyakodon": {
+    "fail": "File:Oyako-don (M) - MOGUMOGU 2024-08-16.jpg",
+    "nama": "Oyako-don_%28M%29_-_MOGUMOGU_2024-08-16.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Oyako-don_%28M%29_-_MOGUMOGU_2024-08-16.jpg/960px-Oyako-don_%28M%29_-_MOGUMOGU_2024-08-16.jpg"
+  },
+  "gyudon": {
+    "fail": "File:Gyuu-don 001.jpg",
+    "nama": "Gyuu-don_001.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Gyuu-don_001.jpg/960px-Gyuu-don_001.jpg"
+  },
+  "ramen-ayam": {
+    "fail": "File:Chicken ramen - London, UK.jpg",
+    "nama": "Chicken_ramen_-_London%2C_UK.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Chicken_ramen_-_London%2C_UK.jpg/960px-Chicken_ramen_-_London%2C_UK.jpg"
+  },
+  "tamagoyaki": {
+    "fail": "File:Tamagoyaki 01.JPG",
+    "nama": "Tamagoyaki_01.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/Tamagoyaki_01.JPG/960px-Tamagoyaki_01.JPG"
+  },
+  "onigiri-tuna": {
+    "fail": "File:Onigiri 002.jpg",
+    "nama": "Onigiri_002.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Onigiri_002.jpg/960px-Onigiri_002.jpg"
+  },
+  "sup-miso": {
+    "fail": "File:Miso Soup 001.jpg",
+    "nama": "Miso_Soup_001.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Miso_Soup_001.jpg/960px-Miso_Soup_001.jpg"
+  },
+  "ebi-tempura": {
+    "fail": "File:Ebi & Vegetable Tempura (6737805387).jpg",
+    "nama": "Ebi_%26_Vegetable_Tempura_%286737805387%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Ebi_%26_Vegetable_Tempura_%286737805387%29.jpg/960px-Ebi_%26_Vegetable_Tempura_%286737805387%29.jpg"
+  },
+  "yakisoba-ayam": {
+    "fail": "File:Nagata Honjoken Bokkake Yakisoba.jpg",
+    "nama": "Nagata_Honjoken_Bokkake_Yakisoba.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Nagata_Honjoken_Bokkake_Yakisoba.jpg/960px-Nagata_Honjoken_Bokkake_Yakisoba.jpg"
+  },
+  "chawanmushi": {
+    "fail": "File:Chawanmushi 001.jpg",
+    "nama": "Chawanmushi_001.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Chawanmushi_001.jpg/960px-Chawanmushi_001.jpg"
   }
 }
