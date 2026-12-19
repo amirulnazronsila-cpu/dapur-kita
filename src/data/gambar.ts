@@ -6,7 +6,7 @@ export const GAMBAR: Record<string, Gambar> = {
   "nasi-lemak": {
     "src": "img/nasi-lemak.webp",
     "kredit": "Mw12310",
-    "lesen": "Lesen bebas Commons",
+    "lesen": "CC BY-SA 3.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Nasi_Lemak%2C_Mamak%2C_Sydney.jpg"
   },
   "ayam-masak-merah": {
@@ -24,13 +24,13 @@ export const GAMBAR: Record<string, Gambar> = {
   "asam-pedas-ikan": {
     "src": "img/asam-pedas-ikan.webp",
     "kredit": "Elly Suhailee",
-    "lesen": "Lesen bebas Commons",
+    "lesen": "CC BY-SA 4.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:ASAM_PEDAS_IKAN_PARI_SEDAP.jpg"
   },
   "sayur-lemak-labu": {
     "src": "img/sayur-lemak-labu.webp",
     "kredit": "Nur Aishah Binti Abdullah",
-    "lesen": "Lesen bebas Commons",
+    "lesen": "CC BY-SA 4.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Labu_Masak_Lemak_campur_Kacang_Panjang.jpg"
   },
   "nasi-goreng-kampung": {
@@ -42,19 +42,19 @@ export const GAMBAR: Record<string, Gambar> = {
   "ikan-goreng-kunyit": {
     "src": "img/ikan-goreng-kunyit.webp",
     "kredit": "Mdsheth1986",
-    "lesen": "Lesen bebas Commons",
+    "lesen": "CC BY-SA 4.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Ikan_Goreng_Kunyit.jpg"
   },
   "sup-ayam": {
     "src": "img/sup-ayam.webp",
     "kredit": "Mdsheth1986",
-    "lesen": "Lesen bebas Commons",
+    "lesen": "CC BY-SA 4.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Sup_Ayam_Kampung.jpg"
   },
   "sup-ikan-haruan": {
     "src": "img/sup-ikan-haruan.webp",
     "kredit": "Mdsheth1986",
-    "lesen": "Lesen bebas Commons",
+    "lesen": "CC BY-SA 4.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Sup_Ikan_Siakap.jpg"
   },
   "ayam-masak-halia": {
@@ -72,7 +72,7 @@ export const GAMBAR: Record<string, Gambar> = {
   "bubur-nasi-ayam-labu": {
     "src": "img/bubur-nasi-ayam-labu.webp",
     "kredit": "국립국어원",
-    "lesen": "Lesen bebas Commons",
+    "lesen": "CC BY-SA 2.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Dakjuk.jpg"
   },
   "nuget-ayam": {
@@ -80,5 +80,89 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Jiafei Slay Queen",
     "lesen": "CC0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_nuggets_on_a_plate.jpg"
+  },
+  "puri-ubi-keledek": {
+    "src": "img/puri-ubi-keledek.webp",
+    "kredit": "Deodora333",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:%D0%9F%D0%B8%D1%80%D0%B5_%D0%BE%D0%B4_%D1%81%D0%BB%D0%B0%D0%B4%D0%BE%D0%BA_%D0%BA%D0%BE%D0%BC%D0%BF%D0%B8%D1%80.jpg"
+  },
+  "puri-epal": {
+    "src": "img/puri-epal.webp",
+    "kredit": "Lenka Zimkova",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Homemade_apple_pur%C3%A9e.JPG"
+  },
+  "puri-avokado-pisang": {
+    "src": "img/puri-avokado-pisang.webp",
+    "kredit": "Halima Waziri",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Avocado_bananas_and_cucumber.jpg"
+  },
+  "bubur-nasi-pertama": {
+    "src": "img/bubur-nasi-pertama.webp",
+    "kredit": "Takeaway",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Khao_tom_kui.jpg"
+  },
+  "bubur-ikan-bayam": {
+    "src": "img/bubur-ikan-bayam.webp",
+    "kredit": "Peachyeung316",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Fish_vegertable_congee.jpg"
+  },
+  "lenyek-kentang-ayam": {
+    "src": "img/lenyek-kentang-ayam.webp",
+    "kredit": "Daderot",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chinese_New_Year_2025_-_Halibut%2C_chicken%2C_mashed_potato%2C_bok_choy%2C_carrot_and_parsnip_-_Massachusetts.jpg"
+  },
+  "pancake-pisang": {
+    "src": "img/pancake-pisang.webp",
+    "kredit": "Brandon Martin-Anderson",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Banana_on_pancake.jpg"
+  },
+  "telur-dadar-sayur": {
+    "src": "img/telur-dadar-sayur.webp",
+    "kredit": "Fido Cahya",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Telur_Dadar.jpg"
+  },
+  "mi-sup-ayam": {
+    "src": "img/mi-sup-ayam.webp",
+    "kredit": "Nichijyou123",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_Noodle_Soup_US.jpg"
+  },
+  "sup-bebola-ayam": {
+    "src": "img/sup-bebola-ayam.webp",
+    "kredit": "TheCulinaryGeek",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Matzah_Ball_Chicken_Soup.jpg"
+  },
+  "muffin-pisang": {
+    "src": "img/muffin-pisang.webp",
+    "kredit": "Mack Male",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Banana_Muffins_(2512110693).jpg"
+  },
+  "sandwich-telur": {
+    "src": "img/sandwich-telur.webp",
+    "kredit": "Famartin",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:2020-07-17_20_00_13_A_7-Eleven_Simply_Egg_Salad_Sandwich_(lightly_seasoned_hard_boiled_eggs%2C_mixed_with_reduced_fat_mayonnaise_and_Dijon_mustard)_at_the_Delaware_House_Service_Area_along_Interstate_95_(Delaware_Turnpike)_in_New_Castle_County%2C_Delaware.jpg"
+  },
+  "ayam-goreng-madu": {
+    "src": "img/ayam-goreng-madu.webp",
+    "kredit": "Debbie Tingzon",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Honey_chicken.jpg"
+  },
+  "bihun-goreng-anak": {
+    "src": "img/bihun-goreng-anak.webp",
+    "kredit": "Midori",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Bihun_goreng.JPG"
   }
 };

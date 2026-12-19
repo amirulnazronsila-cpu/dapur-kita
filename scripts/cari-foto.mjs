@@ -33,7 +33,7 @@ export const CARIAN = {
   'muffin-pisang': ['banana muffins', 'banana muffin'],
   'sandwich-telur': ['egg mayonnaise sandwich', 'egg salad sandwich'],
   'bihun-goreng-anak': ['bihun goreng', 'fried rice vermicelli'],
-  'ayam-goreng-madu': ['ayam goreng madu', 'honey chicken']
+  'ayam-goreng-madu': ['honey chicken', 'honey garlic chicken', 'ayam goreng madu']
 };
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 async function ambil(url) {
