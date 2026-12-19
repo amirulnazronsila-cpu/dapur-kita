@@ -326,5 +326,77 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Luxbane",
     "lesen": "CC BY-SA 4.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Sopa_de_vegetales.jpg"
+  },
+  "roti-canai": {
+    "src": "img/roti-canai.webp",
+    "kredit": "BrokenSphere",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Roti_canai_with_sauce.JPG"
+  },
+  "kari-ayam-mamak": {
+    "src": "img/kari-ayam-mamak.webp",
+    "kredit": "Alpha",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Roti_Canai_with_Malaysian-Indian_Chicken_Curry_and_Teh_Tarik_-_Rich_Maha%2C_Melbourne_(369673571).jpg"
+  },
+  "kurma-ayam": {
+    "src": "img/kurma-ayam.webp",
+    "kredit": "Liaovita",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ayam_kurma.jpg"
+  },
+  "mi-goreng-mamak": {
+    "src": "img/mi-goreng-mamak.webp",
+    "kredit": "Wiki Farazi",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mee_goreng_mamak_20231114_133123.jpg"
+  },
+  "nasi-briyani-ayam": {
+    "src": "img/nasi-briyani-ayam.webp",
+    "kredit": "Shyamveer.singh1982",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Biryani_Home.jpg"
+  },
+  "murtabak-ayam": {
+    "src": "img/murtabak-ayam.webp",
+    "kredit": "Mojackjutaily",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Murtabak.jpg"
+  },
+  "thosai": {
+    "src": "img/thosai.webp",
+    "kredit": "Roland",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Dosa-chutney-sambhar.jpg"
+  },
+  "capati": {
+    "src": "img/capati.webp",
+    "kredit": "Gaurav Dhwaj Khadka",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chapati_1.jpg"
+  },
+  "kari-kepala-ikan": {
+    "src": "img/kari-kepala-ikan.webp",
+    "kredit": "JB Macatulad",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Fish_Head_Curry_at_Banana_Leaf_Apolo.jpg"
+  },
+  "rojak-mamak": {
+    "src": "img/rojak-mamak.webp",
+    "kredit": "Dr.Francostein1975",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mamak_Rojak.jpg"
+  },
+  "teh-tarik": {
+    "src": "img/teh-tarik.webp",
+    "kredit": "Alpha",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Teh_tarik_2.jpg"
+  },
+  "kuah-dal": {
+    "src": "img/kuah-dal.webp",
+    "kredit": "Yummy O Yummy",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Dal_Fry_(15295329183).jpg"
   }
 };

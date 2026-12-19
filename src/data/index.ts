@@ -6,6 +6,7 @@ import { BAYI } from './resepi/bayi';
 import { ANAK } from './resepi/anak';
 import { KUIH } from './resepi/kuih';
 import { PENCUCI_MULUT } from './resepi/pencuciMulut';
+import { MAMAK } from './resepi/mamak';
 import { GAMBAR } from './gambar';
 
 export const RESEPI: Resepi[] = [
@@ -14,7 +15,8 @@ export const RESEPI: Resepi[] = [
   // Bayi & anak disusun ikut umur minimum
   ...[...BAYI_ANAK, ...BAYI, ...ANAK].sort((a, b) => (a.umurMin ?? 0) - (b.umurMin ?? 0)),
   ...KUIH,
-  ...PENCUCI_MULUT
+  ...PENCUCI_MULUT,
+  ...MAMAK
 ].map((r) => ({
   ...r,
   gambar: r.gambar ?? GAMBAR[r.id]

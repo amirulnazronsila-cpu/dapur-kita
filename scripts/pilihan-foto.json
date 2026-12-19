@@ -268,5 +268,65 @@
     "fail": "File:Sopa de vegetales.jpg",
     "nama": "Sopa_de_vegetales.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Sopa_de_vegetales.jpg/960px-Sopa_de_vegetales.jpg"
+  },
+  "roti-canai": {
+    "fail": "File:Roti canai with sauce.JPG",
+    "nama": "Roti_canai_with_sauce.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Roti_canai_with_sauce.JPG/960px-Roti_canai_with_sauce.JPG"
+  },
+  "kari-ayam-mamak": {
+    "fail": "File:Roti Canai with Malaysian-Indian Chicken Curry and Teh Tarik - Rich Maha, Melbourne (369673571).jpg",
+    "nama": "Roti_Canai_with_Malaysian-Indian_Chicken_Curry_and_Teh_Tarik_-_Rich_Maha%2C_Melbourne_%28369673571%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Roti_Canai_with_Malaysian-Indian_Chicken_Curry_and_Teh_Tarik_-_Rich_Maha%2C_Melbourne_%28369673571%29.jpg/960px-Roti_Canai_with_Malaysian-Indian_Chicken_Curry_and_Teh_Tarik_-_Rich_Maha%2C_Melbourne_%28369673571%29.jpg"
+  },
+  "kurma-ayam": {
+    "fail": "File:Ayam kurma.jpg",
+    "nama": "Ayam_kurma.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/Ayam_kurma.jpg/960px-Ayam_kurma.jpg"
+  },
+  "mi-goreng-mamak": {
+    "fail": "File:Mee goreng mamak 20231114 133123.jpg",
+    "nama": "Mee_goreng_mamak_20231114_133123.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Mee_goreng_mamak_20231114_133123.jpg/960px-Mee_goreng_mamak_20231114_133123.jpg"
+  },
+  "nasi-briyani-ayam": {
+    "fail": "File:Biryani Home.jpg",
+    "nama": "Biryani_Home.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Biryani_Home.jpg/960px-Biryani_Home.jpg"
+  },
+  "murtabak-ayam": {
+    "fail": "File:Murtabak.jpg",
+    "nama": "Murtabak.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Murtabak.jpg/960px-Murtabak.jpg"
+  },
+  "thosai": {
+    "fail": "File:Dosa-chutney-sambhar.jpg",
+    "nama": "Dosa-chutney-sambhar.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Dosa-chutney-sambhar.jpg/960px-Dosa-chutney-sambhar.jpg"
+  },
+  "capati": {
+    "fail": "File:Chapati 1.jpg",
+    "nama": "Chapati_1.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Chapati_1.jpg/960px-Chapati_1.jpg"
+  },
+  "kari-kepala-ikan": {
+    "fail": "File:Fish Head Curry at Banana Leaf Apolo.jpg",
+    "nama": "Fish_Head_Curry_at_Banana_Leaf_Apolo.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Fish_Head_Curry_at_Banana_Leaf_Apolo.jpg/960px-Fish_Head_Curry_at_Banana_Leaf_Apolo.jpg"
+  },
+  "rojak-mamak": {
+    "fail": "File:Mamak Rojak.jpg",
+    "nama": "Mamak_Rojak.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Mamak_Rojak.jpg/960px-Mamak_Rojak.jpg"
+  },
+  "teh-tarik": {
+    "fail": "File:Teh tarik 2.jpg",
+    "nama": "Teh_tarik_2.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Teh_tarik_2.jpg/960px-Teh_tarik_2.jpg"
+  },
+  "kuah-dal": {
+    "fail": "File:Dal Fry (15295329183).jpg",
+    "nama": "Dal_Fry_%2815295329183%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Dal_Fry_%2815295329183%29.jpg/960px-Dal_Fry_%2815295329183%29.jpg"
   }
 }

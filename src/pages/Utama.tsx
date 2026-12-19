@@ -40,6 +40,7 @@ export default function Utama() {
   const giliran = <T,>(l: T[], n: number) => l.map((_, i) => l[(hari + i) % l.length]).slice(0, n);
   const kuih = giliran(resepiByKategori('kuih'), 4);
   const manis = giliran(resepiByKategori('pencuci-mulut'), 4);
+  const mamak = giliran(resepiByKategori('mamak-india'), 4);
 
   return (
     <main className="halaman utama">
@@ -139,6 +140,18 @@ export default function Utama() {
           ))}
         </div>
         <KadPanduan {...PANDUAN_PANTANG} />
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Mamak & India</h2>
+          <Link to="/kategori/mamak-india">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {mamak.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
       </section>
 
       <section className="seksyen">

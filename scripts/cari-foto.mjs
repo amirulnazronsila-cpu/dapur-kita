@@ -59,6 +59,18 @@ export const CARIAN = {
   'bubur-nasi-ikan-halia': ['fish porridge', 'fish congee ginger', 'sliced fish congee'],
   'air-halia-kurma': ['ginger tea', 'air halia', 'ginger drink'],
   'sup-sayur-campur': ['sayur sop', 'sop sayur', 'vegetable soup', 'cabbage carrot soup'],
+  'roti-canai': ['roti canai', 'roti prata', 'roti canai dhal'],
+  'kuah-dal': ['dal fry', 'yellow dal', 'parippu curry', 'dhal'],
+  'kari-ayam-mamak': ['kari ayam', 'malaysian chicken curry', 'chicken curry potato'],
+  'kurma-ayam': ['kurma ayam', 'chicken korma', 'korma'],
+  'mi-goreng-mamak': ['mee goreng mamak', 'mee goreng', 'mi goreng'],
+  'nasi-briyani-ayam': ['nasi briyani', 'chicken biryani', 'biryani'],
+  'murtabak-ayam': ['murtabak', 'martabak telur', 'mutabbaq'],
+  'thosai': ['thosai', 'dosa chutney', 'plain dosa'],
+  'capati': ['chapati', 'chapatti', 'roti chapati'],
+  'kari-kepala-ikan': ['fish head curry', 'kari kepala ikan', 'fish curry'],
+  'rojak-mamak': ['rojak mamak', 'pasembur', 'mamak rojak'],
+  'teh-tarik': ['teh tarik', 'pulled tea'],
   'cendol': ['cendol', 'chendol'],
   'agar-agar-santan': ['agar-agar gula melaka', 'coconut agar agar', 'agar-agar dessert', 'kuih agar-agar', 'jelly dessert coconut']
 };
