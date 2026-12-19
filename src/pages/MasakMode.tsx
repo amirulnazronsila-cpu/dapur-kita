@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { resepiById } from '../data';
 import { useSudahCuba } from '../lib/storage';
 import { Foto } from '../components/Foto';
+import { ButangTambahFoto } from '../components/FotoKita';
 import { Ikon } from '../components/Ikon';
 
 function bunyiLoceng() {
@@ -94,6 +95,7 @@ export default function MasakMode() {
   const nav = useNavigate();
   const r = resepiById(id);
   const [i, setI] = useState(0);
+  const [fotoBaru, setFotoBaru] = useState(0);
   const [cuba, setCuba] = useSudahCuba();
   const sentuh = useRef<number | null>(null);
   const n = r ? r.langkah.length : 0;
@@ -172,14 +174,23 @@ export default function MasakMode() {
           <Foto resepi={r} className="mm-siap-foto" />
           <h1>Alhamdulillah, siap!</h1>
           <p>Selamat menjamu selera. Jangan lupa baca doa makan.</p>
+          {fotoBaru > 0 ? (
+            <p className="mm-ok" role="status">
+              <Ikon n="tick" size={18} /> {fotoBaru} foto disimpan dalam resepi ini
+            </p>
+          ) : (
+            <ButangTambahFoto resepi={r.id} kelas="btn btn-kunyit btn-besar" lepas={(b) => setFotoBaru((x) => x + b.length)}>
+              <Ikon n="kamera" /> Ambil gambar hasil masakan
+            </ButangTambahFoto>
+          )}
           <button
-            className="btn btn-kunyit btn-besar"
+            className="btn btn-garis-terang btn-besar"
             onClick={() => {
               if (!cuba.includes(r.id)) setCuba([...cuba, r.id]);
               nav(`/resepi/${r.id}`);
             }}
           >
-            <Ikon n="tick" /> Tanda sudah cuba
+            <Ikon n="tick" /> {cuba.includes(r.id) ? 'Kembali ke resepi' : 'Tanda sudah cuba'}
           </button>
           <Link to="/" className="mm-pautan">
             Kembali ke Utama

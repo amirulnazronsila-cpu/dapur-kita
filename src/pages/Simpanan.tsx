@@ -4,6 +4,7 @@ import { useKegemaran, useSudahCuba } from '../lib/storage';
 import { KadResepi } from '../components/KadResepi';
 import { Ikon } from '../components/Ikon';
 import { Batik } from '../components/Batik';
+import { GaleriKita } from '../components/FotoKita';
 
 export default function Simpanan() {
   const [fav] = useKegemaran();
@@ -29,6 +30,7 @@ export default function Simpanan() {
           </Link>
         </div>
       )}
+      <GaleriKita />
       {dicuba.length > 0 && (
         <section className="seksyen">
           <div className="seksyen-kepala">

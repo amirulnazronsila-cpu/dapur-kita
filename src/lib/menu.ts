@@ -30,6 +30,7 @@ export function dariKunci(k: string) {
 export const tambahHari = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 export const namaHari = (d: Date) => HARI[d.getDay()];
 export const tarikhPendek = (d: Date) => `${d.getDate()} ${BULAN[d.getMonth()]}`;
+export const tarikhPenuh = (d: Date) => `${tarikhPendek(d)} ${d.getFullYear()}`;
 
 /** Isnin bagi minggu yang mengandungi tarikh d (minggu bermula Isnin). */
 export function isninMinggu(d: Date) {

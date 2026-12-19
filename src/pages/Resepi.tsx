@@ -7,6 +7,9 @@ import { useKegemaran, useNota, useSenarai, useSudahCuba } from '../lib/storage'
 import { Foto } from '../components/Foto';
 import { Ikon, MeterPedas } from '../components/Ikon';
 import { TambahKeMenu } from '../components/Lembaran';
+import { SeksyenFotoKita } from '../components/FotoKita';
+import { useFotoUtama } from '../lib/fotoSaya';
+import { tarikhPenuh } from '../lib/menu';
 
 export default function Resepi() {
   const { id = '' } = useParams();
@@ -20,6 +23,7 @@ export default function Resepi() {
   const [nota, setNota] = useNota(id);
   const [ditambah, setDitambah] = useState(false);
   const [keMenu, setKeMenu] = useState(false);
+  const fotoSendiri = useFotoUtama(id);
 
   if (!r) return <main className="halaman"><p>Resepi tidak dijumpai.</p></main>;
 
@@ -57,7 +61,9 @@ export default function Resepi() {
           </button>
         </div>
       </div>
-      {r.gambar?.kredit && (
+      {fotoSendiri ? (
+        <p className="kredit">Foto: masakan kita sendiri · {tarikhPenuh(new Date(fotoSendiri.tarikh))}</p>
+      ) : r.gambar?.kredit && (
         <p className="kredit">
           Foto: {r.gambar.kredit}
           {r.gambar.lesen ? ` · ${r.gambar.lesen}` : ''}
@@ -234,6 +240,8 @@ export default function Resepi() {
               placeholder="Cth. kurang garam sikit, anak suka tambah keju…"
             />
           </div>
+
+          <SeksyenFotoKita r={r} />
         </section>
       </div>
       {keMenu && <TambahKeMenu resepi={r} tutup={() => setKeMenu(false)} />}
