@@ -1,0 +1,236 @@
+import { useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { resepiById } from '../data';
+import { kategoriById } from '../data/kategori';
+import { paparMasa, skalaBahan } from '../lib/format';
+import { useKegemaran, useNota, useSenarai, useSudahCuba } from '../lib/storage';
+import { Foto } from '../components/Foto';
+import { Ikon, MeterPedas } from '../components/Ikon';
+
+export default function Resepi() {
+  const { id = '' } = useParams();
+  const nav = useNavigate();
+  const r = resepiById(id);
+  const [hidangan, setHidangan] = useState(r?.hidangan ?? 4);
+  const [ditanda, setDitanda] = useState<Set<string>>(new Set());
+  const [fav, setFav] = useKegemaran();
+  const [cuba, setCuba] = useSudahCuba();
+  const [, setSenarai] = useSenarai();
+  const [nota, setNota] = useNota(id);
+  const [ditambah, setDitambah] = useState(false);
+
+  if (!r) return <main className="halaman"><p>Resepi tidak dijumpai.</p></main>;
+
+  const faktor = hidangan / r.hidangan;
+  const isFav = fav.includes(r.id);
+  const isCuba = cuba.includes(r.id);
+  const kat = kategoriById(r.kategori);
+
+  const togol = (list: string[], set: (v: string[]) => void) =>
+    set(list.includes(r.id) ? list.filter((x) => x !== r.id) : [...list, r.id]);
+
+  const tambahSenarai = () => {
+    const items = r.bahan.flatMap((k) =>
+      k.bahan.map((b) => ({ id: crypto.randomUUID(), teks: skalaBahan(b, faktor), resepi: r.nama, siap: false }))
+    );
+    setSenarai((s) => [...s.filter((x) => x.resepi !== r.nama), ...items]);
+    setDitambah(true);
+  };
+
+  return (
+    <main className="halaman resepi">
+      <div className="resepi-hero">
+        <Foto resepi={r} eager />
+        <div className="hero-butang">
+          <button className="btn-bulat" onClick={() => nav(-1)} aria-label="Kembali">
+            <Ikon n="kiri" />
+          </button>
+          <button
+            className={`btn-bulat ${isFav ? 'aktif' : ''}`}
+            onClick={() => togol(fav, setFav)}
+            aria-label={isFav ? 'Buang dari simpanan' : 'Simpan resepi'}
+            aria-pressed={isFav}
+          >
+            <Ikon n="hati" fill={isFav ? 'currentColor' : 'none'} />
+          </button>
+        </div>
+      </div>
+      {r.gambar?.kredit && (
+        <p className="kredit">
+          Foto: {r.gambar.kredit}
+          {r.gambar.lesen ? ` · ${r.gambar.lesen}` : ''}
+          {r.gambar.sumber && (
+            <>
+              {' · '}
+              <a href={r.gambar.sumber} target="_blank" rel="noreferrer">
+                Wikimedia Commons
+              </a>
+            </>
+          )}
+        </p>
+      )}
+
+      <div className="resepi-kepala">
+        <Link to={`/kategori/${r.kategori}`} className="eyebrow cili">
+          {kat?.nama}
+          {r.umur ? ` · ${r.umur}` : ''}
+        </Link>
+        <h1>{r.nama}</h1>
+        <p className="ringkasan">{r.ringkasan}</p>
+        <div className="fakta">
+          <div>
+            <span className="fakta-label">Masa</span>
+            <span className="fakta-nilai">{paparMasa(r.masa)}</span>
+          </div>
+          <div>
+            <span className="fakta-label">Tahap</span>
+            <span className="fakta-nilai">{r.tahap}</span>
+          </div>
+          <div>
+            <span className="fakta-label">Pedas</span>
+            <span className="fakta-nilai">
+              <MeterPedas tahap={r.pedas} />
+            </span>
+          </div>
+        </div>
+        <div className="aksi-baris">
+          <Link to={`/resepi/${r.id}/masak`} className="btn btn-pandan btn-besar">
+            <Ikon n="periuk" /> Mula Masak
+          </Link>
+          <button className={`btn btn-garis ${isCuba ? 'aktif' : ''}`} onClick={() => togol(cuba, setCuba)} aria-pressed={isCuba}>
+            <Ikon n="tick" size={18} /> {isCuba ? 'Sudah cuba' : 'Tanda sudah cuba'}
+          </button>
+        </div>
+      </div>
+
+      {r.amaran && (
+        <div className="kotak-amaran" role="note">
+          <Ikon n="amaran" />
+          <ul>
+            {r.amaran.map((a) => (
+              <li key={a}>{a}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div className="resepi-badan">
+        <section className="bahan" aria-labelledby="t-bahan">
+          <div className="seksyen-kepala">
+            <h2 id="t-bahan">Bahan-bahan</h2>
+            <div className="pelaras" role="group" aria-label="Bilangan hidangan">
+              <button onClick={() => setHidangan((h) => Math.max(1, h - 1))} aria-label="Kurangkan hidangan">
+                <Ikon n="tolak" size={18} />
+              </button>
+              <span>{hidangan} orang</span>
+              <button onClick={() => setHidangan((h) => Math.min(30, h + 1))} aria-label="Tambah hidangan">
+                <Ikon n="tambah" size={18} />
+              </button>
+            </div>
+          </div>
+          {r.bahan.map((k, ki) => (
+            <div key={ki} className="kumpulan">
+              {k.tajuk && <h3>{k.tajuk}</h3>}
+              <ul>
+                {k.bahan.map((b, bi) => {
+                  const key = `${ki}-${bi}`;
+                  const on = ditanda.has(key);
+                  return (
+                    <li key={key}>
+                      <label className={on ? 'tertanda' : ''}>
+                        <input
+                          type="checkbox"
+                          checked={on}
+                          onChange={() =>
+                            setDitanda((s) => {
+                              const n = new Set(s);
+                              if (n.has(key)) n.delete(key);
+                              else n.add(key);
+                              return n;
+                            })
+                          }
+                        />
+                        <span className="bahan-teks">
+                          {skalaBahan(b, faktor)}
+                          {b.nota && <span className="bahan-nota"> — {b.nota}</span>}
+                          {b.semakHalal && <span className="semak-halal">Semak logo halal</span>}
+                        </span>
+                      </label>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+          <button className="btn btn-garis penuh" onClick={tambahSenarai}>
+            <Ikon n="beg" size={18} /> {ditambah ? 'Ditambah ke senarai barang' : 'Tambah ke senarai barang'}
+          </button>
+        </section>
+
+        <section className="langkah" aria-labelledby="t-langkah">
+          <h2 id="t-langkah">Cara memasak</h2>
+          <ol>
+            {r.langkah.map((l, i) => (
+              <li key={i}>
+                <span className="no-langkah" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <div>
+                  <h3>
+                    {l.tajuk}
+                    {l.minit && (
+                      <span className="minit">
+                        <Ikon n="jam" size={14} /> {l.minit} min
+                      </span>
+                    )}
+                  </h3>
+                  <p>{l.teks}</p>
+                  {l.petua && (
+                    <p className="petua">
+                      <Ikon n="mentol" size={16} /> {l.petua}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+
+          {r.versiAnak && (
+            <div className="kotak-anak">
+              <h3>
+                <Ikon n="budak" size={20} /> Versi anak
+              </h3>
+              <p>{r.versiAnak}</p>
+            </div>
+          )}
+
+          {r.petua && (
+            <div className="kotak-petua">
+              <h3>
+                <Ikon n="mentol" size={20} /> Petua
+              </h3>
+              <ul>
+                {r.petua.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+          <div className="kotak-nota">
+            <label htmlFor="nota">
+              <h3>Nota kita</h3>
+            </label>
+            <textarea
+              id="nota"
+              rows={3}
+              value={nota}
+              onChange={(e) => setNota(e.target.value)}
+              placeholder="Cth. kurang garam sikit, anak suka tambah keju…"
+            />
+          </div>
+        </section>
+      </div>
+    </main>
+  );
+}

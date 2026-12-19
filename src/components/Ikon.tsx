@@ -1,0 +1,73 @@
+// Ikon garis ringkas (SVG). Semua dekoratif kecuali diberi label oleh induk.
+import type { SVGProps } from 'react';
+
+const P = {
+  rumah: 'M3 11 12 4l9 7v9h-6v-6H9v6H3z',
+  senarai: 'M4 5h16M4 12h16M4 19h10',
+  simpan: 'M6 3h12v18l-6-4-6 4z',
+  beg: 'M5 7h14l-1.5 12h-11zM9 7a3 3 0 0 1 6 0',
+  cari: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5',
+  jam: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',
+  anakPanah: 'M5 12h14M13 6l6 6-6 6',
+  kiri: 'M15 6l-6 6 6 6',
+  kanan: 'm9 6 6 6-6 6',
+  tutup: 'M6 6l12 12M18 6 6 18',
+  tick: 'M20 6 9 17l-5-5',
+  tambah: 'M12 5v14M5 12h14',
+  tolak: 'M5 12h14',
+  hati: 'M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z',
+  main: 'M8 5v14l11-7z',
+  jeda: 'M8 5v14M16 5v14',
+  ulang: 'M4 12a8 8 0 1 0 2.3-5.7M4 4v4h4',
+  suara: 'M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11',
+  amaran: 'M12 4 2.5 20h19zM12 10v4M12 17v.5',
+  mentol: 'M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z',
+  sampah: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3',
+  budak: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM5 21c0-4 3-6 7-6s7 2 7 6',
+  periuk: 'M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2'
+} as const;
+
+export type NamaIkon = keyof typeof P;
+
+export function Ikon({ n, size = 22, ...rest }: { n: NamaIkon; size?: number } & SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      aria-hidden="true"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      {...rest}
+    >
+      <path d={P[n]} />
+    </svg>
+  );
+}
+
+export function Cili({ penuh }: { penuh: boolean }) {
+  return (
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24">
+      <path
+        d="M5 19c6 0 13-5 14-13l-3-1c-2 6-6 9-11 10z"
+        fill={penuh ? 'currentColor' : 'none'}
+        stroke="currentColor"
+        strokeWidth={penuh ? 0 : 1.6}
+      />
+    </svg>
+  );
+}
+
+export function MeterPedas({ tahap }: { tahap: number }) {
+  const label = tahap === 0 ? 'Tidak pedas' : `Pedas ${tahap} daripada 3`;
+  return (
+    <span className="pedas" role="img" aria-label={label} title={label}>
+      {[1, 2, 3].map((i) => (
+        <Cili key={i} penuh={i <= tahap} />
+      ))}
+    </span>
+  );
+}

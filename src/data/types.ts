@@ -1,0 +1,77 @@
+// Struktur data resepi Dapur Kita.
+// Semua teks dalam Bahasa Melayu. Semua bahan mesti halal.
+
+export type KategoriId =
+  | 'melayu'
+  | 'berpantang'
+  | 'bayi-anak'
+  | 'mamak-india'
+  | 'cina-halal'
+  | 'kuih'
+  | 'pencuci-mulut';
+
+export type Tahap = 'Mudah' | 'Sederhana' | 'Mencabar';
+
+export interface Bahan {
+  /** Kuantiti dalam bentuk nombor supaya boleh diskala ikut bilangan hidangan. */
+  qty?: number;
+  /** Unit: cawan, sudu besar, sudu teh, g, kg, biji, ulas, batang, helai… */
+  unit?: string;
+  nama: string;
+  /** Nota kecil, cth. "hiris nipis" atau "pilihan". */
+  nota?: string;
+  /** Tanda bahan yang perlu disemak logo halal JAKIM ketika membeli. */
+  semakHalal?: boolean;
+}
+
+export interface KumpulanBahan {
+  tajuk?: string;
+  bahan: Bahan[];
+}
+
+export interface Langkah {
+  tajuk: string;
+  teks: string;
+  /** Masa pemasa (minit) untuk langkah ini, jika ada. */
+  minit?: number;
+  petua?: string;
+}
+
+export interface Gambar {
+  /** Laluan fail dalam /public/img, cth. "img/nasi-lemak.webp". */
+  src: string;
+  kredit?: string;
+  lesen?: string;
+  sumber?: string;
+}
+
+export interface Resepi {
+  id: string;
+  nama: string;
+  ringkasan: string;
+  kategori: KategoriId;
+  /** Jumlah masa (minit) termasuk penyediaan. */
+  masa: number;
+  tahap: Tahap;
+  /** Tahap pedas 0–3. */
+  pedas: 0 | 1 | 2 | 3;
+  hidangan: number;
+  /** Untuk resepi bayi/anak: umur yang sesuai. */
+  umur?: string;
+  gambar?: Gambar;
+  bahan: KumpulanBahan[];
+  langkah: Langkah[];
+  /** Cara asingkan bahagian untuk anak-anak sebelum masuk cili/garam lebih. */
+  versiAnak?: string;
+  petua?: string[];
+  /** Amaran keselamatan (tercekik, alahan, nasihat doktor…). */
+  amaran?: string[];
+  tag?: string[];
+}
+
+export interface Kategori {
+  id: KategoriId;
+  nama: string;
+  keterangan: string;
+  akanDatang?: boolean;
+}

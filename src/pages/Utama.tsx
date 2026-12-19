@@ -1,0 +1,145 @@
+import { useState } from 'react';
+import { Link, useNavigate } from 'react-router-dom';
+import { RESEPI, resepiByKategori } from '../data';
+import { KATEGORI } from '../data/kategori';
+import { paparMasa } from '../lib/format';
+import { Foto } from '../components/Foto';
+import { Ikon, MeterPedas } from '../components/Ikon';
+import { BarisResepi, KadResepi } from '../components/KadResepi';
+import { Batik } from '../components/Batik';
+
+function salam() {
+  const j = new Date().getHours();
+  if (j < 11) return 'Selamat pagi';
+  if (j < 15) return 'Selamat tengah hari';
+  if (j < 19) return 'Selamat petang';
+  return 'Selamat malam';
+}
+
+/** Pilihan hari ini berubah setiap hari, tetapi sama sepanjang hari. */
+function pilihanHariIni() {
+  const calon = RESEPI.filter((r) => r.kategori === 'melayu');
+  const hari = Math.floor(Date.now() / 86400000);
+  return calon[hari % calon.length];
+}
+
+export default function Utama() {
+  const nav = useNavigate();
+  const [q, setQ] = useState('');
+  const pilihan = pilihanHariIni();
+  const kecil = resepiByKategori('bayi-anak');
+  const pantang = resepiByKategori('berpantang');
+  const melayu = resepiByKategori('melayu').filter((r) => r.id !== pilihan.id);
+
+  return (
+    <main className="halaman utama">
+      <Batik />
+      <header className="atas">
+        <div className="jenama">Dapur Kita</div>
+        <div className="lencana-halal">
+          <Ikon n="tick" size={14} strokeWidth={2.6} />
+          100% Halal
+        </div>
+      </header>
+
+      <div className="salam">
+        <p className="salam-kecil">Assalamualaikum · {salam()}</p>
+        <h1>
+          Nak masak apa <em>hari ni?</em>
+        </h1>
+      </div>
+
+      <form
+        className="kotak-cari"
+        role="search"
+        onSubmit={(e) => {
+          e.preventDefault();
+          if (q.trim()) nav(`/cari?q=${encodeURIComponent(q.trim())}`);
+        }}
+      >
+        <Ikon n="cari" size={20} />
+        <input
+          type="search"
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+          placeholder="Cari resepi atau bahan dalam peti ais…"
+          aria-label="Cari resepi atau bahan"
+        />
+      </form>
+
+      <div className="cip-baris" aria-label="Kategori">
+        {KATEGORI.map((k) => (
+          <Link key={k.id} to={`/kategori/${k.id}`} className="cip">
+            {k.nama}
+          </Link>
+        ))}
+      </div>
+
+      <section className="sorotan" aria-labelledby="sorotan-tajuk">
+        <div className="sorotan-foto">
+          <Foto resepi={pilihan} eager />
+          <span className="tag-gelap">Pilihan hari ini</span>
+        </div>
+        <div className="sorotan-isi">
+          <div>
+            <h2 id="sorotan-tajuk">{pilihan.nama}</h2>
+            <p>{pilihan.ringkasan}</p>
+          </div>
+          <div className="sorotan-meta">
+            <span className="meta-i">
+              <Ikon n="jam" size={15} />
+              {paparMasa(pilihan.masa)}
+            </span>
+            <span>{pilihan.tahap}</span>
+            <MeterPedas tahap={pilihan.pedas} />
+            {pilihan.versiAnak && <span className="lencana-anak">+ Versi anak</span>}
+          </div>
+          <div className="sorotan-butang">
+            <Link to={`/resepi/${pilihan.id}`} className="btn btn-garis-terang">
+              Lihat resepi
+            </Link>
+            <Link to={`/resepi/${pilihan.id}/masak`} className="btn btn-kunyit">
+              Mula Masak <Ikon n="anakPanah" size={18} strokeWidth={2.4} />
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Untuk si kecil</h2>
+          <Link to="/kategori/bayi-anak">Semua</Link>
+        </div>
+        <div className="senarai-baris">
+          {kecil.map((r) => (
+            <BarisResepi key={r.id} r={r} />
+          ))}
+        </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Ibu berpantang</h2>
+          <Link to="/kategori/berpantang">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {pantang.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Lauk Melayu</h2>
+          <Link to="/kategori/melayu">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {melayu.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
+      </section>
+    </main>
+  );
+}
