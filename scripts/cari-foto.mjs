@@ -71,6 +71,18 @@ export const CARIAN = {
   'kari-kepala-ikan': ['fish head curry', 'kari kepala ikan', 'fish curry'],
   'rojak-mamak': ['rojak mamak', 'pasembur', 'mamak rojak'],
   'teh-tarik': ['teh tarik', 'pulled tea'],
+  'nasi-ayam-hainan': ['hainanese chicken rice', 'nasi ayam hainan', 'chicken rice'],
+  'char-kuey-teow': ['char kuey teow halal', 'char kway teow prawns', 'char kway teow'],
+  'kuey-teow-sup-ayam': ['ipoh hor fun', 'chicken hor fun', 'hor fun'],
+  'siu-mai-ayam': ['chicken siu mai', 'chicken shumai', 'halal dim sum', 'siu mai'],
+  'pau-ayam': ['steamed chicken bun', 'chinese steamed buns', 'baozi'],
+  'ayam-kung-pao': ['kung pao chicken', 'gong bao chicken'],
+  'sup-wantan': ['chicken wonton soup', 'wonton soup'],
+  'nasi-goreng-cina': ['egg fried rice', 'yangzhou fried rice', 'chinese fried rice'],
+  'ayam-masam-manis': ['sweet and sour chicken', 'ayam asam manis'],
+  'yong-tau-foo': ['yong tau foo', 'yong tau fu'],
+  'sayur-campur-sos-tiram': ['stir fried mixed vegetables', 'chop suey vegetables', 'stir-fried broccoli'],
+  'telur-tomato': ['tomato egg stir fry', 'stir-fried tomato and scrambled eggs', 'tomato and egg'],
   'cendol': ['cendol', 'chendol'],
   'agar-agar-santan': ['agar-agar gula melaka', 'coconut agar agar', 'agar-agar dessert', 'kuih agar-agar', 'jelly dessert coconut']
 };

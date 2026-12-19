@@ -41,6 +41,7 @@ export default function Utama() {
   const kuih = giliran(resepiByKategori('kuih'), 4);
   const manis = giliran(resepiByKategori('pencuci-mulut'), 4);
   const mamak = giliran(resepiByKategori('mamak-india'), 4);
+  const cina = giliran(resepiByKategori('cina-halal'), 4);
 
   return (
     <main className="halaman utama">
@@ -149,6 +150,18 @@ export default function Utama() {
         </div>
         <div className="grid-kad">
           {mamak.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Cina halal</h2>
+          <Link to="/kategori/cina-halal">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {cina.map((r) => (
             <KadResepi key={r.id} r={r} />
           ))}
         </div>

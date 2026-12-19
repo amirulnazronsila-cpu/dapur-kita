@@ -398,5 +398,77 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Yummy O Yummy",
     "lesen": "CC BY 2.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Dal_Fry_(15295329183).jpg"
+  },
+  "nasi-ayam-hainan": {
+    "src": "img/nasi-ayam-hainan.webp",
+    "kredit": "Misaochan",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Hainanese_chicken_rice.jpg"
+  },
+  "char-kuey-teow": {
+    "src": "img/char-kuey-teow.webp",
+    "kredit": "Alpha",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Char_kway_teow_-_Old_Town_Kopitiam.jpg"
+  },
+  "ayam-kung-pao": {
+    "src": "img/ayam-kung-pao.webp",
+    "kredit": "N509FZ",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kung_Pao_Chicken_at_Liqiaoshun_Restaurant_(20220310175424).jpg"
+  },
+  "sup-wantan": {
+    "src": "img/sup-wantan.webp",
+    "kredit": "TheCulinaryGeek",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Wonton_Soup.jpg"
+  },
+  "nasi-goreng-cina": {
+    "src": "img/nasi-goreng-cina.webp",
+    "kredit": "Gaurav Dhwaj Khadka",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Egg_Fried_Rice.jpg"
+  },
+  "ayam-masam-manis": {
+    "src": "img/ayam-masam-manis.webp",
+    "kredit": "vagueonthehow",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sweet_and_Sour_Chicken_(28825811693).jpg"
+  },
+  "yong-tau-foo": {
+    "src": "img/yong-tau-foo.webp",
+    "kredit": "Foodi-elaine",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Malaysian_Yong_Tau_Foo.jpg"
+  },
+  "siu-mai-ayam": {
+    "src": "img/siu-mai-ayam.webp",
+    "kredit": "Lou Stejskal",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Lucky_12_-_Stack_of_3_Sui_Mai_with_black_vinegar_chicha_de_jora_dipping_sauce._(Chifa)_POLLO_-_Chicken%2C_scallion%2C_cloud_ear_mushroom%2C_aj%C3%AD_amarillo.jpg"
+  },
+  "telur-tomato": {
+    "src": "img/telur-tomato.webp",
+    "kredit": "Suginami",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:%E3%83%88%E3%83%9E%E3%83%88%E3%81%AE%E5%8D%B5%E7%82%92%E3%82%81.jpg"
+  },
+  "kuey-teow-sup-ayam": {
+    "src": "img/kuey-teow-sup-ayam.webp",
+    "kredit": "Sharon Hahn Darlin",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ipoh_Hor_Fun%2C_Yinzo_Kopi%2C_Ipoh%2C_Malaysia.jpg"
+  },
+  "pau-ayam": {
+    "src": "img/pau-ayam.webp",
+    "kredit": "Miss Izzah",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Pau_steam_bun.jpg"
+  },
+  "sayur-campur-sos-tiram": {
+    "src": "img/sayur-campur-sos-tiram.webp",
+    "kredit": "Alpha",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Vegetable_and_Beancurd_Claypot_Rice_-_Wonton_House_(608402941).jpg"
   }
 };

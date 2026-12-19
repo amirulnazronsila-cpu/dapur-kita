@@ -328,5 +328,65 @@
     "fail": "File:Dal Fry (15295329183).jpg",
     "nama": "Dal_Fry_%2815295329183%29.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Dal_Fry_%2815295329183%29.jpg/960px-Dal_Fry_%2815295329183%29.jpg"
+  },
+  "nasi-ayam-hainan": {
+    "fail": "File:Hainanese chicken rice.jpg",
+    "nama": "Hainanese_chicken_rice.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Hainanese_chicken_rice.jpg/960px-Hainanese_chicken_rice.jpg"
+  },
+  "char-kuey-teow": {
+    "fail": "File:Char kway teow - Old Town Kopitiam.jpg",
+    "nama": "Char_kway_teow_-_Old_Town_Kopitiam.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Char_kway_teow_-_Old_Town_Kopitiam.jpg/960px-Char_kway_teow_-_Old_Town_Kopitiam.jpg"
+  },
+  "ayam-kung-pao": {
+    "fail": "File:Kung Pao Chicken at Liqiaoshun Restaurant (20220310175424).jpg",
+    "nama": "Kung_Pao_Chicken_at_Liqiaoshun_Restaurant_%2820220310175424%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Kung_Pao_Chicken_at_Liqiaoshun_Restaurant_%2820220310175424%29.jpg/960px-Kung_Pao_Chicken_at_Liqiaoshun_Restaurant_%2820220310175424%29.jpg"
+  },
+  "sup-wantan": {
+    "fail": "File:Wonton Soup.jpg",
+    "nama": "Wonton_Soup.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Wonton_Soup.jpg/960px-Wonton_Soup.jpg"
+  },
+  "nasi-goreng-cina": {
+    "fail": "File:Egg Fried Rice.jpg",
+    "nama": "Egg_Fried_Rice.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c9/Egg_Fried_Rice.jpg/960px-Egg_Fried_Rice.jpg"
+  },
+  "ayam-masam-manis": {
+    "fail": "File:Sweet and Sour Chicken (28825811693).jpg",
+    "nama": "Sweet_and_Sour_Chicken_%2828825811693%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Sweet_and_Sour_Chicken_%2828825811693%29.jpg/960px-Sweet_and_Sour_Chicken_%2828825811693%29.jpg"
+  },
+  "yong-tau-foo": {
+    "fail": "File:Malaysian Yong Tau Foo.jpg",
+    "nama": "Malaysian_Yong_Tau_Foo.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Malaysian_Yong_Tau_Foo.jpg/960px-Malaysian_Yong_Tau_Foo.jpg"
+  },
+  "siu-mai-ayam": {
+    "fail": "File:Lucky 12 - Stack of 3 Sui Mai with black vinegar chicha de jora dipping sauce. (Chifa) POLLO - Chicken, scallion, cloud ear mushroom, ají amarillo.jpg",
+    "nama": "Lucky_12_-_Stack_of_3_Sui_Mai_with_black_vinegar_chicha_de_jora_dipping_sauce._%28Chifa%29_POLLO_-_Chicken%2C_scallion%2C_cloud_ear_mushroom%2C_aj%C3%AD_amarillo.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Lucky_12_-_Stack_of_3_Sui_Mai_with_black_vinegar_chicha_de_jora_dipping_sauce._%28Chifa%29_POLLO_-_Chicken%2C_scallion%2C_cloud_ear_mushroom%2C_aj%C3%AD_amarillo.jpg/960px-Lucky_12_-_Stack_of_3_Sui_Mai_with_black_vinegar_chicha_de_jora_dipping_sauce._%28Chifa%29_POLLO_-_Chicken%2C_scallion%2C_cloud_ear_mushroom%2C_aj%C3%AD_amarillo.jpg"
+  },
+  "telur-tomato": {
+    "fail": "File:トマトの卵炒め.jpg",
+    "nama": "%E3%83%88%E3%83%9E%E3%83%88%E3%81%AE%E5%8D%B5%E7%82%92%E3%82%81.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/%E3%83%88%E3%83%9E%E3%83%88%E3%81%AE%E5%8D%B5%E7%82%92%E3%82%81.jpg/960px-%E3%83%88%E3%83%9E%E3%83%88%E3%81%AE%E5%8D%B5%E7%82%92%E3%82%81.jpg"
+  },
+  "kuey-teow-sup-ayam": {
+    "fail": "File:Ipoh Hor Fun, Yinzo Kopi, Ipoh, Malaysia.jpg",
+    "nama": "Ipoh_Hor_Fun%2C_Yinzo_Kopi%2C_Ipoh%2C_Malaysia.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Ipoh_Hor_Fun%2C_Yinzo_Kopi%2C_Ipoh%2C_Malaysia.jpg/960px-Ipoh_Hor_Fun%2C_Yinzo_Kopi%2C_Ipoh%2C_Malaysia.jpg"
+  },
+  "pau-ayam": {
+    "fail": "File:Pau steam bun.jpg",
+    "nama": "Pau_steam_bun.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Pau_steam_bun.jpg/960px-Pau_steam_bun.jpg"
+  },
+  "sayur-campur-sos-tiram": {
+    "fail": "File:Vegetable and Beancurd Claypot Rice - Wonton House (608402941).jpg",
+    "nama": "Vegetable_and_Beancurd_Claypot_Rice_-_Wonton_House_%28608402941%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Vegetable_and_Beancurd_Claypot_Rice_-_Wonton_House_%28608402941%29.jpg/960px-Vegetable_and_Beancurd_Claypot_Rice_-_Wonton_House_%28608402941%29.jpg"
   }
 }
