@@ -409,7 +409,7 @@ export function bahanDalamTeks(teks: string): string[] {
 }
 
 const OPSYEN = /pilihan|hiasan|jika (suka|ada|mahu)|kalau (suka|ada)|untuk dicicah|untuk dihidang/;
-const bahanOpsyen = (b: Bahan) => OPSYEN.test((b.nota ?? '').toLowerCase());
+export const bahanOpsyen = (b: Bahan) => OPSYEN.test((b.nota ?? '').toLowerCase());
 
 export interface KeperluanResepi {
   /** Keperluan yang dipadan kepada bahan asas. */

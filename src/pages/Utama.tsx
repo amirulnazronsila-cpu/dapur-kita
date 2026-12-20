@@ -16,6 +16,38 @@ import { useResepiSendiri } from '../lib/resepiSendiri';
 import { fasaMusim, useMusim } from '../lib/musim';
 import { StatusMusim, WaktuHariIni } from './Ramadan';
 import type { Musim } from '../data/types';
+import { perluIngat, tundaIngat, useSandaranTerakhir } from '../lib/sandaran';
+
+/** Peringatan lembut bila data belum disandar ≥ 14 hari. */
+function IngatSandar() {
+  useSandaranTerakhir();
+  const [, segar] = useState(0);
+  const hari = perluIngat();
+  if (hari == null) return null;
+  return (
+    <div className="kotak-ingat" role="note">
+      <Ikon n="sandar" />
+      <div>
+        <strong>{hari === Infinity ? 'Data kita belum pernah disandar' : `Sudah ${hari} hari tidak disandar`}</strong>
+        <small>Simpan satu fail sandaran ke Google Drive atau WhatsApp — jika telefon hilang, resepi & catatan tidak hilang.</small>
+        <span className="kotak-ingat-aksi">
+          <Link to="/data-kita" className="btn btn-pandan kecil">
+            Sandar sekarang
+          </Link>
+          <button
+            className="pautan-butang"
+            onClick={() => {
+              tundaIngat(7);
+              segar((x) => x + 1);
+            }}
+          >
+            Ingatkan minggu depan
+          </button>
+        </span>
+      </div>
+    </div>
+  );
+}
 
 function salam() {
   const j = new Date().getHours();
@@ -135,6 +167,8 @@ export default function Utama() {
           </Link>
         ))}
       </div>
+
+      <IngatSandar />
 
       {tunjukMusim && (
         <Link to={fasa.jenis === 'ramadan' && fasa.lagiRaya <= 14 ? '/raya' : '/ramadan'} className="kad-musim">

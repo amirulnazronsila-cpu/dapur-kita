@@ -8,6 +8,7 @@ import { kumpulIkutKedai } from './kedai';
 import { namaAsal } from './resepiSendiri';
 
 import type { FotoEksport } from './fotoSaya';
+import type { DataSegerak } from './segerak';
 export type { FotoEksport };
 
 export type IsiPakej =
@@ -25,6 +26,14 @@ export type IsiPakej =
       fotoUtama: Record<string, string>;
       tarikhLahirBayi?: string;
       foto?: FotoEksport[];
+    }
+  | ({ jenis: 'segerak' } & DataSegerak)
+  | {
+      /** Sandaran penuh (Fasa 17): semua data telefon, tepat seperti disimpan. */
+      jenis: 'sandaran';
+      dari: string;
+      stor: Record<string, unknown>;
+      foto?: FotoEksport[];
     };
 
 export type Pakej = IsiPakej & { app: 'dapur-kita'; v: 1; dibuat: string };
@@ -34,7 +43,7 @@ export const bungkus = (isi: IsiPakej): Pakej => ({ app: 'dapur-kita', v: 1, dib
 export function sahPakej(x: unknown): Pakej | null {
   if (!x || typeof x !== 'object') return null;
   const p = x as Pakej;
-  if (p.app !== 'dapur-kita' || !['resepi', 'menu', 'senarai', 'semua'].includes(p.jenis)) return null;
+  if (p.app !== 'dapur-kita' || !['resepi', 'menu', 'senarai', 'semua', 'segerak', 'sandaran'].includes(p.jenis)) return null;
   return p;
 }
 

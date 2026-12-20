@@ -6,6 +6,8 @@ import { bungkus, teksSenarai } from '../lib/kongsi';
 import { LembaranKongsi } from '../components/Kongsi';
 import { Ikon } from '../components/Ikon';
 import { Batik } from '../components/Batik';
+import { Link } from 'react-router-dom';
+import { hargaBaris, rm2, useHargaSendiri } from '../lib/zat';
 
 export default function Senarai() {
   const [senarai, setSenarai] = useSenarai();
@@ -23,6 +25,15 @@ export default function Senarai() {
   }
   const ikutKedai = paparan === 'kedai';
   const siap = senarai.filter((s) => s.siap).length;
+  useHargaSendiri();
+  const belum = senarai.filter((s) => !s.siap);
+  let belanja = 0;
+  let takTahu = 0;
+  for (const s of belum) {
+    const h = hargaBaris(s.teks);
+    if (h == null) takTahu++;
+    else belanja += h;
+  }
 
   return (
     <main className="halaman">
@@ -31,6 +42,18 @@ export default function Senarai() {
       <p className="sub-halaman">
         {senarai.length ? `${siap} daripada ${senarai.length} sudah dibeli` : 'Tambah bahan dari mana-mana resepi, atau tulis sendiri.'}
       </p>
+
+      {belum.length > 0 && belanja > 0 && (
+        <div className="kotak-belanja">
+          <Ikon n="duit" />
+          <div>
+            <small>Anggaran belanja ({belum.length - takTahu} barang)</small>
+            <strong>≈ {rm2(belanja)}</strong>
+            {takTahu > 0 && <small>{takTahu} barang lagi tidak dapat dianggar</small>}
+          </div>
+          <Link to="/harga" className="pautan-kecil">Ubah harga</Link>
+        </div>
+      )}
 
       {senarai.length > 0 && (
         <div className="baris-alat">

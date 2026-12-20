@@ -30,17 +30,26 @@ export interface FotoPapar extends FotoSaya {
 
 const NAMA_DB = 'dapurkita';
 const STOR = 'foto';
+/** Titik pulih automatik (Fasa 17) — salinan data tanpa foto. */
+export const STOR_TITIK = 'titik';
 
 let dbJanji: Promise<IDBDatabase> | null = null;
-function db() {
+export function db() {
   if (!dbJanji) {
     dbJanji = new Promise((ok, gagal) => {
-      const q = indexedDB.open(NAMA_DB, 1);
+      const q = indexedDB.open(NAMA_DB, 2);
       q.onupgradeneeded = () => {
-        const s = q.result.createObjectStore(STOR, { keyPath: 'id' });
-        s.createIndex('resepi', 'resepi');
+        const d = q.result;
+        if (!d.objectStoreNames.contains(STOR)) {
+          const s = d.createObjectStore(STOR, { keyPath: 'id' });
+          s.createIndex('resepi', 'resepi');
+        }
+        if (!d.objectStoreNames.contains(STOR_TITIK)) d.createObjectStore(STOR_TITIK, { keyPath: 'id' });
       };
-      q.onsuccess = () => ok(q.result);
+      q.onsuccess = () => {
+        q.result.onversionchange = () => q.result.close();
+        ok(q.result);
+      };
       q.onerror = () => gagal(q.error);
     });
   }

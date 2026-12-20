@@ -41,6 +41,15 @@ const P = {
   bekal: 'M3 9h18v11H3zM3 14h18M9 9V6h6v3',
   kilat: 'M13 2 4 14h7l-1 8 9-12h-7z',
   peti: 'M6 2h12v20H6zM6 10h12M9 5v2.5M9 13v3',
+  atas: 'm6 15 6-6 6 6',
+  bawah: 'm6 9 6 6 6-6',
+  qr: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2M14 18h2v2M18 18h2v2h-2',
+  imbas: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16',
+  segerak: 'M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4',
+  duit: 'M3 7h18v10H3zM12 9.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM6.5 12h.01M17.5 12h.01',
+  sandar: 'M5 4h14v16H5zM9 4v5h6V4M8 14h8M8 17h5',
+  kunci: 'M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3',
+  telefon: 'M7 2h10v20H7zM11 18h2',
   matahari: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'
 } as const;
 

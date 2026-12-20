@@ -18,6 +18,7 @@ import { LembaranKongsi } from '../components/Kongsi';
 import { pautanResepi, teksResepi } from '../lib/kongsi';
 import { pakejResepi } from '../lib/gabung';
 import { dariTikTok, namaAsal, useResepiSendiri } from '../lib/resepiSendiri';
+import { FaktaKhasiat, KadKhasiat, KadKos } from '../components/Khasiat';
 
 export default function Resepi() {
   const { id = '' } = useParams();
@@ -162,6 +163,7 @@ export default function Resepi() {
             </span>
           </div>
         </div>
+        <FaktaKhasiat r={r} />
         <div className="aksi-baris">
           {adaLangkah && (
             <Link to={`/resepi/${r.id}/masak${hidangan !== r.hidangan ? `?orang=${hidangan}` : ''}`} className="btn btn-pandan btn-besar">
@@ -345,6 +347,10 @@ export default function Resepi() {
 
           <SeksyenFotoKita r={r} />
         </section>
+      </div>
+      <div className="resepi-khasiat">
+        <KadKhasiat r={r} />
+        <KadKos r={r} hidangan={hidangan} />
       </div>
       {keMenu && <TambahKeMenu resepi={r} tutup={() => setKeMenu(false)} />}
       {kongsi && (

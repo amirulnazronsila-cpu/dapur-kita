@@ -8,6 +8,8 @@ import { gabungFoto, gabungMenu, gabungResepi, gabungSemua, gabungSenarai, statu
 import { dariKunci, labelMinggu, isninMinggu, namaHari, tarikhPendek, WAKTU_SEMUA } from '../lib/menu';
 import { paparMasa } from '../lib/format';
 import { namaAsal } from '../lib/resepiSendiri';
+import { buatTitik, gabungSandaran, gantiSemua, ringkas, teksRingkas } from '../lib/sandaran';
+import { terimaSegerak, type DataSegerak } from '../lib/segerak';
 
 // Pakej dari fail yang dipilih di halaman lain (terlalu besar untuk URL).
 let sementara: Pakej | null = null;
@@ -25,6 +27,7 @@ export default function Terima() {
   const [hasil, setHasil] = useState<string[] | null>(null);
   const [sibuk, setSibuk] = useState(false);
   const [caraMenu, setCaraMenu] = useState<'gabung' | 'ganti'>('gabung');
+  const [caraPulih, setCaraPulih] = useState<'gabung' | 'ganti'>('gabung');
   const [pilih, setPilih] = useState<PilihanSemua>({ resepi: true, simpanan: true, menu: true, senarai: true, nota: true, foto: true });
   const failRef = useRef<HTMLInputElement>(null);
 
@@ -45,7 +48,25 @@ export default function Terima() {
     if (!p) return;
     setSibuk(true);
     try {
-      if (p.jenis === 'resepi') {
+      // Titik pulih dahulu supaya boleh undur jika tersilap terima.
+      await buatTitik(p.jenis === 'sandaran' ? 'Sebelum pulih sandaran' : 'Sebelum terima fail', true);
+      if (p.jenis === 'segerak') {
+        const h = terimaSegerak(p as unknown as DataSegerak);
+        setHasil(h.jumlah ? Object.entries(h.ubah).map(([k, n]) => `${n} perubahan · ${k}`) : ['Tiada perubahan baru — telefon ini sudah sama.']);
+      } else if (p.jenis === 'sandaran') {
+        if (caraPulih === 'ganti') {
+          if (!window.confirm('Ganti SEMUA data telefon ini dengan sandaran? (Titik pulih sudah disimpan.)')) return;
+          const f = await gantiSemua(p.stor, p.foto);
+          setHasil([`Data dipulihkan: ${teksRingkas(ringkas(p.stor))}`, ...(f ? [`${f} foto`] : [])]);
+        } else {
+          const h = gabungSandaran(p.stor, p.dari);
+          const f = await gabungFoto(p.foto, undefined);
+          setHasil([
+            ...(h.jumlah ? Object.entries(h.ubah).map(([k, n]) => `${n} ditambah / dikemas kini · ${k}`) : ['Tiada data baru dalam sandaran.']),
+            ...(f ? [`${f} foto`] : [])
+          ]);
+        }
+      } else if (p.jenis === 'resepi') {
         const n = gabungResepi(p.resepi);
         const f = await gabungFoto(p.foto, p.fotoUtama);
         setHasil([`${n} resepi disimpan`, ...(f ? [`${f} foto`] : [])]);
@@ -58,7 +79,7 @@ export default function Terima() {
         setHasil([`${gabungMenu(p.menu, caraMenu)} hidangan masuk ke menu`]);
       } else if (p.jenis === 'senarai') {
         setHasil([`${gabungSenarai(p.senarai)} barang ditambah ke senarai`]);
-      } else {
+      } else if (p.jenis === 'semua') {
         setHasil(await gabungSemua(p, pilih));
       }
     } finally {
@@ -123,7 +144,7 @@ export default function Terima() {
               Buka senarai barang
             </Link>
           )}
-          {(p.jenis === 'resepi' || p.jenis === 'semua') && (
+          {(p.jenis === 'resepi' || p.jenis === 'semua' || p.jenis === 'sandaran') && (
             <Link to="/resepi-kita" className="btn btn-pandan">
               Buka Resepi Kita
             </Link>
@@ -141,8 +162,48 @@ export default function Terima() {
     <main className="halaman">
       {kepala}
       <p className="sub-halaman">
-        Dihantar {tarikhPendek(dihantar)} {dihantar.getFullYear()}. Tiada apa-apa di telefon ini akan dipadam — yang baru sahaja ditambah.
+        {p.jenis === 'segerak'
+          ? `Perubahan dari ${p.dari.nama}, ${tarikhPendek(dihantar)} ${dihantar.getFullYear()}. Yang lebih baru menang — termasuk barang yang dipadam atau ditanda.`
+          : p.jenis === 'sandaran'
+            ? `Sandaran dari ${p.dari}, ${tarikhPendek(dihantar)} ${dihantar.getFullYear()}.`
+            : `Dihantar ${tarikhPendek(dihantar)} ${dihantar.getFullYear()}. Tiada apa-apa di telefon ini akan dipadam — yang baru sahaja ditambah.`}
       </p>
+
+      {p.jenis === 'sandaran' && (
+        <>
+          <div className="senarai-terima">
+            <div className="baris-terima">
+              <div>
+                <strong>Isi sandaran</strong>
+                <small>
+                  {teksRingkas(ringkas(p.stor))}
+                  {p.foto?.length ? ` · ${p.foto.length} foto` : ''}
+                </small>
+              </div>
+            </div>
+          </div>
+          <fieldset className="pilih-semua">
+            <legend>Cara pulih</legend>
+            <label className="suis gelap">
+              <input type="radio" name="cara" checked={caraPulih === 'gabung'} onChange={() => setCaraPulih('gabung')} />
+              <span>
+                Gabung <small>— tambah yang tiada, kekalkan yang lebih baru di telefon ini</small>
+              </span>
+            </label>
+            <label className="suis gelap">
+              <input type="radio" name="cara" checked={caraPulih === 'ganti'} onChange={() => setCaraPulih('ganti')} />
+              <span>
+                Ganti semua <small>— telefon ini jadi sama seperti sandaran</small>
+              </span>
+            </label>
+          </fieldset>
+          <p className="nota-kecil">Titik pulih disimpan dahulu, jadi boleh undur di Data Kita.</p>
+        </>
+      )}
+
+      {p.jenis === 'segerak' && (
+        <p className="nota-kecil">Lain kali, lebih mudah: Data Kita → Segerak Telefon → imbas kod QR.</p>
+      )}
 
       {p.jenis === 'resepi' && (
         <div className="senarai-terima">
@@ -231,7 +292,7 @@ export default function Terima() {
       )}
 
       <button className="btn btn-pandan btn-besar penuh" onClick={terima} disabled={sibuk}>
-        <Ikon n="terima" size={18} /> {sibuk ? 'Menyimpan…' : 'Simpan dalam telefon ini'}
+        <Ikon n="terima" size={18} /> {sibuk ? 'Menyimpan…' : p.jenis === 'sandaran' ? 'Pulihkan sandaran' : p.jenis === 'segerak' ? 'Segerak telefon ini' : 'Simpan dalam telefon ini'}
       </button>
       <Link to="/" className="btn btn-garis penuh">
         Tak jadi

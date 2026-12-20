@@ -9,6 +9,8 @@ import { LembaranKongsi } from '../components/Kongsi';
 import { bungkus, teksMenu } from '../lib/kongsi';
 import { bacaResepiSendiri, useResepiSendiri } from '../lib/resepiSendiri';
 import { useSenarai, useStored } from '../lib/storage';
+import { ringkasResepi, rm, useHargaSendiri } from '../lib/zat';
+import type { Resepi } from '../data/types';
 import { hariRamadan, useMusim } from '../lib/musim';
 import {
   namaWaktu,
@@ -54,6 +56,14 @@ export default function Menu() {
   const [modPantang, setModPantang] = useState(pantang != null);
   const [denganSarapan, setDenganSarapan] = useState(false);
   const jumlah = bilanganHidangan(menu, hari);
+  useHargaSendiri();
+  const resepiHari = (k: string) =>
+    Object.values(menu[k] ?? {})
+      .flat()
+      .map((id) => resepiById(id as string))
+      .filter((x): x is Resepi => !!x);
+  const ringkasMinggu = ringkasResepi(hari.flatMap((d) => resepiHari(kunci(d))));
+  const hariBerisi = hari.filter((d) => resepiHari(kunci(d)).length).length;
   useMusim();
   const adaRamadan = hari.some((d) => hariRamadan(kunci(d)) != null);
 
@@ -148,6 +158,15 @@ export default function Menu() {
                 <span className="hari-nama">{namaHari(d)}</span>
                 <span className="hari-tarikh">{tarikhPendek(d)}</span>
                 {k === kunciHariIni && <span className="lencana-kini">Hari ini</span>}
+                {(() => {
+                  const rh = ringkasResepi(resepiHari(k));
+                  return rh.n > 0 ? (
+                    <span className="hari-ringkas" title="Tenaga seorang (sehidang setiap resepi) · kos bahan seluruh resepi">
+                      {rh.semua ? '' : '≥ '}
+                      {Math.round(rh.kcal).toLocaleString('ms-MY')} kcal · {rm(rh.kos)}
+                    </span>
+                  ) : null;
+                })()}
               </header>
               {hariRamadan(k) != null && <div className="lencana-ramadan">Ramadan hari ke-{hariRamadan(k)}</div>}
               {waktuHari(k, menu).map((w) => {
@@ -192,6 +211,20 @@ export default function Menu() {
           <strong>{jumlah} hidangan</strong> dirancang untuk minggu ini.
           {jumlah > 0 && ' Bahan yang sama dicampur dan dijumlahkan; garam, gula, kicap dan sos diasingkan untuk semak stok.'}
         </p>
+        {ringkasMinggu.n > 0 && (
+          <div className="ringkas-minggu">
+            <div>
+              <small>Anggaran kos bahan</small>
+              <strong>{rm(ringkasMinggu.kos)}</strong>
+              <small>seminggu, ikut resepi penuh</small>
+            </div>
+            <div>
+              <small>Purata tenaga seorang</small>
+              <strong>{Math.round(ringkasMinggu.kcal / Math.max(1, hariBerisi)).toLocaleString('ms-MY')} kcal</strong>
+              <small>sehari ({hariBerisi} hari dirancang)</small>
+            </div>
+          </div>
+        )}
         <button className="btn btn-pandan penuh" onClick={jana} disabled={!jumlah}>
           <Ikon n="beg" size={18} /> Jana senarai barang
         </button>

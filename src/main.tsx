@@ -28,6 +28,10 @@ import ApaAda from './pages/ApaAda';
 import StorDapur from './pages/StorDapur';
 import MakananPertama from './pages/MakananPertama';
 import AlahanBayi from './pages/AlahanBayi';
+import Harga from './pages/Harga';
+import Segerak from './pages/Segerak';
+import './lib/segerak'; // mula jejak perubahan seawal mungkin
+import { titikHarian } from './lib/sandaran';
 import { NavBawah } from './components/NavBawah';
 import { PemasaLatar } from './components/Pemasa';
 
@@ -76,12 +80,17 @@ function Aplikasi() {
         <Route path="/stor-dapur" element={<StorDapur />} />
         <Route path="/makanan-pertama" element={<MakananPertama />} />
         <Route path="/alahan-bayi" element={<AlahanBayi />} />
+        <Route path="/harga" element={<Harga />} />
+        <Route path="/segerak" element={<Segerak />} />
       </Routes>
       <PemasaLatar />
       {!modMasak && <NavBawah />}
     </>
   );
 }
+
+// Titik pulih harian, selepas aplikasi siap dibuka.
+window.setTimeout(() => void titikHarian(), 4000);
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
