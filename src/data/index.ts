@@ -13,12 +13,17 @@ import { THAI } from './resepi/thai';
 import { BARAT } from './resepi/barat';
 import { JEPUN } from './resepi/jepun';
 import { RAMADAN } from './resepi/ramadan';
+import { CEPAT } from './resepi/cepat';
+import { CEPAT_BORONG } from './resepi/cepatBorong';
+import { SIMPAN } from './simpan';
 import { NEGERI_SUSUNAN } from './kategori';
 import { GAMBAR } from './gambar';
 import { bacaResepiSendiri } from '../lib/resepiSendiri';
 
 export const RESEPI: Resepi[] = [
   ...MELAYU,
+  ...CEPAT,
+  ...CEPAT_BORONG,
   ...RAMADAN,
   ...BERPANTANG,
   // Bayi & anak disusun ikut umur minimum
@@ -33,7 +38,8 @@ export const RESEPI: Resepi[] = [
   ...BARAT
 ].map((r) => ({
   ...r,
-  gambar: r.gambar ?? GAMBAR[r.id]
+  gambar: r.gambar ?? GAMBAR[r.id],
+  simpan: r.simpan ?? SIMPAN[r.id]
 }));
 
 /** Resepi terbina + resepi kita sendiri (dari telefon ini). */

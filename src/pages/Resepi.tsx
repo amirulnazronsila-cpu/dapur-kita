@@ -9,6 +9,7 @@ import { Ikon, MeterPedas } from '../components/Ikon';
 import { TambahKeMenu } from '../components/Lembaran';
 import { SeksyenFotoKita } from '../components/FotoKita';
 import { useFotoUtama } from '../lib/fotoSaya';
+import { KotakSimpan } from '../components/SimpanPeti';
 import { tarikhPenuh } from '../lib/menu';
 import { LembaranKongsi } from '../components/Kongsi';
 import { pautanResepi, teksResepi } from '../lib/kongsi';
@@ -274,6 +275,8 @@ export default function Resepi() {
               <p>{r.versiAnak}</p>
             </div>
           )}
+
+          <KotakSimpan r={r} />
 
           {r.petua && (
             <div className="kotak-petua">

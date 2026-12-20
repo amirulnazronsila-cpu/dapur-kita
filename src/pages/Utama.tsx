@@ -8,7 +8,8 @@ import { Foto } from '../components/Foto';
 import { Ikon, MeterPedas } from '../components/Ikon';
 import { BarisResepi, KadResepi } from '../components/KadResepi';
 import { Batik } from '../components/Batik';
-import { KadPanduan, PANDUAN_BAYI, PANDUAN_PANTANG } from '../components/KadPanduan';
+import { KadPanduan, PANDUAN_BAYI, PANDUAN_BORONG, PANDUAN_PANTANG } from '../components/KadPanduan';
+import { ikutTamat, statusItem, teksLagi, usePeti } from '../lib/peti';
 import { PERINGKAT } from './Kategori';
 import { useResepiSendiri } from '../lib/resepiSendiri';
 import { fasaMusim, useMusim } from '../lib/musim';
@@ -54,6 +55,13 @@ export default function Utama() {
   const thai = giliran(resepiByKategori('thai'), 4);
   const jepun = giliran(resepiByKategori('jepun'), 4);
   const barat = giliran(resepiByKategori('barat'), 4);
+
+  // Cepat & Mudah: untuk malam yang penat, dan apa yang ada dalam peti beku
+  const CEPAT_HARIAN = ['20-minit', 'satu-periuk', 'periuk-nasi', 'air-fryer'];
+  const cepat = giliran(resepiByKategori('cepat').filter((r) => r.cara?.some((c) => CEPAT_HARIAN.includes(c))), 4);
+  const [peti] = usePeti();
+  const stokBeku = peti.filter((x) => statusItem(x).jenis !== 'lewat').sort(ikutTamat);
+  const jumlahBekas = stokBeku.reduce((n, x) => n + x.bekas, 0);
 
   // Musim Ramadan & Raya: kad di atas dan seksyen resepi ikut fasa
   const [tarikhMusim] = useMusim();
@@ -173,6 +181,33 @@ export default function Utama() {
         ) : (
           <KadPanduan ke="/menu" tajuk="Rancang menu minggu ini" teks="Isi automatik 7 hari, kemudian jana senarai barang sekali tekan" ikon="kalendar" />
         )}
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Penat hari ni?</h2>
+          <Link to="/kategori/cepat">Semua</Link>
+        </div>
+        {stokBeku.length > 0 && (
+          <Link to="/peti-beku" className="kad-peti">
+            <span className="kad-panduan-ikon">
+              <Ikon n="salji" size={24} />
+            </span>
+            <span>
+              <strong>Dalam peti: {jumlahBekas} bekas siap dipanaskan</strong>
+              <small>
+                Guna dulu: {stokBeku[0].nama} ({teksLagi(statusItem(stokBeku[0]), stokBeku[0].tempat).toLowerCase()})
+              </small>
+            </span>
+            <Ikon n="kanan" size={20} />
+          </Link>
+        )}
+        <div className="grid-kad">
+          {cepat.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
+        {stokBeku.length === 0 && <KadPanduan {...PANDUAN_BORONG} teks="Masak hujung minggu, bekukan — malam bekerja tinggal panaskan" />}
       </section>
 
       {tunjukMusim && resepiMusim.length > 0 && (

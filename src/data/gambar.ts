@@ -908,5 +908,125 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "stu_spivack",
     "lesen": "CC BY-SA 2.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:S%C3%A2m_b%E1%BB%95_l%C6%B0%E1%BB%A3ng.jpg"
+  },
+  "kangkung-goreng-belacan": {
+    "src": "img/kangkung-goreng-belacan.webp",
+    "kredit": "Indradi Soemardjan http://www.indrani.net",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kangkungblacan.jpg"
+  },
+  "ayam-kicap-cepat": {
+    "src": "img/ayam-kicap-cepat.webp",
+    "kredit": "Phalinn Ooi's",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ayam_masak_kicap.jpg"
+  },
+  "makaroni-sup-ayam": {
+    "src": "img/makaroni-sup-ayam.webp",
+    "kredit": "BrokenSphere",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Homemade_chicken_soup.JPG"
+  },
+  "spageti-satu-periuk": {
+    "src": "img/spageti-satu-periuk.webp",
+    "kredit": "Judgefloro",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:0436Chicken_with_spaghetti%2C_carrots%2C_green_shingkang_pechay_and_tomato_pur%C3%A9e_in_lemon_grass_06.jpg"
+  },
+  "nasi-ayam-periuk-nasi": {
+    "src": "img/nasi-ayam-periuk-nasi.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nasi_Ayam_Kicap.jpg"
+  },
+  "bubur-ayam-periuk-nasi": {
+    "src": "img/bubur-ayam-periuk-nasi.webp",
+    "kredit": "Afrogindahood",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Bubur_Ayam_Cianjur_style.jpg"
+  },
+  "kek-pisang-periuk-nasi": {
+    "src": "img/kek-pisang-periuk-nasi.webp",
+    "kredit": "Siobhan Leachman",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Banana_and_chocolate_cake.jpg"
+  },
+  "ayam-goreng-berempah-af": {
+    "src": "img/ayam-goreng-berempah-af.webp",
+    "kredit": "Nur Aishah Binti Abdullah",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ayam_Goreng_Berempah.jpg"
+  },
+  "kepak-ayam-madu": {
+    "src": "img/kepak-ayam-madu.webp",
+    "kredit": "Debbie Tingzon",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Spicy_honey_garlic_chicken_wings.jpg"
+  },
+  "kentang-wedges-af": {
+    "src": "img/kentang-wedges-af.webp",
+    "kredit": "Luca Hammer",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Potato_wedges_at_Mensa_Paderborn_(11956794164).jpg"
+  },
+  "ayam-popcorn-af": {
+    "src": "img/ayam-popcorn-af.webp",
+    "kredit": "Choo Yut Shing",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Popcorn_Chicken_(54442218769).jpg"
+  },
+  "jejari-ikan-af": {
+    "src": "img/jejari-ikan-af.webp",
+    "kredit": "Superbass",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Fishfinger1.jpg"
+  },
+  "sambal-tumis-balang": {
+    "src": "img/sambal-tumis-balang.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sambal_Tumis_Telur.jpg"
+  },
+  "rempah-asas-beku": {
+    "src": "img/rempah-asas-beku.webp",
+    "kredit": "Takeaway",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Hom_daeng_in_Chiang_Mai.jpg"
+  },
+  "bebola-daging-beku": {
+    "src": "img/bebola-daging-beku.webp",
+    "kredit": "روتانا",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Lamb_Meatballs_and_Rice.jpg"
+  },
+  "ayam-perap-beku": {
+    "src": "img/ayam-perap-beku.webp",
+    "kredit": "Roy Zuo",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:(202502)_Raw_marinated_chicken_01.jpg"
+  },
+  "stok-ayam-asas": {
+    "src": "img/stok-ayam-asas.webp",
+    "kredit": "TheCulinaryGeek",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_Stock.jpg"
+  },
+  "roti-pizza-mini": {
+    "src": "img/roti-pizza-mini.webp",
+    "kredit": "jeffreyw",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Pita_bread_pizza.jpg"
+  },
+  "wrap-ayam": {
+    "src": "img/wrap-ayam.webp",
+    "kredit": "Takeaway",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Smoked_chicken_and_avocado_wrap.jpg"
+  },
+  "cekodok-pisang": {
+    "src": "img/cekodok-pisang.webp",
+    "kredit": "Syafls",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:CokodokPisang.jpg"
   }
 };

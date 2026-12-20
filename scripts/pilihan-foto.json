@@ -753,5 +753,105 @@
     "fail": "File:Sâm bổ lượng.jpg",
     "nama": "S%C3%A2m_b%E1%BB%95_l%C6%B0%E1%BB%A3ng.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/S%C3%A2m_b%E1%BB%95_l%C6%B0%E1%BB%A3ng.jpg/960px-S%C3%A2m_b%E1%BB%95_l%C6%B0%E1%BB%A3ng.jpg"
+  },
+  "kangkung-goreng-belacan": {
+    "fail": "File:Kangkungblacan.jpg",
+    "nama": "Kangkungblacan.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Kangkungblacan.jpg/960px-Kangkungblacan.jpg"
+  },
+  "ayam-kicap-cepat": {
+    "fail": "File:Ayam masak kicap.jpg",
+    "nama": "Ayam_masak_kicap.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Ayam_masak_kicap.jpg/960px-Ayam_masak_kicap.jpg"
+  },
+  "makaroni-sup-ayam": {
+    "fail": "File:Homemade chicken soup.JPG",
+    "nama": "Homemade_chicken_soup.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Homemade_chicken_soup.JPG/960px-Homemade_chicken_soup.JPG"
+  },
+  "spageti-satu-periuk": {
+    "fail": "File:0436Chicken with spaghetti, carrots, green shingkang pechay and tomato purée in lemon grass 06.jpg",
+    "nama": "0436Chicken_with_spaghetti%2C_carrots%2C_green_shingkang_pechay_and_tomato_pur%C3%A9e_in_lemon_grass_06.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/0436Chicken_with_spaghetti%2C_carrots%2C_green_shingkang_pechay_and_tomato_pur%C3%A9e_in_lemon_grass_06.jpg/960px-0436Chicken_with_spaghetti%2C_carrots%2C_green_shingkang_pechay_and_tomato_pur%C3%A9e_in_lemon_grass_06.jpg"
+  },
+  "nasi-ayam-periuk-nasi": {
+    "fail": "File:Nasi Ayam Kicap.jpg",
+    "nama": "Nasi_Ayam_Kicap.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Nasi_Ayam_Kicap.jpg/960px-Nasi_Ayam_Kicap.jpg"
+  },
+  "bubur-ayam-periuk-nasi": {
+    "fail": "File:Bubur Ayam Cianjur style.jpg",
+    "nama": "Bubur_Ayam_Cianjur_style.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Bubur_Ayam_Cianjur_style.jpg/960px-Bubur_Ayam_Cianjur_style.jpg"
+  },
+  "kek-pisang-periuk-nasi": {
+    "fail": "File:Banana and chocolate cake.jpg",
+    "nama": "Banana_and_chocolate_cake.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Banana_and_chocolate_cake.jpg/960px-Banana_and_chocolate_cake.jpg"
+  },
+  "ayam-goreng-berempah-af": {
+    "fail": "File:Ayam Goreng Berempah.jpg",
+    "nama": "Ayam_Goreng_Berempah.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Ayam_Goreng_Berempah.jpg/960px-Ayam_Goreng_Berempah.jpg"
+  },
+  "kepak-ayam-madu": {
+    "fail": "File:Spicy honey garlic chicken wings.jpg",
+    "nama": "Spicy_honey_garlic_chicken_wings.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Spicy_honey_garlic_chicken_wings.jpg/960px-Spicy_honey_garlic_chicken_wings.jpg"
+  },
+  "kentang-wedges-af": {
+    "fail": "File:Potato wedges at Mensa Paderborn (11956794164).jpg",
+    "nama": "Potato_wedges_at_Mensa_Paderborn_%2811956794164%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Potato_wedges_at_Mensa_Paderborn_%2811956794164%29.jpg/960px-Potato_wedges_at_Mensa_Paderborn_%2811956794164%29.jpg"
+  },
+  "ayam-popcorn-af": {
+    "fail": "File:Popcorn Chicken (54442218769).jpg",
+    "nama": "Popcorn_Chicken_%2854442218769%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Popcorn_Chicken_%2854442218769%29.jpg/960px-Popcorn_Chicken_%2854442218769%29.jpg"
+  },
+  "jejari-ikan-af": {
+    "fail": "File:Fishfinger1.jpg",
+    "nama": "Fishfinger1.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Fishfinger1.jpg/960px-Fishfinger1.jpg"
+  },
+  "sambal-tumis-balang": {
+    "fail": "File:Sambal Tumis Telur.jpg",
+    "nama": "Sambal_Tumis_Telur.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Sambal_Tumis_Telur.jpg/960px-Sambal_Tumis_Telur.jpg"
+  },
+  "rempah-asas-beku": {
+    "fail": "File:Hom daeng in Chiang Mai.jpg",
+    "nama": "Hom_daeng_in_Chiang_Mai.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Hom_daeng_in_Chiang_Mai.jpg/960px-Hom_daeng_in_Chiang_Mai.jpg"
+  },
+  "bebola-daging-beku": {
+    "fail": "File:Lamb Meatballs and Rice.jpg",
+    "nama": "Lamb_Meatballs_and_Rice.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Lamb_Meatballs_and_Rice.jpg/960px-Lamb_Meatballs_and_Rice.jpg"
+  },
+  "ayam-perap-beku": {
+    "fail": "File:(202502) Raw marinated chicken 01.jpg",
+    "nama": "%28202502%29_Raw_marinated_chicken_01.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/%28202502%29_Raw_marinated_chicken_01.jpg/960px-%28202502%29_Raw_marinated_chicken_01.jpg"
+  },
+  "stok-ayam-asas": {
+    "fail": "File:Chicken Stock.jpg",
+    "nama": "Chicken_Stock.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Chicken_Stock.jpg/960px-Chicken_Stock.jpg"
+  },
+  "roti-pizza-mini": {
+    "fail": "File:Pita bread pizza.jpg",
+    "nama": "Pita_bread_pizza.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Pita_bread_pizza.jpg/960px-Pita_bread_pizza.jpg"
+  },
+  "wrap-ayam": {
+    "fail": "File:Smoked chicken and avocado wrap.jpg",
+    "nama": "Smoked_chicken_and_avocado_wrap.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Smoked_chicken_and_avocado_wrap.jpg/960px-Smoked_chicken_and_avocado_wrap.jpg"
+  },
+  "cekodok-pisang": {
+    "fail": "File:CokodokPisang.jpg",
+    "nama": "CokodokPisang.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/CokodokPisang.jpg/960px-CokodokPisang.jpg"
   }
 }

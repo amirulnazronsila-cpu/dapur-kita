@@ -5,7 +5,7 @@ import { skalaBahan } from './format';
 import { useStored, type ItemSenarai } from './storage';
 import { dalamRamadan } from './musim';
 
-export type Waktu = 'sarapan' | 'tengahari' | 'petang' | 'malam' | 'sahur' | 'berbuka' | 'moreh';
+export type Waktu = 'sarapan' | 'tengahari' | 'petang' | 'malam' | 'sahur' | 'berbuka' | 'moreh' | 'bekal';
 export interface InfoWaktu {
   id: Waktu;
   nama: string;
@@ -22,10 +22,13 @@ export const WAKTU_RAMADAN: InfoWaktu[] = [
   { id: 'berbuka', nama: 'Berbuka' },
   { id: 'moreh', nama: 'Moreh' }
 ];
+/** Bekal tadika (Isnin–Jumaat) — dipapar bila ada isi atau resepi sesuai bekal. */
+export const WAKTU_BEKAL: InfoWaktu = { id: 'bekal', nama: 'Bekal anak' };
 /** Semua waktu ikut susunan hari — untuk paparan & teks kongsi. */
 export const WAKTU_SEMUA: InfoWaktu[] = [
   WAKTU_RAMADAN[0],
   WAKTU[0],
+  WAKTU_BEKAL,
   WAKTU[1],
   WAKTU[2],
   WAKTU_RAMADAN[1],
@@ -38,11 +41,18 @@ export const namaWaktu = (w: Waktu) => WAKTU_SEMUA.find((x) => x.id === w)?.nama
  * Waktu yang dipapar untuk satu hari dalam perancang: Sahur/Berbuka/Moreh dalam Ramadan,
  * selain itu waktu biasa. Waktu lain yang sudah ada isi tetap dipapar supaya tiada yang hilang.
  */
-export function waktuHari(k: string, menu?: Menu): InfoWaktu[] {
+export function waktuHari(k: string, menu?: Menu, opsyen?: { bekal?: boolean }): InfoWaktu[] {
   const ramadan = dalamRamadan(k);
   const utama = ramadan ? WAKTU_RAMADAN : WAKTU;
-  return WAKTU_SEMUA.filter((w) => utama.includes(w) || (menu?.[k]?.[w.id]?.length ?? 0) > 0);
+  const bekal = opsyen?.bekal && hariSekolah(k);
+  return WAKTU_SEMUA.filter((w) => utama.includes(w) || (bekal && w === WAKTU_BEKAL) || (menu?.[k]?.[w.id]?.length ?? 0) > 0);
 }
+
+/** Isnin–Jumaat. */
+export const hariSekolah = (k: string) => {
+  const h = dariKunci(k).getDay();
+  return h >= 1 && h <= 5;
+};
 
 /** Menu disimpan ikut tarikh: { '2026-12-21': { malam: ['rendang-daging'] } } */
 export type Menu = Record<string, Partial<Record<Waktu, string[]>>>;
@@ -92,16 +102,19 @@ const SARAPAN = new Set([
   'siu-mai-ayam', 'bubur-nasi-ikan-halia', 'kuah-dal', 'nasi-dagang', 'nasi-kerabu', 'mee-rebus',
   'laksa-sarawak', 'onigiri-tuna', 'tamagoyaki'
 ]);
-const SAYUR = new Set(['sayur-lemak-labu', 'bayam-masak-air', 'sawi-tumis-halia', 'sup-sayur-campur', 'sayur-campur-sos-tiram', 'telur-tomato',
+const SAYUR = new Set(['kangkung-goreng-belacan', 'sayur-lemak-labu', 'bayam-masak-air', 'sawi-tumis-halia', 'sup-sayur-campur', 'sayur-campur-sos-tiram', 'telur-tomato',
   'kailan-ikan-masin', 'somtam', 'sup-miso']);
 const SAYUR_PANTANG = ['bayam-masak-air', 'sawi-tumis-halia', 'sup-sayur-campur'];
 const MINUMAN = new Set(['teh-tarik', 'air-halia-kurma']);
 /** Kategori untuk hidangan utama tengah hari / malam. */
-const KAT_LAUK = new Set(['melayu', 'berpantang', 'mamak-india', 'cina-halal', 'negeri', 'thai', 'jepun', 'barat', 'ramadan']);
+const KAT_LAUK = new Set(['melayu', 'cepat', 'berpantang', 'mamak-india', 'cina-halal', 'negeri', 'thai', 'jepun', 'barat', 'ramadan']);
 /** Sampingan / snek / manisan — bukan lauk utama. */
 const BUKAN_LAUK = new Set(['kentang-goreng', 'sup-cendawan', 'chawanmushi', 'pulut-mangga', 'hinava']);
+/** Resepi Cepat & Mudah yang bukan hidangan utama (persediaan, snek, sampingan). */
+const BUKAN_LAUK_CEPAT = new Set(['rempah-asas-beku', 'sambal-tumis-balang', 'stok-ayam-asas', 'ayam-perap-beku', 'kek-pisang-periuk-nasi',
+  'cekodok-pisang', 'kentang-wedges-af', 'roti-pizza-mini', 'wrap-ayam', 'bebola-daging-beku']);
 /** Snek atau manisan yang sesuai untuk minum petang. */
-const PETANG_LAIN = new Set(['rojak-mamak', 'pulut-mangga', 'kentang-goreng', 'onigiri-tuna', 'satay-ayam', 'chawanmushi']);
+const PETANG_LAIN = new Set(['cekodok-pisang', 'kek-pisang-periuk-nasi', 'roti-pizza-mini', 'kentang-wedges-af', 'rojak-mamak', 'pulut-mangga', 'kentang-goreng', 'onigiri-tuna', 'satay-ayam', 'chawanmushi']);
 
 // Ramadan: juadah berbuka & minuman, dan lauk yang mengenyangkan untuk sahur
 const JUADAH_LAIN = new Set(['murtabak-ayam', 'cucur-udang', 'karipap-kentang', 'apam-balik', 'satay-ayam', 'ayam-percik', 'onde-onde',
@@ -109,10 +122,14 @@ const JUADAH_LAIN = new Set(['murtabak-ayam', 'cucur-udang', 'karipap-kentang', 
 const MINUMAN_BUKA = new Set(['sirap-bandung', 'air-mata-kucing', 'milkshake-kurma', 'teh-tarik', 'air-halia-kurma']);
 const SAHUR_LAIN = new Set(['nasi-goreng-kampung', 'sup-ayam', 'bubur-nasi-ikan-halia', 'telur-dadar-sayur', 'ikan-goreng-kunyit', 'ayam-masak-halia',
   'ikan-masak-kicap-halia', 'sup-sayur-campur', 'kurma-ayam', 'ayam-masak-merah', 'nasi-goreng-cina', 'telur-tomato', 'ikan-kukus-halia']);
+/** Resepi sedia ada yang sesuai untuk bekal tadika. */
+export const BEKAL_LAIN = new Set(['sandwich-telur', 'onigiri-tuna', 'nuget-ayam', 'bihun-goreng-anak', 'pancake-pisang', 'muffin-pisang',
+  'tamagoyaki', 'nasi-goreng-cina', 'telur-dadar-sayur', 'karipap-kentang', 'pau-ayam', 'ayam-goreng-madu']);
 const juadah = (r: Resepi) => (r.musim === 'berbuka' && !MINUMAN_BUKA.has(r.id)) || JUADAH_LAIN.has(r.id);
 
 /** Resepi yang sesuai untuk satu waktu (untuk cadangan dalam pemilih). */
 export function sesuaiUntuk(r: Resepi, w: Waktu): boolean {
+  if (w === 'bekal') return !!r.cara?.includes('bekal') || BEKAL_LAIN.has(r.id);
   if (w === 'sahur') return r.musim === 'sahur' || SAHUR_LAIN.has(r.id);
   if (w === 'berbuka') return juadah(r) || MINUMAN_BUKA.has(r.id) || r.musim === 'raya' || sesuaiUntuk(r, 'malam');
   if (w === 'moreh') return juadah(r) || MINUMAN_BUKA.has(r.id) || r.kategori === 'kuih' || r.kategori === 'pencuci-mulut' || r.musim === 'kuih-raya';
@@ -125,6 +142,7 @@ export function sesuaiUntuk(r: Resepi, w: Waktu): boolean {
 function laukUtama(r: Resepi) {
   if (!KAT_LAUK.has(r.kategori) || MINUMAN.has(r.id) || BUKAN_LAUK.has(r.id) || MINUMAN_BUKA.has(r.id)) return false;
   if (r.kategori === 'ramadan') return r.lauk === true;
+  if (r.kategori === 'cepat') return !BUKAN_LAUK_CEPAT.has(r.id);
   return true;
 }
 

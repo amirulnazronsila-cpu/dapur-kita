@@ -5,11 +5,11 @@ import { useKegemaran } from '../lib/storage';
 import { Foto } from './Foto';
 import { Ikon, MeterPedas } from './Ikon';
 import { namaAsal } from '../lib/resepiSendiri';
-import { MUSIM } from '../data/kategori';
+import { CARA, MUSIM } from '../data/kategori';
 
 /** Label kecil pada kad: umur bayi, negeri, atau asal resepi kita. */
 const lencana = (r: Resepi) =>
-  r.umur ?? r.negeri ?? MUSIM.find((m) => m.id === r.musim)?.nama ?? (r.kategori === 'sendiri' ? (r.draf ? 'Pautan video' : r.dariSiapa || namaAsal(r.asal)) : undefined);
+  r.umur ?? r.negeri ?? MUSIM.find((m) => m.id === r.musim)?.nama ?? CARA.find((c) => c.id === r.cara?.[0])?.nama ?? (r.kategori === 'sendiri' ? (r.draf ? 'Pautan video' : r.dariSiapa || namaAsal(r.asal)) : undefined);
 
 export function KadResepi({ r }: { r: Resepi }) {
   const [fav] = useKegemaran();

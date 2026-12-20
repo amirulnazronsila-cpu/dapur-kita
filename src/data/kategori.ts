@@ -3,6 +3,7 @@ import type { Kategori } from './types';
 export const KATEGORI: Kategori[] = [
   { id: 'sendiri', nama: 'Resepi Kita', keterangan: 'Resepi mak, simpanan TikTok & ciptaan kita sendiri' },
   { id: 'melayu', nama: 'Melayu', keterangan: 'Lauk harian & klasik kenduri' },
+  { id: 'cepat', nama: 'Cepat & Mudah', keterangan: 'Siap 20 minit, satu periuk, periuk nasi, air fryer, masak borong & bekal anak' },
   { id: 'ramadan', nama: 'Ramadan & Raya', keterangan: 'Sahur, juadah berbuka, hidangan pagi raya, kuih raya & Aidiladha' },
   { id: 'negeri', nama: 'Warisan Negeri', keterangan: 'Laksa, nasi dagang, rendang tok, pansuh — dari Perlis ke Sabah' },
   { id: 'berpantang', nama: 'Ibu Berpantang', keterangan: 'Sup, halia & lauk berkhasiat selepas bersalin' },
@@ -34,4 +35,14 @@ export const MUSIM: { id: import('./types').Musim; nama: string; keterangan: str
   { id: 'raya', nama: 'Pagi raya', keterangan: 'Nasi impit, kuah kacang, rendang, lontong & serunding' },
   { id: 'kuih-raya', nama: 'Kuih raya', keterangan: 'Biskut balang — buat 2 minggu awal' },
   { id: 'aidiladha', nama: 'Aidiladha', keterangan: 'Cara memasak daging korban' }
+];
+
+/** Bahagian dalam kategori Cepat & Mudah. */
+export const CARA: { id: import('./types').Cara; nama: string; keterangan: string }[] = [
+  { id: '20-minit', nama: 'Siap 20 minit', keterangan: 'Dari mula potong sampai terhidang' },
+  { id: 'satu-periuk', nama: 'Satu periuk', keterangan: 'Satu periuk sahaja — kurang pinggan untuk dibasuh' },
+  { id: 'periuk-nasi', nama: 'Periuk nasi', keterangan: 'Masuk semua, tekan butang, pergi dodoikan baby' },
+  { id: 'air-fryer', nama: 'Air fryer', keterangan: 'Rangup tanpa periuk minyak panas' },
+  { id: 'borong', nama: 'Masak borong', keterangan: 'Masak hujung minggu, simpan dalam peti beku' },
+  { id: 'bekal', nama: 'Bekal tadika', keterangan: 'Senang dimakan sendiri, tahan sampai waktu rehat' }
 ];

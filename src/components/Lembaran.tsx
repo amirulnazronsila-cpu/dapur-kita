@@ -99,13 +99,14 @@ export function TambahKeMenu({ resepi, tutup }: { resepi: Resepi; tutup: () => v
   const [menu, setMenu] = useMenu();
   const hari = Array.from({ length: 7 }, (_, i) => tambahHari(new Date(), i));
   const [tarikh, setTarikh] = useState(kunci(hari[0]));
+  const bekal = sesuaiUntuk(resepi, 'bekal');
   const lalaiUntuk = (k: string): Waktu => {
-    const ada = waktuHari(k).map((w) => w.id);
+    const ada = waktuHari(k, undefined, { bekal }).map((w) => w.id);
     const susun: Waktu[] = ['berbuka', 'malam', 'tengahari', 'sahur', 'sarapan', 'petang', 'moreh'];
     return susun.find((w) => ada.includes(w) && sesuaiUntuk(resepi, w)) ?? ada[ada.length > 1 ? 1 : 0];
   };
   const [waktuDipilih, setWaktu] = useState<Waktu>(() => lalaiUntuk(kunci(hari[0])));
-  const pilihanWaktu = waktuHari(tarikh);
+  const pilihanWaktu = waktuHari(tarikh, undefined, { bekal });
   // Bila tukar ke hari Ramadan (atau sebaliknya), waktu yang tiada lagi ditukar kepada lalai hari itu
   const waktu = pilihanWaktu.some((w) => w.id === waktuDipilih) ? waktuDipilih : lalaiUntuk(tarikh);
   const [siap, setSiap] = useState(false);

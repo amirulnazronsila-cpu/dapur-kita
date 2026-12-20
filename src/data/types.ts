@@ -4,6 +4,7 @@
 export type KategoriId =
   | 'sendiri'
   | 'melayu'
+  | 'cepat'
   | 'ramadan'
   | 'berpantang'
   | 'bayi-anak'
@@ -62,6 +63,19 @@ export interface BuatAwal {
   simpan: string;
 }
 
+/** Cara masak cepat untuk ibu bapa yang penat (kategori Cepat & Mudah). */
+export type Cara = '20-minit' | 'satu-periuk' | 'periuk-nasi' | 'air-fryer' | 'borong' | 'bekal';
+
+/** Berapa lama tahan selepas dimasak, dan cara panaskan semula. */
+export interface Simpan {
+  /** Hari dalam peti sejuk (4°C). */
+  peti?: number;
+  /** Minggu dalam peti beku (-18°C). 0 = tidak sesuai dibekukan. */
+  beku?: number;
+  panaskan?: string;
+  nota?: string;
+}
+
 export interface Resepi {
   id: string;
   nama: string;
@@ -84,6 +98,9 @@ export interface Resepi {
   /** Lauk utama (untuk isi menu automatik) — resepi Ramadan yang bukan kuih/minuman/sampingan. */
   lauk?: boolean;
   buatAwal?: BuatAwal;
+  /** Untuk kategori Cepat & Mudah (boleh lebih dari satu). */
+  cara?: Cara[];
+  simpan?: Simpan;
   gambar?: Gambar;
   bahan: KumpulanBahan[];
   langkah: Langkah[];
