@@ -1258,5 +1258,131 @@
     "kredit": "Ocdp",
     "lesen": "CC0",
     "sumber": "https://commons.wikimedia.org/wiki/File:French_toast_001.jpg"
+  },
+  "nasi-mandy-ayam": {
+    "fail": "File:Chicken Mandi At Arabian Mandi Hyderabad.jpg",
+    "src": "img/nasi-mandy-ayam.webp",
+    "kredit": "Kavali Chandrakanth KCK",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_Mandi_At_Arabian_Mandi_Hyderabad.jpg"
+  },
+  "kabsah-daging": {
+    "fail": "File:Kabsa (6486384335).jpg",
+    "src": "img/kabsah-daging.webp",
+    "kredit": "Sammy Six",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kabsa_(6486384335).jpg"
+  },
+  "shawarma-ayam": {
+    "fail": "File:Chicken Shawarma Wrap - Lavash 2024-09-11.jpg",
+    "src": "img/shawarma-ayam.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg"
+  },
+  "hummus": {
+    "fail": "File:Hummus from The Nile.jpg",
+    "src": "img/hummus.webp",
+    "kredit": "Paul Goyette",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Hummus_from_The_Nile.jpg"
+  },
+  "falafel": {
+    "fail": "File:Falafel 1.JPG",
+    "src": "img/falafel.webp",
+    "kredit": "Miansari66",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Falafel_1.JPG"
+  },
+  "shorbat-adas": {
+    "fail": "File:Homemade Lentil Soup - Lavash 2025-02-10.jpg",
+    "src": "img/shorbat-adas.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Homemade_Lentil_Soup_-_Lavash_2025-02-10.jpg"
+  },
+  "rendang-padang": {
+    "fail": "File:Rendang daging sapi asli Padang.JPG",
+    "src": "img/rendang-padang.webp",
+    "kredit": "Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Rendang_daging_sapi_asli_Padang.JPG"
+  },
+  "ayam-penyet": {
+    "fail": "File:Ayam penyet SG.jpg",
+    "src": "img/ayam-penyet.webp",
+    "kredit": "Banej",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ayam_penyet_SG.jpg"
+  },
+  "soto-ayam": {
+    "fail": "File:Soto Ayam home-made.JPG",
+    "src": "img/soto-ayam.webp",
+    "kredit": "Gunawan Kartapranata",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Soto_Ayam_home-made.JPG"
+  },
+  "bakso-daging": {
+    "fail": "File:Bakso Indonesian Meatball Soup from Solo.jpg",
+    "src": "img/bakso-daging.webp",
+    "kredit": "Bajinra",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Bakso_Indonesian_Meatball_Soup_from_Solo.jpg"
+  },
+  "gado-gado": {
+    "fail": "File:Gado-gado in Jakarta.JPG",
+    "src": "img/gado-gado.webp",
+    "kredit": "Sakurai Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gado-gado_in_Jakarta.JPG"
+  },
+  "telur-balado": {
+    "fail": "File:Telur balado.jpg",
+    "src": "img/telur-balado.webp",
+    "kredit": "Sutea55",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Telur_balado.jpg"
+  },
+  "ayam-goreng-korea": {
+    "fail": "File:Yangnyeom-chikin bhcChicken 1.jpg",
+    "src": "img/ayam-goreng-korea.webp",
+    "kredit": "Jirangmoon",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Yangnyeom-chikin_bhcChicken_1.jpg"
+  },
+  "bulgogi-daging": {
+    "fail": "File:Bulgogi 4.jpg",
+    "src": "img/bulgogi-daging.webp",
+    "kredit": "Debbie Tingzon",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Bulgogi_4.jpg"
+  },
+  "bibimbap": {
+    "fail": "File:Korean.food-Bibimbap-02.jpg",
+    "src": "img/bibimbap.webp",
+    "kredit": "abex (a flickr user)",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Korean.food-Bibimbap-02.jpg"
+  },
+  "japchae": {
+    "fail": "File:Korean cuisine japchae.jpg",
+    "src": "img/japchae.webp",
+    "kredit": "Tidak dinyatakan",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Korean_cuisine_japchae.jpg"
+  },
+  "tteokbokki": {
+    "fail": "File:Korean.snacks-Tteokbokki-08.jpg",
+    "src": "img/tteokbokki.webp",
+    "kredit": "by jetalone (flickr)",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Korean.snacks-Tteokbokki-08.jpg"
+  },
+  "kimchi-jjigae-daging": {
+    "fail": "File:Korean stew-Kimchi jjigae-01.jpg",
+    "src": "img/kimchi-jjigae-daging.webp",
+    "kredit": "by miyagawa",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Korean_stew-Kimchi_jjigae-01.jpg"
   }
 }

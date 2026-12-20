@@ -55,6 +55,9 @@ export default function Utama() {
   const negeri = giliran(resepiByKategori('negeri'), 4);
   const thai = giliran(resepiByKategori('thai'), 4);
   const jepun = giliran(resepiByKategori('jepun'), 4);
+  const korea = giliran(resepiByKategori('korea'), 4);
+  const arab = giliran(resepiByKategori('arab'), 4);
+  const indonesia = giliran(resepiByKategori('indonesia'), 4);
   const barat = giliran(resepiByKategori('barat'), 4);
 
   // Cepat & Mudah: untuk malam yang penat, dan apa yang ada dalam peti beku
@@ -336,6 +339,42 @@ export default function Utama() {
         </div>
         <div className="grid-kad">
           {jepun.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Korea halal</h2>
+          <Link to="/kategori/korea">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {korea.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Arab & Timur Tengah</h2>
+          <Link to="/kategori/arab">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {arab.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>Indonesia</h2>
+          <Link to="/kategori/indonesia">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {indonesia.map((r) => (
             <KadResepi key={r.id} r={r} />
           ))}
         </div>

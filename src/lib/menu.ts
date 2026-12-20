@@ -107,21 +107,21 @@ const SAYUR = new Set(['kangkung-goreng-belacan', 'sayur-lemak-labu', 'bayam-mas
 const SAYUR_PANTANG = ['bayam-masak-air', 'sawi-tumis-halia', 'sup-sayur-campur'];
 const MINUMAN = new Set(['teh-tarik', 'air-halia-kurma']);
 /** Kategori untuk hidangan utama tengah hari / malam. */
-const KAT_LAUK = new Set(['melayu', 'cepat', 'berpantang', 'mamak-india', 'cina-halal', 'negeri', 'thai', 'jepun', 'barat', 'ramadan']);
+const KAT_LAUK = new Set(['melayu', 'cepat', 'berpantang', 'mamak-india', 'cina-halal', 'negeri', 'thai', 'jepun', 'korea', 'arab', 'indonesia', 'barat', 'ramadan']);
 /** Sampingan / snek / manisan — bukan lauk utama. */
-const BUKAN_LAUK = new Set(['kentang-goreng', 'sup-cendawan', 'chawanmushi', 'pulut-mangga', 'hinava']);
+const BUKAN_LAUK = new Set(['kentang-goreng', 'sup-cendawan', 'chawanmushi', 'pulut-mangga', 'hinava', 'hummus', 'falafel', 'tteokbokki', 'telur-balado']);
 /** Resepi Cepat & Mudah yang bukan hidangan utama (persediaan, snek, sampingan). */
 const BUKAN_LAUK_CEPAT = new Set(['rempah-asas-beku', 'sambal-tumis-balang', 'stok-ayam-asas', 'ayam-perap-beku', 'kek-pisang-periuk-nasi',
   'cekodok-pisang', 'kentang-wedges-af', 'roti-pizza-mini', 'wrap-ayam', 'bebola-daging-beku']);
 /** Snek atau manisan yang sesuai untuk minum petang. */
-const PETANG_LAIN = new Set(['cekodok-pisang', 'kek-pisang-periuk-nasi', 'roti-pizza-mini', 'kentang-wedges-af', 'rojak-mamak', 'pulut-mangga', 'kentang-goreng', 'onigiri-tuna', 'satay-ayam', 'chawanmushi']);
+const PETANG_LAIN = new Set(['cekodok-pisang', 'kek-pisang-periuk-nasi', 'roti-pizza-mini', 'kentang-wedges-af', 'rojak-mamak', 'pulut-mangga', 'kentang-goreng', 'onigiri-tuna', 'satay-ayam', 'chawanmushi', 'falafel', 'tteokbokki', 'ayam-goreng-korea']);
 
 // Ramadan: juadah berbuka & minuman, dan lauk yang mengenyangkan untuk sahur
-const JUADAH_LAIN = new Set(['murtabak-ayam', 'cucur-udang', 'karipap-kentang', 'apam-balik', 'satay-ayam', 'ayam-percik', 'onde-onde',
+const JUADAH_LAIN = new Set(['murtabak-ayam', 'falafel', 'shorbat-adas', 'hummus', 'cucur-udang', 'karipap-kentang', 'apam-balik', 'satay-ayam', 'ayam-percik', 'onde-onde',
   'seri-muka', 'kuih-lapis', 'kuih-ketayap', 'bingka-ubi-kayu', 'cendol', 'bubur-kacang-hijau', 'bubur-cha-cha', 'agar-agar-santan', 'sago-gula-melaka']);
 const MINUMAN_BUKA = new Set(['sirap-bandung', 'air-mata-kucing', 'milkshake-kurma', 'teh-tarik', 'air-halia-kurma']);
 const SAHUR_LAIN = new Set(['nasi-goreng-kampung', 'sup-ayam', 'bubur-nasi-ikan-halia', 'telur-dadar-sayur', 'ikan-goreng-kunyit', 'ayam-masak-halia',
-  'ikan-masak-kicap-halia', 'sup-sayur-campur', 'kurma-ayam', 'ayam-masak-merah', 'nasi-goreng-cina', 'telur-tomato', 'ikan-kukus-halia']);
+  'ikan-masak-kicap-halia', 'sup-sayur-campur', 'kurma-ayam', 'ayam-masak-merah', 'nasi-goreng-cina', 'telur-tomato', 'ikan-kukus-halia', 'shorbat-adas']);
 /** Resepi sedia ada yang sesuai untuk bekal tadika. */
 export const BEKAL_LAIN = new Set(['sandwich-telur', 'onigiri-tuna', 'nuget-ayam', 'bihun-goreng-anak', 'pancake-pisang', 'muffin-pisang',
   'tamagoyaki', 'nasi-goreng-cina', 'telur-dadar-sayur', 'karipap-kentang', 'pau-ayam', 'ayam-goreng-madu']);

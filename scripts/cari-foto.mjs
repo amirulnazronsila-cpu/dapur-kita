@@ -197,6 +197,25 @@ export const CARIAN = {
   'bubur-udang-labu': ['shrimp congee', 'prawn porridge', 'pumpkin congee'],
   'jejari-sayur-kukus': ['steamed vegetables broccoli carrot', 'steamed carrot sticks', 'baby led weaning vegetables'],
   'roti-telur-jari': ['french toast sticks', 'french toast fingers', 'eggy bread'],
+  // Fasa 15: Arab, Indonesia, Korea
+  'nasi-mandy-ayam': ['chicken mandi', 'mandi rice chicken', 'nasi arab ayam'],
+  'kabsah-daging': ['kabsa', 'kabsa meat', 'kabsa rice'],
+  'shawarma-ayam': ['chicken shawarma wrap', 'chicken shawarma', 'shawarma sandwich'],
+  'hummus': ['hummus', 'hummus olive oil', 'hummus plate'],
+  'falafel': ['falafel', 'falafel plate', 'falafel balls'],
+  'shorbat-adas': ['lentil soup', 'red lentil soup', 'shorbat adas'],
+  'rendang-padang': ['rendang padang', 'beef rendang', 'rendang'],
+  'ayam-penyet': ['ayam penyet', 'ayam penyet sambal', 'ayam goreng penyet'],
+  'soto-ayam': ['soto ayam', 'soto ayam lamongan', 'soto'],
+  'bakso-daging': ['bakso', 'bakso sapi', 'bakso soup'],
+  'gado-gado': ['gado-gado', 'gado gado', 'gado-gado peanut sauce'],
+  'telur-balado': ['telur balado', 'balado egg', 'egg balado'],
+  'ayam-goreng-korea': ['yangnyeom chicken', 'korean fried chicken', 'yangnyeom-tongdak'],
+  'bulgogi-daging': ['bulgogi', 'beef bulgogi', 'bulgogi korean'],
+  'bibimbap': ['bibimbap', 'dolsot bibimbap', 'bibimbap egg'],
+  'japchae': ['japchae', 'japchae noodles', 'jabchae'],
+  'tteokbokki': ['tteokbokki', 'tteok-bokki', 'topokki'],
+  'kimchi-jjigae-daging': ['kimchi jjigae', 'kimchi stew', 'kimchi-jjigae'],
 };
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 async function ambil(url) {

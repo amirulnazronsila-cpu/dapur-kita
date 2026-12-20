@@ -12,6 +12,9 @@ import { NEGERI } from './resepi/negeri';
 import { THAI } from './resepi/thai';
 import { BARAT } from './resepi/barat';
 import { JEPUN } from './resepi/jepun';
+import { KOREA } from './resepi/korea';
+import { ARAB } from './resepi/arab';
+import { INDONESIA } from './resepi/indonesia';
 import { RAMADAN } from './resepi/ramadan';
 import { CEPAT } from './resepi/cepat';
 import { CEPAT_BORONG } from './resepi/cepatBorong';
@@ -36,6 +39,9 @@ export const RESEPI: Resepi[] = [
   ...[...NEGERI].sort((a, b) => NEGERI_SUSUNAN.indexOf(a.negeri ?? '') - NEGERI_SUSUNAN.indexOf(b.negeri ?? '')),
   ...THAI,
   ...JEPUN,
+  ...KOREA,
+  ...ARAB,
+  ...INDONESIA,
   ...BARAT
 ].map((r) => ({
   ...r,

@@ -1082,5 +1082,113 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Ocdp",
     "lesen": "CC0",
     "sumber": "https://commons.wikimedia.org/wiki/File:French_toast_001.jpg"
+  },
+  "nasi-mandy-ayam": {
+    "src": "img/nasi-mandy-ayam.webp",
+    "kredit": "Kavali Chandrakanth KCK",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_Mandi_At_Arabian_Mandi_Hyderabad.jpg"
+  },
+  "kabsah-daging": {
+    "src": "img/kabsah-daging.webp",
+    "kredit": "Sammy Six",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kabsa_(6486384335).jpg"
+  },
+  "shawarma-ayam": {
+    "src": "img/shawarma-ayam.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg"
+  },
+  "hummus": {
+    "src": "img/hummus.webp",
+    "kredit": "Paul Goyette",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Hummus_from_The_Nile.jpg"
+  },
+  "falafel": {
+    "src": "img/falafel.webp",
+    "kredit": "Miansari66",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Falafel_1.JPG"
+  },
+  "shorbat-adas": {
+    "src": "img/shorbat-adas.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Homemade_Lentil_Soup_-_Lavash_2025-02-10.jpg"
+  },
+  "rendang-padang": {
+    "src": "img/rendang-padang.webp",
+    "kredit": "Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Rendang_daging_sapi_asli_Padang.JPG"
+  },
+  "ayam-penyet": {
+    "src": "img/ayam-penyet.webp",
+    "kredit": "Banej",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ayam_penyet_SG.jpg"
+  },
+  "soto-ayam": {
+    "src": "img/soto-ayam.webp",
+    "kredit": "Gunawan Kartapranata",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Soto_Ayam_home-made.JPG"
+  },
+  "bakso-daging": {
+    "src": "img/bakso-daging.webp",
+    "kredit": "Bajinra",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Bakso_Indonesian_Meatball_Soup_from_Solo.jpg"
+  },
+  "gado-gado": {
+    "src": "img/gado-gado.webp",
+    "kredit": "Sakurai Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gado-gado_in_Jakarta.JPG"
+  },
+  "telur-balado": {
+    "src": "img/telur-balado.webp",
+    "kredit": "Sutea55",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Telur_balado.jpg"
+  },
+  "ayam-goreng-korea": {
+    "src": "img/ayam-goreng-korea.webp",
+    "kredit": "Jirangmoon",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Yangnyeom-chikin_bhcChicken_1.jpg"
+  },
+  "bulgogi-daging": {
+    "src": "img/bulgogi-daging.webp",
+    "kredit": "Debbie Tingzon",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Bulgogi_4.jpg"
+  },
+  "bibimbap": {
+    "src": "img/bibimbap.webp",
+    "kredit": "abex (a flickr user)",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Korean.food-Bibimbap-02.jpg"
+  },
+  "japchae": {
+    "src": "img/japchae.webp",
+    "kredit": "Tidak dinyatakan",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Korean_cuisine_japchae.jpg"
+  },
+  "tteokbokki": {
+    "src": "img/tteokbokki.webp",
+    "kredit": "by jetalone (flickr)",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Korean.snacks-Tteokbokki-08.jpg"
+  },
+  "kimchi-jjigae-daging": {
+    "src": "img/kimchi-jjigae-daging.webp",
+    "kredit": "by miyagawa",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Korean_stew-Kimchi_jjigae-01.jpg"
   }
 };

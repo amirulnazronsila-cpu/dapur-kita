@@ -14,6 +14,9 @@ export type KategoriId =
   | 'thai'
   | 'barat'
   | 'jepun'
+  | 'arab'
+  | 'indonesia'
+  | 'korea'
   | 'kuih'
   | 'pencuci-mulut';
 

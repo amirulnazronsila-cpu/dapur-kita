@@ -898,5 +898,95 @@
     "fail": "File:French toast 001.jpg",
     "nama": "French_toast_001.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/French_toast_001.jpg/960px-French_toast_001.jpg"
+  },
+  "nasi-mandy-ayam": {
+    "fail": "File:Chicken Mandi At Arabian Mandi Hyderabad.jpg",
+    "nama": "Chicken_Mandi_At_Arabian_Mandi_Hyderabad.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/Chicken_Mandi_At_Arabian_Mandi_Hyderabad.jpg/960px-Chicken_Mandi_At_Arabian_Mandi_Hyderabad.jpg"
+  },
+  "kabsah-daging": {
+    "fail": "File:Kabsa (6486384335).jpg",
+    "nama": "Kabsa_%286486384335%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Kabsa_%286486384335%29.jpg/960px-Kabsa_%286486384335%29.jpg"
+  },
+  "shawarma-ayam": {
+    "fail": "File:Chicken Shawarma Wrap - Lavash 2024-09-11.jpg",
+    "nama": "Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg/960px-Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg"
+  },
+  "hummus": {
+    "fail": "File:Hummus from The Nile.jpg",
+    "nama": "Hummus_from_The_Nile.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Hummus_from_The_Nile.jpg/960px-Hummus_from_The_Nile.jpg"
+  },
+  "falafel": {
+    "fail": "File:Falafel 1.JPG",
+    "nama": "Falafel_1.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Falafel_1.JPG/960px-Falafel_1.JPG"
+  },
+  "shorbat-adas": {
+    "fail": "File:Homemade Lentil Soup - Lavash 2025-02-10.jpg",
+    "nama": "Homemade_Lentil_Soup_-_Lavash_2025-02-10.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Homemade_Lentil_Soup_-_Lavash_2025-02-10.jpg/960px-Homemade_Lentil_Soup_-_Lavash_2025-02-10.jpg"
+  },
+  "rendang-padang": {
+    "fail": "File:Rendang daging sapi asli Padang.JPG",
+    "nama": "Rendang_daging_sapi_asli_Padang.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Rendang_daging_sapi_asli_Padang.JPG/960px-Rendang_daging_sapi_asli_Padang.JPG"
+  },
+  "ayam-penyet": {
+    "fail": "File:Ayam penyet SG.jpg",
+    "nama": "Ayam_penyet_SG.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Ayam_penyet_SG.jpg/960px-Ayam_penyet_SG.jpg"
+  },
+  "soto-ayam": {
+    "fail": "File:Soto Ayam home-made.JPG",
+    "nama": "Soto_Ayam_home-made.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Soto_Ayam_home-made.JPG/960px-Soto_Ayam_home-made.JPG"
+  },
+  "bakso-daging": {
+    "fail": "File:Bakso Indonesian Meatball Soup from Solo.jpg",
+    "nama": "Bakso_Indonesian_Meatball_Soup_from_Solo.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Bakso_Indonesian_Meatball_Soup_from_Solo.jpg/960px-Bakso_Indonesian_Meatball_Soup_from_Solo.jpg"
+  },
+  "gado-gado": {
+    "fail": "File:Gado-gado in Jakarta.JPG",
+    "nama": "Gado-gado_in_Jakarta.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Gado-gado_in_Jakarta.JPG/960px-Gado-gado_in_Jakarta.JPG"
+  },
+  "telur-balado": {
+    "fail": "File:Telur balado.jpg",
+    "nama": "Telur_balado.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Telur_balado.jpg/960px-Telur_balado.jpg"
+  },
+  "ayam-goreng-korea": {
+    "fail": "File:Yangnyeom-chikin bhcChicken 1.jpg",
+    "nama": "Yangnyeom-chikin_bhcChicken_1.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Yangnyeom-chikin_bhcChicken_1.jpg/960px-Yangnyeom-chikin_bhcChicken_1.jpg"
+  },
+  "bulgogi-daging": {
+    "fail": "File:Bulgogi 4.jpg",
+    "nama": "Bulgogi_4.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Bulgogi_4.jpg/960px-Bulgogi_4.jpg"
+  },
+  "bibimbap": {
+    "fail": "File:Korean.food-Bibimbap-02.jpg",
+    "nama": "Korean.food-Bibimbap-02.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Korean.food-Bibimbap-02.jpg/960px-Korean.food-Bibimbap-02.jpg"
+  },
+  "japchae": {
+    "fail": "File:Korean cuisine japchae.jpg",
+    "nama": "Korean_cuisine_japchae.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Korean_cuisine_japchae.jpg/960px-Korean_cuisine_japchae.jpg"
+  },
+  "tteokbokki": {
+    "fail": "File:Korean.snacks-Tteokbokki-08.jpg",
+    "nama": "Korean.snacks-Tteokbokki-08.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Korean.snacks-Tteokbokki-08.jpg/960px-Korean.snacks-Tteokbokki-08.jpg"
+  },
+  "kimchi-jjigae-daging": {
+    "fail": "File:Korean stew-Kimchi jjigae-01.jpg",
+    "nama": "Korean_stew-Kimchi_jjigae-01.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Korean_stew-Kimchi_jjigae-01.jpg/960px-Korean_stew-Kimchi_jjigae-01.jpg"
   }
 }
