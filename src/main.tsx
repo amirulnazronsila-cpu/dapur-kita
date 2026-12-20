@@ -29,6 +29,7 @@ import StorDapur from './pages/StorDapur';
 import MakananPertama from './pages/MakananPertama';
 import AlahanBayi from './pages/AlahanBayi';
 import { NavBawah } from './components/NavBawah';
+import { PemasaLatar } from './components/Pemasa';
 
 // Dikongsi dari app lain (cth. TikTok → Kongsi → Dapur Kita, Android sahaja).
 // Pelayar buka "./?tajuk=…&teks=…&url=…"; alih ke borang simpan pautan.
@@ -76,6 +77,7 @@ function Aplikasi() {
         <Route path="/makanan-pertama" element={<MakananPertama />} />
         <Route path="/alahan-bayi" element={<AlahanBayi />} />
       </Routes>
+      <PemasaLatar />
       {!modMasak && <NavBawah />}
     </>
   );

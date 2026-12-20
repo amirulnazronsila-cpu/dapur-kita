@@ -968,3 +968,77 @@ fieldset.medan legend { padding: 0; margin-bottom: 6px; }
 .kotak-pertama li.dicuba svg { color: var(--pandan); }
 .kotak-pertama li.reaksi { color: var(--cili); }
 .kotak-pertama .aksi-baris { margin: 0; }
+
+/* ---------- Fasa 16: Masak tanpa sentuh & pemasa berbilang ---------- */
+.mod-masak .lembaran { color: var(--dakwat); }
+.mod-masak .lembaran .ket { margin: 0; color: var(--coklat); font-size: 15px; line-height: 1.5; }
+.mm-tanpa-sentuh { display: flex; gap: 8px; max-width: 820px; width: 100%; margin: 14px auto 0; }
+.mm-togol {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 13px; white-space: nowrap; border-radius: 999px;
+  border: 1.5px solid rgba(247, 240, 225, 0.3); background: transparent; color: var(--santan); font-weight: 700; font-size: 14px;
+}
+.mm-togol.hidup { background: var(--kunyit); border-color: var(--kunyit); color: var(--dakwat); }
+.mm-togol:disabled { opacity: 0.4; }
+.mm-togol-kecil { width: 44px; padding: 0; justify-content: center; font-size: 18px; margin-left: auto; }
+.mm-dengar {
+  display: flex; align-items: flex-start; gap: 8px; max-width: 820px; width: 100%; margin: 10px auto 0; line-height: 1.4;
+  font-size: 14px; color: #cfc6b2; font-weight: 600;
+}
+.mm-dengar.ralat { color: #ffb4a6; }
+.mm-didengar { color: var(--kunyit-lembut); font-weight: 500; }
+.mm-dengar-teks { flex: 1; min-width: 0; }
+.mm-dengar svg { flex: none; margin-top: 2px; }
+.titik-dengar { margin-top: 5px; width: 10px; height: 10px; border-radius: 99px; background: #ef6b57; flex: none; animation: denyut 1.2s ease-in-out infinite; }
+.mm-dengar.jeda .titik-dengar { animation: none; opacity: 0.4; }
+@keyframes denyut { 50% { transform: scale(1.5); opacity: 0.5; } }
+@media (prefers-reduced-motion: reduce) { .titik-dengar { animation: none; } }
+.mm-nombor-baris { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.mm-bahan-ini { display: flex; flex-wrap: wrap; gap: 8px; }
+.mm-cip-bahan { padding: 6px 12px; border-radius: 999px; background: rgba(247, 240, 225, 0.1); border: 1px solid rgba(247, 240, 225, 0.18); font-size: 15px; font-weight: 600; }
+.pemasa-mula { width: 100%; border: 1.5px dashed rgba(247, 240, 225, 0.3); color: var(--santan); text-align: left; }
+.pemasa-mula .pemasa-masa { opacity: 0.7; }
+.pemasa-kiri { position: relative; min-width: 0; }
+.pemasa-label { font-size: 13px; font-weight: 700; color: #cfc6b2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 46vw; }
+.pemasa-kecil { padding: 12px 14px; border-radius: 18px; flex-wrap: nowrap; }
+.pemasa-kecil .pemasa-masa { font-size: 30px; }
+.pemasa-kecil .pemasa-butang { gap: 6px; }
+.pemasa-butang .btn-bulat { font-weight: 800; font-size: 14px; }
+.pemasa.dering { background: rgba(227, 162, 26, 0.28); animation: dering 1s ease-in-out infinite; }
+@keyframes dering { 50% { background: rgba(227, 162, 26, 0.12); } }
+@media (prefers-reduced-motion: reduce) { .pemasa.dering { animation: none; } }
+.mm-dulang { display: flex; flex-direction: column; gap: 8px; max-width: 820px; width: 100%; margin: 0 auto 14px; }
+.mm-dulang-tajuk { font-family: var(--sans, inherit); font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #cfc6b2; margin: 0; }
+.mm-tambah-pemasa {
+  align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border-radius: 999px;
+  background: transparent; border: 1.5px dashed rgba(247, 240, 225, 0.3); color: #cfc6b2; font-weight: 700; font-size: 14px;
+}
+.grid-minit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mm-senarai-bahan ul { list-style: none; margin: 0 0 8px; padding: 0; }
+.mm-senarai-bahan li { padding: 9px 10px; border-bottom: 1px solid var(--garis); font-size: 16px; border-radius: 8px; }
+.mm-senarai-bahan li.kini { background: var(--kunyit-lembut, #f6dfa6); font-weight: 700; }
+.mm-senarai-bahan .nota { color: var(--coklat); font-weight: 400; font-size: 14px; }
+.jadual-arahan { width: 100%; border-collapse: collapse; font-size: 15px; }
+.jadual-arahan th, .jadual-arahan td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--garis); vertical-align: top; }
+.jadual-arahan th { white-space: nowrap; font-weight: 700; }
+.senarai-nota { margin: 0; padding-left: 18px; color: var(--coklat); font-size: 14px; line-height: 1.5; display: flex; flex-direction: column; gap: 6px; }
+.mod-masak .medan input[type='range'] { width: 100%; accent-color: var(--pandan); }
+/* Pil pemasa di luar mod masak — di atas navigasi bawah */
+.pil-pemasa-latar {
+  position: fixed; left: 0; right: 0; bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 10px); z-index: 25;
+  display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; padding: 0 12px;
+}
+.pil-pemasa {
+  pointer-events: auto; display: flex; align-items: center; gap: 2px; max-width: 420px; width: 100%;
+  background: var(--dakwat); color: var(--santan); border-radius: 999px; box-shadow: 0 6px 20px rgba(31, 42, 30, 0.3);
+}
+.pil-pemasa.dering { background: var(--kunyit); color: var(--dakwat); animation: denyut-pil 1s ease-in-out infinite; }
+@keyframes denyut-pil { 50% { transform: scale(1.03); } }
+@media (prefers-reduced-motion: reduce) { .pil-pemasa.dering { animation: none; } }
+.pil-pemasa-isi { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; padding: 10px 6px 10px 16px; color: inherit; text-decoration: none; font-size: 14px; }
+.pil-pemasa-isi:hover { color: inherit; }
+.pil-pemasa-label { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.pil-pemasa-isi b { font-variant-numeric: tabular-nums; font-size: 16px; }
+.pil-pemasa-tutup { width: 40px; height: 40px; margin-right: 4px; flex: none; border: 0; border-radius: 99px; background: rgba(247, 240, 225, 0.12); color: inherit; display: inline-flex; align-items: center; justify-content: center; }
+.pil-pemasa.dering .pil-pemasa-tutup { background: rgba(31, 42, 30, 0.12); }
+.pil-pemasa-lagi { pointer-events: auto; padding: 6px 14px; border-radius: 999px; background: var(--dakwat); color: var(--santan); font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(31, 42, 30, 0.3); }
+.pil-pemasa-lagi:hover { color: var(--santan); }

@@ -164,7 +164,7 @@ export default function Resepi() {
         </div>
         <div className="aksi-baris">
           {adaLangkah && (
-            <Link to={`/resepi/${r.id}/masak`} className="btn btn-pandan btn-besar">
+            <Link to={`/resepi/${r.id}/masak${hidangan !== r.hidangan ? `?orang=${hidangan}` : ''}`} className="btn btn-pandan btn-besar">
               <Ikon n="periuk" /> Mula Masak
             </Link>
           )}
