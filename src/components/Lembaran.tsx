@@ -5,7 +5,7 @@ import { useResepiSendiri } from '../lib/resepiSendiri';
 import type { Resepi } from '../data/types';
 import { KATEGORI } from '../data/kategori';
 import { useKegemaran } from '../lib/storage';
-import { WAKTU, dariKunci, kunci, namaHari, sesuaiUntuk, tambahHari, tarikhPendek, useMenu, type Waktu } from '../lib/menu';
+import { dariKunci, kunci, namaHari, namaWaktu, sesuaiUntuk, tambahHari, tarikhPendek, useMenu, waktuHari, type Waktu } from '../lib/menu';
 import { paparMasa } from '../lib/format';
 import { Foto } from './Foto';
 import { Ikon } from './Ikon';
@@ -99,8 +99,15 @@ export function TambahKeMenu({ resepi, tutup }: { resepi: Resepi; tutup: () => v
   const [menu, setMenu] = useMenu();
   const hari = Array.from({ length: 7 }, (_, i) => tambahHari(new Date(), i));
   const [tarikh, setTarikh] = useState(kunci(hari[0]));
-  const lalai = (['malam', 'tengahari', 'sarapan', 'petang'] as Waktu[]).find((w) => sesuaiUntuk(resepi, w)) ?? 'malam';
-  const [waktu, setWaktu] = useState<Waktu>(lalai);
+  const lalaiUntuk = (k: string): Waktu => {
+    const ada = waktuHari(k).map((w) => w.id);
+    const susun: Waktu[] = ['berbuka', 'malam', 'tengahari', 'sahur', 'sarapan', 'petang', 'moreh'];
+    return susun.find((w) => ada.includes(w) && sesuaiUntuk(resepi, w)) ?? ada[ada.length > 1 ? 1 : 0];
+  };
+  const [waktuDipilih, setWaktu] = useState<Waktu>(() => lalaiUntuk(kunci(hari[0])));
+  const pilihanWaktu = waktuHari(tarikh);
+  // Bila tukar ke hari Ramadan (atau sebaliknya), waktu yang tiada lagi ditukar kepada lalai hari itu
+  const waktu = pilihanWaktu.some((w) => w.id === waktuDipilih) ? waktuDipilih : lalaiUntuk(tarikh);
   const [siap, setSiap] = useState(false);
   const sedia = menu[tarikh]?.[waktu] ?? [];
 
@@ -110,7 +117,7 @@ export function TambahKeMenu({ resepi, tutup }: { resepi: Resepi; tutup: () => v
         <div className="kosong">
           <Ikon n="tick" size={40} />
           <p>
-            Ditambah ke {WAKTU.find((w) => w.id === waktu)?.nama.toLowerCase()}, {namaHari(dariKunci(tarikh))} {tarikhPendek(dariKunci(tarikh))}.
+            Ditambah ke {namaWaktu(waktu).toLowerCase()}, {namaHari(dariKunci(tarikh))} {tarikhPendek(dariKunci(tarikh))}.
           </p>
           <div className="aksi-baris">
             <Link to="/menu" className="btn btn-pandan">
@@ -137,7 +144,7 @@ export function TambahKeMenu({ resepi, tutup }: { resepi: Resepi; tutup: () => v
           <div className="medan">
             Waktu
             <div className="cip-baris balut">
-              {WAKTU.map((w) => (
+              {pilihanWaktu.map((w) => (
                 <button key={w.id} className={`cip ${waktu === w.id ? 'cip-aktif' : ''}`} onClick={() => setWaktu(w.id)} aria-pressed={waktu === w.id}>
                   {w.nama}
                 </button>

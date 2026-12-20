@@ -19,6 +19,8 @@ import ResepiKita from './pages/ResepiKita';
 import TulisResepi from './pages/TulisResepi';
 import Terima from './pages/Terima';
 import DataKita from './pages/DataKita';
+import Ramadan from './pages/Ramadan';
+import Raya from './pages/Raya';
 import { NavBawah } from './components/NavBawah';
 
 // Dikongsi dari app lain (cth. TikTok → Kongsi → Dapur Kita, Android sahaja).
@@ -57,6 +59,8 @@ function Aplikasi() {
         <Route path="/resepi-kita/:id/sunting" element={<TulisResepi />} />
         <Route path="/terima" element={<Terima />} />
         <Route path="/data-kita" element={<DataKita />} />
+        <Route path="/ramadan" element={<Ramadan />} />
+        <Route path="/raya" element={<Raya />} />
       </Routes>
       {!modMasak && <NavBawah />}
     </>

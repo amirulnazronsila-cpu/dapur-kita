@@ -133,7 +133,34 @@ export const CARIAN = {
   'sup-miso': ['miso soup', 'misoshiru'],
   'ebi-tempura': ['ebi tempura', 'shrimp tempura', 'prawn tempura'],
   'yakisoba-ayam': ['yakisoba', 'yaki soba'],
-  'chawanmushi': ['chawanmushi', 'chawan mushi']
+  'chawanmushi': ['chawanmushi', 'chawan mushi'],
+  // Fasa 11: Ramadan & Raya
+  'oat-kurma-semalaman': ['overnight oats dates', 'overnight oats', 'oatmeal with dates'],
+  'telur-masak-kicap': ['telur kicap', 'semur telur', 'telur pindang', 'boiled eggs in sweet soy sauce'],
+  'daging-masak-kicap': ['daging masak kicap', 'semur daging', 'beef in sweet soy sauce'],
+  'milkshake-kurma': ['date shake', 'susu kurma', 'banana smoothie', 'date smoothie'],
+  'bubur-lambuk': ['bubur lambuk'],
+  'popia-goreng': ['popiah goreng', 'fried spring rolls', 'lumpia goreng'],
+  'roti-john': ['roti john'],
+  'tepung-pelita': ['tepung pelita', 'kuih tepung pelita'],
+  'kuih-koci': ['kuih koci', 'kue koci'],
+  'sirap-bandung': ['air bandung', 'sirap bandung', 'bandung drink'],
+  'air-mata-kucing': ['air mata kucing drink', 'longan tea', 'cheng tng', 'longan iced drink'],
+  'nasi-impit': ['nasi impit', 'lontong rice cake', 'ketupat nasi'],
+  'kuah-kacang': ['kuah kacang', 'peanut sauce ketupat', 'satay peanut sauce'],
+  'lontong': ['lontong', 'lontong sayur', 'lontong lodeh'],
+  'rendang-ayam': ['rendang ayam', 'chicken rendang'],
+  'serunding-daging': ['serunding daging', 'serundeng', 'serunding'],
+  'nasi-minyak': ['nasi minyak', 'nasi tomato', 'ghee rice'],
+  'sambal-goreng-jawa': ['sambal goreng', 'kering tempe', 'tempe goreng sambal', 'sambal goreng ati kentang'],
+  'tart-nenas': ['pineapple tart', 'tart nenas', 'nastar'],
+  'biskut-semperit': ['kue semprit', 'semprit cookies', 'butter cookies piped', 'spritz cookies'],
+  'cornflakes-madu': ['honey cornflake', 'cornflake crunch', 'cornflakes madu', 'kuih raya cornflakes'],
+  'almond-london': ['almond london', 'almond london cookies'],
+  'biskut-makmur': ['biskut makmur', 'kuih makmur', 'ghee cookies'],
+  'gulai-kawah': ['gulai kawah', 'gulai daging', 'kari daging kenduri'],
+  'sup-tulang': ['sup tulang', 'sup tulang merah', 'beef bone soup'],
+  'daging-bakar-air-asam': ['daging bakar', 'grilled beef air asam', 'beef barbecue malaysia']
 };
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 async function ambil(url) {

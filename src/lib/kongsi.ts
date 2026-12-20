@@ -2,7 +2,7 @@
 // Data dibungkus dalam "pakej" JSON, dimampatkan, kemudian dihantar.
 import type { Resepi } from '../data/types';
 import { paparMasa, skalaBahan } from './format';
-import { WAKTU, kunci, namaHari, tarikhPendek, type Menu } from './menu';
+import { WAKTU_SEMUA, kunci, namaHari, tarikhPendek, type Menu } from './menu';
 import type { ItemSenarai } from './storage';
 import { kumpulIkutKedai } from './kedai';
 import { namaAsal } from './resepiSendiri';
@@ -195,7 +195,7 @@ export function teksResepi(r: Resepi, hidangan = r.hidangan): string {
 export function teksMenu(menu: Menu, hari: Date[], label: string, nama: (id: string) => string | undefined): string {
   const baris = [`*Menu ${label}*`];
   for (const d of hari) {
-    const isi = WAKTU.map((w) => {
+    const isi = WAKTU_SEMUA.map((w) => {
       const l = (menu[kunci(d)]?.[w.id] ?? []).map(nama).filter(Boolean);
       return l.length ? `${w.nama}: ${l.join(', ')}` : '';
     }).filter(Boolean);

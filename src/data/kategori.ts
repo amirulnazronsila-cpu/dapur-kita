@@ -3,6 +3,7 @@ import type { Kategori } from './types';
 export const KATEGORI: Kategori[] = [
   { id: 'sendiri', nama: 'Resepi Kita', keterangan: 'Resepi mak, simpanan TikTok & ciptaan kita sendiri' },
   { id: 'melayu', nama: 'Melayu', keterangan: 'Lauk harian & klasik kenduri' },
+  { id: 'ramadan', nama: 'Ramadan & Raya', keterangan: 'Sahur, juadah berbuka, hidangan pagi raya, kuih raya & Aidiladha' },
   { id: 'negeri', nama: 'Warisan Negeri', keterangan: 'Laksa, nasi dagang, rendang tok, pansuh — dari Perlis ke Sabah' },
   { id: 'berpantang', nama: 'Ibu Berpantang', keterangan: 'Sup, halia & lauk berkhasiat selepas bersalin' },
   { id: 'bayi-anak', nama: 'Bayi & Anak', keterangan: 'Bayi 6 bulan+, budak 2 & 5 tahun' },
@@ -25,3 +26,12 @@ export const kategoriById = (id: string) => KATEGORI.find((k) => k.id === id);
 
 /** Resepi Kita ada halaman sendiri (tulis, simpan pautan, import). */
 export const pautanKategori = (id: string) => (id === 'sendiri' ? '/resepi-kita' : `/kategori/${id}`);
+
+/** Bahagian dalam kategori Ramadan & Raya, ikut susunan musim. */
+export const MUSIM: { id: import('./types').Musim; nama: string; keterangan: string }[] = [
+  { id: 'sahur', nama: 'Sahur', keterangan: 'Cepat, mengenyangkan, boleh disediakan malam sebelum' },
+  { id: 'berbuka', nama: 'Juadah berbuka', keterangan: 'Kuih, bubur & minuman bazar Ramadan' },
+  { id: 'raya', nama: 'Pagi raya', keterangan: 'Nasi impit, kuah kacang, rendang, lontong & serunding' },
+  { id: 'kuih-raya', nama: 'Kuih raya', keterangan: 'Biskut balang — buat 2 minggu awal' },
+  { id: 'aidiladha', nama: 'Aidiladha', keterangan: 'Cara memasak daging korban' }
+];

@@ -33,7 +33,10 @@ const P = {
   pensel: 'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',
   terima: 'M12 3v12M8 11l4 4 4-4M5 15v5h14v-5',
   video: 'M4 6h16v12H4zM10 9v6l5-3z',
-  periuk: 'M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2'
+  periuk: 'M4 10h16v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM2 10h20M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2',
+  bulan: 'M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z',
+  ketupat: 'M12 3l7 7-7 7-7-7zM8.5 6.5l7 7M15.5 6.5l-7 7M12 17v4',
+  matahari: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'
 } as const;
 
 export type NamaIkon = keyof typeof P;

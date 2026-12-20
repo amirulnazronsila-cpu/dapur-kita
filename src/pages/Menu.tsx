@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { resepiById } from '../data';
 import { Batik } from '../components/Batik';
 import { Foto } from '../components/Foto';
@@ -9,8 +9,10 @@ import { LembaranKongsi } from '../components/Kongsi';
 import { bungkus, teksMenu } from '../lib/kongsi';
 import { bacaResepiSendiri, useResepiSendiri } from '../lib/resepiSendiri';
 import { useSenarai, useStored } from '../lib/storage';
+import { hariRamadan, useMusim } from '../lib/musim';
 import {
-  WAKTU,
+  namaWaktu,
+  waktuHari,
   bilanganHidangan,
   dariKunci,
   hariMinggu,
@@ -32,7 +34,13 @@ export default function Menu() {
   const [menu, setMenu] = useMenu();
   const [, setSenarai] = useSenarai();
   const [lahir] = useStored<string>('tarikhLahirBayi', '');
-  const [anjakan, setAnjakan] = useState(0);
+  const [params] = useSearchParams();
+  // ?minggu=YYYY-MM-DD → buka minggu yang mengandungi tarikh itu (cth. dari halaman Ramadan)
+  const [anjakan, setAnjakan] = useState(() => {
+    const t = params.get('minggu');
+    if (!t || !/^\d{4}-\d{2}-\d{2}$/.test(t)) return 0;
+    return Math.round((isninMinggu(dariKunci(t)).getTime() - isninMinggu(new Date()).getTime()) / (7 * 86400000));
+  });
   const [pilih, setPilih] = useState<{ tarikh: string; waktu: Waktu } | null>(null);
   const [mesej, setMesej] = useState('');
   const [kongsi, setKongsi] = useState(false);
@@ -46,6 +54,8 @@ export default function Menu() {
   const [modPantang, setModPantang] = useState(pantang != null);
   const [denganSarapan, setDenganSarapan] = useState(false);
   const jumlah = bilanganHidangan(menu, hari);
+  useMusim();
+  const adaRamadan = hari.some((d) => hariRamadan(kunci(d)) != null);
 
   const ubah = (tarikh: string, waktu: Waktu, fn: (l: string[]) => string[]) =>
     setMenu((m) => ({ ...m, [tarikh]: { ...(m[tarikh] ?? {}), [waktu]: fn(m[tarikh]?.[waktu] ?? []) } }));
@@ -100,7 +110,11 @@ export default function Menu() {
       <section className="kotak-isi" aria-label="Isi menu automatik">
         <div>
           <strong>Tak tahu nak masak apa?</strong>
-          <p>Isi tengah hari & malam yang kosong dengan resepi berlainan setiap hari.</p>
+          <p>
+            {adaRamadan
+              ? 'Hari Ramadan: isi sahur dan berbuka (lauk, sayur, satu juadah & minuman). Hari lain: tengah hari & malam.'
+              : 'Isi tengah hari & malam yang kosong dengan resepi berlainan setiap hari.'}
+          </p>
         </div>
         <label className="suis">
           <input type="checkbox" checked={modPantang} onChange={(e) => setModPantang(e.target.checked)} />
@@ -135,7 +149,8 @@ export default function Menu() {
                 <span className="hari-tarikh">{tarikhPendek(d)}</span>
                 {k === kunciHariIni && <span className="lencana-kini">Hari ini</span>}
               </header>
-              {WAKTU.map((w) => {
+              {hariRamadan(k) != null && <div className="lencana-ramadan">Ramadan hari ke-{hariRamadan(k)}</div>}
+              {waktuHari(k, menu).map((w) => {
                 const ids = menu[k]?.[w.id] ?? [];
                 return (
                   <div key={w.id} className="slot">
@@ -216,7 +231,7 @@ export default function Menu() {
       {pilih && (
         <PemilihResepi
           waktu={pilih.waktu}
-          tajuk={`${WAKTU.find((w) => w.id === pilih.waktu)?.nama} · ${namaHari(dariKunci(pilih.tarikh))}`}
+          tajuk={`${namaWaktu(pilih.waktu)} · ${namaHari(dariKunci(pilih.tarikh))}`}
           tutup={() => setPilih(null)}
           pilih={(id) => {
             ubah(pilih.tarikh, pilih.waktu, (l) => [...l, id]);

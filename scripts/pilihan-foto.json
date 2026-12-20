@@ -628,5 +628,130 @@
     "fail": "File:Chawanmushi 001.jpg",
     "nama": "Chawanmushi_001.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Chawanmushi_001.jpg/960px-Chawanmushi_001.jpg"
+  },
+  "oat-kurma-semalaman": {
+    "fail": "File:Protein overnight oats.jpg",
+    "nama": "Protein_overnight_oats.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Protein_overnight_oats.jpg/960px-Protein_overnight_oats.jpg"
+  },
+  "daging-masak-kicap": {
+    "fail": "File:Semur Daging Kentang.JPG",
+    "nama": "Semur_Daging_Kentang.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Semur_Daging_Kentang.JPG/960px-Semur_Daging_Kentang.JPG"
+  },
+  "bubur-lambuk": {
+    "fail": "File:YosriBuburLambuk.jpg",
+    "nama": "YosriBuburLambuk.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/YosriBuburLambuk.jpg/960px-YosriBuburLambuk.jpg"
+  },
+  "popia-goreng": {
+    "fail": "File:YosriPopiaGoreng.jpg",
+    "nama": "YosriPopiaGoreng.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/YosriPopiaGoreng.jpg/960px-YosriPopiaGoreng.jpg"
+  },
+  "roti-john": {
+    "fail": "File:Roti John - served.jpg",
+    "nama": "Roti_John_-_served.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Roti_John_-_served.jpg/960px-Roti_John_-_served.jpg"
+  },
+  "tepung-pelita": {
+    "fail": "File:YosriKuihTepungPelita.jpg",
+    "nama": "YosriKuihTepungPelita.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/YosriKuihTepungPelita.jpg/960px-YosriKuihTepungPelita.jpg"
+  },
+  "kuih-koci": {
+    "fail": "File:Kue bugis.JPG",
+    "nama": "Kue_bugis.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/Kue_bugis.JPG/960px-Kue_bugis.JPG"
+  },
+  "sirap-bandung": {
+    "fail": "File:Bandung Drinks.jpg",
+    "nama": "Bandung_Drinks.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Bandung_Drinks.jpg/960px-Bandung_Drinks.jpg"
+  },
+  "nasi-impit": {
+    "fail": "File:YosriNasiHimpit.jpg",
+    "nama": "YosriNasiHimpit.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/YosriNasiHimpit.jpg/960px-YosriNasiHimpit.jpg"
+  },
+  "rendang-ayam": {
+    "fail": "File:RENDANG AYAM.jpg",
+    "nama": "RENDANG_AYAM.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/RENDANG_AYAM.jpg/960px-RENDANG_AYAM.jpg"
+  },
+  "serunding-daging": {
+    "fail": "File:Serunding daging.jpg",
+    "nama": "Serunding_daging.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Serunding_daging.jpg/960px-Serunding_daging.jpg"
+  },
+  "nasi-minyak": {
+    "fail": "File:Nasi Minyak kosong.jpg",
+    "nama": "Nasi_Minyak_kosong.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Nasi_Minyak_kosong.jpg/960px-Nasi_Minyak_kosong.jpg"
+  },
+  "kuah-kacang": {
+    "fail": "File:Satay with Nasi Impit.jpg",
+    "nama": "Satay_with_Nasi_Impit.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Satay_with_Nasi_Impit.jpg/960px-Satay_with_Nasi_Impit.jpg"
+  },
+  "lontong": {
+    "fail": "File:Sayur lodeh, nasi impit dengan sambal bilis.jpg",
+    "nama": "Sayur_lodeh%2C_nasi_impit_dengan_sambal_bilis.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Sayur_lodeh%2C_nasi_impit_dengan_sambal_bilis.jpg/960px-Sayur_lodeh%2C_nasi_impit_dengan_sambal_bilis.jpg"
+  },
+  "tart-nenas": {
+    "fail": "File:Pineapple Tart (52683586473).jpg",
+    "nama": "Pineapple_Tart_%2852683586473%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Pineapple_Tart_%2852683586473%29.jpg/960px-Pineapple_Tart_%2852683586473%29.jpg"
+  },
+  "almond-london": {
+    "fail": "File:Biskut Almond London (Almond London biscuit) 20230425 083205.jpg",
+    "nama": "Biskut_Almond_London_%28Almond_London_biscuit%29_20230425_083205.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Biskut_Almond_London_%28Almond_London_biscuit%29_20230425_083205.jpg/960px-Biskut_Almond_London_%28Almond_London_biscuit%29_20230425_083205.jpg"
+  },
+  "biskut-makmur": {
+    "fail": "File:Makmur 20250401 102633.jpg",
+    "nama": "Makmur_20250401_102633.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Makmur_20250401_102633.jpg/960px-Makmur_20250401_102633.jpg"
+  },
+  "gulai-kawah": {
+    "fail": "File:Gulai Dagiang Jo Kantang.jpg",
+    "nama": "Gulai_Dagiang_Jo_Kantang.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Gulai_Dagiang_Jo_Kantang.jpg/960px-Gulai_Dagiang_Jo_Kantang.jpg"
+  },
+  "sup-tulang": {
+    "fail": "File:SUP TULANG.jpg",
+    "nama": "SUP_TULANG.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/SUP_TULANG.jpg/960px-SUP_TULANG.jpg"
+  },
+  "daging-bakar-air-asam": {
+    "fail": "File:Daging Bakar Cicah Air Asam.jpg",
+    "nama": "Daging_Bakar_Cicah_Air_Asam.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Daging_Bakar_Cicah_Air_Asam.jpg/960px-Daging_Bakar_Cicah_Air_Asam.jpg"
+  },
+  "milkshake-kurma": {
+    "fail": "File:Pumpkin Date Shake www.pineappleandcoconut.com (15682000686).jpg",
+    "nama": "Pumpkin_Date_Shake_www.pineappleandcoconut.com_%2815682000686%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Pumpkin_Date_Shake_www.pineappleandcoconut.com_%2815682000686%29.jpg/960px-Pumpkin_Date_Shake_www.pineappleandcoconut.com_%2815682000686%29.jpg"
+  },
+  "sambal-goreng-jawa": {
+    "fail": "File:Sambal Goreng Kentang.jpg",
+    "nama": "Sambal_Goreng_Kentang.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Sambal_Goreng_Kentang.jpg/960px-Sambal_Goreng_Kentang.jpg"
+  },
+  "biskut-semperit": {
+    "fail": "File:Kue semprit.jpg",
+    "nama": "Kue_semprit.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Kue_semprit.jpg/960px-Kue_semprit.jpg"
+  },
+  "telur-masak-kicap": {
+    "fail": "File:Telur Pindang Johor.jpg",
+    "nama": "Telur_Pindang_Johor.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Telur_Pindang_Johor.jpg/960px-Telur_Pindang_Johor.jpg"
+  },
+  "air-mata-kucing": {
+    "fail": "File:Sâm bổ lượng.jpg",
+    "nama": "S%C3%A2m_b%E1%BB%95_l%C6%B0%E1%BB%A3ng.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/S%C3%A2m_b%E1%BB%95_l%C6%B0%E1%BB%A3ng.jpg/960px-S%C3%A2m_b%E1%BB%95_l%C6%B0%E1%BB%A3ng.jpg"
   }
 }

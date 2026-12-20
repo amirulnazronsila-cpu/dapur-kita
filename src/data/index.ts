@@ -12,12 +12,14 @@ import { NEGERI } from './resepi/negeri';
 import { THAI } from './resepi/thai';
 import { BARAT } from './resepi/barat';
 import { JEPUN } from './resepi/jepun';
+import { RAMADAN } from './resepi/ramadan';
 import { NEGERI_SUSUNAN } from './kategori';
 import { GAMBAR } from './gambar';
 import { bacaResepiSendiri } from '../lib/resepiSendiri';
 
 export const RESEPI: Resepi[] = [
   ...MELAYU,
+  ...RAMADAN,
   ...BERPANTANG,
   // Bayi & anak disusun ikut umur minimum
   ...[...BAYI_ANAK, ...BAYI, ...ANAK].sort((a, b) => (a.umurMin ?? 0) - (b.umurMin ?? 0)),

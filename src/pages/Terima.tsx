@@ -5,7 +5,7 @@ import { Batik } from '../components/Batik';
 import { Ikon } from '../components/Ikon';
 import { bacaFail, bukaKod, type Pakej } from '../lib/kongsi';
 import { gabungFoto, gabungMenu, gabungResepi, gabungSemua, gabungSenarai, statusResepi, type PilihanSemua } from '../lib/gabung';
-import { dariKunci, labelMinggu, isninMinggu, namaHari, tarikhPendek, WAKTU } from '../lib/menu';
+import { dariKunci, labelMinggu, isninMinggu, namaHari, tarikhPendek, WAKTU_SEMUA } from '../lib/menu';
 import { paparMasa } from '../lib/format';
 import { namaAsal } from '../lib/resepiSendiri';
 
@@ -175,7 +175,7 @@ export default function Terima() {
               .sort()
               .map((k) => {
                 const d = dariKunci(k);
-                const isi = WAKTU.flatMap((w) => (p.menu[k]?.[w.id] ?? []).map((id) => resepiById(id)?.nama ?? p.resepi?.find((r) => r.id === id)?.nama ?? id));
+                const isi = WAKTU_SEMUA.flatMap((w) => (p.menu[k]?.[w.id] ?? []).map((id) => resepiById(id)?.nama ?? p.resepi?.find((r) => r.id === id)?.nama ?? id));
                 if (!isi.length) return null;
                 return (
                   <div key={k} className="baris-terima">

@@ -34,6 +34,9 @@ export default function Resepi() {
   if (!r) return <main className="halaman"><p>Resepi tidak dijumpai.</p></main>;
 
   const faktor = hidangan / r.hidangan;
+  // Resepi besar (kuih raya, kenduri) naik 5 sekali tekan
+  const langkahHidangan = r.hidangan >= 20 ? 5 : 1;
+  const maksHidangan = Math.max(30, r.hidangan * 4);
   const isFav = fav.includes(r.id);
   const isCuba = cuba.includes(r.id);
   const kat = kategoriById(r.kategori);
@@ -169,17 +172,28 @@ export default function Resepi() {
         </div>
       )}
 
+      {r.buatAwal && (
+        <Link to="/raya" className="kotak-awal">
+          <Ikon n="kalendar" size={22} />
+          <span>
+            <strong>{r.buatAwal.hari === 0 ? 'Masak pada hari raya' : `Boleh dibuat ${r.buatAwal.hari >= 7 ? `${Math.round(r.buatAwal.hari / 7)} minggu` : `${r.buatAwal.hari} hari`} sebelum raya`}</strong>
+            <small>{r.buatAwal.simpan}</small>
+          </span>
+          <Ikon n="kanan" size={18} />
+        </Link>
+      )}
+
       <div className="resepi-badan">
         {r.bahan.length > 0 && (
         <section className="bahan" aria-labelledby="t-bahan">
           <div className="seksyen-kepala">
             <h2 id="t-bahan">Bahan-bahan</h2>
             <div className="pelaras" role="group" aria-label="Bilangan hidangan">
-              <button onClick={() => setHidangan((h) => Math.max(1, h - 1))} aria-label="Kurangkan hidangan">
+              <button onClick={() => setHidangan((h) => Math.max(1, h - langkahHidangan))} aria-label="Kurangkan hidangan">
                 <Ikon n="tolak" size={18} />
               </button>
               <span>{hidangan} orang</span>
-              <button onClick={() => setHidangan((h) => Math.min(30, h + 1))} aria-label="Tambah hidangan">
+              <button onClick={() => setHidangan((h) => Math.min(maksHidangan, h + langkahHidangan))} aria-label="Tambah hidangan">
                 <Ikon n="tambah" size={18} />
               </button>
             </div>

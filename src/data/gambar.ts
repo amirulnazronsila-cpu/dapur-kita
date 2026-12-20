@@ -758,5 +758,155 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Toukou Sousui 淙穂鶫箜",
     "lesen": "CC BY 2.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Chawanmushi_001.jpg"
+  },
+  "oat-kurma-semalaman": {
+    "src": "img/oat-kurma-semalaman.webp",
+    "kredit": "Nervy8924",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Protein_overnight_oats.jpg"
+  },
+  "daging-masak-kicap": {
+    "src": "img/daging-masak-kicap.webp",
+    "kredit": "Gunawan Kartapranata",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Semur_Daging_Kentang.JPG"
+  },
+  "bubur-lambuk": {
+    "src": "img/bubur-lambuk.webp",
+    "kredit": "Yosri at ms.wikipedia",
+    "lesen": "Lesen bebas Commons",
+    "sumber": "https://commons.wikimedia.org/wiki/File:YosriBuburLambuk.jpg"
+  },
+  "popia-goreng": {
+    "src": "img/popia-goreng.webp",
+    "kredit": "Yosri at ms.wikipedia",
+    "lesen": "Lesen bebas Commons",
+    "sumber": "https://commons.wikimedia.org/wiki/File:YosriPopiaGoreng.jpg"
+  },
+  "roti-john": {
+    "src": "img/roti-john.webp",
+    "kredit": "stef yau from Seattle, USA",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Roti_John_-_served.jpg"
+  },
+  "tepung-pelita": {
+    "src": "img/tepung-pelita.webp",
+    "kredit": "Yosri at ms.wikipedia",
+    "lesen": "Lesen bebas Commons",
+    "sumber": "https://commons.wikimedia.org/wiki/File:YosriKuihTepungPelita.jpg"
+  },
+  "kuih-koci": {
+    "src": "img/kuih-koci.webp",
+    "kredit": "Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kue_bugis.JPG"
+  },
+  "sirap-bandung": {
+    "src": "img/sirap-bandung.webp",
+    "kredit": "Kyle Lam",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Bandung_Drinks.jpg"
+  },
+  "nasi-impit": {
+    "src": "img/nasi-impit.webp",
+    "kredit": "Yosri at ms.wikipedia",
+    "lesen": "Lesen bebas Commons",
+    "sumber": "https://commons.wikimedia.org/wiki/File:YosriNasiHimpit.jpg"
+  },
+  "rendang-ayam": {
+    "src": "img/rendang-ayam.webp",
+    "kredit": "Hajar Aznam",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:RENDANG_AYAM.jpg"
+  },
+  "serunding-daging": {
+    "src": "img/serunding-daging.webp",
+    "kredit": "May310",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Serunding_daging.jpg"
+  },
+  "nasi-minyak": {
+    "src": "img/nasi-minyak.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nasi_Minyak_kosong.jpg"
+  },
+  "kuah-kacang": {
+    "src": "img/kuah-kacang.webp",
+    "kredit": "LoneCK88",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Satay_with_Nasi_Impit.jpg"
+  },
+  "lontong": {
+    "src": "img/lontong.webp",
+    "kredit": "Anarohana70",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sayur_lodeh%2C_nasi_impit_dengan_sambal_bilis.jpg"
+  },
+  "tart-nenas": {
+    "src": "img/tart-nenas.webp",
+    "kredit": "Choo Yut Shing from Singapore, Singapore",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Pineapple_Tart_(52683586473).jpg"
+  },
+  "almond-london": {
+    "src": "img/almond-london.webp",
+    "kredit": "Wiki Farazi",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Biskut_Almond_London_(Almond_London_biscuit)_20230425_083205.jpg"
+  },
+  "biskut-makmur": {
+    "src": "img/biskut-makmur.webp",
+    "kredit": "Wiki Farazi",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Makmur_20250401_102633.jpg"
+  },
+  "gulai-kawah": {
+    "src": "img/gulai-kawah.webp",
+    "kredit": "Zhilal Darma",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gulai_Dagiang_Jo_Kantang.jpg"
+  },
+  "sup-tulang": {
+    "src": "img/sup-tulang.webp",
+    "kredit": "Kamarool Rushdan",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:SUP_TULANG.jpg"
+  },
+  "daging-bakar-air-asam": {
+    "src": "img/daging-bakar-air-asam.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Daging_Bakar_Cicah_Air_Asam.jpg"
+  },
+  "milkshake-kurma": {
+    "src": "img/milkshake-kurma.webp",
+    "kredit": "Shanna S",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Pumpkin_Date_Shake_www.pineappleandcoconut.com_(15682000686).jpg"
+  },
+  "sambal-goreng-jawa": {
+    "src": "img/sambal-goreng-jawa.webp",
+    "kredit": "Iqro Rinaldi",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sambal_Goreng_Kentang.jpg"
+  },
+  "biskut-semperit": {
+    "src": "img/biskut-semperit.webp",
+    "kredit": "Wiwik P",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kue_semprit.jpg"
+  },
+  "telur-masak-kicap": {
+    "src": "img/telur-masak-kicap.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Telur_Pindang_Johor.jpg"
+  },
+  "air-mata-kucing": {
+    "src": "img/air-mata-kucing.webp",
+    "kredit": "stu_spivack",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:S%C3%A2m_b%E1%BB%95_l%C6%B0%E1%BB%A3ng.jpg"
   }
 };

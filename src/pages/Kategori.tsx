@@ -1,12 +1,12 @@
 import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import type { Resepi } from '../data/types';
 import { resepiByKategori } from '../data';
-import { KATEGORI, NEGERI_SUSUNAN, kategoriById, pautanKategori } from '../data/kategori';
+import { KATEGORI, MUSIM, NEGERI_SUSUNAN, kategoriById, pautanKategori } from '../data/kategori';
 import { useResepiSendiri } from '../lib/resepiSendiri';
 import { KadResepi } from '../components/KadResepi';
 import { Ikon } from '../components/Ikon';
 import { Batik } from '../components/Batik';
-import { KadPanduan, PANDUAN_BAYI, PANDUAN_PANTANG } from '../components/KadPanduan';
+import { KadPanduan, PANDUAN_BAYI, PANDUAN_PANTANG, PANDUAN_RAMADAN, PANDUAN_RAYA } from '../components/KadPanduan';
 
 export function SemuaKategori() {
   useResepiSendiri();
@@ -49,11 +49,15 @@ export function SatuKategori() {
   const bayi = id === 'bayi-anak';
   const peringkat = bayi ? PERINGKAT.find((p) => p.id === params.get('umur')) : undefined;
   const negeriPilih = id === 'negeri' ? params.get('negeri') : null;
+  const ramadan = id === 'ramadan';
+  const musimPilih = ramadan ? MUSIM.find((m) => m.id === params.get('musim')) : undefined;
   const senarai: Resepi[] = peringkat
     ? semua.filter((r) => peringkat.padan(r.umurMin ?? 0))
     : negeriPilih
       ? semua.filter((r) => r.negeri === negeriPilih)
-      : semua;
+      : musimPilih
+        ? semua.filter((r) => r.musim === musimPilih.id)
+        : semua;
   if (!k) return <main className="halaman"><p>Kategori tidak dijumpai.</p></main>;
   return (
     <main className="halaman">
@@ -64,6 +68,30 @@ export function SatuKategori() {
       <h1 className="tajuk-halaman">{k.nama}</h1>
       <p className="sub-halaman">{k.keterangan}</p>
       {id === 'berpantang' && <KadPanduan {...PANDUAN_PANTANG} />}
+      {ramadan && (
+        <>
+          <div className="dua-panduan">
+            <KadPanduan {...PANDUAN_RAMADAN} />
+            <KadPanduan {...PANDUAN_RAYA} />
+          </div>
+          <div className="cip-baris" role="group" aria-label="Tapis ikut bahagian">
+            <button type="button" className={`cip ${!musimPilih ? 'cip-aktif' : ''}`} aria-pressed={!musimPilih} onClick={() => setParams({}, { replace: true })}>
+              Semua
+            </button>
+            {MUSIM.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                className={`cip ${musimPilih?.id === m.id ? 'cip-aktif' : ''}`}
+                aria-pressed={musimPilih?.id === m.id}
+                onClick={() => setParams({ musim: m.id }, { replace: true })}
+              >
+                {m.nama} <span className="cip-n">{semua.filter((r) => r.musim === m.id).length}</span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
       {bayi && (
         <>
           <KadPanduan {...PANDUAN_BAYI} />
@@ -113,7 +141,25 @@ export function SatuKategori() {
           ))}
         </div>
       )}
-      {senarai.length ? (
+      {ramadan && !musimPilih ? (
+        MUSIM.map((m) => (
+          <section key={m.id} className="seksyen" aria-labelledby={`musim-${m.id}`}>
+            <div className="seksyen-kepala">
+              <div>
+                <h2 id={`musim-${m.id}`}>{m.nama}</h2>
+                <p className="seksyen-ket">{m.keterangan}</p>
+              </div>
+            </div>
+            <div className="grid-kad">
+              {semua
+                .filter((r) => r.musim === m.id)
+                .map((r) => (
+                  <KadResepi key={r.id} r={r} />
+                ))}
+            </div>
+          </section>
+        ))
+      ) : senarai.length ? (
         <div className="grid-kad">
           {senarai.map((r) => (
             <KadResepi key={r.id} r={r} />

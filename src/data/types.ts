@@ -4,6 +4,7 @@
 export type KategoriId =
   | 'sendiri'
   | 'melayu'
+  | 'ramadan'
   | 'berpantang'
   | 'bayi-anak'
   | 'mamak-india'
@@ -50,6 +51,17 @@ export interface Gambar {
   sumber?: string;
 }
 
+/** Bahagian dalam kategori Ramadan & Raya. */
+export type Musim = 'sahur' | 'berbuka' | 'raya' | 'kuih-raya' | 'aidiladha';
+
+/** Untuk persiapan raya: berapa hari awal boleh dimasak dan berapa lama tahan. */
+export interface BuatAwal {
+  /** Bilangan hari sebelum hari raya (0 = pagi raya). */
+  hari: number;
+  /** Cara simpan dan tempoh tahan. */
+  simpan: string;
+}
+
 export interface Resepi {
   id: string;
   nama: string;
@@ -67,6 +79,11 @@ export interface Resepi {
   umurMin?: number;
   /** Untuk resepi warisan negeri: nama negeri asal. */
   negeri?: string;
+  /** Untuk kategori Ramadan & Raya. */
+  musim?: Musim;
+  /** Lauk utama (untuk isi menu automatik) — resepi Ramadan yang bukan kuih/minuman/sampingan. */
+  lauk?: boolean;
+  buatAwal?: BuatAwal;
   gambar?: Gambar;
   bahan: KumpulanBahan[];
   langkah: Langkah[];

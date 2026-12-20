@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { RESEPI, resepiById, resepiByKategori } from '../data';
-import { WAKTU, kunci, useMenu } from '../lib/menu';
+import { WAKTU_SEMUA, kunci, useMenu } from '../lib/menu';
 import { KATEGORI, pautanKategori } from '../data/kategori';
 import { paparMasa } from '../lib/format';
 import { Foto } from '../components/Foto';
@@ -11,6 +11,9 @@ import { Batik } from '../components/Batik';
 import { KadPanduan, PANDUAN_BAYI, PANDUAN_PANTANG } from '../components/KadPanduan';
 import { PERINGKAT } from './Kategori';
 import { useResepiSendiri } from '../lib/resepiSendiri';
+import { fasaMusim, useMusim } from '../lib/musim';
+import { StatusMusim, WaktuHariIni } from './Ramadan';
+import type { Musim } from '../data/types';
 
 function salam() {
   const j = new Date().getHours();
@@ -30,7 +33,7 @@ function pilihanHariIni() {
 export default function Utama() {
   const nav = useNavigate();
   const [menu] = useMenu();
-  const menuHariIni = WAKTU.flatMap((w) => (menu[kunci(new Date())]?.[w.id] ?? []).map((id) => ({ w, r: resepiById(id) }))).filter((x) => x.r);
+  const menuHariIni = WAKTU_SEMUA.flatMap((w) => (menu[kunci(new Date())]?.[w.id] ?? []).map((id) => ({ w, r: resepiById(id) }))).filter((x) => x.r);
   const [q, setQ] = useState('');
   const [sendiri] = useResepiSendiri();
   const pilihan = pilihanHariIni();
@@ -51,6 +54,29 @@ export default function Utama() {
   const thai = giliran(resepiByKategori('thai'), 4);
   const jepun = giliran(resepiByKategori('jepun'), 4);
   const barat = giliran(resepiByKategori('barat'), 4);
+
+  // Musim Ramadan & Raya: kad di atas dan seksyen resepi ikut fasa
+  const [tarikhMusim] = useMusim();
+  const fasa = fasaMusim(new Date(), tarikhMusim);
+  const musimNak: Musim[] =
+    fasa.jenis === 'sebelum-ramadan'
+      ? ['sahur', 'berbuka']
+      : fasa.jenis === 'ramadan'
+        ? fasa.lagiRaya <= 14
+          ? ['kuih-raya', 'raya']
+          : ['berbuka', 'sahur']
+        : fasa.jenis === 'syawal'
+          ? ['raya', 'kuih-raya']
+          : fasa.jenis === 'sebelum-aidiladha' && fasa.lagi > 14
+            ? []
+            : fasa.jenis === 'luar'
+              ? []
+              : ['aidiladha'];
+  const resepiMusim = giliran(
+    resepiByKategori('ramadan').filter((r) => musimNak.includes(r.musim!)),
+    4
+  );
+  const tunjukMusim = fasa.jenis !== 'luar' && !(fasa.jenis === 'sebelum-aidiladha' && fasa.lagi > 14);
 
   return (
     <main className="halaman utama">
@@ -95,6 +121,13 @@ export default function Utama() {
           </Link>
         ))}
       </div>
+
+      {tunjukMusim && (
+        <Link to={fasa.jenis === 'ramadan' && fasa.lagiRaya <= 14 ? '/raya' : '/ramadan'} className="kad-musim">
+          <StatusMusim kecil />
+          {fasa.jenis === 'ramadan' && <WaktuHariIni ringkas />}
+        </Link>
+      )}
 
       <section className="sorotan" aria-labelledby="sorotan-tajuk">
         <div className="sorotan-foto">
@@ -141,6 +174,20 @@ export default function Utama() {
           <KadPanduan ke="/menu" tajuk="Rancang menu minggu ini" teks="Isi automatik 7 hari, kemudian jana senarai barang sekali tekan" ikon="kalendar" />
         )}
       </section>
+
+      {tunjukMusim && resepiMusim.length > 0 && (
+        <section className="seksyen">
+          <div className="seksyen-kepala">
+            <h2>{fasa.jenis === 'aidiladha' || fasa.jenis === 'sebelum-aidiladha' ? 'Aidiladha' : musimNak[0] === 'kuih-raya' || musimNak[0] === 'raya' ? 'Siap untuk raya' : 'Ramadan'}</h2>
+            <Link to="/kategori/ramadan">Semua</Link>
+          </div>
+          <div className="grid-kad">
+            {resepiMusim.map((r) => (
+              <KadResepi key={r.id} r={r} />
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="seksyen">
         <div className="seksyen-kepala">
