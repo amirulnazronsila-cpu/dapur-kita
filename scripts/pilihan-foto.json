@@ -853,5 +853,50 @@
     "fail": "File:CokodokPisang.jpg",
     "nama": "CokodokPisang.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/CokodokPisang.jpg/960px-CokodokPisang.jpg"
+  },
+  "puri-labu-telur": {
+    "fail": "File:Carrot and pumpkin purée December 13 2026 Makati Shangri-La, Manila Hotel foods 01.jpg",
+    "nama": "Carrot_and_pumpkin_pur%C3%A9e_December_13_2026_Makati_Shangri-La%2C_Manila_Hotel_foods_01.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Carrot_and_pumpkin_pur%C3%A9e_December_13_2026_Makati_Shangri-La%2C_Manila_Hotel_foods_01.jpg/960px-Carrot_and_pumpkin_pur%C3%A9e_December_13_2026_Makati_Shangri-La%2C_Manila_Hotel_foods_01.jpg"
+  },
+  "bubur-oat-kacang": {
+    "fail": "File:Banana oatmeal.jpg",
+    "nama": "Banana_oatmeal.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Banana_oatmeal.jpg/960px-Banana_oatmeal.jpg"
+  },
+  "lenyek-ikan-kentang": {
+    "fail": "File:Salmon, avocado, and mashed potato - Massachusetts.jpg",
+    "nama": "Salmon%2C_avocado%2C_and_mashed_potato_-_Massachusetts.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Salmon%2C_avocado%2C_and_mashed_potato_-_Massachusetts.jpg/960px-Salmon%2C_avocado%2C_and_mashed_potato_-_Massachusetts.jpg"
+  },
+  "yogurt-pisang": {
+    "fail": "File:Yogurt with raisins and banana - Massachusetts.jpg",
+    "nama": "Yogurt_with_raisins_and_banana_-_Massachusetts.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Yogurt_with_raisins_and_banana_-_Massachusetts.jpg/960px-Yogurt_with_raisins_and_banana_-_Massachusetts.jpg"
+  },
+  "tauhu-bayam-lenyek": {
+    "fail": "File:Silken tofu (3185477073).jpg",
+    "nama": "Silken_tofu_%283185477073%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Silken_tofu_%283185477073%29.jpg/960px-Silken_tofu_%283185477073%29.jpg"
+  },
+  "bubur-daging-lobak": {
+    "fail": "File:牛肉粥 Minced Beef Congee - Set B Congee and Fried Noodle - Ching Yip Hongkong Cafe AUD6.50 (3902314853).jpg",
+    "nama": "%E7%89%9B%E8%82%89%E7%B2%A5_Minced_Beef_Congee_-_Set_B_Congee_and_Fried_Noodle_-_Ching_Yip_Hongkong_Cafe_AUD6.50_%283902314853%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/%E7%89%9B%E8%82%89%E7%B2%A5_Minced_Beef_Congee_-_Set_B_Congee_and_Fried_Noodle_-_Ching_Yip_Hongkong_Cafe_AUD6.50_%283902314853%29.jpg/960px-%E7%89%9B%E8%82%89%E7%B2%A5_Minced_Beef_Congee_-_Set_B_Congee_and_Fried_Noodle_-_Ching_Yip_Hongkong_Cafe_AUD6.50_%283902314853%29.jpg"
+  },
+  "bubur-udang-labu": {
+    "fail": "File:Side stripe shrimp congee (3170160562).jpg",
+    "nama": "Side_stripe_shrimp_congee_%283170160562%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Side_stripe_shrimp_congee_%283170160562%29.jpg/960px-Side_stripe_shrimp_congee_%283170160562%29.jpg"
+  },
+  "jejari-sayur-kukus": {
+    "fail": "File:Sunday roast vegetable side dish at The Stag, Little Easton, Essex, England.jpg",
+    "nama": "Sunday_roast_vegetable_side_dish_at_The_Stag%2C_Little_Easton%2C_Essex%2C_England.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Sunday_roast_vegetable_side_dish_at_The_Stag%2C_Little_Easton%2C_Essex%2C_England.jpg/960px-Sunday_roast_vegetable_side_dish_at_The_Stag%2C_Little_Easton%2C_Essex%2C_England.jpg"
+  },
+  "roti-telur-jari": {
+    "fail": "File:French toast 001.jpg",
+    "nama": "French_toast_001.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/French_toast_001.jpg/960px-French_toast_001.jpg"
   }
 }

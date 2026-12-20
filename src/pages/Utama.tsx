@@ -8,7 +8,7 @@ import { Foto } from '../components/Foto';
 import { Ikon, MeterPedas } from '../components/Ikon';
 import { BarisResepi, KadResepi } from '../components/KadResepi';
 import { Batik } from '../components/Batik';
-import { KadPanduan, PANDUAN_APA_ADA, PANDUAN_BAYI, PANDUAN_BORONG, PANDUAN_PANTANG } from '../components/KadPanduan';
+import { KadPanduan, PANDUAN_APA_ADA, PANDUAN_BAYI, PANDUAN_MAKANAN_PERTAMA, PANDUAN_BORONG, PANDUAN_PANTANG } from '../components/KadPanduan';
 import { hampirHabis, useDapur } from '../lib/dapur';
 import { ikutTamat, statusItem, teksLagi, usePeti } from '../lib/peti';
 import { PERINGKAT } from './Kategori';
@@ -264,6 +264,7 @@ export default function Utama() {
             <BarisResepi key={r.id} r={r} />
           ))}
         </div>
+        <KadPanduan {...PANDUAN_MAKANAN_PERTAMA} />
         <KadPanduan {...PANDUAN_BAYI} teks="Bila mula, tekstur ikut umur & makanan dilarang" />
       </section>
 

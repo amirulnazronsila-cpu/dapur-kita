@@ -2,12 +2,13 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import type { Resepi } from '../data/types';
 import { RESEPI, resepiByKategori } from '../data';
 import { BEKAL_LAIN } from '../lib/menu';
+import { TEKSTUR } from '../data/makananPertama';
 import { CARA, KATEGORI, MUSIM, NEGERI_SUSUNAN, kategoriById, pautanKategori } from '../data/kategori';
 import { useResepiSendiri } from '../lib/resepiSendiri';
 import { KadResepi } from '../components/KadResepi';
 import { Ikon } from '../components/Ikon';
 import { Batik } from '../components/Batik';
-import { KadPanduan, PANDUAN_BAYI, PANDUAN_APA_ADA, PANDUAN_BEKAL, PANDUAN_BORONG, PANDUAN_PANTANG, PANDUAN_PETI, PANDUAN_RAMADAN, PANDUAN_RAYA } from '../components/KadPanduan';
+import { KadPanduan, PANDUAN_BAYI, PANDUAN_ALAHAN, PANDUAN_APA_ADA, PANDUAN_BEKAL, PANDUAN_MAKANAN_PERTAMA, PANDUAN_BORONG, PANDUAN_PANTANG, PANDUAN_PETI, PANDUAN_RAMADAN, PANDUAN_RAYA } from '../components/KadPanduan';
 
 export function SemuaKategori() {
   useResepiSendiri();
@@ -49,6 +50,7 @@ export function SatuKategori() {
   const semua = resepiByKategori(id);
   const bayi = id === 'bayi-anak';
   const peringkat = bayi ? PERINGKAT.find((p) => p.id === params.get('umur')) : undefined;
+  const teksturPilih = bayi ? TEKSTUR.find((t) => t.id === params.get('tekstur')) : undefined;
   const negeriPilih = id === 'negeri' ? params.get('negeri') : null;
   const ramadan = id === 'ramadan';
   const musimPilih = ramadan ? MUSIM.find((m) => m.id === params.get('musim')) : undefined;
@@ -65,6 +67,8 @@ export function SatuKategori() {
     ? ikutCara(caraPilih.id)
     : peringkat
     ? semua.filter((r) => peringkat.padan(r.umurMin ?? 0))
+    : teksturPilih
+    ? semua.filter((r) => r.tekstur === teksturPilih.id)
     : negeriPilih
       ? semua.filter((r) => r.negeri === negeriPilih)
       : musimPilih
@@ -133,15 +137,19 @@ export function SatuKategori() {
       )}
       {bayi && (
         <>
-          <KadPanduan {...PANDUAN_BAYI} />
+          <div className="tiga-panduan">
+            <KadPanduan {...PANDUAN_MAKANAN_PERTAMA} />
+            <KadPanduan {...PANDUAN_ALAHAN} />
+            <KadPanduan {...PANDUAN_BAYI} />
+          </div>
           <div className="cip-baris" role="group" aria-label="Tapis ikut umur">
             <button
               type="button"
-              className={`cip ${!peringkat ? 'cip-aktif' : ''}`}
-              aria-pressed={!peringkat}
+              className={`cip ${!peringkat && !teksturPilih ? 'cip-aktif' : ''}`}
+              aria-pressed={!peringkat && !teksturPilih}
               onClick={() => setParams({}, { replace: true })}
             >
-              Semua umur
+              Semua
             </button>
             {PERINGKAT.map((p) => (
               <button
@@ -155,6 +163,20 @@ export function SatuKategori() {
               </button>
             ))}
           </div>
+          <div className="cip-baris" role="group" aria-label="Tapis ikut tekstur">
+            {TEKSTUR.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={`cip ${teksturPilih?.id === t.id ? 'cip-aktif' : ''}`}
+                aria-pressed={teksturPilih?.id === t.id}
+                onClick={() => setParams(teksturPilih?.id === t.id ? {} : { tekstur: t.id }, { replace: true })}
+              >
+                {t.nama} <span className="cip-n">{semua.filter((r) => r.tekstur === t.id).length}</span>
+              </button>
+            ))}
+          </div>
+          {teksturPilih && <p className="seksyen-ket">{teksturPilih.umur}: {teksturPilih.teks}</p>}
         </>
       )}
       {id === 'negeri' && (

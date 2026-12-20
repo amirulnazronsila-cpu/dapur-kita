@@ -187,6 +187,16 @@ export const CARIAN = {
   'roti-pizza-mini': ['bread pizza', 'pizza toast', 'toast pizza'],
   'wrap-ayam': ['chicken wrap', 'tortilla wrap chicken', 'pinwheel sandwich'],
   'cekodok-pisang': ['cekodok pisang', 'jemput-jemput', 'banana fritters', 'kuih kodok'],
+  // Fasa 14: Makanan Pertama bayi
+  'puri-labu-telur': ['pumpkin puree baby', 'pumpkin puree', 'hard boiled egg mashed'],
+  'bubur-oat-kacang': ['oatmeal peanut butter banana', 'peanut butter oatmeal', 'oatmeal banana'],
+  'lenyek-ikan-kentang': ['salmon mashed potato', 'fish mashed potato', 'fish pie mash'],
+  'yogurt-pisang': ['yogurt banana', 'banana yogurt bowl', 'plain yogurt bowl'],
+  'tauhu-bayam-lenyek': ['silken tofu', 'steamed silken tofu', 'tofu spinach'],
+  'bubur-daging-lobak': ['beef congee', 'beef rice porridge', 'congee carrot'],
+  'bubur-udang-labu': ['shrimp congee', 'prawn porridge', 'pumpkin congee'],
+  'jejari-sayur-kukus': ['steamed vegetables broccoli carrot', 'steamed carrot sticks', 'baby led weaning vegetables'],
+  'roti-telur-jari': ['french toast sticks', 'french toast fingers', 'eggy bread'],
 };
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 async function ambil(url) {

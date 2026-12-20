@@ -63,6 +63,9 @@ export interface BuatAwal {
   simpan: string;
 }
 
+/** Peringkat tekstur makanan bayi (Fasa 14). */
+export type Tekstur = 'licin' | 'lenyek' | 'jari' | 'keluarga';
+
 /** Cara masak cepat untuk ibu bapa yang penat (kategori Cepat & Mudah). */
 export type Cara = '20-minit' | 'satu-periuk' | 'periuk-nasi' | 'air-fryer' | 'borong' | 'bekal';
 
@@ -91,6 +94,10 @@ export interface Resepi {
   umur?: string;
   /** Umur minimum dalam bulan — untuk penapis peringkat. */
   umurMin?: number;
+  /** Untuk resepi bayi: peringkat tekstur. */
+  tekstur?: Tekstur;
+  /** Untuk resepi bayi: id makanan pertama yang dikenalkan (lihat data/makananPertama.ts). */
+  kenalkan?: string[];
   /** Untuk resepi warisan negeri: nama negeri asal. */
   negeri?: string;
   /** Untuk kategori Ramadan & Raya. */

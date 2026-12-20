@@ -15,6 +15,7 @@ import { JEPUN } from './resepi/jepun';
 import { RAMADAN } from './resepi/ramadan';
 import { CEPAT } from './resepi/cepat';
 import { CEPAT_BORONG } from './resepi/cepatBorong';
+import { BAYI_PERTAMA, TEKSTUR_RESEPI } from './resepi/bayiPertama';
 import { SIMPAN } from './simpan';
 import { NEGERI_SUSUNAN } from './kategori';
 import { GAMBAR } from './gambar';
@@ -27,7 +28,7 @@ export const RESEPI: Resepi[] = [
   ...RAMADAN,
   ...BERPANTANG,
   // Bayi & anak disusun ikut umur minimum
-  ...[...BAYI_ANAK, ...BAYI, ...ANAK].sort((a, b) => (a.umurMin ?? 0) - (b.umurMin ?? 0)),
+  ...[...BAYI_ANAK, ...BAYI, ...BAYI_PERTAMA, ...ANAK].sort((a, b) => (a.umurMin ?? 0) - (b.umurMin ?? 0)),
   ...KUIH,
   ...PENCUCI_MULUT,
   ...MAMAK,
@@ -39,7 +40,9 @@ export const RESEPI: Resepi[] = [
 ].map((r) => ({
   ...r,
   gambar: r.gambar ?? GAMBAR[r.id],
-  simpan: r.simpan ?? SIMPAN[r.id]
+  simpan: r.simpan ?? SIMPAN[r.id],
+  tekstur: r.tekstur ?? TEKSTUR_RESEPI[r.id]?.tekstur,
+  kenalkan: r.kenalkan ?? TEKSTUR_RESEPI[r.id]?.kenalkan
 }));
 
 /** Resepi terbina + resepi kita sendiri (dari telefon ini). */

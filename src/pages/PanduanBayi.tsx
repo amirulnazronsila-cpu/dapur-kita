@@ -5,16 +5,9 @@ import { Ikon } from '../components/Ikon';
 import { Batik } from '../components/Batik';
 import { BarisResepi } from '../components/KadResepi';
 import { PERINGKAT } from './Kategori';
-
-/** Umur dalam bulan penuh dan baki hari. */
-function kiraUmur(lahir: Date, kini = new Date()) {
-  let bulan = (kini.getFullYear() - lahir.getFullYear()) * 12 + (kini.getMonth() - lahir.getMonth());
-  if (kini.getDate() < lahir.getDate()) bulan--;
-  const tanda = new Date(lahir);
-  tanda.setMonth(lahir.getMonth() + bulan);
-  const hari = Math.floor((kini.getTime() - tanda.getTime()) / 86400000);
-  return { bulan, hari };
-}
+import { kiraUmur } from '../lib/makananPertama';
+import { TEKSTUR } from '../data/makananPertama';
+import { KadPanduan, PANDUAN_ALAHAN, PANDUAN_MAKANAN_PERTAMA } from '../components/KadPanduan';
 
 const tarikhBM = (d: Date) => d.toLocaleDateString('ms-MY', { day: 'numeric', month: 'long', year: 'numeric' });
 
@@ -67,12 +60,6 @@ function UmurSiKecil() {
   );
 }
 
-const TEKSTUR = [
-  { umur: '6 bulan', teks: 'Puri atau bubur yang sangat licin dan cair. Mula 1–2 sudu teh, sekali sehari.' },
-  { umur: '7–8 bulan', teks: 'Lebih pekat, dilenyek dengan sedikit ketul lembut. 2 kali sehari.' },
-  { umur: '9–11 bulan', teks: 'Dicincang halus dan makanan jari yang lembut (boleh dipenyek antara jari). 3 kali sehari.' },
-  { umur: '12 bulan+', teks: 'Makanan keluarga yang dipotong kecil, kurang garam dan tidak pedas. 3 hidangan + 1–2 snek.' }
-];
 
 export default function PanduanBayi() {
   return (
@@ -105,9 +92,13 @@ export default function PanduanBayi() {
         <h2>Tekstur ikut umur</h2>
         <ol className="garis-masa">
           {TEKSTUR.map((t) => (
-            <li key={t.umur}>
-              <strong>{t.umur}</strong>
-              <span>{t.teks}</span>
+            <li key={t.id}>
+              <strong>
+                {t.umur} · {t.nama}
+              </strong>
+              <span>
+                {t.teks} <Link to={`/kategori/bayi-anak?tekstur=${t.id}`}>Lihat resepi</Link>
+              </span>
             </li>
           ))}
         </ol>
@@ -156,14 +147,16 @@ export default function PanduanBayi() {
       <section className="seksyen-panduan">
         <h2>Makanan alahan</h2>
         <p>
-          Perkenalkan <strong>satu makanan baru pada satu masa</strong> dan tunggu sekitar 3 hari sebelum yang seterusnya.
-          Beri pada waktu pagi supaya mudah diperhatikan. Alahan biasa: telur, kacang tanah, susu lembu, gandum, ikan,
-          udang/kerang, soya dan bijan.
+          Alahan biasa — telur, kacang tanah, susu lembu, gandum, ikan, udang, soya, bijan, badam/gajus — patut{' '}
+          <strong>dikenalkan sebelum 12 bulan</strong>, satu alahan baru pada satu masa, mula ¼ sudu teh pada waktu siang.
+          Bila sudah kenal, teruskan kira-kira 2 kali seminggu. Menangguh tidak mengurangkan risiko alahan.
         </p>
         <p>
-          Hentikan dan dapatkan nasihat doktor jika muncul ruam, bengkak bibir atau mata, muntah atau cirit-birit.
-          <strong> Sukar bernafas — terus ke kecemasan.</strong>
+          Hentikan dan dapatkan nasihat doktor jika muncul ruam, bengkak bibir atau mata, atau muntah.
+          <strong> Sukar bernafas, pucat atau lembik — telefon 999.</strong>
         </p>
+        <KadPanduan {...PANDUAN_ALAHAN} />
+        <KadPanduan {...PANDUAN_MAKANAN_PERTAMA} />
       </section>
 
       <section className="seksyen-panduan">

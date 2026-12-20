@@ -1195,5 +1195,68 @@
     "kredit": "Syafls",
     "lesen": "CC BY-SA 4.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:CokodokPisang.jpg"
+  },
+  "puri-labu-telur": {
+    "fail": "File:Carrot and pumpkin purée December 13 2026 Makati Shangri-La, Manila Hotel foods 01.jpg",
+    "src": "img/puri-labu-telur.webp",
+    "kredit": "P1898",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Carrot_and_pumpkin_pur%C3%A9e_December_13_2026_Makati_Shangri-La%2C_Manila_Hotel_foods_01.jpg"
+  },
+  "bubur-oat-kacang": {
+    "fail": "File:Banana oatmeal.jpg",
+    "src": "img/bubur-oat-kacang.webp",
+    "kredit": "Shisma",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Banana_oatmeal.jpg"
+  },
+  "lenyek-ikan-kentang": {
+    "fail": "File:Salmon, avocado, and mashed potato - Massachusetts.jpg",
+    "src": "img/lenyek-ikan-kentang.webp",
+    "kredit": "Daderot",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Salmon%2C_avocado%2C_and_mashed_potato_-_Massachusetts.jpg"
+  },
+  "yogurt-pisang": {
+    "fail": "File:Yogurt with raisins and banana - Massachusetts.jpg",
+    "src": "img/yogurt-pisang.webp",
+    "kredit": "Daderot",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Yogurt_with_raisins_and_banana_-_Massachusetts.jpg"
+  },
+  "tauhu-bayam-lenyek": {
+    "fail": "File:Silken tofu (3185477073).jpg",
+    "src": "img/tauhu-bayam-lenyek.webp",
+    "kredit": "istolethetv",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Silken_tofu_(3185477073).jpg"
+  },
+  "bubur-daging-lobak": {
+    "fail": "File:牛肉粥 Minced Beef Congee - Set B Congee and Fried Noodle - Ching Yip Hongkong Cafe AUD6.50 (3902314853).jpg",
+    "src": "img/bubur-daging-lobak.webp",
+    "kredit": "Alpha",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:%E7%89%9B%E8%82%89%E7%B2%A5_Minced_Beef_Congee_-_Set_B_Congee_and_Fried_Noodle_-_Ching_Yip_Hongkong_Cafe_AUD6.50_(3902314853).jpg"
+  },
+  "bubur-udang-labu": {
+    "fail": "File:Side stripe shrimp congee (3170160562).jpg",
+    "src": "img/bubur-udang-labu.webp",
+    "kredit": "Geoff Peters from Vancouver, BC, Canada",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Side_stripe_shrimp_congee_(3170160562).jpg"
+  },
+  "jejari-sayur-kukus": {
+    "fail": "File:Sunday roast vegetable side dish at The Stag, Little Easton, Essex, England.jpg",
+    "src": "img/jejari-sayur-kukus.webp",
+    "kredit": "Acabashi",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sunday_roast_vegetable_side_dish_at_The_Stag%2C_Little_Easton%2C_Essex%2C_England.jpg"
+  },
+  "roti-telur-jari": {
+    "fail": "File:French toast 001.jpg",
+    "src": "img/roti-telur-jari.webp",
+    "kredit": "Ocdp",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:French_toast_001.jpg"
   }
 }

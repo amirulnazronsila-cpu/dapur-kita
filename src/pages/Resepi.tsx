@@ -10,6 +10,8 @@ import { TambahKeMenu } from '../components/Lembaran';
 import { SeksyenFotoKita } from '../components/FotoKita';
 import { useFotoUtama } from '../lib/fotoSaya';
 import { KotakSimpan } from '../components/SimpanPeti';
+import { KotakMakananPertama } from '../components/KotakMakananPertama';
+import { TEKSTUR } from '../data/makananPertama';
 import { bahanTiada, dapurAktif, keperluanResepi, padanResepi, tiadaDiDapur, useDapur } from '../lib/dapur';
 import { tarikhPenuh } from '../lib/menu';
 import { LembaranKongsi } from '../components/Kongsi';
@@ -117,6 +119,7 @@ export default function Resepi() {
           {kat?.nama}
           {sendiri ? ` · ${namaAsal(r.asal)}${r.dariSiapa ? ` (${r.dariSiapa})` : ''}` : ''}
           {r.umur ? ` · ${r.umur}` : ''}
+          {r.tekstur ? ` · ${TEKSTUR.find((t) => t.id === r.tekstur)?.nama}` : ''}
           {r.negeri ? ` · ${r.negeri}` : ''}
         </Link>
         <h1>{r.nama}</h1>
@@ -311,6 +314,7 @@ export default function Resepi() {
             </div>
           )}
 
+          {r.kenalkan && r.kenalkan.length > 0 && (r.umurMin ?? 99) < 24 && <KotakMakananPertama r={r} />}
           <KotakSimpan r={r} />
 
           {r.petua && (
