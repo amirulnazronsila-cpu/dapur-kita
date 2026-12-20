@@ -7,7 +7,7 @@ import { useResepiSendiri } from '../lib/resepiSendiri';
 import { KadResepi } from '../components/KadResepi';
 import { Ikon } from '../components/Ikon';
 import { Batik } from '../components/Batik';
-import { KadPanduan, PANDUAN_BAYI, PANDUAN_BEKAL, PANDUAN_BORONG, PANDUAN_PANTANG, PANDUAN_PETI, PANDUAN_RAMADAN, PANDUAN_RAYA } from '../components/KadPanduan';
+import { KadPanduan, PANDUAN_BAYI, PANDUAN_APA_ADA, PANDUAN_BEKAL, PANDUAN_BORONG, PANDUAN_PANTANG, PANDUAN_PETI, PANDUAN_RAMADAN, PANDUAN_RAYA } from '../components/KadPanduan';
 
 export function SemuaKategori() {
   useResepiSendiri();
@@ -107,6 +107,7 @@ export function SatuKategori() {
       {cepat && (
         <>
           <div className="tiga-panduan">
+            <KadPanduan {...PANDUAN_APA_ADA} />
             <KadPanduan {...PANDUAN_BORONG} />
             <KadPanduan {...PANDUAN_PETI} />
             <KadPanduan {...PANDUAN_BEKAL} />

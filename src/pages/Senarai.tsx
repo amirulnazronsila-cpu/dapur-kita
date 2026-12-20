@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useSenarai, useStored } from '../lib/storage';
 import { kumpulIkutKedai } from '../lib/kedai';
+import { kemasKiniDariBelian } from '../lib/dapur';
 import { bungkus, teksSenarai } from '../lib/kongsi';
 import { LembaranKongsi } from '../components/Kongsi';
 import { Ikon } from '../components/Ikon';
@@ -83,7 +84,11 @@ export default function Senarai() {
                   <input
                     type="checkbox"
                     checked={it.siap}
-                    onChange={() => setSenarai((s) => s.map((x) => (x.id === it.id ? { ...x, siap: !x.siap } : x)))}
+                    onChange={() => {
+                      // Sudah dibeli → tanda ada di Stor Dapur / Apa Ada Dalam Peti
+                      if (!it.siap) kemasKiniDariBelian(it.teks);
+                      setSenarai((s) => s.map((x) => (x.id === it.id ? { ...x, siap: !x.siap } : x)));
+                    }}
                   />
                   <span>
                     {it.teks}

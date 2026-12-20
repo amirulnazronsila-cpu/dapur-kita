@@ -10,6 +10,7 @@ import { TambahKeMenu } from '../components/Lembaran';
 import { SeksyenFotoKita } from '../components/FotoKita';
 import { useFotoUtama } from '../lib/fotoSaya';
 import { KotakSimpan } from '../components/SimpanPeti';
+import { bahanTiada, dapurAktif, keperluanResepi, padanResepi, tiadaDiDapur, useDapur } from '../lib/dapur';
 import { tarikhPenuh } from '../lib/menu';
 import { LembaranKongsi } from '../components/Kongsi';
 import { pautanResepi, teksResepi } from '../lib/kongsi';
@@ -31,6 +32,7 @@ export default function Resepi() {
   const [keMenu, setKeMenu] = useState(false);
   const [kongsi, setKongsi] = useState(false);
   const fotoSendiri = useFotoUtama(id);
+  const [dapur] = useDapur();
 
   if (!r) return <main className="halaman"><p>Resepi tidak dijumpai.</p></main>;
 
@@ -51,6 +53,16 @@ export default function Resepi() {
     const items = r.bahan.flatMap((k) =>
       k.bahan.map((b) => ({ id: crypto.randomUUID(), teks: skalaBahan(b, faktor), resepi: r.nama, siap: false }))
     );
+    setSenarai((s) => [...s.filter((x) => x.resepi !== r.nama), ...items]);
+    setDitambah(true);
+  };
+
+  // Semak dengan Stor Dapur / Apa Ada Dalam Peti
+  const semakDapur = dapurAktif(dapur) && !r.draf;
+  const padan = semakDapur ? padanResepi(r, dapur) : undefined;
+  const jumlahKeperluan = semakDapur ? keperluanResepi(r).senarai.length : 0;
+  const tambahTiada = () => {
+    const items = bahanTiada(r, dapur).map((b) => ({ id: crypto.randomUUID(), teks: skalaBahan(b, faktor), resepi: r.nama, siap: false }));
     setSenarai((s) => [...s.filter((x) => x.resepi !== r.nama), ...items]);
     setDitambah(true);
   };
@@ -199,6 +211,28 @@ export default function Resepi() {
               </button>
             </div>
           </div>
+          {padan && (
+            <div className={`kotak-dapur ${padan.tiada.length ? '' : 'cukup'}`} role="status">
+              <Ikon n={padan.tiada.length ? 'peti' : 'tick'} size={20} />
+              <div>
+                <strong>
+                  {padan.tiada.length
+                    ? `Di dapur: ada ${jumlahKeperluan - padan.tiada.length} daripada ${jumlahKeperluan} bahan`
+                    : 'Semua bahan ada di dapur'}
+                </strong>
+                {padan.tiada.length > 0 && <span>Tiada: {padan.tiada.join(', ')}</span>}
+                {padan.lain.length > 0 && <span>Semak sendiri: {padan.lain.join(', ')}</span>}
+                <span className="kotak-dapur-aksi">
+                  {padan.tiada.length > 0 && (
+                    <button type="button" className="pautan-butang" onClick={tambahTiada}>
+                      Tambah yang tiada sahaja ke senarai
+                    </button>
+                  )}
+                  <Link to="/apa-ada">Kemas kini dapur</Link>
+                </span>
+              </div>
+            </div>
+          )}
           {r.bahan.map((k, ki) => (
             <div key={ki} className="kumpulan">
               {k.tajuk && <h3>{k.tajuk}</h3>}
@@ -225,6 +259,7 @@ export default function Resepi() {
                           {skalaBahan(b, faktor)}
                           {b.nota && <span className="bahan-nota"> — {b.nota}</span>}
                           {b.semakHalal && <span className="semak-halal">Semak logo halal</span>}
+                          {semakDapur && tiadaDiDapur(b, dapur) && <span className="pil-tiada">Tiada di dapur</span>}
                         </span>
                       </label>
                     </li>

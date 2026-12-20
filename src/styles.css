@@ -806,7 +806,7 @@ fieldset.medan legend { padding: 0; margin-bottom: 6px; }
 
 /* Peti Beku Kita */
 .ringkasan-peti { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 16px; }
-.ringkasan-peti > div { background: var(--kertas); border: 1.5px solid var(--garis); border-radius: 18px; padding: 14px; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; }
+.ringkasan-peti > div, .ringkasan-peti > a { background: var(--kertas); border: 1.5px solid var(--garis); border-radius: 18px; padding: 14px; display: grid; grid-template-columns: auto 1fr; column-gap: 10px; align-items: center; }
 .ringkasan-peti svg { grid-row: span 2; color: #24465e; }
 .ringkasan-peti strong { font-family: var(--serif); font-size: 28px; line-height: 1; }
 .ringkasan-peti span { font-size: 13px; color: var(--coklat); }
@@ -845,3 +845,50 @@ fieldset.medan legend { padding: 0; margin-bottom: 6px; }
 .bekal-buah { margin: 0; font-size: 13.5px; color: var(--pandan); font-weight: 600; }
 .bekal-buah span { font-weight: 800; }
 .minggu-nav > strong { flex: 1; text-align: center; font-family: var(--serif); font-size: 20px; }
+
+/* ---------- Fasa 13: Apa Ada Dalam Peti & Stor Dapur ---------- */
+.ringkasan-pautan { text-decoration: none; color: var(--dakwat); }
+.ringkasan-pautan:hover { border-color: var(--pandan); color: var(--dakwat); }
+.kotak-mula { background: var(--pandan-lembut); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; margin-bottom: 8px; }
+.kotak-mula p { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--pandan-gelap); }
+.kotak-cari.kecil { min-height: 48px; }
+.kumpulan-tanda .sub-tajuk { margin: 10px 0 8px; }
+.cip-tanda { gap: 6px; min-height: 40px; padding: 0 14px; }
+.cip-tanda.cip-aktif { background: var(--pandan); border-color: var(--pandan); }
+.sub-seksyen { margin: -6px 0 0; font-size: 13.5px; color: var(--coklat); }
+.seksyen-kepala h2 .cip-n { font-family: var(--sans); vertical-align: 4px; }
+.kad-padan { display: flex; flex-direction: column; gap: 6px; }
+.kad-padan .kad-resepi { flex: 1; }
+.perlu-lagi { display: flex; flex-direction: column; gap: 2px; font-size: 12.5px; line-height: 1.4; color: #7a2414; padding: 0 4px; }
+.perlu-lagi .pautan-butang { align-self: flex-start; font-size: 12.5px; padding: 4px 0; }
+.perlu-lagi .pautan-butang:disabled { color: var(--coklat); opacity: .7; }
+.ringkasan-stor { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 8px 0 16px; }
+.ringkasan-stor > div { border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 2px; border: 1.5px solid var(--garis); background: var(--kertas); }
+.ringkasan-stor strong { font-family: var(--serif); font-size: 26px; line-height: 1; }
+.ringkasan-stor span { font-size: 12.5px; color: var(--coklat); }
+.ringkasan-stor .sikit { background: #fdf1d6; border-color: var(--kunyit-lembut); }
+.ringkasan-stor .habis { background: #fbe3dc; border-color: #eab6a8; }
+.kotak-amaran > div { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.kotak-amaran p { margin: 0; font-size: 14px; line-height: 1.5; }
+.senarai-stor { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.senarai-stor li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 2px; border-bottom: 1px solid #e8dcc0; }
+.stor-nama { font-weight: 600; font-size: 14.5px; line-height: 1.35; }
+.stor-habis .stor-nama { color: var(--cili); }
+.tiga-status { flex: none; display: inline-flex; padding: 3px; border-radius: 999px; background: var(--kertas); border: 1.5px solid var(--garis); }
+.tiga-status button { border: 0; background: transparent; min-height: 36px; padding: 0 11px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 700; color: var(--coklat); cursor: pointer; }
+.tiga-status button.aktif.ada { background: var(--pandan); color: var(--santan); }
+.tiga-status button.aktif.sikit { background: var(--kunyit); color: var(--dakwat); }
+.tiga-status button.aktif.habis { background: var(--cili); color: #fff; }
+.kotak-dapur { display: flex; gap: 10px; padding: 12px 14px; border-radius: 16px; background: #eef3f7; border: 1.5px solid #c9d8e4; color: #24465e; }
+.kotak-dapur.cukup { background: var(--pandan-lembut); border-color: #b9cfb3; color: var(--pandan-gelap); }
+.kotak-dapur svg { flex: none; margin-top: 2px; }
+.kotak-dapur > div { display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; line-height: 1.45; }
+.kotak-dapur strong { font-size: 14.5px; }
+.kotak-dapur-aksi { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 2px; }
+.kotak-dapur-aksi a, .kotak-dapur-aksi .pautan-butang { font-size: 13px; font-weight: 700; padding: 4px 0; }
+.pil-tiada { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 700; color: #7a2414; background: #fbe3dc; padding: 1px 7px; border-radius: 999px; vertical-align: 1px; }
+.kad-stor { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; text-decoration: none; background: #fdf1d6; border: 1.5px solid var(--kunyit-lembut); color: #6b4a00; }
+.kad-stor:hover { color: #6b4a00; border-color: var(--kunyit); }
+.kad-stor > span { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.kad-stor strong { font-size: 15px; }
+.kad-stor small { font-size: 12.5px; }

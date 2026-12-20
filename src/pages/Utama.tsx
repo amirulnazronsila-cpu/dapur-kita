@@ -8,7 +8,8 @@ import { Foto } from '../components/Foto';
 import { Ikon, MeterPedas } from '../components/Ikon';
 import { BarisResepi, KadResepi } from '../components/KadResepi';
 import { Batik } from '../components/Batik';
-import { KadPanduan, PANDUAN_BAYI, PANDUAN_BORONG, PANDUAN_PANTANG } from '../components/KadPanduan';
+import { KadPanduan, PANDUAN_APA_ADA, PANDUAN_BAYI, PANDUAN_BORONG, PANDUAN_PANTANG } from '../components/KadPanduan';
+import { hampirHabis, useDapur } from '../lib/dapur';
 import { ikutTamat, statusItem, teksLagi, usePeti } from '../lib/peti';
 import { PERINGKAT } from './Kategori';
 import { useResepiSendiri } from '../lib/resepiSendiri';
@@ -62,6 +63,8 @@ export default function Utama() {
   const [peti] = usePeti();
   const stokBeku = peti.filter((x) => statusItem(x).jenis !== 'lewat').sort(ikutTamat);
   const jumlahBekas = stokBeku.reduce((n, x) => n + x.bekas, 0);
+  const [dapur] = useDapur();
+  const storKurang = hampirHabis(dapur);
 
   // Musim Ramadan & Raya: kad di atas dan seksyen resepi ikut fasa
   const [tarikhMusim] = useMusim();
@@ -200,6 +203,17 @@ export default function Utama() {
               </small>
             </span>
             <Ikon n="kanan" size={20} />
+          </Link>
+        )}
+        <KadPanduan {...PANDUAN_APA_ADA} />
+        {storKurang.length > 0 && (
+          <Link to="/stor-dapur" className="kad-stor">
+            <Ikon n="amaran" size={20} />
+            <span>
+              <strong>{storKurang.length} barang dapur hampir habis</strong>
+              <small>{storKurang.map((b) => b.nama.split(' (')[0]).join(', ')}</small>
+            </span>
+            <Ikon n="kanan" size={18} />
           </Link>
         )}
         <div className="grid-kad">

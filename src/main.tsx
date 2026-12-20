@@ -24,6 +24,8 @@ import Raya from './pages/Raya';
 import MasakBorong from './pages/MasakBorong';
 import PetiBeku from './pages/PetiBeku';
 import Bekal from './pages/Bekal';
+import ApaAda from './pages/ApaAda';
+import StorDapur from './pages/StorDapur';
 import { NavBawah } from './components/NavBawah';
 
 // Dikongsi dari app lain (cth. TikTok → Kongsi → Dapur Kita, Android sahaja).
@@ -67,6 +69,8 @@ function Aplikasi() {
         <Route path="/masak-borong" element={<MasakBorong />} />
         <Route path="/peti-beku" element={<PetiBeku />} />
         <Route path="/bekal" element={<Bekal />} />
+        <Route path="/apa-ada" element={<ApaAda />} />
+        <Route path="/stor-dapur" element={<StorDapur />} />
       </Routes>
       {!modMasak && <NavBawah />}
     </>

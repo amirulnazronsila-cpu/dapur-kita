@@ -23,4 +23,6 @@ export const PANDUAN_RAMADAN = { ke: '/ramadan', tajuk: 'Musim Ramadan', teks: '
 export const PANDUAN_RAYA = { ke: '/raya', tajuk: 'Persiapan Raya', teks: 'Pilih hidangan, kira bahan ikut tetamu & jadual masak sebelum raya', ikon: 'ketupat' as NamaIkon };
 export const PANDUAN_BORONG = { ke: '/masak-borong', tajuk: 'Masak Borong', teks: 'Pilih lauk, senarai barang, susunan masak & agih ke makan malam', ikon: 'periuk' as NamaIkon };
 export const PANDUAN_PETI = { ke: '/peti-beku', tajuk: 'Peti Beku Kita', teks: 'Apa yang ada dalam peti, berapa bekas & bila perlu guna', ikon: 'salji' as NamaIkon };
+export const PANDUAN_APA_ADA = { ke: '/apa-ada', tajuk: 'Apa Ada Dalam Peti?', teks: 'Tanda bahan yang ada — dapat cadangan apa boleh dimasak sekarang', ikon: 'peti' as NamaIkon };
+export const PANDUAN_STOR = { ke: '/stor-dapur', tajuk: 'Stor Dapur', teks: 'Beras, minyak, sos & rempah — tanda bila tinggal sikit, terus masuk senarai barang', ikon: 'beg' as NamaIkon };
 export const PANDUAN_BEKAL = { ke: '/bekal', tajuk: 'Bekal Tadika', teks: 'Rancang bekal Isnin–Jumaat untuk si 5 tahun, dengan buah setiap hari', ikon: 'bekal' as NamaIkon };
