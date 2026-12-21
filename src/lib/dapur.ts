@@ -68,6 +68,7 @@ const DEF: Def[] = [
   ['keledek', 'Ubi keledek', 'Sayur'],
   ['ubi-kayu', 'Ubi kayu / keladi', 'Sayur'],
   ['salad', 'Daun salad', 'Sayur'],
+  ['asparagus', 'Asparagus', 'Sayur'],
   ['cili-merah', 'Cili merah', 'Sayur'],
   ['cili-hijau', 'Cili hijau', 'Sayur'],
   ['cili-padi', 'Cili padi', 'Sayur'],
@@ -88,6 +89,7 @@ const DEF: Def[] = [
   ['daun-pudina', 'Daun pudina', 'Daun & herba'],
   ['daun-selasih', 'Daun selasih', 'Daun & herba'],
   ['daun-pisang', 'Daun pisang', 'Daun & herba'],
+  ['ulam', 'Ulam raja / pegaga', 'Daun & herba'],
 
   ['limau', 'Limau nipis / kasturi / lemon', 'Buah'],
   ['pisang', 'Pisang', 'Buah'],
@@ -95,6 +97,8 @@ const DEF: Def[] = [
   ['epal', 'Epal', 'Buah'],
   ['mangga', 'Mangga', 'Buah'],
   ['avokado', 'Avokado', 'Buah'],
+  ['durian', 'Durian', 'Buah'],
+  ['laici', 'Laici (tin)', 'Buah'],
   ['betik', 'Betik', 'Buah'],
   ['tembikai', 'Tembikai', 'Buah'],
   ['oren', 'Oren / limau mandarin', 'Buah'],
@@ -113,6 +117,7 @@ const DEF: Def[] = [
   ['krim', 'Krim masakan / putar', 'Peti sejuk & beku'],
   ['sosej', 'Sosej / nuget / bebola', 'Peti sejuk & beku'],
   ['sayur-beku', 'Kacang pis / sayur campur beku', 'Peti sejuk & beku'],
+  ['cendol', 'Cendol', 'Peti sejuk & beku'],
   ['kulit-pastri', 'Kulit popia / wantan / pastri', 'Peti sejuk & beku'],
 
   ['beras', 'Beras', 'Beras, mi & tepung', true],
@@ -123,6 +128,7 @@ const DEF: Def[] = [
   ['pasta', 'Spageti / makaroni', 'Beras, mi & tepung'],
   ['roti', 'Roti', 'Beras, mi & tepung'],
   ['oat', 'Oat', 'Beras, mi & tepung'],
+  ['quinoa', 'Quinoa', 'Beras, mi & tepung'],
   ['tepung-gandum', 'Tepung gandum', 'Beras, mi & tepung', true],
   ['tepung-jagung', 'Tepung jagung', 'Beras, mi & tepung', true],
   ['tepung-beras', 'Tepung beras', 'Beras, mi & tepung'],
@@ -161,6 +167,7 @@ const DEF: Def[] = [
   ['cuka', 'Cuka', 'Sos & perasa'],
   ['madu', 'Madu', 'Sos & perasa'],
   ['mayonis', 'Mayonis', 'Sos & perasa'],
+  ['mustard', 'Mustard kuning', 'Sos & perasa'],
   ['gochujang', 'Gochujang (halal)', 'Sos & perasa'],
   ['tahini', 'Tahini (pes bijan)', 'Sos & perasa'],
   ['perisa', 'Esen vanila / pewarna', 'Sos & perasa'],
@@ -198,7 +205,10 @@ const DEF: Def[] = [
   ['barli', 'Barli', 'Tin, kering & lain-lain'],
   ['kacang-soya', 'Kacang soya', 'Tin, kering & lain-lain'],
   ['biji-selasih', 'Biji selasih / chia', 'Tin, kering & lain-lain'],
-  ['nori', 'Nori / rumpai laut', 'Tin, kering & lain-lain']
+  ['nori', 'Nori / rumpai laut', 'Tin, kering & lain-lain'],
+  ['zaitun', 'Buah zaitun (balang)', 'Tin, kering & lain-lain'],
+  ['jeruk-timun', 'Jeruk timun (pickle)', 'Tin, kering & lain-lain'],
+  ['biskut', 'Biskut ladyfinger / Marie', 'Tin, kering & lain-lain']
 ];
 
 const SEGAR = new Set<Kumpulan>(KUMPULAN_SEGAR);
@@ -222,6 +232,19 @@ const PERATURAN: [string, RegExp][] = [
   [ABAI, /^air( (panas|sejuk|suam|masak|mendidih|ais|berais|batu))?$|^ais\b(?! krim)|air berais|susu ibu|formula|air kukusan|air rebusan|^lidi|cawan kertas|buluh|minyak sembur|^arang$|^tali\b/],
   // Bahan khas yang tiada dalam senarai — kekal "perlu juga"
   ['biji-selasih', /biji (selasih|chia)/],
+  ['mayonis', /dressing caesar/],
+  ['jeruk-timun', /jeruk timun|pickle/],
+  ['zaitun', /buah zaitun|zaitun (hitam|hijau)/],
+  ['quinoa', /quinoa/],
+  ['mustard', /mustard/],
+  ['durian', /durian/],
+  ['laici', /laici/],
+  ['cendol', /^cendol/],
+  ['biskut', /ladyfinger|savoiardi|biskut marie/],
+  ['asparagus', /asparagus/],
+  ['ulam', /ulam raja|pegaga/],
+  ['sayur-beku', /edamame/],
+  ['brokoli', /kembang kol/],
   [TIADA, /jeruk|telur masin|telur ikan|cucur udang|nasi impit|daun ubi|keropok|tepung (ubi|tapioka|kastard|hun kwe)|pes (laksa|tomyam|miso)|tempoyak|budu|taucu|petis/],
   [TIADA, /kek (beras|ikan)|tteok|eomuk|fishcake|limau kering|loomi|daun salam/],
   ['bihun', /dangmyeon|sohun ubi keledek/],

@@ -2,8 +2,9 @@ import { Link, Navigate, useParams, useSearchParams } from 'react-router-dom';
 import type { Resepi } from '../data/types';
 import { RESEPI, resepiByKategori } from '../data';
 import { BEKAL_LAIN } from '../lib/menu';
+import { PENAPIS_SIHAT, notaSihat, tapisSihat } from '../lib/sihat';
 import { TEKSTUR } from '../data/makananPertama';
-import { CARA, JENIS_MINUMAN, KATEGORI, MUSIM, NEGERI_SUSUNAN, kategoriById, pautanKategori } from '../data/kategori';
+import { CARA, JENIS_MINUMAN, JENIS_SOS, KATEGORI, MUSIM, NEGERI_SUSUNAN, kategoriById, pautanKategori } from '../data/kategori';
 import { useResepiSendiri } from '../lib/resepiSendiri';
 import { KadResepi } from '../components/KadResepi';
 import { Ikon } from '../components/Ikon';
@@ -73,6 +74,11 @@ export function SatuKategori() {
     if (anak) p.anak = '1';
     setParams(p, { replace: true });
   };
+  const sihat = id === 'sihat';
+  const tapisPilih = sihat ? PENAPIS_SIHAT.find((t) => t.id === params.get('tapis')) : undefined;
+  const hasilSihat = tapisPilih ? tapisSihat(RESEPI, tapisPilih.id) : [];
+  const sosKat = id === 'sos';
+  const jenisSos = sosKat ? JENIS_SOS.find((j) => j.id === params.get('jenis')) : undefined;
   const cepat = id === 'cepat';
   const caraPilih = cepat ? CARA.find((c) => c.id === params.get('cara')) : undefined;
   // Resepi kategori lain yang juga cepat siap / sesuai bekal
@@ -82,7 +88,9 @@ export function SatuKategori() {
     ...semua.filter((r) => r.cara?.includes(c)),
     ...(c === '20-minit' ? laju : c === 'bekal' ? bekalLain : [])
   ];
-  const senarai: Resepi[] = minum
+  const senarai: Resepi[] = jenisSos
+    ? semua.filter((r) => r.sos === jenisSos.id)
+    : minum
     ? semua.filter((r) => (!jenisPilih || r.minuman === jenisPilih.id) && (!tanpaKafein || !r.kafein))
     : caraPilih
     ? ikutCara(caraPilih.id)
@@ -170,6 +178,49 @@ export function SatuKategori() {
           )}
           {jenisPilih && <p className="seksyen-ket">{jenisPilih.keterangan}</p>}
         </>
+      )}
+      {sihat && (
+        <>
+          <div className="cip-baris" role="group" aria-label="Tapis ikut khasiat">
+            <button type="button" className={`cip ${!tapisPilih ? 'cip-aktif' : ''}`} aria-pressed={!tapisPilih} onClick={() => setParams({}, { replace: true })}>
+              Resepi sihat <span className="cip-n">{semua.length}</span>
+            </button>
+            {PENAPIS_SIHAT.map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={`cip ${tapisPilih?.id === t.id ? 'cip-aktif' : ''}`}
+                aria-pressed={tapisPilih?.id === t.id}
+                onClick={() => setParams({ tapis: t.id }, { replace: true })}
+              >
+                {t.nama}
+              </button>
+            ))}
+          </div>
+          {tapisPilih && (
+            <p className="seksyen-ket">
+              {tapisPilih.keterangan}. {hasilSihat.length} resepi. Angka ialah anggaran daripada bahan resepi.
+            </p>
+          )}
+        </>
+      )}
+      {sosKat && (
+        <div className="cip-baris" role="group" aria-label="Tapis ikut jenis">
+          <button type="button" className={`cip ${!jenisSos ? 'cip-aktif' : ''}`} aria-pressed={!jenisSos} onClick={() => setParams({}, { replace: true })}>
+            Semua
+          </button>
+          {JENIS_SOS.map((j) => (
+            <button
+              key={j.id}
+              type="button"
+              className={`cip ${jenisSos?.id === j.id ? 'cip-aktif' : ''}`}
+              aria-pressed={jenisSos?.id === j.id}
+              onClick={() => setParams({ jenis: j.id }, { replace: true })}
+            >
+              {j.nama} <span className="cip-n">{semua.filter((r) => r.sos === j.id).length}</span>
+            </button>
+          ))}
+        </div>
       )}
       {cepat && (
         <>
@@ -265,7 +316,31 @@ export function SatuKategori() {
           ))}
         </div>
       )}
-      {cepat && !caraPilih ? (
+      {tapisPilih ? (
+        <div className="grid-kad">
+          {hasilSihat.map((h) => (
+            <KadResepi key={h.r.id} r={h.r} nota={notaSihat(h)} />
+          ))}
+        </div>
+      ) : sosKat && !jenisSos ? (
+        JENIS_SOS.map((j) => (
+          <section key={j.id} className="seksyen" aria-labelledby={`sos-${j.id}`}>
+            <div className="seksyen-kepala">
+              <div>
+                <h2 id={`sos-${j.id}`}>{j.nama}</h2>
+                <p className="seksyen-ket">{j.keterangan}</p>
+              </div>
+            </div>
+            <div className="grid-kad">
+              {semua
+                .filter((r) => r.sos === j.id)
+                .map((r) => (
+                  <KadResepi key={r.id} r={r} />
+                ))}
+            </div>
+          </section>
+        ))
+      ) : cepat && !caraPilih ? (
         <>
           {CARA.map((c) => (
             <section key={c.id} className="seksyen" aria-labelledby={`cara-${c.id}`}>

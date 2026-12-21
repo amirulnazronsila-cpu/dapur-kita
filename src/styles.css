@@ -1403,3 +1403,24 @@ fieldset.medan legend { padding: 0; margin-bottom: 6px; }
 .th-asal { color: #8a4b3c; text-decoration: line-through; text-decoration-color: rgba(138,75,60,.5); }
 .th-ganti { font-weight: 700; color: #1f3a1d; }
 .tajuk-berlencana { display: flex; align-items: center; gap: 8px; }
+
+/* ---------- Fasa 20B: pautan sos buatan sendiri ---------- */
+.pautan-sos {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin: 0.15rem 0 0.35rem 2.1rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #e6f0e4;
+  color: #2f5d34;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.kad-nota {
+  margin-top: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #2f5d34;
+}

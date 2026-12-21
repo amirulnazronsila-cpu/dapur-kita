@@ -23,6 +23,9 @@ import { EROPAH } from './resepi/eropah';
 import { GREEK_TURKI } from './resepi/greekTurki';
 import { MEXICO } from './resepi/mexico';
 import { ANIME } from './resepi/anime';
+import { SIHAT } from './resepi/sihat';
+import { SOS } from './resepi/sos';
+import { AISKRIM } from './resepi/aiskrim';
 import { BAYI_PERTAMA, TEKSTUR_RESEPI } from './resepi/bayiPertama';
 import { SIMPAN } from './simpan';
 import { NEGERI_SUSUNAN } from './kategori';
@@ -52,6 +55,9 @@ export const RESEPI: Resepi[] = [
   ...GREEK_TURKI,
   ...MEXICO,
   ...ANIME,
+  ...SIHAT,
+  ...SOS,
+  ...AISKRIM,
   ...MINUMAN
 ].map((r) => ({
   ...r,

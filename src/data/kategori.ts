@@ -21,8 +21,11 @@ export const KATEGORI: Kategori[] = [
   { id: 'greek-turki', nama: 'Greek & Turki', keterangan: 'Souvlaki, gyros, moussaka, köfte, menemen & baklava' },
   { id: 'mexico', nama: 'Mexico', keterangan: 'Taco, burrito, quesadilla, chili con carne & churros' },
   { id: 'anime', nama: 'Hidangan Anime', keterangan: 'Katsudon, omurice, ramen Ichiraku, dorayaki — versi halal' },
+  { id: 'sihat', nama: 'Sihat & Diet', keterangan: 'Salad, poke bowl, nasi kembang kol & lauk tinggi protein' },
+  { id: 'sos', nama: 'Sos & Dressing', keterangan: 'Mayonis, Thousand Island, sos tomato, BBQ, pesto — buat sendiri' },
   { id: 'kuih', nama: 'Kuih-muih', keterangan: 'Seri muka, lapis, onde-onde, karipap' },
   { id: 'pencuci-mulut', nama: 'Pencuci Mulut', keterangan: 'Bubur, cendol, agar-agar, kek batik' },
+  { id: 'aiskrim', nama: 'Aiskrim & Sorbet', keterangan: 'Aiskrim tanpa mesin, aiskrim potong, sorbet buah, ABC, panna cotta & tiramisu' },
 ];
 
 /** Susunan negeri dari utara ke selatan, kemudian Borneo. */
@@ -63,4 +66,10 @@ export const JENIS_MINUMAN: { id: import('./types').JenisMinuman; nama: string; 
   { id: 'smoothie', nama: 'Smoothie & milkshake', keterangan: 'Pekat & mengenyangkan — sarapan cepat atau minum petang' },
   { id: 'tradisional', nama: 'Air tradisional & bazar', keterangan: 'Sirap bandung, barli, soya, jagung, cincau, asam boi' },
   { id: 'susu-panas', nama: 'Susu & minuman panas', keterangan: 'Milo, coklat panas, susu kunyit & air halia' }
+];
+
+/** Bahagian dalam kategori Sos & Dressing. */
+export const JENIS_SOS: { id: import('./types').JenisSos; nama: string; keterangan: string }[] = [
+  { id: 'sos', nama: 'Sos', keterangan: 'Untuk cicah, sapu & masak — tahan seminggu dalam peti sejuk' },
+  { id: 'dressing', nama: 'Dressing salad', keterangan: 'Kacau atau goncang dalam balang — siap 5 minit' }
 ];

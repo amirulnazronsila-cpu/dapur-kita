@@ -102,7 +102,9 @@ export default function Utama() {
     { id: 'eropah', tajuk: 'Eropah', l: giliran(resepiByKategori('eropah'), 4) },
     { id: 'anime', tajuk: 'Hidangan anime', l: giliran(resepiByKategori('anime'), 4) },
     { id: 'mexico', tajuk: 'Mexico', l: giliran(resepiByKategori('mexico'), 4) },
-    { id: 'greek-turki', tajuk: 'Greek & Turki', l: giliran(resepiByKategori('greek-turki'), 4) }
+    { id: 'greek-turki', tajuk: 'Greek & Turki', l: giliran(resepiByKategori('greek-turki'), 4) },
+    { id: 'sihat', tajuk: 'Sihat & ringan', l: giliran(resepiByKategori('sihat'), 4) },
+    { id: 'aiskrim', tajuk: 'Aiskrim & sorbet', l: giliran(resepiByKategori('aiskrim'), 4) }
   ].filter((x) => x.l.length);
   // Minuman ikut waktu: pagi kopi/teh/smoothie, siang jus & air bazar, malam susu panas
   const jam = new Date().getHours();

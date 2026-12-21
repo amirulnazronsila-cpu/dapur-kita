@@ -12,7 +12,7 @@ import { namaNegara } from './Bendera';
 const lencana = (r: Resepi) =>
   r.umur ?? r.negeri ?? r.anime ?? namaNegara(r.negara) ?? MUSIM.find((m) => m.id === r.musim)?.nama ?? CARA.find((c) => c.id === r.cara?.[0])?.nama ?? (r.kategori === 'sendiri' ? (r.draf ? 'Pautan video' : r.dariSiapa || namaAsal(r.asal)) : undefined);
 
-export function KadResepi({ r }: { r: Resepi }) {
+export function KadResepi({ r, nota }: { r: Resepi; nota?: string }) {
   const [fav] = useKegemaran();
   return (
     <Link to={`/resepi/${r.id}`} className="kad-resepi">
@@ -50,6 +50,7 @@ export function KadResepi({ r }: { r: Resepi }) {
             {r.pedas > 0 ? <MeterPedas tahap={r.pedas} /> : <span className="tak-pedas">Tak pedas</span>}
           </div>
         )}
+        {nota && <div className="kad-nota">{nota}</div>}
       </div>
     </Link>
   );

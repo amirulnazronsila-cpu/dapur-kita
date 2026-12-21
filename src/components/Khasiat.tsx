@@ -1,4 +1,5 @@
 // Fasa 17: Infografik khasiat & anggaran kos dalam halaman resepi.
+import { labelHidangan, labelSatu } from '../lib/format';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import type { Resepi } from '../data/types';
@@ -339,11 +340,11 @@ export function KadKos({ r, hidangan }: { r: Resepi; hidangan: number }) {
       </div>
       <div className="kos-utama">
         <div>
-          <small>Seorang</small>
+          <small>{labelSatu(r)}</small>
           <strong>{rm2(k.kosSehidang)}</strong>
         </div>
         <div>
-          <small>{hidangan} orang</small>
+          <small>{labelHidangan(r, hidangan)}</small>
           <strong>{rm2(jumlah)}</strong>
         </div>
       </div>

@@ -1730,5 +1730,191 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Kim Scarborough",
     "lesen": "CC BY-SA 2.5",
     "sumber": "https://commons.wikimedia.org/wiki/File:Swedish_meatballs.jpg"
+  },
+  "salad-caesar-ayam": {
+    "src": "img/salad-caesar-ayam.webp",
+    "kredit": "Daderot",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Caesar_salad_with_chicken%2C_homemade_-_Massachusetts.jpg"
+  },
+  "salad-greek": {
+    "src": "img/salad-greek.webp",
+    "kredit": "https://www.flickr.com/photos/zone41/",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Greek_Salad_Choriatiki.jpg"
+  },
+  "poke-bowl-salmon": {
+    "src": "img/poke-bowl-salmon.webp",
+    "kredit": "Mojmir Churavy",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Poke_Bowl_Losos_Zlaty_Klas_2025.jpg"
+  },
+  "salad-quinoa": {
+    "src": "img/salad-quinoa.webp",
+    "kredit": "Geoff Peters from Vancouver, BC, Canada",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Quinoa_Salad_(5045982815).jpg"
+  },
+  "salad-daging-thai": {
+    "src": "img/salad-daging-thai.webp",
+    "kredit": "Sharon Chen from Austin, United States",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Thai_Beef_Salad_(28321669714).jpg"
+  },
+  "dada-ayam-herba": {
+    "src": "img/dada-ayam-herba.webp",
+    "kredit": "Infrogmation of New Orleans",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Pesto_Chicken_and_Grilled_Zucchini.jpg"
+  },
+  "balut-salad-ayam": {
+    "src": "img/balut-salad-ayam.webp",
+    "kredit": "A Healthier Michigan from Detroit, United States",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Slow_Cooker_Asian_Chicken_Lettuce_Wraps_(36167537862).jpg"
+  },
+  "tzatziki": {
+    "src": "img/tzatziki.webp",
+    "kredit": "Vegan Feast Catering",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Tzatiki_(3656301454).jpg"
+  },
+  "sos-lada-hitam": {
+    "src": "img/sos-lada-hitam.webp",
+    "kredit": "Peachyeung316",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Black_pepper_sauce_from_cafe_savour.jpg"
+  },
+  "sos-thousand-island": {
+    "src": "img/sos-thousand-island.webp",
+    "kredit": "Rainer Z ...",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Thousand-Island-Dressing_(Salad).jpg"
+  },
+  "dressing-caesar": {
+    "src": "img/dressing-caesar.webp",
+    "kredit": "Banej Taken at Tony Roma Restaurant, Johore Bahru, Malaysia",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Caesar_Salad_from_Tony_Roma_Restaurant-_March_2024_02.jpg"
+  },
+  "vinaigrette-madu-mustard": {
+    "src": "img/vinaigrette-madu-mustard.webp",
+    "kredit": "Famartin",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:2020-04-01_17_53_37_McDonald's_Honey_Mustard_dipping_sauce_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg"
+  },
+  "dressing-bijan": {
+    "src": "img/dressing-bijan.webp",
+    "kredit": "Ocdp",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Spinach_Goma-ae_001.jpg"
+  },
+  "salmon-bakar-lemon": {
+    "src": "img/salmon-bakar-lemon.webp",
+    "kredit": "Shark2025",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Herb_baked_salmon.jpg"
+  },
+  "kerabu-ulam": {
+    "src": "img/kerabu-ulam.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nasi_Ulam_bersama_Daging_Bakar.jpg"
+  },
+  "sos-tomato-rumah": {
+    "src": "img/sos-tomato-rumah.webp",
+    "kredit": "Rachel Tayse",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Homemade_ketchup_canned_(4156502791).jpg"
+  },
+  "sos-cili-rumah": {
+    "src": "img/sos-cili-rumah.webp",
+    "kredit": "ImpromptuKitchen",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sweet_Chili_Sauce_(cropped).jpg"
+  },
+  "aiskrim-vanila": {
+    "src": "img/aiskrim-vanila.webp",
+    "kredit": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Petit_g%C3%A2teau_with_vanilla_ice_cream_and_caramel_sauce%2C_S%C3%A3o_Paulo.jpg"
+  },
+  "aiskrim-milo": {
+    "src": "img/aiskrim-milo.webp",
+    "kredit": "stu_spivack",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chocolate_malt_ice_cream.jpg"
+  },
+  "aiskrim-durian": {
+    "src": "img/aiskrim-durian.webp",
+    "kredit": "Wide Awake!",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:2026-11-30_%E2%80%93_Durian_Ice_Cream%2C_Wingers_Unlimited%2C_Parkmall.jpg"
+  },
+  "aiskrim-potong": {
+    "src": "img/aiskrim-potong.webp",
+    "kredit": "Willis Lam",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Cherry_Popsicle_(20913582635).jpg"
+  },
+  "sos-teriyaki": {
+    "src": "img/sos-teriyaki.webp",
+    "kredit": "pelican from Tokyo, Japan",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Yellowtail_snapper_saut%C3%A9ed_with_teriyaki_sauce_(13511146223).jpg"
+  },
+  "pesto-selasih": {
+    "src": "img/pesto-selasih.webp",
+    "kredit": "Ɱ",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:BasilPesto.JPG"
+  },
+  "aiskrim-cendol": {
+    "src": "img/aiskrim-cendol.webp",
+    "kredit": "Dr.Francostein1975",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ice_Kacang.jpg"
+  },
+  "sorbet-mangga": {
+    "src": "img/sorbet-mangga.webp",
+    "kredit": "Christine Leiser from Ocala, FL, US",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mango_sorbet_dessert_(3460219556).jpg"
+  },
+  "sorbet-tembikai-laici": {
+    "src": "img/sorbet-tembikai-laici.webp",
+    "kredit": "Dana Moos from Portland, Maine, USA",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Coconut_watermelon_sorbet_(5883601355).jpg"
+  },
+  "ais-kacang": {
+    "src": "img/ais-kacang.webp",
+    "kredit": "Scaredykat",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ais_Kacang1.jpg"
+  },
+  "panna-cotta-agar": {
+    "src": "img/panna-cotta-agar.webp",
+    "kredit": "hiro",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Panna_Cotta_with_cream_and_garnish.jpg"
+  },
+  "tiramisu-tanpa-alkohol": {
+    "src": "img/tiramisu-tanpa-alkohol.webp",
+    "kredit": "Sharon Chen from Austin, United States",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Classic_Italian_Tiramisu-3_(29989504485).jpg"
+  },
+  "sos-barbeku": {
+    "src": "img/sos-barbeku.webp",
+    "kredit": "Breville USA",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Shredded_Slow_Cooker_Chicken_with_BBQ_Sauce_3of4_(8736304484).jpg"
+  },
+  "mayonis-rumah": {
+    "src": "img/mayonis-rumah.webp",
+    "kredit": "Mx. Granger",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Vegan_mayonnaise_on_bread.jpg"
   }
 };

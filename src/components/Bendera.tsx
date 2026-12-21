@@ -72,7 +72,10 @@ export const IDENTITI: Record<string, { bendera?: KodBendera[]; ikon?: NamaIkon;
   eropah: { bendera: ['it', 'fr', 'es'], wakil: 'lasagna-daging', asal: 'Itali, Perancis, Sepanyol, Hungary, UK & Sweden' },
   'greek-turki': { bendera: ['gr', 'tr'], wakil: 'souvlaki-ayam', asal: 'Greece & Turki' },
   mexico: { bendera: ['mx'], wakil: 'taco-ayam', asal: 'Mexico' },
-  anime: { ikon: 'anime', wakil: 'omurice' }
+  anime: { ikon: 'anime', wakil: 'omurice' },
+  sihat: { ikon: 'daun', wakil: 'salad-greek' },
+  sos: { ikon: 'botol', wakil: 'mayonis-rumah' },
+  aiskrim: { ikon: 'aiskrim', wakil: 'aiskrim-vanila' }
 };
 
 export function Bendera({ kod, tinggi = 18 }: { kod: KodBendera; tinggi?: number }) {

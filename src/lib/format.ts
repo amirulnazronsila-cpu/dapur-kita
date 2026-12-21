@@ -37,3 +37,8 @@ export function paparMasa(min: number): string {
   const m = min % 60;
   return m ? `${j} jam ${m} min` : `${j} jam`;
 }
+
+/** Label bilangan hidangan: "4 orang", atau ikut sukatan resepi (cth. "24 sudu besar" untuk sos). */
+export const labelHidangan = (r: { sukatan?: string }, n: number) => `${n} ${r.sukatan ?? 'orang'}`;
+/** Label satu hidangan: "Seorang" atau "1 sudu besar". */
+export const labelSatu = (r: { sukatan?: string }) => (r.sukatan ? `1 ${r.sukatan}` : 'Seorang');

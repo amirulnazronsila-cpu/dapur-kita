@@ -23,7 +23,10 @@ export type KategoriId =
   | 'eropah'
   | 'greek-turki'
   | 'mexico'
-  | 'anime';
+  | 'anime'
+  | 'sihat'
+  | 'sos'
+  | 'aiskrim';
 
 export type Tahap = 'Mudah' | 'Sederhana' | 'Mencabar';
 
@@ -37,6 +40,8 @@ export interface Bahan {
   nota?: string;
   /** Tanda bahan yang perlu disemak logo halal JAKIM ketika membeli. */
   semakHalal?: boolean;
+  /** Fasa 20B: id resepi buatan sendiri untuk bahan ini (cth. 'mayonis-rumah'). */
+  resepi?: string;
 }
 
 export interface KumpulanBahan {
@@ -76,6 +81,9 @@ export type Tekstur = 'licin' | 'lenyek' | 'jari' | 'keluarga';
 
 /** Cara masak cepat untuk ibu bapa yang penat (kategori Cepat & Mudah). */
 export type Cara = '20-minit' | 'satu-periuk' | 'periuk-nasi' | 'air-fryer' | 'borong' | 'bekal';
+
+/** Bahagian dalam kategori Sos & Dressing (Fasa 20B). */
+export type JenisSos = 'sos' | 'dressing';
 
 /** Bahagian dalam kategori Minuman (Fasa 18). */
 export type JenisMinuman = 'kopi' | 'teh' | 'jus' | 'smoothie' | 'tradisional' | 'susu-panas';
@@ -129,6 +137,10 @@ export interface Resepi {
   anime?: string;
   /** Fasa 20: bahan asal yang tidak halal / beralkohol dan apa yang kita guna sebagai ganti. */
   tukarHalal?: TukarHalal[];
+  /** Fasa 20B: sos atau dressing (kategori Sos & Dressing). */
+  sos?: JenisSos;
+  /** Fasa 20B: sukatan satu hidangan bila bukan "orang", cth. 'sudu besar' untuk sos. */
+  sukatan?: string;
   gambar?: Gambar;
   bahan: KumpulanBahan[];
   langkah: Langkah[];

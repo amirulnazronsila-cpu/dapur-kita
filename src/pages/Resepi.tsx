@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom';
 import { resepiById } from '../data';
 import { kategoriById } from '../data/kategori';
 import { Bendera, adaBendera, namaNegara } from '../components/Bendera';
-import { paparMasa, skalaBahan } from '../lib/format';
+import { labelHidangan, paparMasa, skalaBahan } from '../lib/format';
 import { useKegemaran, useNota, useSenarai, useSudahCuba } from '../lib/storage';
 import { Foto } from '../components/Foto';
 import { Ikon, MeterPedas } from '../components/Ikon';
@@ -23,6 +23,7 @@ import { FaktaKhasiat, KadKhasiat, KadKos } from '../components/Khasiat';
 import { teknikDalam } from '../data/teknik';
 import { KotakJurnalResepi } from '../components/Jurnal';
 import { useJurnal } from '../lib/jurnal';
+import { sosBuatSendiri } from '../lib/sosRumah';
 
 export default function Resepi() {
   const { id = '' } = useParams();
@@ -255,7 +256,7 @@ export default function Resepi() {
               <button onClick={() => setHidangan((h) => Math.max(1, h - langkahHidangan))} aria-label="Kurangkan hidangan">
                 <Ikon n="tolak" size={18} />
               </button>
-              <span>{hidangan} orang</span>
+              <span>{labelHidangan(r, hidangan)}</span>
               <button onClick={() => setHidangan((h) => Math.min(maksHidangan, h + langkahHidangan))} aria-label="Tambah hidangan">
                 <Ikon n="tambah" size={18} />
               </button>
@@ -290,6 +291,8 @@ export default function Resepi() {
                 {k.bahan.map((b, bi) => {
                   const key = `${ki}-${bi}`;
                   const on = ditanda.has(key);
+                  const sosId = sosBuatSendiri(b, r.id);
+                  const sos = sosId ? resepiById(sosId) : undefined;
                   return (
                     <li key={key}>
                       <label className={on ? 'tertanda' : ''}>
@@ -312,6 +315,11 @@ export default function Resepi() {
                           {semakDapur && tiadaDiDapur(b, dapur) && <span className="pil-tiada">Tiada di dapur</span>}
                         </span>
                       </label>
+                      {sos && (
+                        <Link to={`/resepi/${sos.id}`} className="pautan-sos">
+                          <Ikon n="botol" size={14} /> Buat sendiri: {sos.nama}
+                        </Link>
+                      )}
                     </li>
                   );
                 })}

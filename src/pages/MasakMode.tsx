@@ -4,7 +4,7 @@ import { resepiById } from '../data';
 import type { Bahan, Resepi } from '../data/types';
 import { useResepiSendiri } from '../lib/resepiSendiri';
 import { useSudahCuba } from '../lib/storage';
-import { skalaBahan } from '../lib/format';
+import { labelHidangan, skalaBahan } from '../lib/format';
 import { bakiSaat, bukaBunyi, sebutBaki, tindakanPemasa as T, useDetik, usePemasa } from '../lib/pemasa';
 import { SENARAI_ARAHAN, bolehCakap, bolehDengar, cakap, henti, useDengarArahan, useSuara, useTetapanMasak, type Arahan } from '../lib/suara';
 import { Foto } from '../components/Foto';
@@ -173,7 +173,7 @@ export default function MasakMode() {
         break;
       case 'bahan':
         setLembar('bahan');
-        void cakap(`Bahan untuk ${orang} orang. ${senaraiBahanTeks()}`, tetapan.kadar);
+        void cakap(`Bahan untuk ${r ? labelHidangan(r, orang) : orang + ' orang'}. ${senaraiBahanTeks()}`, tetapan.kadar);
         break;
       case 'pemasa': {
         const l = r.langkah[i];
@@ -399,7 +399,7 @@ export default function MasakMode() {
       </footer>
 
       {lembar === 'bahan' && (
-        <Lembaran tajuk={`Bahan · ${orang} orang`} tutup={() => setLembar(null)}>
+        <Lembaran tajuk={`Bahan · ${r ? labelHidangan(r, orang) : orang + ' orang'}`} tutup={() => setLembar(null)}>
           <div className="mm-senarai-bahan">
             {r.bahan.map((k, ki) => (
               <div key={ki}>
@@ -415,7 +415,7 @@ export default function MasakMode() {
               </div>
             ))}
           </div>
-          <button className="btn btn-pandan penuh" onClick={() => void cakap(`Bahan untuk ${orang} orang. ${senaraiBahanTeks()}`, tetapan.kadar)} disabled={!bolehCakap()}>
+          <button className="btn btn-pandan penuh" onClick={() => void cakap(`Bahan untuk ${r ? labelHidangan(r, orang) : orang + ' orang'}. ${senaraiBahanTeks()}`, tetapan.kadar)} disabled={!bolehCakap()}>
             <Ikon n="suara" size={18} /> Bacakan bahan
           </button>
         </Lembaran>

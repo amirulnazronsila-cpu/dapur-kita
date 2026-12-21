@@ -223,7 +223,18 @@ export const SPEK: Record<string, Spek> = {
   oren: { z: [47, 0.9, 11.8, 0.1, 2.4, 9.4, 0], p: 'buah', rm: 8, bdm: 0.73, u: { biji: 180 } },
   'jambu-batu': { z: [68, 2.6, 14.3, 1, 5.4, 8.9, 2], p: 'buah', rm: 7, bdm: 0.9, u: { biji: 200 } },
   strawberi: { z: [32, 0.7, 7.7, 0.3, 2, 4.9, 1], p: 'buah', rm: 10, beli: ['kotak 250 g', 250], bdm: 0.94, u: { biji: 15, cawan: 150, kotak: 250 } },
-  nori: { z: [35, 5.8, 5.1, 0.3, 0.3, 0.5, 48], p: 'sayur', rm: 4, beli: ['paket 10 helai', 25], u: { helai: 2.5, sb: 2, st: 1 } }
+  nori: { z: [35, 5.8, 5.1, 0.3, 0.3, 0.5, 48], p: 'sayur', rm: 4, beli: ['paket 10 helai', 25], u: { helai: 2.5, sb: 2, st: 1 } },
+  // ---------- Fasa 20B ----------
+  quinoa: { z: [368, 14.1, 64, 6.1, 7, 0, 5], p: 'karbo', rm: 20, beli: ['paket 500 g', 500], u: { cawan: 170, sb: 11 } },
+  zaitun: { z: [115, 0.8, 6, 10.7, 3.2, 0, 735], p: 'lemak', rm: 9, beli: ['balang 340 g', 340], u: { cawan: 135, biji: 4, sb: 9 } },
+  mustard: { z: [60, 3.7, 5.8, 3.3, 4, 0.9, 1100], p: 'perasa', rm: 6, beli: ['botol 255 g', 255], u: { st: 5, sb: 15 } },
+  'jeruk-timun': { z: [30, 0.5, 7, 0.2, 1, 5, 800], p: 'perasa', rm: 9, beli: ['balang 480 g', 480], u: { sb: 15, biji: 60, cawan: 150 } },
+  durian: { z: [147, 1.5, 27, 5.3, 3.8, 0, 2], p: 'buah', rm: kg(30), u: { cawan: 243, ulas: 40 } },
+  laici: { z: [76, 0.4, 19, 0.4, 0.5, 17, 2], p: 'buah', rm: 5, beli: ['tin 565 g', 565], u: { tin: 565, biji: 15, cawan: 190 } },
+  cendol: { z: [70, 0.2, 17, 0.1, 0.3, 2, 5], p: 'karbo', rm: 3, beli: ['bungkus 250 g', 250], u: { cawan: 160, bungkus: 250 } },
+  asparagus: { z: [20, 2.2, 3.9, 0.1, 2.1, 1.9, 2], p: 'sayur', rm: 8, beli: ['ikat 250 g', 250], bdm: 0.8, u: { ikat: 250, batang: 20 } },
+  ulam: { z: [35, 3, 5, 0.5, 3, 1, 10], p: 'sayur', rm: 2, beli: ['ikat', 150], bdm: 0.7, u: { ikat: 150, genggam: 30, cawan: 40 } },
+  biskut: { z: [391, 8, 78, 4.3, 1, 40, 180], p: 'gula', rm: 12, beli: ['paket 200 g', 200], u: { keping: 11, cawan: 90 } }
 };
 
 // ---------- Varian ikut nama (cth. santan cair lebih cair, dada ayam lebih kurus) ----------
@@ -253,6 +264,9 @@ const VARIAN: Varian[] = [
   ['kelapa', /kelapa muda|isi kelapa muda/, { z: [70, 0.7, 6, 5, 2, 3, 20] }],
   ['gula', /gula (aising|halus)/, { u: { cawan: 120, sb: 8, st: 3 } }],
   ['mi', /kering|segera|ramen|udon kering/, { z: [440, 9, 63, 17, 2.4, 1, 1100], rm: kg(12), u: { keping: 70, cawan: 120, paket: 80 } }],
+  ['sayur-beku', /edamame/, { z: [121, 11.9, 8.9, 5.2, 5.2, 2.2, 6], rm: kg(20), u: { cawan: 155 } }],
+  ['brokoli', /kembang kol/, { z: [25, 1.9, 5, 0.3, 2, 1.9, 30], rm: kg(10), u: { biji: 600 } }],
+  ['mayonis', /dressing caesar/, { z: [430, 2.5, 5, 44, 0.2, 3, 950] }],
   ['beras', /nasi/, { z: [130, 2.7, 28, 0.3, 0.4, 0, 1], rm: 27 / 2.5, u: { cawan: 160 } }]
 ];
 
