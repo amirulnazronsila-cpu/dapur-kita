@@ -25,6 +25,7 @@ export const KATEGORI: Kategori[] = [
   { id: 'sihat', nama: 'Sihat & Diet', keterangan: 'Salad, poke bowl, nasi kembang kol & lauk tinggi protein' },
   { id: 'sambal', nama: 'Sambal', keterangan: 'Belacan, tempoyak, mangga muda, hijau, matah, bilis garing — pedas pembuka selera' },
   { id: 'sos', nama: 'Sos & Dressing', keterangan: 'Mayonis, Thousand Island, sos tomato, BBQ, pesto — buat sendiri' },
+  { id: 'bakeri', nama: 'Bakeri', keterangan: 'Kek, roti, donat, brownies, pai & biskut raya — bakar sendiri di rumah' },
   { id: 'kuih', nama: 'Kuih-muih', keterangan: 'Seri muka, lapis, onde-onde, karipap' },
   { id: 'pencuci-mulut', nama: 'Pencuci Mulut', keterangan: 'Bubur, cendol, agar-agar, kek batik' },
   { id: 'aiskrim', nama: 'Aiskrim & Sorbet', keterangan: 'Aiskrim tanpa mesin, aiskrim potong, sorbet buah, ABC, panna cotta & tiramisu' },
@@ -71,6 +72,13 @@ export const JENIS_MINUMAN: { id: import('./types').JenisMinuman; nama: string; 
 ];
 
 /** Bahagian dalam kategori Sos & Dressing. */
+/** Fasa 21B: bahagian dalam kategori Bakeri ('biskut-raya' diambil dari Ramadan & Raya → Kuih raya). */
+export const JENIS_BAKERI: { id: import('./types').JenisBakeri | 'biskut-raya'; nama: string; keterangan: string }[] = [
+  { id: 'kek', nama: 'Kek', keterangan: 'Kek span, coklat, marble, cheesecake & cupcake' },
+  { id: 'roti', nama: 'Roti & donat', keterangan: 'Doh yis — uli, naik, bakar. Roti sandwic, bun, cinnamon roll & donat' },
+  { id: 'pastri', nama: 'Pastri, brownies & muffin', keterangan: 'Pai, tart telur, scone, brownies & muffin' },
+  { id: 'biskut-raya', nama: 'Biskut raya', keterangan: 'Biskut balang — buat 2 minggu sebelum raya' }
+];
 export const JENIS_SOS: { id: import('./types').JenisSos; nama: string; keterangan: string }[] = [
   { id: 'sos', nama: 'Sos', keterangan: 'Untuk cicah, sapu & masak — tahan seminggu dalam peti sejuk' },
   { id: 'dressing', nama: 'Dressing salad', keterangan: 'Kacau atau goncang dalam balang — siap 5 minit' }

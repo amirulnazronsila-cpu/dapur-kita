@@ -29,6 +29,8 @@ import { AISKRIM } from './resepi/aiskrim';
 import { SAMBAL } from './resepi/sambal';
 import { LAUT } from './resepi/laut';
 import { BORNEO } from './resepi/borneo';
+import { BAKERI } from './resepi/bakeri';
+import { BISKUT_RAYA } from './resepi/biskutRaya';
 import { BAYI_PERTAMA, TEKSTUR_RESEPI } from './resepi/bayiPertama';
 import { SIMPAN } from './simpan';
 import { NEGERI_SUSUNAN } from './kategori';
@@ -40,9 +42,11 @@ export const RESEPI: Resepi[] = [
   ...CEPAT,
   ...CEPAT_BORONG,
   ...RAMADAN,
+  ...BISKUT_RAYA,
   ...BERPANTANG,
   // Bayi & anak disusun ikut umur minimum
   ...[...BAYI_ANAK, ...BAYI, ...BAYI_PERTAMA, ...ANAK].sort((a, b) => (a.umurMin ?? 0) - (b.umurMin ?? 0)),
+  ...BAKERI,
   ...KUIH,
   ...PENCUCI_MULUT,
   ...MAMAK,

@@ -127,7 +127,8 @@ const SAHUR_LAIN = new Set(['nasi-goreng-kampung', 'sup-ayam', 'bubur-nasi-ikan-
   'ikan-masak-kicap-halia', 'sup-sayur-campur', 'kurma-ayam', 'ayam-masak-merah', 'nasi-goreng-cina', 'telur-tomato', 'ikan-kukus-halia', 'shorbat-adas']);
 /** Resepi sedia ada yang sesuai untuk bekal tadika. */
 export const BEKAL_LAIN = new Set(['sandwich-telur', 'onigiri-tuna', 'nuget-ayam', 'bihun-goreng-anak', 'pancake-pisang', 'muffin-pisang',
-  'tamagoyaki', 'nasi-goreng-cina', 'telur-dadar-sayur', 'karipap-kentang', 'pau-ayam', 'ayam-goreng-madu']);
+  'tamagoyaki', 'nasi-goreng-cina', 'telur-dadar-sayur', 'karipap-kentang', 'pau-ayam', 'ayam-goreng-madu',
+  'roti-sosej-ayam', 'muffin-coklat', 'roti-sandwich', 'roti-kelapa']);
 /** Fasa 18: minuman (kategori Minuman atau ditanda `minuman`). */
 const minuman = (r: Resepi) => r.kategori === 'minuman' || !!r.minuman || MINUMAN.has(r.id) || MINUMAN_BUKA.has(r.id);
 const juadah = (r: Resepi) => (r.musim === 'berbuka' && !MINUMAN_BUKA.has(r.id)) || JUADAH_LAIN.has(r.id);
@@ -137,9 +138,9 @@ export function sesuaiUntuk(r: Resepi, w: Waktu): boolean {
   if (w === 'bekal') return !!r.cara?.includes('bekal') || BEKAL_LAIN.has(r.id);
   if (w === 'sahur') return r.musim === 'sahur' || SAHUR_LAIN.has(r.id);
   if (w === 'berbuka') return juadah(r) || minuman(r) || r.musim === 'raya' || sesuaiUntuk(r, 'malam');
-  if (w === 'moreh') return juadah(r) || minuman(r) || r.kategori === 'kuih' || r.kategori === 'pencuci-mulut' || r.musim === 'kuih-raya';
+  if (w === 'moreh') return juadah(r) || minuman(r) || r.kategori === 'kuih' || r.kategori === 'bakeri' || r.kategori === 'pencuci-mulut' || r.musim === 'kuih-raya';
   if (w === 'sarapan') return SARAPAN.has(r.id) || (minuman(r) && r.minuman !== 'tradisional') || (r.kategori === 'bayi-anak' && (r.umurMin ?? 0) >= 12);
-  if (w === 'petang') return r.kategori === 'kuih' || r.kategori === 'pencuci-mulut' || minuman(r) || PETANG_LAIN.has(r.id);
+  if (w === 'petang') return r.kategori === 'kuih' || r.kategori === 'bakeri' || r.kategori === 'pencuci-mulut' || minuman(r) || PETANG_LAIN.has(r.id);
   return laukUtama(r) && !['roti-canai', 'thosai', 'capati'].includes(r.id);
 }
 

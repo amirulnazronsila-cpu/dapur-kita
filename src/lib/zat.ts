@@ -239,6 +239,13 @@ export const SPEK: Record<string, Spek> = {
   tempoyak: { z: [150, 3, 25, 5, 3, 15, 600], p: 'perasa', rm: kg(30), u: { sb: 18, st: 6, cawan: 250 } },
   paku: { z: [34, 4.6, 5.5, 0.4, 3, 0, 1], p: 'sayur', rm: kg(10), bdm: 0.6, u: { ikat: 300, genggam: 50, cawan: 40 } },
   'sambal-tumis': { z: [180, 2, 15, 13, 3, 10, 600], p: 'perasa', rm: kg(25), u: { sb: 18, st: 6, cawan: 250 } },
+  'tepung-ubi': { z: [358, 0.2, 88, 0, 0.9, 3, 1], p: 'karbo', rm: kg(5), u: { cawan: 120, sb: 8, st: 3 } },
+  ceri: { z: [250, 0.4, 63, 0.2, 1, 50, 10], p: 'buah', rm: 6, beli: ['balang 200 g', 200], u: { biji: 5, sb: 15 } },
+  nestum: { z: [400, 10, 78, 4, 4, 20, 150], p: 'karbo', rm: 12, beli: ['kotak 500 g', 500], u: { cawan: 50, sb: 4 } },
+  ovalette: { z: [400, 0, 30, 30, 0, 0, 0], p: 'perasa', rm: 5, beli: ['bekas 100 g', 100], u: { sb: 15, st: 5 } },
+  'cream-tartar': { z: [258, 0, 62, 0, 0.2, 0, 52], p: 'perasa', rm: 8, beli: ['botol 50 g', 50], u: { st: 3, sb: 9 } },
+  walnut: { z: [654, 15, 14, 65, 7, 2.6, 2], p: 'lemak', rm: kg(80), u: { cawan: 120, sb: 8, genggam: 30 } },
+  'taburan-warna': { z: [470, 1, 90, 12, 0, 80, 10], p: 'gula', rm: 4, beli: ['paket 100 g', 100], u: { sb: 12, st: 4 } },
   biskut: { z: [391, 8, 78, 4.3, 1, 40, 180], p: 'gula', rm: 12, beli: ['paket 200 g', 200], u: { keping: 11, cawan: 90 } }
 };
 
@@ -468,7 +475,8 @@ function kira(r: Resepi, sendiri: HargaSendiri): Kiraan {
         let gKos = g;
         if (id.startsWith('minyak') && GORENG.test(teks) && b.qty != null) {
           // Minyak untuk menggoreng: kebanyakan tinggal dalam kuali.
-          const serap = 10 * n;
+          // Kuih kecil yang banyak (n besar) tidak menyerap 10 g sebiji — had 25% minyak dalam kuali.
+          const serap = Math.min(10 * n, g * 0.25);
           if (makan > serap) {
             makan = serap;
             gKos = Math.min(g, serap * 3);

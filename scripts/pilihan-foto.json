@@ -1708,5 +1708,135 @@
     "fail": "File:Nasi Kuning Daun Pisang.jpg",
     "nama": "Nasi_Kuning_Daun_Pisang.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Nasi_Kuning_Daun_Pisang.jpg/960px-Nasi_Kuning_Daun_Pisang.jpg"
+  },
+  "kek-span-vanila": {
+    "fail": "File:Sponge cake.jpg",
+    "nama": "Sponge_cake.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Sponge_cake.jpg/960px-Sponge_cake.jpg"
+  },
+  "kek-coklat-moist": {
+    "fail": "File:Chocolate fudge cake (8768339071).jpg",
+    "nama": "Chocolate_fudge_cake_%288768339071%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Chocolate_fudge_cake_%288768339071%29.jpg/960px-Chocolate_fudge_cake_%288768339071%29.jpg"
+  },
+  "kek-marble": {
+    "fail": "File:Marmorkuchen.jpg",
+    "nama": "Marmorkuchen.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Marmorkuchen.jpg/960px-Marmorkuchen.jpg"
+  },
+  "kek-pandan-gula-melaka": {
+    "fail": "File:Sifon pandan.JPG",
+    "nama": "Sifon_pandan.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Sifon_pandan.JPG/960px-Sifon_pandan.JPG"
+  },
+  "cupcake-red-velvet": {
+    "fail": "File:Red Velvet Cupcake.jpg",
+    "nama": "Red_Velvet_Cupcake.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Red_Velvet_Cupcake.jpg/960px-Red_Velvet_Cupcake.jpg"
+  },
+  "cheesecake-bakar": {
+    "fail": "File:スペインの北部の町サンセバスチャンにあるレストランLa Viñaのチーズケーキ.jpg",
+    "nama": "%E3%82%B9%E3%83%9A%E3%82%A4%E3%83%B3%E3%81%AE%E5%8C%97%E9%83%A8%E3%81%AE%E7%94%BA%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%90%E3%82%B9%E3%83%81%E3%83%A3%E3%83%B3%E3%81%AB%E3%81%82%E3%82%8B%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3La_Vi%C3%B1a%E3%81%AE%E3%83%81%E3%83%BC%E3%82%BA%E3%82%B1%E3%83%BC%E3%82%AD.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/%E3%82%B9%E3%83%9A%E3%82%A4%E3%83%B3%E3%81%AE%E5%8C%97%E9%83%A8%E3%81%AE%E7%94%BA%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%90%E3%82%B9%E3%83%81%E3%83%A3%E3%83%B3%E3%81%AB%E3%81%82%E3%82%8B%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3La_Vi%C3%B1a%E3%81%AE%E3%83%81%E3%83%BC%E3%82%BA%E3%82%B1%E3%83%BC%E3%82%AD.jpg/960px-%E3%82%B9%E3%83%9A%E3%82%A4%E3%83%B3%E3%81%AE%E5%8C%97%E9%83%A8%E3%81%AE%E7%94%BA%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%90%E3%82%B9%E3%83%81%E3%83%A3%E3%83%B3%E3%81%AB%E3%81%82%E3%82%8B%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3La_Vi%C3%B1a%E3%81%AE%E3%83%81%E3%83%BC%E3%82%BA%E3%82%B1%E3%83%BC%E3%82%AD.jpg"
+  },
+  "kek-gulung-swiss": {
+    "fail": "File:Swiss roll 003.jpg",
+    "nama": "Swiss_roll_003.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Swiss_roll_003.jpg/960px-Swiss_roll_003.jpg"
+  },
+  "kek-lobak-merah": {
+    "fail": "File:Carrot & Walnut Cake with Cream Cheese Icing (45980651644).jpg",
+    "nama": "Carrot_%26_Walnut_Cake_with_Cream_Cheese_Icing_%2845980651644%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Carrot_%26_Walnut_Cake_with_Cream_Cheese_Icing_%2845980651644%29.jpg/960px-Carrot_%26_Walnut_Cake_with_Cream_Cheese_Icing_%2845980651644%29.jpg"
+  },
+  "roti-sandwich": {
+    "fail": "File:Shokupan.jpg",
+    "nama": "Shokupan.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Shokupan.jpg/960px-Shokupan.jpg"
+  },
+  "roti-kelapa": {
+    "fail": "File:HK food 椰絲 甜面包 Coconut sweet bun March-2012.jpg",
+    "nama": "HK_food_%E6%A4%B0%E7%B5%B2_%E7%94%9C%E9%9D%A2%E5%8C%85_Coconut_sweet_bun_March-2012.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/HK_food_%E6%A4%B0%E7%B5%B2_%E7%94%9C%E9%9D%A2%E5%8C%85_Coconut_sweet_bun_March-2012.jpg/960px-HK_food_%E6%A4%B0%E7%B5%B2_%E7%94%9C%E9%9D%A2%E5%8C%85_Coconut_sweet_bun_March-2012.jpg"
+  },
+  "cinnamon-roll": {
+    "fail": "File:Classic roll.jpg",
+    "nama": "Classic_roll.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Classic_roll.jpg/960px-Classic_roll.jpg"
+  },
+  "focaccia": {
+    "fail": "File:Focaccia with Crumb.jpg",
+    "nama": "Focaccia_with_Crumb.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Focaccia_with_Crumb.jpg/960px-Focaccia_with_Crumb.jpg"
+  },
+  "donat-gebu": {
+    "fail": "File:Golden Donut Cinnamon Sugar Doughnut (30801404415).jpg",
+    "nama": "Golden_Donut_Cinnamon_Sugar_Doughnut_%2830801404415%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Golden_Donut_Cinnamon_Sugar_Doughnut_%2830801404415%29.jpg/960px-Golden_Donut_Cinnamon_Sugar_Doughnut_%2830801404415%29.jpg"
+  },
+  "brownies-coklat": {
+    "fail": "File:Fudge Brownie and Green Tea Whipping.jpg",
+    "nama": "Fudge_Brownie_and_Green_Tea_Whipping.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Fudge_Brownie_and_Green_Tea_Whipping.jpg/960px-Fudge_Brownie_and_Green_Tea_Whipping.jpg"
+  },
+  "muffin-coklat": {
+    "fail": "File:Chocolate Chocolate Chip Muffins.JPG",
+    "nama": "Chocolate_Chocolate_Chip_Muffins.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Chocolate_Chocolate_Chip_Muffins.JPG/960px-Chocolate_Chocolate_Chip_Muffins.JPG"
+  },
+  "scone-mentega": {
+    "fail": "File:Lemon Scones (6849625315).jpg",
+    "nama": "Lemon_Scones_%286849625315%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Lemon_Scones_%286849625315%29.jpg/960px-Lemon_Scones_%286849625315%29.jpg"
+  },
+  "pai-epal": {
+    "fail": "File:Apple pie 24.jpg",
+    "nama": "Apple_pie_24.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Apple_pie_24.jpg/960px-Apple_pie_24.jpg"
+  },
+  "tart-telur": {
+    "fail": "File:Egg Tart at Grain Express, Centro Whitehorse, Box Hill, 2007.jpg",
+    "nama": "Egg_Tart_at_Grain_Express%2C_Centro_Whitehorse%2C_Box_Hill%2C_2007.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Egg_Tart_at_Grain_Express%2C_Centro_Whitehorse%2C_Box_Hill%2C_2007.jpg/960px-Egg_Tart_at_Grain_Express%2C_Centro_Whitehorse%2C_Box_Hill%2C_2007.jpg"
+  },
+  "pai-ayam": {
+    "fail": "File:Chicken Pie.JPG",
+    "nama": "Chicken_Pie.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Chicken_Pie.JPG/960px-Chicken_Pie.JPG"
+  },
+  "kuih-bangkit": {
+    "fail": "File:Kuih bangkit.jpg",
+    "nama": "Kuih_bangkit.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Kuih_bangkit.jpg/960px-Kuih_bangkit.jpg"
+  },
+  "biskut-suji": {
+    "fail": "File:Biskut Suji.jpg",
+    "nama": "Biskut_Suji.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Biskut_Suji.jpg/960px-Biskut_Suji.jpg"
+  },
+  "biskut-mazola": {
+    "fail": "File:Kue Kacang Toples.jpg",
+    "nama": "Kue_Kacang_Toples.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Kue_Kacang_Toples.jpg/960px-Kue_Kacang_Toples.jpg"
+  },
+  "biskut-cip-coklat": {
+    "fail": "File:Chocolate chip cookies on cutting board.jpg",
+    "nama": "Chocolate_chip_cookies_on_cutting_board.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Chocolate_chip_cookies_on_cutting_board.jpg/960px-Chocolate_chip_cookies_on_cutting_board.jpg"
+  },
+  "biskut-batang-buruk": {
+    "fail": "File:Kuih batang buruk.jpg",
+    "nama": "Kuih_batang_buruk.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Kuih_batang_buruk.jpg/960px-Kuih_batang_buruk.jpg"
+  },
+  "biskut-mentega-susu": {
+    "fail": "File:Danish-butter-cookies (ring-shaped).jpg",
+    "nama": "Danish-butter-cookies_%28ring-shaped%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Danish-butter-cookies_%28ring-shaped%29.jpg/960px-Danish-butter-cookies_%28ring-shaped%29.jpg"
+  },
+  "biskut-kacang-tanah": {
+    "fail": "File:Peanut butter cookies, 2015-07-12.jpg",
+    "nama": "Peanut_butter_cookies%2C_2015-07-12.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Peanut_butter_cookies%2C_2015-07-12.jpg/960px-Peanut_butter_cookies%2C_2015-07-12.jpg"
   }
 }

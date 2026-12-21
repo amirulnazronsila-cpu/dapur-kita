@@ -2054,5 +2054,161 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Supardisahabu",
     "lesen": "CC BY-SA 4.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Nasi_Kuning_Daun_Pisang.jpg"
+  },
+  "kek-span-vanila": {
+    "src": "img/kek-span-vanila.webp",
+    "kredit": "Tidak dinyatakan",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sponge_cake.jpg"
+  },
+  "kek-coklat-moist": {
+    "src": "img/kek-coklat-moist.webp",
+    "kredit": "James Petts from London, England",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chocolate_fudge_cake_(8768339071).jpg"
+  },
+  "kek-marble": {
+    "src": "img/kek-marble.webp",
+    "kredit": "Fotographen: Thomas Högner Maximilian Högner ( User:Leberwurscht )",
+    "lesen": "Domain awam",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Marmorkuchen.jpg"
+  },
+  "kek-pandan-gula-melaka": {
+    "src": "img/kek-pandan-gula-melaka.webp",
+    "kredit": "Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sifon_pandan.JPG"
+  },
+  "cupcake-red-velvet": {
+    "src": "img/cupcake-red-velvet.webp",
+    "kredit": "User:luciamad",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Red_Velvet_Cupcake.jpg"
+  },
+  "cheesecake-bakar": {
+    "src": "img/cheesecake-bakar.webp",
+    "kredit": "Yukio 12",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:%E3%82%B9%E3%83%9A%E3%82%A4%E3%83%B3%E3%81%AE%E5%8C%97%E9%83%A8%E3%81%AE%E7%94%BA%E3%82%B5%E3%83%B3%E3%82%BB%E3%83%90%E3%82%B9%E3%83%81%E3%83%A3%E3%83%B3%E3%81%AB%E3%81%82%E3%82%8B%E3%83%AC%E3%82%B9%E3%83%88%E3%83%A9%E3%83%B3La_Vi%C3%B1a%E3%81%AE%E3%83%81%E3%83%BC%E3%82%BA%E3%82%B1%E3%83%BC%E3%82%AD.jpg"
+  },
+  "kek-gulung-swiss": {
+    "src": "img/kek-gulung-swiss.webp",
+    "kredit": "Ocdp",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Swiss_roll_003.jpg"
+  },
+  "kek-lobak-merah": {
+    "src": "img/kek-lobak-merah.webp",
+    "kredit": "MBC Foods from Australia",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Carrot_%26_Walnut_Cake_with_Cream_Cheese_Icing_(45980651644).jpg"
+  },
+  "roti-sandwich": {
+    "src": "img/roti-sandwich.webp",
+    "kredit": "午後紅茶",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Shokupan.jpg"
+  },
+  "roti-kelapa": {
+    "src": "img/roti-kelapa.webp",
+    "kredit": "Aneradime",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:HK_food_%E6%A4%B0%E7%B5%B2_%E7%94%9C%E9%9D%A2%E5%8C%85_Coconut_sweet_bun_March-2012.jpg"
+  },
+  "cinnamon-roll": {
+    "src": "img/cinnamon-roll.webp",
+    "kredit": "Btotanes",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Classic_roll.jpg"
+  },
+  "focaccia": {
+    "src": "img/focaccia.webp",
+    "kredit": "Fred Benenson",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Focaccia_with_Crumb.jpg"
+  },
+  "donat-gebu": {
+    "src": "img/donat-gebu.webp",
+    "kredit": "Willis Lam",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Golden_Donut_Cinnamon_Sugar_Doughnut_(30801404415).jpg"
+  },
+  "brownies-coklat": {
+    "src": "img/brownies-coklat.webp",
+    "kredit": "Andy Moore",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Fudge_Brownie_and_Green_Tea_Whipping.jpg"
+  },
+  "muffin-coklat": {
+    "src": "img/muffin-coklat.webp",
+    "kredit": "No machine-readable author provided. Morgan695~commonswiki assumed (based on cop",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chocolate_Chocolate_Chip_Muffins.JPG"
+  },
+  "scone-mentega": {
+    "src": "img/scone-mentega.webp",
+    "kredit": "Benson Kua from Toronto, Canada",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Lemon_Scones_(6849625315).jpg"
+  },
+  "pai-epal": {
+    "src": "img/pai-epal.webp",
+    "kredit": "Shisma Location The geocoded location of the location of this image has been wit",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Apple_pie_24.jpg"
+  },
+  "tart-telur": {
+    "src": "img/tart-telur.webp",
+    "kredit": "Alpha",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Egg_Tart_at_Grain_Express%2C_Centro_Whitehorse%2C_Box_Hill%2C_2007.jpg"
+  },
+  "pai-ayam": {
+    "src": "img/pai-ayam.webp",
+    "kredit": "Oddbodz",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_Pie.JPG"
+  },
+  "kuih-bangkit": {
+    "src": "img/kuih-bangkit.webp",
+    "kredit": "ProjectManhattan",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kuih_bangkit.jpg"
+  },
+  "biskut-suji": {
+    "src": "img/biskut-suji.webp",
+    "kredit": "WarlordZike",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Biskut_Suji.jpg"
+  },
+  "biskut-mazola": {
+    "src": "img/biskut-mazola.webp",
+    "kredit": "Nasywaaf",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kue_Kacang_Toples.jpg"
+  },
+  "biskut-cip-coklat": {
+    "src": "img/biskut-cip-coklat.webp",
+    "kredit": "Mshuang2",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chocolate_chip_cookies_on_cutting_board.jpg"
+  },
+  "biskut-batang-buruk": {
+    "src": "img/biskut-batang-buruk.webp",
+    "kredit": "Meqqal",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kuih_batang_buruk.jpg"
+  },
+  "biskut-mentega-susu": {
+    "src": "img/biskut-mentega-susu.webp",
+    "kredit": "sdnet01",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Danish-butter-cookies_(ring-shaped).jpg"
+  },
+  "biskut-kacang-tanah": {
+    "src": "img/biskut-kacang-tanah.webp",
+    "kredit": "Crisco 1492",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Peanut_butter_cookies%2C_2015-07-12.jpg"
   }
 };

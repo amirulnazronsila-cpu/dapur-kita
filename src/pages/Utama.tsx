@@ -110,6 +110,7 @@ export default function Utama() {
     { id: 'greek-turki', tajuk: 'Greek & Turki', l: giliran(resepiByKategori('greek-turki'), 4) },
     { id: 'laut', tajuk: 'Makanan laut', l: giliran(resepiByKategori('laut'), 4) },
     { id: 'negeri', tajuk: 'Sabah & Sarawak', l: giliran(resepiByKategori('negeri').filter((r) => r.negeri === 'Sabah' || r.negeri === 'Sarawak'), 4) },
+    { id: 'bakeri', tajuk: 'Bakeri', l: giliran(resepiByKategori('bakeri'), 4) },
     { id: 'sihat', tajuk: 'Sihat & ringan', l: giliran(resepiByKategori('sihat'), 4) },
     { id: 'aiskrim', tajuk: 'Aiskrim & sorbet', l: giliran(resepiByKategori('aiskrim'), 4) }
   ].filter((x) => x.l.length);

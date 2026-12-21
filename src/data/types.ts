@@ -28,7 +28,8 @@ export type KategoriId =
   | 'sos'
   | 'aiskrim'
   | 'sambal'
-  | 'laut';
+  | 'laut'
+  | 'bakeri';
 
 export type Tahap = 'Mudah' | 'Sederhana' | 'Mencabar';
 
@@ -86,6 +87,8 @@ export type Cara = '20-minit' | 'satu-periuk' | 'periuk-nasi' | 'air-fryer' | 'b
 
 /** Bahagian dalam kategori Sos & Dressing (Fasa 20B). */
 export type JenisSos = 'sos' | 'dressing';
+/** Fasa 21B: jenis dalam kategori Bakeri. */
+export type JenisBakeri = 'kek' | 'roti' | 'pastri';
 
 /** Bahagian dalam kategori Minuman (Fasa 18). */
 export type JenisMinuman = 'kopi' | 'teh' | 'jus' | 'smoothie' | 'tradisional' | 'susu-panas';
@@ -141,6 +144,7 @@ export interface Resepi {
   tukarHalal?: TukarHalal[];
   /** Fasa 20B: sos atau dressing (kategori Sos & Dressing). */
   sos?: JenisSos;
+  bakeri?: JenisBakeri;
   /** Fasa 20B: sukatan satu hidangan bila bukan "orang", cth. 'sudu besar' untuk sos. */
   sukatan?: string;
   gambar?: Gambar;
