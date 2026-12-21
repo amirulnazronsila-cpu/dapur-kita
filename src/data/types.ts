@@ -19,7 +19,11 @@ export type KategoriId =
   | 'korea'
   | 'kuih'
   | 'pencuci-mulut'
-  | 'minuman';
+  | 'minuman'
+  | 'eropah'
+  | 'greek-turki'
+  | 'mexico'
+  | 'anime';
 
 export type Tahap = 'Mudah' | 'Sederhana' | 'Mencabar';
 
@@ -119,6 +123,12 @@ export interface Resepi {
   minuman?: JenisMinuman;
   /** Minuman mengandungi kafein (kopi, teh) — tidak sesuai untuk anak kecil. */
   kafein?: boolean;
+  /** Fasa 20: negara asal hidangan (kod bendera 2 huruf, cth. 'it', 'fr') — untuk kategori yang ada banyak negara. */
+  negara?: string;
+  /** Fasa 20: anime yang membuat hidangan ini terkenal, cth. "Naruto". */
+  anime?: string;
+  /** Fasa 20: bahan asal yang tidak halal / beralkohol dan apa yang kita guna sebagai ganti. */
+  tukarHalal?: TukarHalal[];
   gambar?: Gambar;
   bahan: KumpulanBahan[];
   langkah: Langkah[];
@@ -139,6 +149,13 @@ export interface Resepi {
   draf?: boolean;
   dibuat?: string;
   dikemas?: string;
+}
+
+export interface TukarHalal {
+  /** Bahan dalam resepi asal, cth. "Daging babi (tonkatsu)". */
+  asal: string;
+  /** Ganti yang kita guna, cth. "Peha ayam tanpa tulang". */
+  ganti: string;
 }
 
 export type AsalResepi = 'mak' | 'tiktok' | 'sendiri' | 'kawan' | 'buku';

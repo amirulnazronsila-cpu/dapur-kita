@@ -107,9 +107,12 @@ const SAYUR = new Set(['kangkung-goreng-belacan', 'sayur-lemak-labu', 'bayam-mas
 const SAYUR_PANTANG = ['bayam-masak-air', 'sawi-tumis-halia', 'sup-sayur-campur'];
 const MINUMAN = new Set(['teh-tarik', 'air-halia-kurma']);
 /** Kategori untuk hidangan utama tengah hari / malam. */
-const KAT_LAUK = new Set(['melayu', 'cepat', 'berpantang', 'mamak-india', 'cina-halal', 'negeri', 'thai', 'jepun', 'korea', 'arab', 'indonesia', 'barat', 'ramadan']);
+const KAT_LAUK = new Set(['melayu', 'cepat', 'berpantang', 'mamak-india', 'cina-halal', 'negeri', 'thai', 'jepun', 'korea', 'arab', 'indonesia', 'barat', 'ramadan', 'eropah', 'greek-turki', 'mexico', 'anime']);
 /** Sampingan / snek / manisan — bukan lauk utama. */
-const BUKAN_LAUK = new Set(['kentang-goreng', 'sup-cendawan', 'chawanmushi', 'pulut-mangga', 'hinava', 'hummus', 'falafel', 'tteokbokki', 'telur-balado']);
+const BUKAN_LAUK = new Set([
+  // Fasa 20: manisan, snek & sampingan antarabangsa
+  'churros', 'baklava', 'dorayaki', 'hanami-dango', 'melon-pan', 'crepe', 'nachos-guacamole', 'spanakopita', 'tortilla-espanola', 'menemen', 'bacon-telur-howl', 'gyoza-ayam',
+  'kentang-goreng', 'sup-cendawan', 'chawanmushi', 'pulut-mangga', 'hinava', 'hummus', 'falafel', 'tteokbokki', 'telur-balado']);
 /** Resepi Cepat & Mudah yang bukan hidangan utama (persediaan, snek, sampingan). */
 const BUKAN_LAUK_CEPAT = new Set(['rempah-asas-beku', 'sambal-tumis-balang', 'stok-ayam-asas', 'ayam-perap-beku', 'kek-pisang-periuk-nasi',
   'cekodok-pisang', 'kentang-wedges-af', 'roti-pizza-mini', 'wrap-ayam', 'bebola-daging-beku']);

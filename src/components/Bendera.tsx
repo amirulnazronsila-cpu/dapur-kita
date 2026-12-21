@@ -13,6 +13,13 @@ import id from 'flag-icons/flags/4x3/id.svg';
 import us from 'flag-icons/flags/4x3/us.svg';
 import gb from 'flag-icons/flags/4x3/gb.svg';
 import it from 'flag-icons/flags/4x3/it.svg';
+import fr from 'flag-icons/flags/4x3/fr.svg';
+import es from 'flag-icons/flags/4x3/es.svg';
+import hu from 'flag-icons/flags/4x3/hu.svg';
+import se from 'flag-icons/flags/4x3/se.svg';
+import gr from 'flag-icons/flags/4x3/gr.svg';
+import tr from 'flag-icons/flags/4x3/tr.svg';
+import mx from 'flag-icons/flags/4x3/mx.svg';
 import { Ikon, type NamaIkon } from './Ikon';
 
 const BENDERA = {
@@ -28,9 +35,19 @@ const BENDERA = {
   id: [id, 'Indonesia'],
   us: [us, 'Amerika Syarikat'],
   gb: [gb, 'United Kingdom'],
-  it: [it, 'Itali']
+  it: [it, 'Itali'],
+  fr: [fr, 'Perancis'],
+  es: [es, 'Sepanyol'],
+  hu: [hu, 'Hungary'],
+  se: [se, 'Sweden'],
+  gr: [gr, 'Greece'],
+  tr: [tr, 'Turki'],
+  mx: [mx, 'Mexico']
 } as const;
 export type KodBendera = keyof typeof BENDERA;
+export const adaBendera = (k?: string): k is KodBendera => !!k && k in BENDERA;
+/** Nama negara (BM) bagi kod bendera, cth. 'fr' → 'Perancis'. */
+export const namaNegara = (k?: string) => (adaBendera(k) ? BENDERA[k][1] : undefined);
 
 /** Identiti setiap kategori: bendera asal masakan, atau ikon bagi kategori bukan negara; dan resepi wakil untuk foto. */
 export const IDENTITI: Record<string, { bendera?: KodBendera[]; ikon?: NamaIkon; wakil?: string; asal?: string }> = {
@@ -51,7 +68,11 @@ export const IDENTITI: Record<string, { bendera?: KodBendera[]; ikon?: NamaIkon;
   indonesia: { bendera: ['id'], wakil: 'ayam-penyet', asal: 'Indonesia' },
   barat: { bendera: ['gb', 'us', 'it'], wakil: 'chicken-chop', asal: 'UK, Amerika & Itali' },
   kuih: { bendera: ['my'], wakil: 'kuih-lapis', asal: 'Malaysia' },
-  'pencuci-mulut': { ikon: 'kek', wakil: 'cendol' }
+  'pencuci-mulut': { ikon: 'kek', wakil: 'cendol' },
+  eropah: { bendera: ['it', 'fr', 'es'], wakil: 'lasagna-daging', asal: 'Itali, Perancis, Sepanyol, Hungary, UK & Sweden' },
+  'greek-turki': { bendera: ['gr', 'tr'], wakil: 'souvlaki-ayam', asal: 'Greece & Turki' },
+  mexico: { bendera: ['mx'], wakil: 'taco-ayam', asal: 'Mexico' },
+  anime: { ikon: 'anime', wakil: 'omurice' }
 };
 
 export function Bendera({ kod, tinggi = 18 }: { kod: KodBendera; tinggi?: number }) {

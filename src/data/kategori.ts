@@ -17,6 +17,10 @@ export const KATEGORI: Kategori[] = [
   { id: 'arab', nama: 'Arab & Timur Tengah', keterangan: 'Nasi mandy, kabsah, shawarma, hummus, falafel' },
   { id: 'indonesia', nama: 'Indonesia', keterangan: 'Rendang Padang, ayam penyet, soto, bakso, gado-gado' },
   { id: 'barat', nama: 'Barat Halal', keterangan: 'Chicken chop, fries, spaghetti, burger, mac & cheese' },
+  { id: 'eropah', nama: 'Eropah', keterangan: 'Lasagna, pizza, risotto, paella, quiche, goulash — tanpa wain & babi' },
+  { id: 'greek-turki', nama: 'Greek & Turki', keterangan: 'Souvlaki, gyros, moussaka, köfte, menemen & baklava' },
+  { id: 'mexico', nama: 'Mexico', keterangan: 'Taco, burrito, quesadilla, chili con carne & churros' },
+  { id: 'anime', nama: 'Hidangan Anime', keterangan: 'Katsudon, omurice, ramen Ichiraku, dorayaki — versi halal' },
   { id: 'kuih', nama: 'Kuih-muih', keterangan: 'Seri muka, lapis, onde-onde, karipap' },
   { id: 'pencuci-mulut', nama: 'Pencuci Mulut', keterangan: 'Bubur, cendol, agar-agar, kek batik' },
 ];

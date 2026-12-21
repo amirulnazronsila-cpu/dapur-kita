@@ -61,6 +61,7 @@ export const SPEK: Record<string, Spek> = {
   kentang: { z: [77, 2, 17.5, 0.1, 2.2, 0.8, 6], p: 'karbo', rm: kg(4.5), bdm: 0.85, u: { biji: 170, cawan: 150 } },
   'lobak-merah': { z: [41, 0.9, 9.6, 0.2, 2.8, 4.7, 69], p: 'sayur', rm: kg(3.7), bdm: 0.9, u: { batang: 100, biji: 100, cawan: 130, sb: 8 } },
   tomato: { z: [18, 0.9, 3.9, 0.2, 1.2, 2.6, 5], p: 'sayur', rm: kg(8), u: { biji: 120, cawan: 180 } },
+  zukini: { z: [17, 1.2, 3.1, 0.3, 1, 2.5, 8], p: 'sayur', rm: kg(12), bdm: 0.95, u: { biji: 200, cawan: 125 } },
   timun: { z: [15, 0.7, 3.6, 0.1, 0.5, 1.7, 2], p: 'sayur', rm: kg(3.7), bdm: 0.9, u: { biji: 300, batang: 250, cawan: 130 } },
   kobis: { z: [25, 1.3, 5.8, 0.1, 2.5, 3.2, 18], p: 'sayur', rm: kg(5), bdm: 0.9, u: { biji: 900, genggam: 50, cawan: 70 } },
   sawi: { z: [13, 1.5, 2.2, 0.2, 1, 1.2, 65], p: 'sayur', rm: kg(5.5), bdm: 0.85, u: { ikat: 250, genggam: 50, cawan: 70 } },
@@ -194,6 +195,7 @@ export const SPEK: Record<string, Spek> = {
   'kacang-tanah': { z: [585, 24, 21, 50, 8, 4, 6], p: 'lemak', rm: kg(12), u: { cawan: 146, sb: 9, genggam: 30 } },
   'kacang-hijau': { z: [347, 24, 63, 1.2, 16, 6.6, 15], p: 'protein', rm: kg(8), u: { cawan: 200, sb: 12 } },
   'kacang-dal': { z: [352, 24.6, 63, 1.1, 10.7, 2, 6], p: 'protein', rm: kg(9), u: { cawan: 190, sb: 12 } },
+  'kacang-merah': { z: [127, 8.7, 22.8, 0.5, 6.4, 0.3, 250], p: 'protein', rm: 5, beli: ['tin 400 g', 400], u: { tin: 400, cawan: 180, sb: 11 }, bdm: 0.6 },
   'kacang-kuda': { z: [139, 7, 22.5, 2.6, 7.6, 4, 240], p: 'protein', rm: 5, beli: ['tin 400 g', 400], u: { tin: 400, cawan: 165, sb: 10 }, bdm: 0.6 },
   'buah-keras': { z: [620, 19, 8, 62, 6, 0, 6], p: 'lemak', rm: kg(25), u: { biji: 4, sb: 9 } },
   bijan: { z: [573, 17.7, 23, 49.7, 11.8, 0.3, 11], p: 'lemak', rm: kg(25), u: { sb: 9, st: 3, cawan: 145 } },
@@ -216,6 +218,7 @@ export const SPEK: Record<string, Spek> = {
   'kacang-soya': { z: [446, 36, 30, 20, 9.3, 7, 2], p: 'protein', rm: 5, beli: ['paket 500 g', 500], bdm: 0.65, u: { cawan: 190, sb: 12 } },
   'biji-selasih': { z: [490, 20, 42, 25, 38, 1, 10], p: 'perasa', rm: 3.5, beli: ['paket 100 g', 100], u: { sb: 10, st: 4 } },
   'ais-krim': { z: [207, 3.5, 24, 11, 0.7, 21, 80], p: 'gula', rm: 18, beli: ['tub 1.5 L', 900], d: 0.6, u: { cawan: 140, biji: 60 } },
+  anggur: { z: [60, 0.4, 15, 0.1, 0.2, 14, 5], p: 'buah', rm: kg(12), d: 1.05, u: { cawan: 250, biji: 5 } },
   tembikai: { z: [30, 0.6, 7.6, 0.2, 0.4, 6.2, 1], p: 'buah', rm: 2.5, bdm: 0.55, u: { biji: 4000, cawan: 150, potong: 1000 } },
   oren: { z: [47, 0.9, 11.8, 0.1, 2.4, 9.4, 0], p: 'buah', rm: 8, bdm: 0.73, u: { biji: 180 } },
   'jambu-batu': { z: [68, 2.6, 14.3, 1, 5.4, 8.9, 2], p: 'buah', rm: 7, bdm: 0.9, u: { biji: 200 } },
@@ -227,6 +230,7 @@ export const SPEK: Record<string, Spek> = {
 type Varian = [id: string, padan: RegExp, ubah: Partial<Spek>];
 const VARIAN: Varian[] = [
   ['santan', /santan cair/, { z: [90, 0.9, 2.2, 9, 0.9, 1.3, 6], rm: 2.5 }],
+  ['ayam', /\bham\b/, { z: [110, 18, 2, 3.5, 0, 1, 1000], bdm: 1, rm: kg(30), u: { keping: 15 } }],
   ['ayam', /dada|isi ayam|fillet|tanpa kulit/, { z: [120, 22.5, 0, 2.6, 0, 0, 50], bdm: 1, rm: kg(14) }],
   ['ayam', /tanpa tulang|kisar/, { bdm: 1, rm: kg(13) }],
   ['ayam', /tulang|rangka|kaki ayam|ceker/, { bdm: 0.15, rm: kg(5) }],
@@ -248,7 +252,7 @@ const VARIAN: Varian[] = [
   ['coklat', /koko/, { z: [228, 19.6, 58, 13.7, 37, 1.8, 21], u: { sb: 5, st: 2, cawan: 85 } }],
   ['kelapa', /kelapa muda|isi kelapa muda/, { z: [70, 0.7, 6, 5, 2, 3, 20] }],
   ['gula', /gula (aising|halus)/, { u: { cawan: 120, sb: 8, st: 3 } }],
-  ['mi', /kering|segera|ramen|udon kering/, { z: [440, 9, 63, 17, 2.4, 1, 1100], rm: kg(12) }],
+  ['mi', /kering|segera|ramen|udon kering/, { z: [440, 9, 63, 17, 2.4, 1, 1100], rm: kg(12), u: { keping: 70, cawan: 120, paket: 80 } }],
   ['beras', /nasi/, { z: [130, 2.7, 28, 0.3, 0.4, 0, 1], rm: 27 / 2.5, u: { cawan: 160 } }]
 ];
 

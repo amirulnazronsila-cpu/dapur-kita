@@ -59,6 +59,7 @@ const DEF: Def[] = [
   ['buncis', 'Kacang buncis', 'Sayur'],
   ['bendi', 'Bendi', 'Sayur'],
   ['terung', 'Terung', 'Sayur'],
+  ['zukini', 'Zukini', 'Sayur'],
   ['labu', 'Labu', 'Sayur'],
   ['jagung', 'Jagung', 'Sayur'],
   ['lada-benggala', 'Lada benggala', 'Sayur'],
@@ -99,6 +100,7 @@ const DEF: Def[] = [
   ['oren', 'Oren / limau mandarin', 'Buah'],
   ['jambu-batu', 'Jambu batu', 'Buah'],
   ['strawberi', 'Strawberi', 'Buah'],
+  ['anggur', 'Anggur / jus anggur', 'Buah'],
 
   ['santan', 'Santan', 'Peti sejuk & beku'],
   ['kelapa', 'Kelapa parut', 'Peti sejuk & beku'],
@@ -177,6 +179,7 @@ const DEF: Def[] = [
   ['kacang-hijau', 'Kacang hijau', 'Tin, kering & lain-lain'],
   ['kacang-dal', 'Kacang dal / lentil', 'Tin, kering & lain-lain'],
   ['kacang-kuda', 'Kacang kuda (chickpea)', 'Tin, kering & lain-lain'],
+  ['kacang-merah', 'Kacang merah (tin)', 'Tin, kering & lain-lain'],
   ['buah-keras', 'Buah keras', 'Tin, kering & lain-lain'],
   ['bijan', 'Bijan', 'Tin, kering & lain-lain'],
   ['kurma', 'Kurma', 'Tin, kering & lain-lain'],
@@ -216,12 +219,18 @@ const ABAI = 'abai';
 const TIADA = 'tiada';
 const PERATURAN: [string, RegExp][] = [
   // Bukan bahan yang dibeli / tidak perlu disemak
-  [ABAI, /^air( (panas|sejuk|suam|masak|mendidih|ais|berais|batu))?$|^ais\b(?! krim)|air berais|susu ibu|formula|air kukusan|air rebusan|^lidi|cawan kertas|buluh|minyak sembur|^arang$/],
+  [ABAI, /^air( (panas|sejuk|suam|masak|mendidih|ais|berais|batu))?$|^ais\b(?! krim)|air berais|susu ibu|formula|air kukusan|air rebusan|^lidi|cawan kertas|buluh|minyak sembur|^arang$|^tali\b/],
   // Bahan khas yang tiada dalam senarai — kekal "perlu juga"
   ['biji-selasih', /biji (selasih|chia)/],
   [TIADA, /jeruk|telur masin|telur ikan|cucur udang|nasi impit|daun ubi|keropok|tepung (ubi|tapioka|kastard|hun kwe)|pes (laksa|tomyam|miso)|tempoyak|budu|taucu|petis/],
   [TIADA, /kek (beras|ikan)|tteok|eomuk|fishcake|limau kering|loomi|daun salam/],
   ['bihun', /dangmyeon|sohun ubi keledek/],
+  ['anggur', /anggur/],
+  ['kacang-hijau', /kacang merah kecil|azuki/],
+  ['kacang-merah', /kacang merah/],
+  ['zukini', /zukini|zucchini/],
+  ['rempah-ratus', /lada sulah|allspice/],
+  ['mi', /mi segera/],
   ['kopi-segera', /kopi segera|nescaf/],
   ['kopi', /\bkopi\b/],
   ['milo', /\bmilo\b|coklat malt/],

@@ -1228,5 +1228,115 @@
     "fail": "File:Food Safety - Cut Waste in Refrigerators (20200608-FSIS-LSC-0189).jpg",
     "nama": "Food_Safety_-_Cut_Waste_in_Refrigerators_%2820200608-FSIS-LSC-0189%29.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Food_Safety_-_Cut_Waste_in_Refrigerators_%2820200608-FSIS-LSC-0189%29.jpg/960px-Food_Safety_-_Cut_Waste_in_Refrigerators_%2820200608-FSIS-LSC-0189%29.jpg"
+  },
+  "lasagna-daging": {
+    "fail": "File:Meaty Lasagna 8of8 (8736299782).jpg",
+    "nama": "Meaty_Lasagna_8of8_%288736299782%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Meaty_Lasagna_8of8_%288736299782%29.jpg/960px-Meaty_Lasagna_8of8_%288736299782%29.jpg"
+  },
+  "pizza-rumah": {
+    "fail": "File:Margherita Originale.JPG",
+    "nama": "Margherita_Originale.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Margherita_Originale.JPG/960px-Margherita_Originale.JPG"
+  },
+  "risotto-cendawan": {
+    "fail": "File:Mushroom and Leek Risotto (49535206656).jpg",
+    "nama": "Mushroom_and_Leek_Risotto_%2849535206656%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Mushroom_and_Leek_Risotto_%2849535206656%29.jpg/960px-Mushroom_and_Leek_Risotto_%2849535206656%29.jpg"
+  },
+  "ayam-parmigiana": {
+    "fail": "File:Chicken Parmigiana, Bar Apothecary, 2026 (01).jpg",
+    "nama": "Chicken_Parmigiana%2C_Bar_Apothecary%2C_2026_%2801%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Chicken_Parmigiana%2C_Bar_Apothecary%2C_2026_%2801%29.jpg/960px-Chicken_Parmigiana%2C_Bar_Apothecary%2C_2026_%2801%29.jpg"
+  },
+  "quiche-ayam-bayam": {
+    "fail": "File:Spinach quiche (4333163002).jpg",
+    "nama": "Spinach_quiche_%284333163002%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Spinach_quiche_%284333163002%29.jpg/960px-Spinach_quiche_%284333163002%29.jpg"
+  },
+  "crepe": {
+    "fail": "File:Crepes dsc07085.jpg",
+    "nama": "Crepes_dsc07085.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Crepes_dsc07085.jpg/960px-Crepes_dsc07085.jpg"
+  },
+  "daging-bourguignon": {
+    "fail": "File:Bœuf bourguignon.JPG",
+    "nama": "B%C5%93uf_bourguignon.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/B%C5%93uf_bourguignon.JPG/960px-B%C5%93uf_bourguignon.JPG"
+  },
+  "ratatouille": {
+    "fail": "File:Payam ratatoie.jpg",
+    "nama": "Payam_ratatoie.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Payam_ratatoie.jpg/960px-Payam_ratatoie.jpg"
+  },
+  "paella-ayam-makanan-laut": {
+    "fail": "File:Seafood paella, Brisbane, 12.2023.jpg",
+    "nama": "Seafood_paella%2C_Brisbane%2C_12.2023.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Seafood_paella%2C_Brisbane%2C_12.2023.jpg/960px-Seafood_paella%2C_Brisbane%2C_12.2023.jpg"
+  },
+  "tortilla-espanola": {
+    "fail": "File:Tortilla de patatas - 2009.jpg",
+    "nama": "Tortilla_de_patatas_-_2009.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Tortilla_de_patatas_-_2009.jpg/960px-Tortilla_de_patatas_-_2009.jpg"
+  },
+  "goulash-daging": {
+    "fail": "File:Liat Portal for Foodie Disorder - Homemade Goulash with Rice.jpg",
+    "nama": "Liat_Portal_for_Foodie_Disorder_-_Homemade_Goulash_with_Rice.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Liat_Portal_for_Foodie_Disorder_-_Homemade_Goulash_with_Rice.jpg/960px-Liat_Portal_for_Foodie_Disorder_-_Homemade_Goulash_with_Rice.jpg"
+  },
+  "shepherds-pie": {
+    "fail": "File:Shepherds pie - The Kew Greenhouse Cafe 2025-05-14.jpg",
+    "nama": "Shepherds_pie_-_The_Kew_Greenhouse_Cafe_2025-05-14.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Shepherds_pie_-_The_Kew_Greenhouse_Cafe_2025-05-14.jpg/960px-Shepherds_pie_-_The_Kew_Greenhouse_Cafe_2025-05-14.jpg"
+  },
+  "bebola-daging-sweden": {
+    "fail": "File:Swedish Meatballs IKEA Kota Baru Parahyangan.jpg",
+    "nama": "Swedish_Meatballs_IKEA_Kota_Baru_Parahyangan.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Swedish_Meatballs_IKEA_Kota_Baru_Parahyangan.jpg/960px-Swedish_Meatballs_IKEA_Kota_Baru_Parahyangan.jpg"
+  },
+  "souvlaki-ayam": {
+    "fail": "File:Chicken souvlaki at Hellenic 2.jpg",
+    "nama": "Chicken_souvlaki_at_Hellenic_2.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Chicken_souvlaki_at_Hellenic_2.jpg/960px-Chicken_souvlaki_at_Hellenic_2.jpg"
+  },
+  "moussaka": {
+    "fail": "File:Meat Moussaka - Kouzina, Brighton 2023-11-24.jpg",
+    "nama": "Meat_Moussaka_-_Kouzina%2C_Brighton_2023-11-24.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Meat_Moussaka_-_Kouzina%2C_Brighton_2023-11-24.jpg/960px-Meat_Moussaka_-_Kouzina%2C_Brighton_2023-11-24.jpg"
+  },
+  "spanakopita": {
+    "fail": "File:Gatimetradicionale.jpg",
+    "nama": "Gatimetradicionale.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Gatimetradicionale.jpg/960px-Gatimetradicionale.jpg"
+  },
+  "kofte-kebab": {
+    "fail": "File:Delicious dinner.JPG",
+    "nama": "Delicious_dinner.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Delicious_dinner.JPG/960px-Delicious_dinner.JPG"
+  },
+  "menemen": {
+    "fail": "File:Turkish egg dish Menemen.jpg",
+    "nama": "Turkish_egg_dish_Menemen.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Turkish_egg_dish_Menemen.jpg/960px-Turkish_egg_dish_Menemen.jpg"
+  },
+  "baklava": {
+    "fail": "File:Baklava - Turkish special, 80-ply.JPEG",
+    "nama": "Baklava_-_Turkish_special%2C_80-ply.JPEG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Baklava_-_Turkish_special%2C_80-ply.JPEG/960px-Baklava_-_Turkish_special%2C_80-ply.JPEG"
+  },
+  "taco-ayam": {
+    "fail": "File:Tacos with chicken breast.jpg",
+    "nama": "Tacos_with_chicken_breast.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Tacos_with_chicken_breast.jpg/960px-Tacos_with_chicken_breast.jpg"
+  },
+  "burrito-daging": {
+    "fail": "File:Burrito.JPG",
+    "nama": "Burrito.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Burrito.JPG/960px-Burrito.JPG"
+  },
+  "quesadilla-ayam": {
+    "fail": "File:Chicken quesadilla - Massachusetts.jpg",
+    "nama": "Chicken_quesadilla_-_Massachusetts.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Chicken_quesadilla_-_Massachusetts.jpg/960px-Chicken_quesadilla_-_Massachusetts.jpg"
   }
 }

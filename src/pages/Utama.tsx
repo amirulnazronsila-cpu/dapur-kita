@@ -98,6 +98,12 @@ export default function Utama() {
   const arab = giliran(resepiByKategori('arab'), 4);
   const indonesia = giliran(resepiByKategori('indonesia'), 4);
   const barat = giliran(resepiByKategori('barat'), 4);
+  const antarabangsa = [
+    { id: 'eropah', tajuk: 'Eropah', l: giliran(resepiByKategori('eropah'), 4) },
+    { id: 'anime', tajuk: 'Hidangan anime', l: giliran(resepiByKategori('anime'), 4) },
+    { id: 'mexico', tajuk: 'Mexico', l: giliran(resepiByKategori('mexico'), 4) },
+    { id: 'greek-turki', tajuk: 'Greek & Turki', l: giliran(resepiByKategori('greek-turki'), 4) }
+  ].filter((x) => x.l.length);
   // Minuman ikut waktu: pagi kopi/teh/smoothie, siang jus & air bazar, malam susu panas
   const jam = new Date().getHours();
   const waktuMinum = jam < 11 ? { tajuk: 'Minuman pagi', jenis: ['kopi', 'teh', 'smoothie'] }
@@ -466,6 +472,22 @@ export default function Utama() {
           ))}
         </div>
       </section>
+
+      {antarabangsa.map((x) => (
+        <section className="seksyen" key={x.id}>
+          <div className="seksyen-kepala">
+            <h2 className="tajuk-berlencana">
+              <Lencana kategori={x.id} kecil tinggi={16} ikonSaiz={20} /> {x.tajuk}
+            </h2>
+            <Link to={`/kategori/${x.id}`}>Semua</Link>
+          </div>
+          <div className="grid-kad">
+            {x.l.map((r) => (
+              <KadResepi key={r.id} r={r} />
+            ))}
+          </div>
+        </section>
+      ))}
 
       <section className="seksyen">
         <div className="seksyen-kepala">

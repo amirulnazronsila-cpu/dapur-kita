@@ -19,6 +19,10 @@ import { RAMADAN } from './resepi/ramadan';
 import { CEPAT } from './resepi/cepat';
 import { CEPAT_BORONG } from './resepi/cepatBorong';
 import { MINUMAN } from './resepi/minuman';
+import { EROPAH } from './resepi/eropah';
+import { GREEK_TURKI } from './resepi/greekTurki';
+import { MEXICO } from './resepi/mexico';
+import { ANIME } from './resepi/anime';
 import { BAYI_PERTAMA, TEKSTUR_RESEPI } from './resepi/bayiPertama';
 import { SIMPAN } from './simpan';
 import { NEGERI_SUSUNAN } from './kategori';
@@ -44,6 +48,10 @@ export const RESEPI: Resepi[] = [
   ...ARAB,
   ...INDONESIA,
   ...BARAT,
+  ...EROPAH,
+  ...GREEK_TURKI,
+  ...MEXICO,
+  ...ANIME,
   ...MINUMAN
 ].map((r) => ({
   ...r,

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { resepiById } from '../data';
 import { kategoriById } from '../data/kategori';
+import { Bendera, adaBendera, namaNegara } from '../components/Bendera';
 import { paparMasa, skalaBahan } from '../lib/format';
 import { useKegemaran, useNota, useSenarai, useSudahCuba } from '../lib/storage';
 import { Foto } from '../components/Foto';
@@ -133,6 +134,20 @@ export default function Resepi() {
           {r.tekstur ? ` · ${TEKSTUR.find((t) => t.id === r.tekstur)?.nama}` : ''}
           {r.negeri ? ` · ${r.negeri}` : ''}
         </Link>
+        {(adaBendera(r.negara) || r.anime) && (
+          <p className="asal-hidangan">
+            {adaBendera(r.negara) && (
+              <span>
+                <Bendera kod={r.negara} tinggi={15} /> {namaNegara(r.negara)}
+              </span>
+            )}
+            {r.anime && (
+              <span>
+                <Ikon n="anime" size={16} /> Dalam anime: <b>{r.anime}</b>
+              </span>
+            )}
+          </p>
+        )}
         <h1>{r.nama}</h1>
         {r.ringkasan && <p className="ringkasan">{r.ringkasan}</p>}
         {r.pautan && (
@@ -198,6 +213,24 @@ export default function Resepi() {
             ))}
           </ul>
         </div>
+      )}
+
+      {r.tukarHalal && r.tukarHalal.length > 0 && (
+        <section className="kotak-halal" aria-labelledby="tajuk-halal">
+          <h2 id="tajuk-halal">
+            <Ikon n="tick" size={18} /> Pertukaran halal
+          </h2>
+          <p className="kecil">Resepi asal guna bahan di kiri. Versi Dapur Kita guna bahan di kanan.</p>
+          <ul>
+            {r.tukarHalal.map((t) => (
+              <li key={t.asal}>
+                <span className="th-asal">{t.asal}</span>
+                <Ikon n="anakPanah" size={16} />
+                <span className="th-ganti">{t.ganti}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       {r.buatAwal && (
