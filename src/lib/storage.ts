@@ -109,3 +109,5 @@ export const useKegemaran = () => useStored<string[]>('kegemaran', []);
 export const useSudahCuba = () => useStored<string[]>('sudah-cuba', []);
 export const useSenarai = () => useStored<ItemSenarai[]>('senarai', []);
 export const useNota = (id: string) => useStored<string>('nota:' + id, '');
+/** Fasa 19: teknik asas yang dah dikuasai (disegerak). */
+export const useTeknikMahir = () => useStored<string[]>('teknik-mahir', []);

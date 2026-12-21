@@ -8,6 +8,8 @@ import { useResepiSendiri } from '../lib/resepiSendiri';
 import { KadResepi } from '../components/KadResepi';
 import { Ikon } from '../components/Ikon';
 import { Batik } from '../components/Batik';
+import { IDENTITI, Lencana } from '../components/Bendera';
+import { GAMBAR } from '../data/gambar';
 import { KadPanduan, PANDUAN_BAYI, PANDUAN_ALAHAN, PANDUAN_APA_ADA, PANDUAN_BEKAL, PANDUAN_MAKANAN_PERTAMA, PANDUAN_BORONG, PANDUAN_PANTANG, PANDUAN_PETI, PANDUAN_RAMADAN, PANDUAN_RAYA } from '../components/KadPanduan';
 
 export function SemuaKategori() {
@@ -19,13 +21,21 @@ export function SemuaKategori() {
       <div className="grid-kategori">
         {KATEGORI.map((k) => {
           const n = resepiByKategori(k.id).length;
+          const idn = IDENTITI[k.id];
+          const wakil = (idn?.wakil && GAMBAR[idn.wakil]?.src) || resepiByKategori(k.id).find((r) => r.gambar)?.gambar?.src;
           return (
-            <Link key={k.id} to={pautanKategori(k.id)} className={`kad-kategori ${k.akanDatang ? 'kabur' : ''} ${k.id === 'sendiri' ? 'kad-kategori-kita' : ''}`}>
-              <div>
+            <Link key={k.id} to={pautanKategori(k.id)} className={`kad-kategori ${k.akanDatang ? 'kabur' : ''} ${k.id === 'sendiri' ? 'kad-kategori-kita' : ''} ${wakil ? 'ada-foto' : ''}`}>
+              {wakil && (
+                <span className="kk-foto" aria-hidden="true">
+                  <img src={wakil} alt="" loading="lazy" decoding="async" />
+                </span>
+              )}
+              <span className="bilangan">{k.akanDatang ? 'Akan datang' : `${n} resepi`}</span>
+              <div className="kk-isi">
+                <Lencana kategori={k.id} />
                 <h2>{k.nama}</h2>
                 <p>{k.keterangan}</p>
               </div>
-              <span className="bilangan">{k.akanDatang ? 'Akan datang' : `${n} resepi`}</span>
             </Link>
           );
         })}
@@ -92,6 +102,10 @@ export function SatuKategori() {
       <Link to="/kategori" className="pautan-balik">
         <Ikon n="kiri" size={18} /> Kategori
       </Link>
+      <div className="tajuk-lencana">
+        <Lencana kategori={k.id} tinggi={26} ikonSaiz={22} />
+        {IDENTITI[k.id]?.asal && <span>Asal: {IDENTITI[k.id]?.asal}</span>}
+      </div>
       <h1 className="tajuk-halaman">{k.nama}</h1>
       <p className="sub-halaman">{k.keterangan}</p>
       {id === 'berpantang' && <KadPanduan {...PANDUAN_PANTANG} />}

@@ -250,6 +250,23 @@ export const CARIAN = {
   'milo-ais-dinosaur': ['milo dinosaur', 'milo ais', 'iced milo'],
   'coklat-panas': ['hot chocolate', 'hot cocoa mug'],
   'susu-kunyit-madu': ['turmeric milk glass', 'haldi doodh', 'golden milk drink', 'turmeric latte'],
+  // Fasa 19: Teknik Asas
+  'teknik-pisau': ['chopping vegetables cutting board', 'knife cutting board vegetables', 'diced vegetables cutting board'],
+  'teknik-bawang': ['sliced shallots', 'sliced onions cutting board', 'chopped onion knife'],
+  'teknik-kisar-rempah': ['chili paste', 'spice paste blender', 'sambal paste', 'mortar pestle chili'],
+  'teknik-pecah-minyak': ['sambal tumis', 'cooking sambal wok', 'rendang paste cooking', 'chili paste wok'],
+  'teknik-santan': ['coconut milk curry pot', 'pouring coconut milk', 'coconut milk bowl'],
+  'teknik-nasi': ['washing rice', 'cooked rice pot', 'rice cooker rice'],
+  'teknik-siang-ikan': ['cleaning fish knife', 'scaling fish', 'gutting fish'],
+  'teknik-potong-ayam': ['raw chicken cutting board', 'raw chicken drumsticks', 'raw chicken thighs'],
+  'teknik-goreng': ['deep frying wok', 'deep frying chicken oil', 'frying wok oil'],
+  'teknik-perap': ['marinated chicken', 'marinating chicken', 'marinated chicken turmeric'],
+  'teknik-rebus-telur': ['boiled eggs halved', 'soft boiled egg', 'boiled eggs'],
+  'teknik-kukus': ['bamboo steamer', 'steaming fish', 'steamer pot food'],
+  'teknik-stok': ['chicken stock pot', 'making chicken stock', 'bone broth pot'],
+  'teknik-uli-doh': ['kneading dough', 'kneading dough hands', 'bread dough kneading'],
+  'teknik-sukat': ['measuring cups spoons', 'measuring spoons', 'kitchen scale flour'],
+  'teknik-simpan': ['food storage containers refrigerator', 'refrigerator food', 'leftovers containers fridge'],
 };
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 async function ambil(url) {

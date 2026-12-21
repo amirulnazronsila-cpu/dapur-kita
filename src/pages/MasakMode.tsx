@@ -12,6 +12,7 @@ import { ButangTambahFoto } from '../components/FotoKita';
 import { Ikon } from '../components/Ikon';
 import { Lembaran } from '../components/Lembaran';
 import { BarisPemasa } from '../components/Pemasa';
+import { LembaranJurnal } from '../components/Jurnal';
 
 // ---------- Bahan yang disebut dalam satu langkah ----------
 const UMUM = new Set(['minyak', 'tepung', 'serbuk', 'daun', 'biji', 'sos', 'air', 'gula', 'cili', 'bawang', 'lada', 'kacang', 'buah', 'susu', 'stok', 'pes', 'jus', 'kek', 'nasi']);
@@ -70,7 +71,9 @@ export default function MasakMode() {
   const [i, setI] = useState(() => Math.min(n, Math.max(0, Number(cari.get('langkah')) || 0)));
   const orang = Number(cari.get('orang')) || r?.hidangan || 1;
   const faktor = r ? orang / r.hidangan : 1;
-  const [fotoBaru, setFotoBaru] = useState(0);
+  const [fotoBaru, setFotoBaru] = useState<string[]>([]);
+  const [bukaJurnal, setBukaJurnal] = useState(false);
+  const [jurnalDicatat, setJurnalDicatat] = useState(false);
   const [cuba, setCuba] = useSudahCuba();
   const [tetapan, setTetapan] = useTetapanMasak();
   const [lembar, setLembar] = useState<null | 'bahan' | 'bantuan' | 'pemasa'>(null);
@@ -295,12 +298,21 @@ export default function MasakMode() {
           <Foto resepi={r} className="mm-siap-foto" />
           <h1>Alhamdulillah, siap!</h1>
           <p>Selamat menjamu selera. Jangan lupa baca doa makan.</p>
-          {fotoBaru > 0 ? (
+          {jurnalDicatat ? (
             <p className="mm-ok" role="status">
-              <Ikon n="tick" size={18} /> {fotoBaru} foto disimpan dalam resepi ini
+              <Ikon n="buku" size={18} /> Dicatat dalam jurnal masak
             </p>
           ) : (
-            <ButangTambahFoto resepi={r.id} kelas="btn btn-kunyit btn-besar" lepas={(b) => setFotoBaru((x) => x + b.length)}>
+            <button className="btn btn-kunyit btn-besar" onClick={() => setBukaJurnal(true)}>
+              <Ikon n="buku" /> Catat dalam jurnal
+            </button>
+          )}
+          {fotoBaru.length > 0 ? (
+            <p className="mm-ok" role="status">
+              <Ikon n="tick" size={18} /> {fotoBaru.length} foto disimpan dalam resepi ini
+            </p>
+          ) : (
+            <ButangTambahFoto resepi={r.id} kelas="btn btn-garis-terang btn-besar" lepas={(b) => setFotoBaru((x) => [...x, ...b.map((f) => f.id)])}>
               <Ikon n="kamera" /> Ambil gambar hasil masakan
             </ButangTambahFoto>
           )}
@@ -313,6 +325,15 @@ export default function MasakMode() {
           >
             <Ikon n="tick" /> {cuba.includes(r.id) ? 'Kembali ke resepi' : 'Tanda sudah cuba'}
           </button>
+          {bukaJurnal && (
+            <LembaranJurnal
+              resepi={r.id}
+              nama={r.nama}
+              fotoAwal={fotoBaru[0]}
+              tutup={() => setBukaJurnal(false)}
+              lepasSimpan={() => setJurnalDicatat(true)}
+            />
+          )}
           <Link to="/" className="mm-pautan">
             Kembali ke Utama
           </Link>

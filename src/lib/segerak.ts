@@ -21,7 +21,9 @@ export const KUNCI_SEGERAK = [
   'borong-pilihan',
   'harga-sendiri',
   'zon-solat',
-  'musim'
+  'musim',
+  'teknik-mahir',
+  'jurnal'
 ];
 export const disegerak = (k: string) => KUNCI_SEGERAK.includes(k) || k.startsWith('nota:');
 
@@ -45,7 +47,9 @@ export function namaKunci(k: string): string {
       'borong-pilihan': 'masak borong',
       'harga-sendiri': 'harga barang',
       'zon-solat': 'zon waktu solat',
-      musim: 'tarikh musim'
+      musim: 'tarikh musim',
+      'teknik-mahir': 'teknik dikuasai',
+      jurnal: 'jurnal masak'
     } as Record<string, string>
   )[k] ?? k;
 }
@@ -71,6 +75,8 @@ const BENTUK_TETAP: Record<string, Bentuk> = {
   kegemaran: 'set',
   'sudah-cuba': 'set',
   'raya-siap': 'set',
+  'teknik-mahir': 'set',
+  jurnal: 'id',
   menu: 'obj',
   'foto-utama': 'obj',
   dapur: 'obj',

@@ -19,6 +19,9 @@ import { pautanResepi, teksResepi } from '../lib/kongsi';
 import { pakejResepi } from '../lib/gabung';
 import { dariTikTok, namaAsal, useResepiSendiri } from '../lib/resepiSendiri';
 import { FaktaKhasiat, KadKhasiat, KadKos } from '../components/Khasiat';
+import { teknikDalam } from '../data/teknik';
+import { KotakJurnalResepi } from '../components/Jurnal';
+import { useJurnal } from '../lib/jurnal';
 
 export default function Resepi() {
   const { id = '' } = useParams();
@@ -31,6 +34,7 @@ export default function Resepi() {
   const [cuba, setCuba] = useSudahCuba();
   const [, setSenarai] = useSenarai();
   const [nota, setNota] = useNota(id);
+  const [jurnal] = useJurnal();
   const [ditambah, setDitambah] = useState(false);
   const [keMenu, setKeMenu] = useState(false);
   const [kongsi, setKongsi] = useState(false);
@@ -48,6 +52,12 @@ export default function Resepi() {
   const kat = kategoriById(r.kategori);
   const sendiri = r.kategori === 'sendiri';
   const adaLangkah = r.langkah.length > 0;
+  const adaJurnal = jurnal.some((c) => c.resepi === r.id);
+  // Pautan ke Teknik Asas — setiap teknik hanya pada langkah pertama ia muncul
+  const dahTeknik = new Set<string>();
+  const teknikLangkah = r.langkah.map((l) =>
+    teknikDalam(l.tajuk + ' ' + l.teks).filter((t) => !dahTeknik.has(t.id) && (dahTeknik.add(t.id), true))
+  );
 
   const togol = (list: string[], set: (v: string[]) => void) =>
     set(list.includes(r.id) ? list.filter((x) => x !== r.id) : [...list, r.id]);
@@ -201,6 +211,8 @@ export default function Resepi() {
         </Link>
       )}
 
+      {adaJurnal && <KotakJurnalResepi resepi={r.id} nama={r.nama} />}
+
       <div className="resepi-badan">
         {r.bahan.length > 0 && (
         <section className="bahan" aria-labelledby="t-bahan">
@@ -297,6 +309,15 @@ export default function Resepi() {
                     )}
                   </h3>
                   <p>{l.teks}</p>
+                  {teknikLangkah[i].length > 0 && (
+                    <p className="pautan-teknik">
+                      {teknikLangkah[i].map((t) => (
+                        <Link key={t.id} to={`/teknik/${t.id}`}>
+                          <Ikon n="topi" size={15} /> Teknik: {t.nama}
+                        </Link>
+                      ))}
+                    </p>
+                  )}
                   {l.petua && (
                     <p className="petua">
                       <Ikon n="mentol" size={16} /> {l.petua}
@@ -345,6 +366,7 @@ export default function Resepi() {
             />
           </div>
 
+          {!adaJurnal && <KotakJurnalResepi resepi={r.id} nama={r.nama} />}
           <SeksyenFotoKita r={r} />
         </section>
       </div>

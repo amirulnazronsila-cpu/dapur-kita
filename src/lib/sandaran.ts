@@ -32,7 +32,7 @@ export function adaDataSendiri(stor = ambilStor()) {
     const v = stor[k];
     return Array.isArray(v) ? v.length > 0 : v && typeof v === 'object' ? Object.keys(v).length > 0 : !!v;
   };
-  return ['resepi-sendiri', 'kegemaran', 'senarai', 'menu', 'peti-beku', 'makanan-pertama', 'dapur'].some(isi) || Object.keys(stor).some((k) => k.startsWith('nota:') && stor[k]);
+  return ['resepi-sendiri', 'kegemaran', 'senarai', 'menu', 'peti-beku', 'makanan-pertama', 'dapur', 'jurnal'].some(isi) || Object.keys(stor).some((k) => k.startsWith('nota:') && stor[k]);
 }
 
 export interface Ringkasan {
@@ -43,6 +43,7 @@ export interface Ringkasan {
   peti: number;
   catatanBayi: number;
   nota: number;
+  jurnal: number;
 }
 export function ringkas(stor: Record<string, unknown>): Ringkasan {
   const pjg = (k: string) => (Array.isArray(stor[k]) ? (stor[k] as unknown[]).length : 0);
@@ -53,7 +54,8 @@ export function ringkas(stor: Record<string, unknown>): Ringkasan {
     hariMenu: stor.menu && typeof stor.menu === 'object' ? Object.keys(stor.menu as object).length : 0,
     peti: pjg('peti-beku'),
     catatanBayi: pjg('makanan-pertama'),
-    nota: Object.keys(stor).filter((k) => k.startsWith('nota:') && stor[k]).length
+    nota: Object.keys(stor).filter((k) => k.startsWith('nota:') && stor[k]).length,
+    jurnal: pjg('jurnal')
   };
 }
 export const teksRingkas = (r: Ringkasan) =>
@@ -64,7 +66,8 @@ export const teksRingkas = (r: Ringkasan) =>
     r.barang && `${r.barang} barang`,
     r.peti && `${r.peti} dalam peti beku`,
     r.catatanBayi && `${r.catatanBayi} catatan bayi`,
-    r.nota && `${r.nota} nota`
+    r.nota && `${r.nota} nota`,
+    r.jurnal && `${r.jurnal} catatan jurnal`
   ]
     .filter(Boolean)
     .join(' · ') || 'Tiada data sendiri lagi';

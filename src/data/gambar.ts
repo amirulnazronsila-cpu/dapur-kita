@@ -1382,5 +1382,101 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Dennis Lamczak",
     "lesen": "CC BY-SA 3.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Mug_Of_Cocoa_(78827175).jpeg"
+  },
+  "teknik-pisau": {
+    "src": "img/teknik-pisau.webp",
+    "kredit": "Pigup",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mirepoix_on_cutting_board.jpg"
+  },
+  "teknik-bawang": {
+    "src": "img/teknik-bawang.webp",
+    "kredit": "Sakurai Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sliced_shallots_for_bawang_goreng.JPG"
+  },
+  "teknik-kisar-rempah": {
+    "src": "img/teknik-kisar-rempah.webp",
+    "kredit": "Sannidhishetty",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kadepina_Kallu_(Traditional_Stone_Wet_Grinder).jpg"
+  },
+  "teknik-pecah-minyak": {
+    "src": "img/teknik-pecah-minyak.webp",
+    "kredit": "AyyanD",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sambal_belacan.jpg"
+  },
+  "teknik-santan": {
+    "src": "img/teknik-santan.webp",
+    "kredit": "Ramon FVelasquez",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Cocojf.jpg"
+  },
+  "teknik-nasi": {
+    "src": "img/teknik-nasi.webp",
+    "kredit": "Daniel Paullll",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Washing_of_rice.jpg"
+  },
+  "teknik-stok": {
+    "src": "img/teknik-stok.webp",
+    "kredit": "Neil Conway from Oakland, USA",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Lazy_Saturday_making_chicken_stock._(8276111072).jpg"
+  },
+  "teknik-siang-ikan": {
+    "src": "img/teknik-siang-ikan.webp",
+    "kredit": "BabyJat",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Fish_processing_at_Ggaba_Landing_Site%2C_Uganda.jpg"
+  },
+  "teknik-potong-ayam": {
+    "src": "img/teknik-potong-ayam.webp",
+    "kredit": "gran",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg"
+  },
+  "teknik-perap": {
+    "src": "img/teknik-perap.webp",
+    "kredit": "Dr. Chinchu C.",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Marinated_chicken_Kerala.jpg"
+  },
+  "teknik-goreng": {
+    "src": "img/teknik-goreng.webp",
+    "kredit": "PattayaPatrol",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:DFC_4207_Golden-fried_savory_fritters_sizzling_in_a_large_pan_freshly_scooped_with_a_wire_skimmer.jpg"
+  },
+  "teknik-kukus": {
+    "src": "img/teknik-kukus.webp",
+    "kredit": "D-Kuru",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Bamboo_steamer-top_oblique-fs_PNr%C2%B00727.jpg"
+  },
+  "teknik-uli-doh": {
+    "src": "img/teknik-uli-doh.webp",
+    "kredit": "Shixart1985",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Baker_woman's_hands_kneading_bread_dough.jpg"
+  },
+  "teknik-sukat": {
+    "src": "img/teknik-sukat.webp",
+    "kredit": "carol",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Metric_Volume_Measuring_Vessels_Frontsides-In_use.jpg"
+  },
+  "teknik-simpan": {
+    "src": "img/teknik-simpan.webp",
+    "kredit": "USDAgov Flickr set InfoField Food Safety - Cut Waste in Refrigerators Flickr tag",
+    "lesen": "Domain awam",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Food_Safety_-_Cut_Waste_in_Refrigerators_(20200608-FSIS-LSC-0189).jpg"
+  },
+  "teknik-rebus-telur": {
+    "src": "img/teknik-rebus-telur.webp",
+    "kredit": "Gerda Arendt",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Frankfurter_gr%C3%BCne_So%C3%9Fe_mit_Eiern%2C_Oberauroff.jpg"
   }
 };

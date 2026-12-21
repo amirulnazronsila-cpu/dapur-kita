@@ -3,6 +3,10 @@ import { Link, useNavigate } from 'react-router-dom';
 import { RESEPI, resepiById, resepiByKategori } from '../data';
 import { WAKTU_SEMUA, kunci, useMenu } from '../lib/menu';
 import { KATEGORI, pautanKategori } from '../data/kategori';
+import { Lencana } from '../components/Bendera';
+import { statistik, useJurnal } from '../lib/jurnal';
+import { TEKNIK } from '../data/teknik';
+import { useTeknikMahir } from '../lib/storage';
 import { paparMasa } from '../lib/format';
 import { Foto } from '../components/Foto';
 import { Ikon, MeterPedas } from '../components/Ikon';
@@ -67,6 +71,9 @@ function pilihanHariIni() {
 export default function Utama() {
   const nav = useNavigate();
   const [menu] = useMenu();
+  const [jurnal] = useJurnal();
+  const stJurnal = statistik(jurnal);
+  const [mahir] = useTeknikMahir();
   const menuHariIni = WAKTU_SEMUA.flatMap((w) => (menu[kunci(new Date())]?.[w.id] ?? []).map((id) => ({ w, r: resepiById(id) }))).filter((x) => x.r);
   const [q, setQ] = useState('');
   const [sendiri] = useResepiSendiri();
@@ -170,7 +177,8 @@ export default function Utama() {
 
       <div className="cip-baris" aria-label="Kategori">
         {KATEGORI.map((k) => (
-          <Link key={k.id} to={pautanKategori(k.id)} className="cip">
+          <Link key={k.id} to={pautanKategori(k.id)} className="cip cip-lencana">
+            <Lencana kategori={k.id} kecil tinggi={13} ikonSaiz={15} />
             {k.nama}
           </Link>
         ))}
@@ -214,6 +222,19 @@ export default function Utama() {
           </div>
         </div>
       </section>
+
+      <div className="aksi-kita aksi-jurnal-teknik">
+        <Link to="/jurnal" className="aksi-besar pandan">
+          <Ikon n="buku" size={26} />
+          <strong>Jurnal Masak</strong>
+          <small>{stJurnal.bulanIni ? `${stJurnal.bulanIni} kali masak bulan ini` : 'Catat apa dimasak & siapa suka'}</small>
+        </Link>
+        <Link to="/teknik" className="aksi-besar kunyit">
+          <Ikon n="topi" size={26} />
+          <strong>Teknik Asas</strong>
+          <small>{mahir.length ? `${mahir.length} / ${TEKNIK.length} teknik dikuasai` : `${TEKNIK.length} kemahiran dapur, langkah demi langkah`}</small>
+        </Link>
+      </div>
 
       <section className="seksyen">
         <div className="seksyen-kepala">

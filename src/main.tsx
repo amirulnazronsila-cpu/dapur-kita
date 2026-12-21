@@ -30,6 +30,8 @@ import MakananPertama from './pages/MakananPertama';
 import AlahanBayi from './pages/AlahanBayi';
 import Harga from './pages/Harga';
 import Segerak from './pages/Segerak';
+import { SemuaTeknik, SatuTeknik } from './pages/Teknik';
+import Jurnal from './pages/Jurnal';
 import './lib/segerak'; // mula jejak perubahan seawal mungkin
 import { titikHarian } from './lib/sandaran';
 import { NavBawah } from './components/NavBawah';
@@ -82,6 +84,9 @@ function Aplikasi() {
         <Route path="/alahan-bayi" element={<AlahanBayi />} />
         <Route path="/harga" element={<Harga />} />
         <Route path="/segerak" element={<Segerak />} />
+        <Route path="/teknik" element={<SemuaTeknik />} />
+        <Route path="/teknik/:id" element={<SatuTeknik />} />
+        <Route path="/jurnal" element={<Jurnal />} />
       </Routes>
       <PemasaLatar />
       {!modMasak && <NavBawah />}

@@ -25,6 +25,7 @@ export default function Simpanan() {
         teks={sendiri.length ? `${sendiri.length} resepi mak, TikTok & ciptaan sendiri` : 'Tulis resepi mak atau simpan pautan TikTok'}
         ikon="pensel"
       />
+      <KadPanduan ke="/jurnal" tajuk="Jurnal Masak" teks="Sejarah masakan, bintang & reaksi anak-anak" ikon="buku" />
       {disimpan.length ? (
         <div className="grid-kad">
           {disimpan.map((r) => (
