@@ -1338,5 +1338,25 @@
     "fail": "File:Chicken quesadilla - Massachusetts.jpg",
     "nama": "Chicken_quesadilla_-_Massachusetts.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Chicken_quesadilla_-_Massachusetts.jpg/960px-Chicken_quesadilla_-_Massachusetts.jpg"
+  },
+  "enchilada-ayam": {
+    "fail": "File:Slow Cooker Stacked Chicken Enchiladas 2 (29001071581).jpg",
+    "nama": "Slow_Cooker_Stacked_Chicken_Enchiladas_2_%2829001071581%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Slow_Cooker_Stacked_Chicken_Enchiladas_2_%2829001071581%29.jpg/960px-Slow_Cooker_Stacked_Chicken_Enchiladas_2_%2829001071581%29.jpg"
+  },
+  "chili-con-carne": {
+    "fail": "File:Bowl of chili.jpg",
+    "nama": "Bowl_of_chili.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Bowl_of_chili.jpg/960px-Bowl_of_chili.jpg"
+  },
+  "fajita-daging": {
+    "fail": "File:Flickr elisart 324248450--Beef and chicken fajitas.jpg",
+    "nama": "Flickr_elisart_324248450--Beef_and_chicken_fajitas.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Flickr_elisart_324248450--Beef_and_chicken_fajitas.jpg/960px-Flickr_elisart_324248450--Beef_and_chicken_fajitas.jpg"
+  },
+  "nachos-guacamole": {
+    "fail": "File:Nachos guacamole (anniversaire mexicain) octobre 2022.jpg",
+    "nama": "Nachos_guacamole_%28anniversaire_mexicain%29_octobre_2022.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Nachos_guacamole_%28anniversaire_mexicain%29_octobre_2022.jpg/960px-Nachos_guacamole_%28anniversaire_mexicain%29_octobre_2022.jpg"
   }
 }
