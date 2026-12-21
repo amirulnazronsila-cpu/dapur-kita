@@ -301,7 +301,7 @@ export const CARIAN = {
   'omurice': ['omurice', 'omelette rice', 'omu rice'],
   'karaage-ayam': ['karaage', 'chicken karaage', 'tori karaage'],
   'hamburg-steak': ['hamburg steak', 'hambagu', 'japanese hamburg steak'],
-  'bacon-telur-howl': ['beef bacon eggs', 'fried eggs breakfast pan', 'sunny side up eggs pan', 'eggs bacon frying pan'],
+  'bacon-telur-howl': ['fried eggs in frying pan', 'sunny side up eggs pan', 'fried eggs skillet', 'eggs frying pan breakfast'],
   'ramen-ponyo': ['instant ramen egg', 'instant noodles egg bowl', 'ramen egg green onion'],
   'okonomiyaki': ['okonomiyaki', 'okonomiyaki hiroshima', 'okonomiyaki plate'],
   'gyoza-ayam': ['gyoza', 'pan fried dumplings gyoza', 'potstickers'],

@@ -1478,5 +1478,257 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Gerda Arendt",
     "lesen": "CC0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Frankfurter_gr%C3%BCne_So%C3%9Fe_mit_Eiern%2C_Oberauroff.jpg"
+  },
+  "lasagna-daging": {
+    "src": "img/lasagna-daging.webp",
+    "kredit": "Breville USA",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Meaty_Lasagna_8of8_(8736299782).jpg"
+  },
+  "pizza-rumah": {
+    "src": "img/pizza-rumah.webp",
+    "kredit": "Mario56",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Margherita_Originale.JPG"
+  },
+  "risotto-cendawan": {
+    "src": "img/risotto-cendawan.webp",
+    "kredit": "spurekar",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mushroom_and_Leek_Risotto_(49535206656).jpg"
+  },
+  "ayam-parmigiana": {
+    "src": "img/ayam-parmigiana.webp",
+    "kredit": "Bahnfrend",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_Parmigiana%2C_Bar_Apothecary%2C_2026_(01).jpg"
+  },
+  "quiche-ayam-bayam": {
+    "src": "img/quiche-ayam-bayam.webp",
+    "kredit": "Karen and Brad Emerson",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Spinach_quiche_(4333163002).jpg"
+  },
+  "crepe": {
+    "src": "img/crepe.webp",
+    "kredit": "David Monniaux",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Crepes_dsc07085.jpg"
+  },
+  "daging-bourguignon": {
+    "src": "img/daging-bourguignon.webp",
+    "kredit": "Arnaud 25",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:B%C5%93uf_bourguignon.JPG"
+  },
+  "ratatouille": {
+    "src": "img/ratatouille.webp",
+    "kredit": "Payam elyas kordi",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Payam_ratatoie.jpg"
+  },
+  "paella-ayam-makanan-laut": {
+    "src": "img/paella-ayam-makanan-laut.webp",
+    "kredit": "Kgbo",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Seafood_paella%2C_Brisbane%2C_12.2023.jpg"
+  },
+  "tortilla-espanola": {
+    "src": "img/tortilla-espanola.webp",
+    "kredit": "Juan Mejuto",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Tortilla_de_patatas_-_2009.jpg"
+  },
+  "goulash-daging": {
+    "src": "img/goulash-daging.webp",
+    "kredit": "HaJunkiyada",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Liat_Portal_for_Foodie_Disorder_-_Homemade_Goulash_with_Rice.jpg"
+  },
+  "shepherds-pie": {
+    "src": "img/shepherds-pie.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Shepherds_pie_-_The_Kew_Greenhouse_Cafe_2025-05-14.jpg"
+  },
+  "souvlaki-ayam": {
+    "src": "img/souvlaki-ayam.webp",
+    "kredit": "Orderinchaos",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_souvlaki_at_Hellenic_2.jpg"
+  },
+  "moussaka": {
+    "src": "img/moussaka.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Meat_Moussaka_-_Kouzina%2C_Brighton_2023-11-24.jpg"
+  },
+  "spanakopita": {
+    "src": "img/spanakopita.webp",
+    "kredit": "Gatimetradicionale",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gatimetradicionale.jpg"
+  },
+  "kofte-kebab": {
+    "src": "img/kofte-kebab.webp",
+    "kredit": "Merbrandehof",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Delicious_dinner.JPG"
+  },
+  "menemen": {
+    "src": "img/menemen.webp",
+    "kredit": "E4024",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Turkish_egg_dish_Menemen.jpg"
+  },
+  "baklava": {
+    "src": "img/baklava.webp",
+    "kredit": "Kultigin",
+    "lesen": "Domain awam",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Baklava_-_Turkish_special%2C_80-ply.JPEG"
+  },
+  "taco-ayam": {
+    "src": "img/taco-ayam.webp",
+    "kredit": "Lauren Stephan",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Tacos_with_chicken_breast.jpg"
+  },
+  "burrito-daging": {
+    "src": "img/burrito-daging.webp",
+    "kredit": "samuelfernandezrivera",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Burrito.JPG"
+  },
+  "quesadilla-ayam": {
+    "src": "img/quesadilla-ayam.webp",
+    "kredit": "Daderot",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_quesadilla_-_Massachusetts.jpg"
+  },
+  "enchilada-ayam": {
+    "src": "img/enchilada-ayam.webp",
+    "kredit": "Sharon Chen from Austin, United States",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Slow_Cooker_Stacked_Chicken_Enchiladas_2_(29001071581).jpg"
+  },
+  "chili-con-carne": {
+    "src": "img/chili-con-carne.webp",
+    "kredit": "Carstor",
+    "lesen": "CC BY-SA 2.5",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Bowl_of_chili.jpg"
+  },
+  "fajita-daging": {
+    "src": "img/fajita-daging.webp",
+    "kredit": "Elisa Arteaga from Caracas, Venezuela",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Flickr_elisart_324248450--Beef_and_chicken_fajitas.jpg"
+  },
+  "nachos-guacamole": {
+    "src": "img/nachos-guacamole.webp",
+    "kredit": "Benoît Prieur",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nachos_guacamole_(anniversaire_mexicain)_octobre_2022.jpg"
+  },
+  "churros": {
+    "src": "img/churros.webp",
+    "kredit": "mike from New York, NY, US",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Churros_con_chocolate_Mexico_(32539051653).jpg"
+  },
+  "ramen-ichiraku": {
+    "src": "img/ramen-ichiraku.webp",
+    "kredit": "Guilhem Vellut",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Shoyu_Ramen.jpg"
+  },
+  "katsudon-ayam": {
+    "src": "img/katsudon-ayam.webp",
+    "kredit": "avlxyz",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_katsudon_by_avlxyz.jpg"
+  },
+  "omurice": {
+    "src": "img/omurice.webp",
+    "kredit": "Kanesue",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Omurice_by_Taimeiken.jpg"
+  },
+  "karaage-ayam": {
+    "src": "img/karaage-ayam.webp",
+    "kredit": "Ocdp",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_karaage_003.jpg"
+  },
+  "hamburg-steak": {
+    "src": "img/hamburg-steak.webp",
+    "kredit": "MaedaAkihiko",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Hamburg-Steak.jpg"
+  },
+  "ramen-ponyo": {
+    "src": "img/ramen-ponyo.webp",
+    "kredit": "Pravito",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Instant_noodle_with_boiled_egg_and_spinach.jpg"
+  },
+  "okonomiyaki": {
+    "src": "img/okonomiyaki.webp",
+    "kredit": "ume-y",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Okonomiyaki_001.jpg"
+  },
+  "gyoza-ayam": {
+    "src": "img/gyoza-ayam.webp",
+    "kredit": "Fumikas Sagisavas",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Beef_and_corn_potstickers.jpg"
+  },
+  "nikujaga": {
+    "src": "img/nikujaga.webp",
+    "kredit": "ノボホショコロトソ",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nikujaga_%E8%82%89%E3%81%98%E3%82%83%E3%81%8C.jpg"
+  },
+  "dorayaki": {
+    "src": "img/dorayaki.webp",
+    "kredit": "Ocdp",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Dorayaki_001_(3).jpg"
+  },
+  "gyros-daging": {
+    "src": "img/gyros-daging.webp",
+    "kredit": "AleGranholm",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:D%C3%B6ner_Kebab%2C_Berlin%2C_2010_(01).jpg"
+  },
+  "bacon-telur-howl": {
+    "src": "img/bacon-telur-howl.webp",
+    "kredit": "Horacio Cambeiro",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Fried_egg_cooking_in_a_pan.jpg"
+  },
+  "melon-pan": {
+    "src": "img/melon-pan.webp",
+    "kredit": "Sakurai Midori",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Melonpan.jpg"
+  },
+  "daging-manga": {
+    "src": "img/daging-manga.webp",
+    "kredit": "P1898",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Roast_beef_ribs.jpg"
+  },
+  "hanami-dango": {
+    "src": "img/hanami-dango.webp",
+    "kredit": "Ocdp",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sanshoku_Dango_001.jpg"
+  },
+  "bebola-daging-sweden": {
+    "src": "img/bebola-daging-sweden.webp",
+    "kredit": "Kim Scarborough",
+    "lesen": "CC BY-SA 2.5",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Swedish_meatballs.jpg"
   }
 };
