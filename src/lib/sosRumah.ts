@@ -14,7 +14,15 @@ const PERATURAN: [RegExp, string][] = [
   [/tzatziki/, 'tzatziki'],
   [/sos lada hitam/, 'sos-lada-hitam'],
   [/sos cili/, 'sos-cili-rumah'],
-  [/sos tomato|ketchup/, 'sos-tomato-rumah']
+  [/sos tomato|ketchup/, 'sos-tomato-rumah'],
+  // Fasa 21A: sambal buatan sendiri
+  [/sambal belacan/, 'sambal-belacan'],
+  [/sambal tempoyak/, 'sambal-tempoyak'],
+  [/sambal kicap/, 'sambal-kicap'],
+  [/sambal matah/, 'sambal-matah'],
+  [/sambal hijau|sambal ijo/, 'sambal-hijau'],
+  [/sambal (garing|udang kering)/, 'sambal-garing'],
+  [/sambal nyet|sambal bilis garing/, 'sambal-bilis-garing']
 ];
 
 /** Id resepi sos buatan sendiri untuk bahan ini, atau undefined. Tidak pautkan resepi kepada dirinya sendiri. */

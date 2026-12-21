@@ -107,7 +107,7 @@ const SAYUR = new Set(['kangkung-goreng-belacan', 'sayur-lemak-labu', 'bayam-mas
 const SAYUR_PANTANG = ['bayam-masak-air', 'sawi-tumis-halia', 'sup-sayur-campur'];
 const MINUMAN = new Set(['teh-tarik', 'air-halia-kurma']);
 /** Kategori untuk hidangan utama tengah hari / malam. */
-const KAT_LAUK = new Set(['melayu', 'cepat', 'berpantang', 'mamak-india', 'cina-halal', 'negeri', 'thai', 'jepun', 'korea', 'arab', 'indonesia', 'barat', 'ramadan', 'eropah', 'greek-turki', 'mexico', 'anime', 'sihat']);
+const KAT_LAUK = new Set(['melayu', 'cepat', 'berpantang', 'mamak-india', 'cina-halal', 'negeri', 'thai', 'jepun', 'korea', 'arab', 'indonesia', 'barat', 'ramadan', 'eropah', 'greek-turki', 'mexico', 'anime', 'sihat', 'laut']);
 /** Sampingan / snek / manisan — bukan lauk utama. */
 const BUKAN_LAUK = new Set([
   // Fasa 20: manisan, snek & sampingan antarabangsa

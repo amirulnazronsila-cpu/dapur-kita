@@ -86,7 +86,12 @@ export default function Utama() {
   const pantang = resepiByKategori('berpantang').map((_, i, l) => l[(hari + i) % l.length]).slice(0, 4);
   const melayu = resepiByKategori('melayu').filter((r) => r.id !== pilihan.id);
   // Empat kuih / pencuci mulut, bertukar setiap hari
-  const giliran = <T,>(l: T[], n: number) => l.map((_, i) => l[(hari + i) % l.length]).slice(0, n);
+  // Baris laman utama: utamakan resepi yang ada foto (jika cukup), digilir ikut hari.
+  const giliran = <T extends { gambar?: unknown },>(semua: T[], n: number) => {
+    const berFoto = semua.filter((r) => r.gambar);
+    const l = berFoto.length >= n ? berFoto : semua;
+    return l.map((_, i) => l[(hari + i) % l.length]).slice(0, n);
+  };
   const kuih = giliran(resepiByKategori('kuih'), 4);
   const manis = giliran(resepiByKategori('pencuci-mulut'), 4);
   const mamak = giliran(resepiByKategori('mamak-india'), 4);
@@ -103,6 +108,8 @@ export default function Utama() {
     { id: 'anime', tajuk: 'Hidangan anime', l: giliran(resepiByKategori('anime'), 4) },
     { id: 'mexico', tajuk: 'Mexico', l: giliran(resepiByKategori('mexico'), 4) },
     { id: 'greek-turki', tajuk: 'Greek & Turki', l: giliran(resepiByKategori('greek-turki'), 4) },
+    { id: 'laut', tajuk: 'Makanan laut', l: giliran(resepiByKategori('laut'), 4) },
+    { id: 'negeri', tajuk: 'Sabah & Sarawak', l: giliran(resepiByKategori('negeri').filter((r) => r.negeri === 'Sabah' || r.negeri === 'Sarawak'), 4) },
     { id: 'sihat', tajuk: 'Sihat & ringan', l: giliran(resepiByKategori('sihat'), 4) },
     { id: 'aiskrim', tajuk: 'Aiskrim & sorbet', l: giliran(resepiByKategori('aiskrim'), 4) }
   ].filter((x) => x.l.length);
@@ -476,7 +483,7 @@ export default function Utama() {
       </section>
 
       {antarabangsa.map((x) => (
-        <section className="seksyen" key={x.id}>
+        <section className="seksyen" key={x.tajuk}>
           <div className="seksyen-kepala">
             <h2 className="tajuk-berlencana">
               <Lencana kategori={x.id} kecil tinggi={16} ikonSaiz={20} /> {x.tajuk}

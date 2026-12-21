@@ -1593,5 +1593,120 @@
     "fail": "File:Vegan mayonnaise on bread.jpg",
     "nama": "Vegan_mayonnaise_on_bread.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Vegan_mayonnaise_on_bread.jpg/960px-Vegan_mayonnaise_on_bread.jpg"
+  },
+  "sambal-belacan": {
+    "fail": "File:Sambal Belacan.jpg",
+    "nama": "Sambal_Belacan.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Sambal_Belacan.jpg/960px-Sambal_Belacan.jpg"
+  },
+  "sambal-tempoyak": {
+    "fail": "File:Sambal Tempoyak.jpg",
+    "nama": "Sambal_Tempoyak.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sambal_Tempoyak.jpg/960px-Sambal_Tempoyak.jpg"
+  },
+  "sambal-mangga-muda": {
+    "fail": "File:SAMBAL MANGGA.jpg",
+    "nama": "SAMBAL_MANGGA.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/SAMBAL_MANGGA.jpg/960px-SAMBAL_MANGGA.jpg"
+  },
+  "sambal-hijau": {
+    "fail": "File:SAMBAL IJO.jpg",
+    "nama": "SAMBAL_IJO.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/SAMBAL_IJO.jpg/960px-SAMBAL_IJO.jpg"
+  },
+  "sambal-kicap": {
+    "fail": "File:SAMBAL KECAP.jpg",
+    "nama": "SAMBAL_KECAP.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/SAMBAL_KECAP.jpg/960px-SAMBAL_KECAP.jpg"
+  },
+  "sambal-matah": {
+    "fail": "File:Sambal matah.jpg",
+    "nama": "Sambal_matah.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Sambal_matah.jpg/960px-Sambal_matah.jpg"
+  },
+  "sambal-tomato": {
+    "fail": "File:SAMBAL TOMAT.jpg",
+    "nama": "SAMBAL_TOMAT.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/SAMBAL_TOMAT.jpg/960px-SAMBAL_TOMAT.jpg"
+  },
+  "sambal-bilis-garing": {
+    "fail": "File:Sambal goreng teri tempe.JPG",
+    "nama": "Sambal_goreng_teri_tempe.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Sambal_goreng_teri_tempe.JPG/960px-Sambal_goreng_teri_tempe.JPG"
+  },
+  "sambal-garing": {
+    "fail": "File:SAMBAL EBI.jpg",
+    "nama": "SAMBAL_EBI.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/SAMBAL_EBI.jpg/960px-SAMBAL_EBI.jpg"
+  },
+  "sambal-bawang": {
+    "fail": "File:SAMBAL BAWANG.jpg",
+    "nama": "SAMBAL_BAWANG.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/SAMBAL_BAWANG.jpg/960px-SAMBAL_BAWANG.jpg"
+  },
+  "udang-butter": {
+    "fail": "File:Butter Prawns Batu Ferringhi.JPG",
+    "nama": "Butter_Prawns_Batu_Ferringhi.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Butter_Prawns_Batu_Ferringhi.JPG/960px-Butter_Prawns_Batu_Ferringhi.JPG"
+  },
+  "udang-goreng-garam-lada": {
+    "fail": "File:Crevettes poivre et sel au restaurant le Mandarin à Palaiseau le 23 mai 2017.jpg",
+    "nama": "Crevettes_poivre_et_sel_au_restaurant_le_Mandarin_%C3%A0_Palaiseau_le_23_mai_2017.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Crevettes_poivre_et_sel_au_restaurant_le_Mandarin_%C3%A0_Palaiseau_le_23_mai_2017.jpg/960px-Crevettes_poivre_et_sel_au_restaurant_le_Mandarin_%C3%A0_Palaiseau_le_23_mai_2017.jpg"
+  },
+  "udang-sambal-petai": {
+    "fail": "File:Udang Sambal Petai.jpg",
+    "nama": "Udang_Sambal_Petai.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Udang_Sambal_Petai.jpg/960px-Udang_Sambal_Petai.jpg"
+  },
+  "sotong-goreng-tepung": {
+    "fail": "File:Deep-fried Calamari Rings.jpg",
+    "nama": "Deep-fried_Calamari_Rings.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Deep-fried_Calamari_Rings.jpg/960px-Deep-fried_Calamari_Rings.jpg"
+  },
+  "sotong-sambal": {
+    "fail": "File:Sotong sambal.jpg",
+    "nama": "Sotong_sambal.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Sotong_sambal.jpg/960px-Sotong_sambal.jpg"
+  },
+  "ketam-lada-hitam": {
+    "fail": "File:Black Pepper Crab.jpg",
+    "nama": "Black_Pepper_Crab.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Black_Pepper_Crab.jpg/960px-Black_Pepper_Crab.jpg"
+  },
+  "ketam-masak-cili": {
+    "fail": "File:Kepiting saus padang.jpg",
+    "nama": "Kepiting_saus_padang.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Kepiting_saus_padang.jpg/960px-Kepiting_saus_padang.jpg"
+  },
+  "mi-kolok-ayam": {
+    "fail": "File:Mi kolok.jpg",
+    "nama": "Mi_kolok.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Mi_kolok.jpg/960px-Mi_kolok.jpg"
+  },
+  "bubur-pedas-sarawak": {
+    "fail": "File:Bubur pedas melayu.jpg",
+    "nama": "Bubur_pedas_melayu.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Bubur_pedas_melayu.jpg/960px-Bubur_pedas_melayu.jpg"
+  },
+  "kek-lapis-sarawak": {
+    "fail": "File:Kek Lapis Sarawak.jpg",
+    "nama": "Kek_Lapis_Sarawak.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Kek_Lapis_Sarawak.jpg/960px-Kek_Lapis_Sarawak.jpg"
+  },
+  "paku-goreng-belacan": {
+    "fail": "File:Midin Masak.jpg",
+    "nama": "Midin_Masak.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Midin_Masak.jpg/960px-Midin_Masak.jpg"
+  },
+  "mi-tuaran-ayam": {
+    "fail": "File:Gombak Malaysia Tuaran-Mee-01.jpg",
+    "nama": "Gombak_Malaysia_Tuaran-Mee-01.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Gombak_Malaysia_Tuaran-Mee-01.jpg/960px-Gombak_Malaysia_Tuaran-Mee-01.jpg"
+  },
+  "nasi-kuning-sabah": {
+    "fail": "File:Nasi Kuning Daun Pisang.jpg",
+    "nama": "Nasi_Kuning_Daun_Pisang.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Nasi_Kuning_Daun_Pisang.jpg/960px-Nasi_Kuning_Daun_Pisang.jpg"
   }
 }

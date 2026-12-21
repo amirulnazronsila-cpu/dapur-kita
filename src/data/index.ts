@@ -26,6 +26,9 @@ import { ANIME } from './resepi/anime';
 import { SIHAT } from './resepi/sihat';
 import { SOS } from './resepi/sos';
 import { AISKRIM } from './resepi/aiskrim';
+import { SAMBAL } from './resepi/sambal';
+import { LAUT } from './resepi/laut';
+import { BORNEO } from './resepi/borneo';
 import { BAYI_PERTAMA, TEKSTUR_RESEPI } from './resepi/bayiPertama';
 import { SIMPAN } from './simpan';
 import { NEGERI_SUSUNAN } from './kategori';
@@ -44,7 +47,8 @@ export const RESEPI: Resepi[] = [
   ...PENCUCI_MULUT,
   ...MAMAK,
   ...CINA,
-  ...[...NEGERI].sort((a, b) => NEGERI_SUSUNAN.indexOf(a.negeri ?? '') - NEGERI_SUSUNAN.indexOf(b.negeri ?? '')),
+  ...LAUT,
+  ...[...NEGERI, ...BORNEO].sort((a, b) => NEGERI_SUSUNAN.indexOf(a.negeri ?? '') - NEGERI_SUSUNAN.indexOf(b.negeri ?? '')),
   ...THAI,
   ...JEPUN,
   ...KOREA,
@@ -56,6 +60,7 @@ export const RESEPI: Resepi[] = [
   ...MEXICO,
   ...ANIME,
   ...SIHAT,
+  ...SAMBAL,
   ...SOS,
   ...AISKRIM,
   ...MINUMAN

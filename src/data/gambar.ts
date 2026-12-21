@@ -1916,5 +1916,143 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Mx. Granger",
     "lesen": "CC0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Vegan_mayonnaise_on_bread.jpg"
+  },
+  "sambal-belacan": {
+    "src": "img/sambal-belacan.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sambal_Belacan.jpg"
+  },
+  "sambal-tempoyak": {
+    "src": "img/sambal-tempoyak.webp",
+    "kredit": "Cendy00",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sambal_Tempoyak.jpg"
+  },
+  "sambal-mangga-muda": {
+    "src": "img/sambal-mangga-muda.webp",
+    "kredit": "Windi Utari",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:SAMBAL_MANGGA.jpg"
+  },
+  "sambal-hijau": {
+    "src": "img/sambal-hijau.webp",
+    "kredit": "Windi Utari",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:SAMBAL_IJO.jpg"
+  },
+  "sambal-kicap": {
+    "src": "img/sambal-kicap.webp",
+    "kredit": "Windi Utari",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:SAMBAL_KECAP.jpg"
+  },
+  "sambal-matah": {
+    "src": "img/sambal-matah.webp",
+    "kredit": "ちちゃ",
+    "lesen": "CC BY 2.1",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sambal_matah.jpg"
+  },
+  "sambal-tomato": {
+    "src": "img/sambal-tomato.webp",
+    "kredit": "Windi Utari",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:SAMBAL_TOMAT.jpg"
+  },
+  "sambal-bilis-garing": {
+    "src": "img/sambal-bilis-garing.webp",
+    "kredit": "Sakurai Midori",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sambal_goreng_teri_tempe.JPG"
+  },
+  "sambal-garing": {
+    "src": "img/sambal-garing.webp",
+    "kredit": "Windi Utari",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:SAMBAL_EBI.jpg"
+  },
+  "sambal-bawang": {
+    "src": "img/sambal-bawang.webp",
+    "kredit": "Windi Utari",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:SAMBAL_BAWANG.jpg"
+  },
+  "udang-butter": {
+    "src": "img/udang-butter.webp",
+    "kredit": "DTW",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Butter_Prawns_Batu_Ferringhi.JPG"
+  },
+  "udang-goreng-garam-lada": {
+    "src": "img/udang-goreng-garam-lada.webp",
+    "kredit": "Lionel Allorge",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Crevettes_poivre_et_sel_au_restaurant_le_Mandarin_%C3%A0_Palaiseau_le_23_mai_2017.jpg"
+  },
+  "udang-sambal-petai": {
+    "src": "img/udang-sambal-petai.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Udang_Sambal_Petai.jpg"
+  },
+  "sotong-goreng-tepung": {
+    "src": "img/sotong-goreng-tepung.webp",
+    "kredit": "Ceeseven",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Deep-fried_Calamari_Rings.jpg"
+  },
+  "sotong-sambal": {
+    "src": "img/sotong-sambal.webp",
+    "kredit": "Anarohana70",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sotong_sambal.jpg"
+  },
+  "ketam-lada-hitam": {
+    "src": "img/ketam-lada-hitam.webp",
+    "kredit": "Daniel",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Black_Pepper_Crab.jpg"
+  },
+  "ketam-masak-cili": {
+    "src": "img/ketam-masak-cili.webp",
+    "kredit": "M Toegiono from Tokyo, Japan",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kepiting_saus_padang.jpg"
+  },
+  "mi-kolok-ayam": {
+    "src": "img/mi-kolok-ayam.webp",
+    "kredit": "Matja at ms.wikipedia",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mi_kolok.jpg"
+  },
+  "bubur-pedas-sarawak": {
+    "src": "img/bubur-pedas-sarawak.webp",
+    "kredit": "Bibazi",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Bubur_pedas_melayu.jpg"
+  },
+  "kek-lapis-sarawak": {
+    "src": "img/kek-lapis-sarawak.webp",
+    "kredit": "bob P-&-S",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kek_Lapis_Sarawak.jpg"
+  },
+  "paku-goreng-belacan": {
+    "src": "img/paku-goreng-belacan.webp",
+    "kredit": "BeiJiBear",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Midin_Masak.jpg"
+  },
+  "mi-tuaran-ayam": {
+    "src": "img/mi-tuaran-ayam.webp",
+    "kredit": "CEphoto, Uwe Aranas",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gombak_Malaysia_Tuaran-Mee-01.jpg"
+  },
+  "nasi-kuning-sabah": {
+    "src": "img/nasi-kuning-sabah.webp",
+    "kredit": "Supardisahabu",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nasi_Kuning_Daun_Pisang.jpg"
   }
 };

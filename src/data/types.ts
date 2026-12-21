@@ -26,7 +26,9 @@ export type KategoriId =
   | 'anime'
   | 'sihat'
   | 'sos'
-  | 'aiskrim';
+  | 'aiskrim'
+  | 'sambal'
+  | 'laut';
 
 export type Tahap = 'Mudah' | 'Sederhana' | 'Mencabar';
 

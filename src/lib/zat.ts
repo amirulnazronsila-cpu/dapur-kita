@@ -234,6 +234,11 @@ export const SPEK: Record<string, Spek> = {
   cendol: { z: [70, 0.2, 17, 0.1, 0.3, 2, 5], p: 'karbo', rm: 3, beli: ['bungkus 250 g', 250], u: { cawan: 160, bungkus: 250 } },
   asparagus: { z: [20, 2.2, 3.9, 0.1, 2.1, 1.9, 2], p: 'sayur', rm: 8, beli: ['ikat 250 g', 250], bdm: 0.8, u: { ikat: 250, batang: 20 } },
   ulam: { z: [35, 3, 5, 0.5, 3, 1, 10], p: 'sayur', rm: 2, beli: ['ikat', 150], bdm: 0.7, u: { ikat: 150, genggam: 30, cawan: 40 } },
+  ketam: { z: [87, 18, 0, 1.1, 0, 0, 290], p: 'protein', rm: kg(40), bdm: 0.3, u: { ekor: 300 } },
+  petai: { z: [100, 6, 15, 2, 2, 0, 5], p: 'sayur', rm: 4, beli: ['papan', 100], bdm: 0.6, u: { keping: 100, genggam: 50, cawan: 120 } },
+  tempoyak: { z: [150, 3, 25, 5, 3, 15, 600], p: 'perasa', rm: kg(30), u: { sb: 18, st: 6, cawan: 250 } },
+  paku: { z: [34, 4.6, 5.5, 0.4, 3, 0, 1], p: 'sayur', rm: kg(10), bdm: 0.6, u: { ikat: 300, genggam: 50, cawan: 40 } },
+  'sambal-tumis': { z: [180, 2, 15, 13, 3, 10, 600], p: 'perasa', rm: kg(25), u: { sb: 18, st: 6, cawan: 250 } },
   biskut: { z: [391, 8, 78, 4.3, 1, 40, 180], p: 'gula', rm: 12, beli: ['paket 200 g', 200], u: { keping: 11, cawan: 90 } }
 };
 
@@ -248,6 +253,7 @@ const VARIAN: Varian[] = [
   ['daging', /tanpa tulang/, {}],
   ['daging', /tulang|rusuk|tetelan/, { bdm: 0.35, rm: kg(22) }],
   ['daging', /kisar/, { z: [250, 17, 0, 20, 0, 0, 66] }],
+  ['terung', /terung asam/, { z: [30, 1, 6, 0.2, 2, 3, 2], u: { biji: 100 } }],
   ['ikan', /fillet|isi ikan|dori/, { bdm: 1 }],
   ['ikan', /salmon/, { z: [208, 20, 0, 13, 0, 0, 59], rm: kg(70), bdm: 1 }],
   // Kuning / putih sahaja: tetap beli sebiji telur, tetapi yang dimakan hanya sebahagian.

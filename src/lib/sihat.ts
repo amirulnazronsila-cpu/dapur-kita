@@ -3,7 +3,7 @@ import type { KategoriId, Resepi } from '../data/types';
 import { kiraResepi } from './zat';
 
 /** Bukan hidangan utama — tidak dimasukkan dalam penapis sihat. */
-const BUKAN_HIDANGAN = new Set<KategoriId>(['kuih', 'pencuci-mulut', 'minuman', 'aiskrim', 'sos', 'bayi-anak', 'sendiri']);
+const BUKAN_HIDANGAN = new Set<KategoriId>(['kuih', 'pencuci-mulut', 'minuman', 'aiskrim', 'sos', 'sambal', 'bayi-anak', 'sendiri']);
 
 /** Snek, manisan & sampingan (dikira sekeping/sebiji) — bukan satu hidangan. */
 const TAG_BUKAN = new Set(['manis', 'snek', 'sampingan', 'pencuci mulut', 'kuih', 'minuman', 'sos']);
