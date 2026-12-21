@@ -18,6 +18,7 @@ import { INDONESIA } from './resepi/indonesia';
 import { RAMADAN } from './resepi/ramadan';
 import { CEPAT } from './resepi/cepat';
 import { CEPAT_BORONG } from './resepi/cepatBorong';
+import { MINUMAN } from './resepi/minuman';
 import { BAYI_PERTAMA, TEKSTUR_RESEPI } from './resepi/bayiPertama';
 import { SIMPAN } from './simpan';
 import { NEGERI_SUSUNAN } from './kategori';
@@ -42,7 +43,8 @@ export const RESEPI: Resepi[] = [
   ...KOREA,
   ...ARAB,
   ...INDONESIA,
-  ...BARAT
+  ...BARAT,
+  ...MINUMAN
 ].map((r) => ({
   ...r,
   gambar: r.gambar ?? GAMBAR[r.id],
@@ -54,7 +56,13 @@ export const RESEPI: Resepi[] = [
 /** Resepi terbina + resepi kita sendiri (dari telefon ini). */
 export const semuaResepi = (): Resepi[] => [...bacaResepiSendiri(), ...RESEPI];
 export const resepiById = (id: string) => RESEPI.find((r) => r.id === id) ?? bacaResepiSendiri().find((r) => r.id === id);
-export const resepiByKategori = (k: string) => (k === 'sendiri' ? bacaResepiSendiri() : RESEPI.filter((r) => r.kategori === k));
+export const resepiByKategori = (k: string) =>
+  k === 'sendiri'
+    ? bacaResepiSendiri()
+    : k === 'minuman'
+      ? // Minuman: termasuk minuman dari kategori lain (teh tarik, sirap bandung, air halia kurma…)
+        RESEPI.filter((r) => r.kategori === 'minuman' || !!r.minuman)
+      : RESEPI.filter((r) => r.kategori === k);
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 

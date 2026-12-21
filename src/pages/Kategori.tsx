@@ -3,7 +3,7 @@ import type { Resepi } from '../data/types';
 import { RESEPI, resepiByKategori } from '../data';
 import { BEKAL_LAIN } from '../lib/menu';
 import { TEKSTUR } from '../data/makananPertama';
-import { CARA, KATEGORI, MUSIM, NEGERI_SUSUNAN, kategoriById, pautanKategori } from '../data/kategori';
+import { CARA, JENIS_MINUMAN, KATEGORI, MUSIM, NEGERI_SUSUNAN, kategoriById, pautanKategori } from '../data/kategori';
 import { useResepiSendiri } from '../lib/resepiSendiri';
 import { KadResepi } from '../components/KadResepi';
 import { Ikon } from '../components/Ikon';
@@ -54,6 +54,15 @@ export function SatuKategori() {
   const negeriPilih = id === 'negeri' ? params.get('negeri') : null;
   const ramadan = id === 'ramadan';
   const musimPilih = ramadan ? MUSIM.find((m) => m.id === params.get('musim')) : undefined;
+  const minum = id === 'minuman';
+  const jenisPilih = minum ? JENIS_MINUMAN.find((j) => j.id === params.get('jenis')) : undefined;
+  const tanpaKafein = minum && params.get('anak') === '1';
+  const setMinum = (jenis?: string, anak = tanpaKafein) => {
+    const p: Record<string, string> = {};
+    if (jenis) p.jenis = jenis;
+    if (anak) p.anak = '1';
+    setParams(p, { replace: true });
+  };
   const cepat = id === 'cepat';
   const caraPilih = cepat ? CARA.find((c) => c.id === params.get('cara')) : undefined;
   // Resepi kategori lain yang juga cepat siap / sesuai bekal
@@ -63,7 +72,9 @@ export function SatuKategori() {
     ...semua.filter((r) => r.cara?.includes(c)),
     ...(c === '20-minit' ? laju : c === 'bekal' ? bekalLain : [])
   ];
-  const senarai: Resepi[] = caraPilih
+  const senarai: Resepi[] = minum
+    ? semua.filter((r) => (!jenisPilih || r.minuman === jenisPilih.id) && (!tanpaKafein || !r.kafein))
+    : caraPilih
     ? ikutCara(caraPilih.id)
     : peringkat
     ? semua.filter((r) => peringkat.padan(r.umurMin ?? 0))
@@ -106,6 +117,44 @@ export function SatuKategori() {
               </button>
             ))}
           </div>
+        </>
+      )}
+      {minum && (
+        <>
+          <div className="cip-baris" role="group" aria-label="Tapis ikut jenis minuman">
+            <button type="button" className={`cip ${!jenisPilih ? 'cip-aktif' : ''}`} aria-pressed={!jenisPilih} onClick={() => setMinum()}>
+              Semua
+            </button>
+            {JENIS_MINUMAN.filter((j) => semua.some((r) => r.minuman === j.id && (!tanpaKafein || !r.kafein))).map((j) => (
+              <button
+                key={j.id}
+                type="button"
+                className={`cip ${jenisPilih?.id === j.id ? 'cip-aktif' : ''}`}
+                aria-pressed={jenisPilih?.id === j.id}
+                onClick={() => setMinum(j.id)}
+              >
+                {j.nama} <span className="cip-n">{semua.filter((r) => r.minuman === j.id && (!tanpaKafein || !r.kafein)).length}</span>
+              </button>
+            ))}
+          </div>
+          <label className="suis gelap suis-anak">
+            <input type="checkbox" checked={tanpaKafein} onChange={(e) => setMinum(jenisPilih?.id, e.target.checked)} />
+            <span>
+              Tanpa kafein — sesuai anak <small>(sembunyikan kopi & teh)</small>
+            </span>
+          </label>
+          {tanpaKafein && (
+            <div className="kotak-info-minum" role="note">
+              <strong>Minuman anak-anak</strong>
+              <ul>
+                <li>Air kosong & susu ialah minuman utama. Bayi bawah 6 bulan: susu ibu/formula sahaja, tiada air lain.</li>
+                <li>Jus buah: tiada untuk bawah 1 tahun; si 2 tahun paling banyak ½ cawan sehari, si 5 tahun ¾ cawan.</li>
+                <li>Madu dilarang bawah 1 tahun. Kurangkan gula & susu pekat dalam bahagian anak.</li>
+                <li>Biji selasih, cincau & jeli: kembangkan / potong kecil — risiko tercekik.</li>
+              </ul>
+            </div>
+          )}
+          {jenisPilih && <p className="seksyen-ket">{jenisPilih.keterangan}</p>}
         </>
       )}
       {cepat && (
@@ -235,6 +284,29 @@ export function SatuKategori() {
             </div>
           </section>
         </>
+      ) : minum && !jenisPilih ? (
+        JENIS_MINUMAN.map((j) => {
+          const l = senarai.filter((r) => r.minuman === j.id);
+          if (!l.length) return null;
+          return (
+            <section key={j.id} className="seksyen" aria-labelledby={`jenis-${j.id}`}>
+              <div className="seksyen-kepala">
+                <div>
+                  <h2 id={`jenis-${j.id}`}>{j.nama}</h2>
+                  <p className="seksyen-ket">{j.keterangan}</p>
+                </div>
+                <Link to={{ search: `?jenis=${j.id}${tanpaKafein ? '&anak=1' : ''}` }} replace>
+                  Semua
+                </Link>
+              </div>
+              <div className="grid-kad">
+                {l.map((r) => (
+                  <KadResepi key={r.id} r={r} />
+                ))}
+              </div>
+            </section>
+          );
+        })
       ) : ramadan && !musimPilih ? (
         MUSIM.map((m) => (
           <section key={m.id} className="seksyen" aria-labelledby={`musim-${m.id}`}>

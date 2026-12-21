@@ -21,7 +21,7 @@ import { Ikon } from './Ikon';
 // Warna carta (disemak untuk buta warna): karbohidrat, protein, lemak, sayur & buah.
 export const WARNA = { karbo: '#e3a21a', protein: '#b8321f', lemak: '#3f5f9e', sayur: '#2e7d4a' };
 
-const BUKAN_PINGGAN = new Set(['kuih', 'pencuci-mulut']);
+const BUKAN_PINGGAN = new Set(['kuih', 'pencuci-mulut', 'minuman']);
 
 /** Boleh dikira dengan munasabah? (Draf / resepi tanpa bahan → tidak.) */
 export function bolehKira(r: Resepi, k: Kiraan) {
@@ -241,7 +241,7 @@ export function KadKhasiat({ r }: { r: Resepi }) {
           <p className="kecil">Rujukan: 2000 kcal sehari (NRV Malaysia). Natrium, gula & lemak ialah had maksimum.</p>
         </div>
 
-        {!BUKAN_PINGGAN.has(r.kategori) && (
+        {!BUKAN_PINGGAN.has(r.kategori) && !r.minuman && (
           <div className="kad-zat">
             <Pinggan k={k} />
           </div>

@@ -988,5 +988,165 @@
     "fail": "File:Korean stew-Kimchi jjigae-01.jpg",
     "nama": "Korean_stew-Kimchi_jjigae-01.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Korean_stew-Kimchi_jjigae-01.jpg/960px-Korean_stew-Kimchi_jjigae-01.jpg"
+  },
+  "kopi-o-kopitiam": {
+    "fail": "File:Kopi O.jpg",
+    "nama": "Kopi_O.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Kopi_O.jpg/960px-Kopi_O.jpg"
+  },
+  "kopi-susu-kopitiam": {
+    "fail": "File:Kopi susu .jpg",
+    "nama": "Kopi_susu_.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Kopi_susu_.jpg/960px-Kopi_susu_.jpg"
+  },
+  "kopi-ais": {
+    "fail": "File:Iced Ipoh White Coffee.jpg",
+    "nama": "Iced_Ipoh_White_Coffee.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Iced_Ipoh_White_Coffee.jpg/960px-Iced_Ipoh_White_Coffee.jpg"
+  },
+  "cham-kopi-teh": {
+    "fail": "File:Tea+Coffee Cham - Old Town Kopitiam Mamak AUD3.jpg",
+    "nama": "Tea%2BCoffee_Cham_-_Old_Town_Kopitiam_Mamak_AUD3.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Tea%2BCoffee_Cham_-_Old_Town_Kopitiam_Mamak_AUD3.jpg/960px-Tea%2BCoffee_Cham_-_Old_Town_Kopitiam_Mamak_AUD3.jpg"
+  },
+  "kopi-dalgona": {
+    "fail": "File:Homemade Dalgona Coffee.jpg",
+    "nama": "Homemade_Dalgona_Coffee.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Homemade_Dalgona_Coffee.jpg/960px-Homemade_Dalgona_Coffee.jpg"
+  },
+  "latte-ais-rumah": {
+    "fail": "File:Iced latte - Trading Post Coffee Roasters 2024-06-21.jpg",
+    "nama": "Iced_latte_-_Trading_Post_Coffee_Roasters_2024-06-21.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Iced_latte_-_Trading_Post_Coffee_Roasters_2024-06-21.jpg/960px-Iced_latte_-_Trading_Post_Coffee_Roasters_2024-06-21.jpg"
+  },
+  "teh-o-ais-limau": {
+    "fail": "File:Iced Lemon Tea with Syrup.JPG",
+    "nama": "Iced_Lemon_Tea_with_Syrup.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Iced_Lemon_Tea_with_Syrup.JPG/960px-Iced_Lemon_Tea_with_Syrup.JPG"
+  },
+  "teh-halia": {
+    "fail": "File:Teh Halia (Singapore).jpg",
+    "nama": "Teh_Halia_%28Singapore%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Teh_Halia_%28Singapore%29.jpg/960px-Teh_Halia_%28Singapore%29.jpg"
+  },
+  "teh-c-special": {
+    "fail": "File:3 Layer Milk Tea.jpg",
+    "nama": "3_Layer_Milk_Tea.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/3_Layer_Milk_Tea.jpg/960px-3_Layer_Milk_Tea.jpg"
+  },
+  "teh-susu-thai": {
+    "fail": "File:Cha-Yen (Thai iced tea) - Namo 2026-07-30.jpg",
+    "nama": "Cha-Yen_%28Thai_iced_tea%29_-_Namo_2026-07-30.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Cha-Yen_%28Thai_iced_tea%29_-_Namo_2026-07-30.jpg/960px-Cha-Yen_%28Thai_iced_tea%29_-_Namo_2026-07-30.jpg"
+  },
+  "teh-hijau-madu-limau": {
+    "fail": "File:Iced Green Tea.JPG",
+    "nama": "Iced_Green_Tea.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Iced_Green_Tea.JPG/960px-Iced_Green_Tea.JPG"
+  },
+  "jus-tembikai": {
+    "fail": "File:Watermelon Juice 1.jpg",
+    "nama": "Watermelon_Juice_1.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Watermelon_Juice_1.jpg/960px-Watermelon_Juice_1.jpg"
+  },
+  "jus-oren-segar": {
+    "fail": "File:Fresh orange juice - The Lido Restaurant, Worthing 2026-08-28.jpg",
+    "nama": "Fresh_orange_juice_-_The_Lido_Restaurant%2C_Worthing_2026-08-28.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Fresh_orange_juice_-_The_Lido_Restaurant%2C_Worthing_2026-08-28.jpg/960px-Fresh_orange_juice_-_The_Lido_Restaurant%2C_Worthing_2026-08-28.jpg"
+  },
+  "jus-epal-hijau": {
+    "fail": "File:Cucumber celery apple juice.jpg",
+    "nama": "Cucumber_celery_apple_juice.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Cucumber_celery_apple_juice.jpg/960px-Cucumber_celery_apple_juice.jpg"
+  },
+  "jus-mangga": {
+    "fail": "File:Glass of Mango Juice.jpg",
+    "nama": "Glass_of_Mango_Juice.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Glass_of_Mango_Juice.jpg/960px-Glass_of_Mango_Juice.jpg"
+  },
+  "jus-jambu-batu": {
+    "fail": "File:Fresh Gvava Juice.JPG",
+    "nama": "Fresh_Gvava_Juice.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Fresh_Gvava_Juice.JPG/960px-Fresh_Gvava_Juice.JPG"
+  },
+  "jus-lobak-susu": {
+    "fail": "File:Carrot Smoothie.jpg",
+    "nama": "Carrot_Smoothie.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Carrot_Smoothie.jpg/960px-Carrot_Smoothie.jpg"
+  },
+  "jus-nanas-pudina": {
+    "fail": "File:Batido de piña.jpg",
+    "nama": "Batido_de_pi%C3%B1a.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Batido_de_pi%C3%B1a.jpg/960px-Batido_de_pi%C3%B1a.jpg"
+  },
+  "smoothie-pisang-oat": {
+    "fail": "File:Banana Milkshake.jpg",
+    "nama": "Banana_Milkshake.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Banana_Milkshake.jpg/960px-Banana_Milkshake.jpg"
+  },
+  "lassi-mangga": {
+    "fail": "File:Mango Lassi .jpg",
+    "nama": "Mango_Lassi_.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Mango_Lassi_.jpg/960px-Mango_Lassi_.jpg"
+  },
+  "jus-avokado-coklat": {
+    "fail": "File:IndonesianFood JusAlpokat.JPG",
+    "nama": "IndonesianFood_JusAlpokat.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/IndonesianFood_JusAlpokat.JPG/960px-IndonesianFood_JusAlpokat.JPG"
+  },
+  "milkshake-strawberi": {
+    "fail": "File:Milkshake beverage strawberry drink-1021027.jpg",
+    "nama": "Milkshake_beverage_strawberry_drink-1021027.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Milkshake_beverage_strawberry_drink-1021027.jpg/960px-Milkshake_beverage_strawberry_drink-1021027.jpg"
+  },
+  "smoothie-betik-pisang": {
+    "fail": "File:Batido de papaya.jpg",
+    "nama": "Batido_de_papaya.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Batido_de_papaya.jpg/960px-Batido_de_papaya.jpg"
+  },
+  "air-limau-asam-boi": {
+    "fail": "File:Calamansi juice (Filipino lemonade).jpg",
+    "nama": "Calamansi_juice_%28Filipino_lemonade%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Calamansi_juice_%28Filipino_lemonade%29.jpg/960px-Calamansi_juice_%28Filipino_lemonade%29.jpg"
+  },
+  "air-soya-pandan": {
+    "fail": "File:Soy milk (2).jpg",
+    "nama": "Soy_milk_%282%29.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Soy_milk_%282%29.jpg/960px-Soy_milk_%282%29.jpg"
+  },
+  "air-jagung": {
+    "fail": "File:Suco de milho verde.jpg",
+    "nama": "Suco_de_milho_verde.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Suco_de_milho_verde.jpg/960px-Suco_de_milho_verde.jpg"
+  },
+  "sirap-selasih-ais": {
+    "fail": "File:Basil seed melon flavored drink - Massachusetts.jpg",
+    "nama": "Basil_seed_melon_flavored_drink_-_Massachusetts.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Basil_seed_melon_flavored_drink_-_Massachusetts.jpg/960px-Basil_seed_melon_flavored_drink_-_Massachusetts.jpg"
+  },
+  "susu-kunyit-madu": {
+    "fail": "File:Haldiwala Doodh.jpg",
+    "nama": "Haldiwala_Doodh.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Haldiwala_Doodh.jpg/960px-Haldiwala_Doodh.jpg"
+  },
+  "cincau-susu-soya": {
+    "fail": "File:Grass jelly and soymilk flickr user avlxyz.jpg",
+    "nama": "Grass_jelly_and_soymilk_flickr_user_avlxyz.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Grass_jelly_and_soymilk_flickr_user_avlxyz.jpg/960px-Grass_jelly_and_soymilk_flickr_user_avlxyz.jpg"
+  },
+  "air-kelapa-selasih": {
+    "fail": "File:Kokossaft mit gerösteten Kokosstücken 5074.jpg",
+    "nama": "Kokossaft_mit_ger%C3%B6steten_Kokosst%C3%BCcken_5074.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Kokossaft_mit_ger%C3%B6steten_Kokosst%C3%BCcken_5074.jpg/960px-Kokossaft_mit_ger%C3%B6steten_Kokosst%C3%BCcken_5074.jpg"
+  },
+  "milo-ais-dinosaur": {
+    "fail": "File:Milo dinosaur - a cup of Milo with undissolved Milo powder added on top.jpg",
+    "nama": "Milo_dinosaur_-_a_cup_of_Milo_with_undissolved_Milo_powder_added_on_top.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Milo_dinosaur_-_a_cup_of_Milo_with_undissolved_Milo_powder_added_on_top.jpg/960px-Milo_dinosaur_-_a_cup_of_Milo_with_undissolved_Milo_powder_added_on_top.jpg"
+  },
+  "coklat-panas": {
+    "fail": "File:Mug Of Cocoa (78827175).jpeg",
+    "nama": "Mug_Of_Cocoa_%2878827175%29.jpeg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Mug_Of_Cocoa_%2878827175%29.jpeg/960px-Mug_Of_Cocoa_%2878827175%29.jpeg"
   }
 }

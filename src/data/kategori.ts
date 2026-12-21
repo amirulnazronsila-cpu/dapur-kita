@@ -4,6 +4,7 @@ export const KATEGORI: Kategori[] = [
   { id: 'sendiri', nama: 'Resepi Kita', keterangan: 'Resepi mak, simpanan TikTok & ciptaan kita sendiri' },
   { id: 'melayu', nama: 'Melayu', keterangan: 'Lauk harian & klasik kenduri' },
   { id: 'cepat', nama: 'Cepat & Mudah', keterangan: 'Siap 20 minit, satu periuk, periuk nasi, air fryer, masak borong & bekal anak' },
+  { id: 'minuman', nama: 'Minuman', keterangan: 'Kopi, teh, jus buah, smoothie, air bazar & susu panas' },
   { id: 'ramadan', nama: 'Ramadan & Raya', keterangan: 'Sahur, juadah berbuka, hidangan pagi raya, kuih raya & Aidiladha' },
   { id: 'negeri', nama: 'Warisan Negeri', keterangan: 'Laksa, nasi dagang, rendang tok, pansuh — dari Perlis ke Sabah' },
   { id: 'berpantang', nama: 'Ibu Berpantang', keterangan: 'Sup, halia & lauk berkhasiat selepas bersalin' },
@@ -48,4 +49,14 @@ export const CARA: { id: import('./types').Cara; nama: string; keterangan: strin
   { id: 'air-fryer', nama: 'Air fryer', keterangan: 'Rangup tanpa periuk minyak panas' },
   { id: 'borong', nama: 'Masak borong', keterangan: 'Masak hujung minggu, simpan dalam peti beku' },
   { id: 'bekal', nama: 'Bekal tadika', keterangan: 'Senang dimakan sendiri, tahan sampai waktu rehat' }
+];
+
+/** Bahagian dalam kategori Minuman. */
+export const JENIS_MINUMAN: { id: import('./types').JenisMinuman; nama: string; keterangan: string }[] = [
+  { id: 'kopi', nama: 'Kopi', keterangan: 'Kopi O, kopi susu kopitiam, kopi ais, cham & dalgona' },
+  { id: 'teh', nama: 'Teh', keterangan: 'Teh tarik, teh O ais limau, teh halia, teh C special & teh Thai' },
+  { id: 'jus', nama: 'Jus buah', keterangan: 'Diblend segar — tembikai, oren, mangga, jambu, lobak susu' },
+  { id: 'smoothie', nama: 'Smoothie & milkshake', keterangan: 'Pekat & mengenyangkan — sarapan cepat atau minum petang' },
+  { id: 'tradisional', nama: 'Air tradisional & bazar', keterangan: 'Sirap bandung, barli, soya, jagung, cincau, asam boi' },
+  { id: 'susu-panas', nama: 'Susu & minuman panas', keterangan: 'Milo, coklat panas, susu kunyit & air halia' }
 ];

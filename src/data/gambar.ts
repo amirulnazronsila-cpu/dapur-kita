@@ -1190,5 +1190,197 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "by miyagawa",
     "lesen": "CC BY-SA 2.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Korean_stew-Kimchi_jjigae-01.jpg"
+  },
+  "kopi-o-kopitiam": {
+    "src": "img/kopi-o-kopitiam.webp",
+    "kredit": "Digital Terrorist",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kopi_O.jpg"
+  },
+  "kopi-susu-kopitiam": {
+    "src": "img/kopi-susu-kopitiam.webp",
+    "kredit": "Adhmi",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kopi_susu_.jpg"
+  },
+  "kopi-ais": {
+    "src": "img/kopi-ais.webp",
+    "kredit": "KtMystic",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Iced_Ipoh_White_Coffee.jpg"
+  },
+  "cham-kopi-teh": {
+    "src": "img/cham-kopi-teh.webp",
+    "kredit": "Avlxyz",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Tea%2BCoffee_Cham_-_Old_Town_Kopitiam_Mamak_AUD3.jpg"
+  },
+  "kopi-dalgona": {
+    "src": "img/kopi-dalgona.webp",
+    "kredit": "Wikieditkid",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Homemade_Dalgona_Coffee.jpg"
+  },
+  "latte-ais-rumah": {
+    "src": "img/latte-ais-rumah.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Iced_latte_-_Trading_Post_Coffee_Roasters_2024-06-21.jpg"
+  },
+  "teh-o-ais-limau": {
+    "src": "img/teh-o-ais-limau.webp",
+    "kredit": "Ceeseven",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Iced_Lemon_Tea_with_Syrup.JPG"
+  },
+  "teh-halia": {
+    "src": "img/teh-halia.webp",
+    "kredit": "Schahryar .",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Teh_Halia_(Singapore).jpg"
+  },
+  "teh-c-special": {
+    "src": "img/teh-c-special.webp",
+    "kredit": "Jhlam79",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:3_Layer_Milk_Tea.jpg"
+  },
+  "teh-susu-thai": {
+    "src": "img/teh-susu-thai.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Cha-Yen_(Thai_iced_tea)_-_Namo_2026-07-30.jpg"
+  },
+  "teh-hijau-madu-limau": {
+    "src": "img/teh-hijau-madu-limau.webp",
+    "kredit": "Ceeseven",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Iced_Green_Tea.JPG"
+  },
+  "jus-tembikai": {
+    "src": "img/jus-tembikai.webp",
+    "kredit": "Gaurav Dhwaj Khadka",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Watermelon_Juice_1.jpg"
+  },
+  "jus-oren-segar": {
+    "src": "img/jus-oren-segar.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Fresh_orange_juice_-_The_Lido_Restaurant%2C_Worthing_2026-08-28.jpg"
+  },
+  "jus-epal-hijau": {
+    "src": "img/jus-epal-hijau.webp",
+    "kredit": "Michelle Reaves",
+    "lesen": "CC BY-SA 2.5",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Cucumber_celery_apple_juice.jpg"
+  },
+  "jus-mangga": {
+    "src": "img/jus-mangga.webp",
+    "kredit": "Lisa Pinehill DUBAI restaurant in Patong, Phuket, Thailand.",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Glass_of_Mango_Juice.jpg"
+  },
+  "jus-jambu-batu": {
+    "src": "img/jus-jambu-batu.webp",
+    "kredit": "Zeel Patel",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Fresh_Gvava_Juice.JPG"
+  },
+  "jus-lobak-susu": {
+    "src": "img/jus-lobak-susu.webp",
+    "kredit": "Raamsanjay",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Carrot_Smoothie.jpg"
+  },
+  "jus-nanas-pudina": {
+    "src": "img/jus-nanas-pudina.webp",
+    "kredit": "El Mono Español",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Batido_de_pi%C3%B1a.jpg"
+  },
+  "smoothie-pisang-oat": {
+    "src": "img/smoothie-pisang-oat.webp",
+    "kredit": "Deepak Official Id",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Banana_Milkshake.jpg"
+  },
+  "lassi-mangga": {
+    "src": "img/lassi-mangga.webp",
+    "kredit": "Misaochan",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mango_Lassi_.jpg"
+  },
+  "jus-avokado-coklat": {
+    "src": "img/jus-avokado-coklat.webp",
+    "kredit": "Jpatokal",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:IndonesianFood_JusAlpokat.JPG"
+  },
+  "milkshake-strawberi": {
+    "src": "img/milkshake-strawberi.webp",
+    "kredit": "Jakub Kapušňák",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Milkshake_beverage_strawberry_drink-1021027.jpg"
+  },
+  "smoothie-betik-pisang": {
+    "src": "img/smoothie-betik-pisang.webp",
+    "kredit": "El Mono Español",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Batido_de_papaya.jpg"
+  },
+  "air-limau-asam-boi": {
+    "src": "img/air-limau-asam-boi.webp",
+    "kredit": "Obsidian Soul",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Calamansi_juice_(Filipino_lemonade).jpg"
+  },
+  "air-soya-pandan": {
+    "src": "img/air-soya-pandan.webp",
+    "kredit": "LinasD (this version uploaded by SlimVirgin)",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Soy_milk_(2).jpg"
+  },
+  "air-jagung": {
+    "src": "img/air-jagung.webp",
+    "kredit": "Garfada",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Suco_de_milho_verde.jpg"
+  },
+  "sirap-selasih-ais": {
+    "src": "img/sirap-selasih-ais.webp",
+    "kredit": "Daderot",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Basil_seed_melon_flavored_drink_-_Massachusetts.jpg"
+  },
+  "susu-kunyit-madu": {
+    "src": "img/susu-kunyit-madu.webp",
+    "kredit": "Nivedita Walunj",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Haldiwala_Doodh.jpg"
+  },
+  "cincau-susu-soya": {
+    "src": "img/cincau-susu-soya.webp",
+    "kredit": "avlxyz",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Grass_jelly_and_soymilk_flickr_user_avlxyz.jpg"
+  },
+  "air-kelapa-selasih": {
+    "src": "img/air-kelapa-selasih.webp",
+    "kredit": "Elke Wetzig",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kokossaft_mit_ger%C3%B6steten_Kokosst%C3%BCcken_5074.jpg"
+  },
+  "milo-ais-dinosaur": {
+    "src": "img/milo-ais-dinosaur.webp",
+    "kredit": "Pauloleong2002",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Milo_dinosaur_-_a_cup_of_Milo_with_undissolved_Milo_powder_added_on_top.jpg"
+  },
+  "coklat-panas": {
+    "src": "img/coklat-panas.webp",
+    "kredit": "Dennis Lamczak",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mug_Of_Cocoa_(78827175).jpeg"
   }
 };

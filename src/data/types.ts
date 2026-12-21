@@ -18,7 +18,8 @@ export type KategoriId =
   | 'indonesia'
   | 'korea'
   | 'kuih'
-  | 'pencuci-mulut';
+  | 'pencuci-mulut'
+  | 'minuman';
 
 export type Tahap = 'Mudah' | 'Sederhana' | 'Mencabar';
 
@@ -72,6 +73,9 @@ export type Tekstur = 'licin' | 'lenyek' | 'jari' | 'keluarga';
 /** Cara masak cepat untuk ibu bapa yang penat (kategori Cepat & Mudah). */
 export type Cara = '20-minit' | 'satu-periuk' | 'periuk-nasi' | 'air-fryer' | 'borong' | 'bekal';
 
+/** Bahagian dalam kategori Minuman (Fasa 18). */
+export type JenisMinuman = 'kopi' | 'teh' | 'jus' | 'smoothie' | 'tradisional' | 'susu-panas';
+
 /** Berapa lama tahan selepas dimasak, dan cara panaskan semula. */
 export interface Simpan {
   /** Hari dalam peti sejuk (4°C). */
@@ -111,6 +115,10 @@ export interface Resepi {
   /** Untuk kategori Cepat & Mudah (boleh lebih dari satu). */
   cara?: Cara[];
   simpan?: Simpan;
+  /** Minuman: bahagian dalam kategori Minuman (juga untuk minuman dari kategori lain). */
+  minuman?: JenisMinuman;
+  /** Minuman mengandungi kafein (kopi, teh) — tidak sesuai untuk anak kecil. */
+  kafein?: boolean;
   gambar?: Gambar;
   bahan: KumpulanBahan[];
   langkah: Langkah[];

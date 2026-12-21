@@ -655,6 +655,8 @@ export const MAMAK: Resepi[] = [
     nama: 'Teh Tarik',
     ringkasan: 'Teh susu pekat yang "ditarik" dari tinggi sampai berbuih tebal. Air rasmi Malaysia!',
     kategori: 'mamak-india',
+    minuman: 'teh',
+    kafein: true,
     masa: 10,
     tahap: 'Mudah',
     pedas: 0,

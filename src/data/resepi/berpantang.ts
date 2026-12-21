@@ -458,6 +458,7 @@ export const BERPANTANG: Resepi[] = [
     nama: 'Air Halia Kurma',
     ringkasan: 'Minuman suam halia dan kurma — manis semula jadi, menghangatkan badan sepanjang hari.',
     kategori: 'berpantang',
+    minuman: 'susu-panas',
     masa: 25,
     tahap: 'Mudah',
     pedas: 0,

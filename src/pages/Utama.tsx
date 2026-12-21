@@ -91,6 +91,14 @@ export default function Utama() {
   const arab = giliran(resepiByKategori('arab'), 4);
   const indonesia = giliran(resepiByKategori('indonesia'), 4);
   const barat = giliran(resepiByKategori('barat'), 4);
+  // Minuman ikut waktu: pagi kopi/teh/smoothie, siang jus & air bazar, malam susu panas
+  const jam = new Date().getHours();
+  const waktuMinum = jam < 11 ? { tajuk: 'Minuman pagi', jenis: ['kopi', 'teh', 'smoothie'] }
+    : jam < 19 ? { tajuk: 'Minuman petang', jenis: ['jus', 'tradisional', 'teh', 'smoothie'] }
+    : { tajuk: 'Minuman malam', jenis: ['susu-panas', 'tradisional', 'smoothie'] };
+  // Selang-seli jenis (jus, air bazar, teh…) supaya tak semuanya teh
+  const ikutJenis = waktuMinum.jenis.map((j) => giliran(resepiByKategori('minuman').filter((r) => r.minuman === j), 4));
+  const minuman = [0, 1, 2, 3].flatMap((i) => ikutJenis.map((l) => l[i])).filter(Boolean).slice(0, 4);
 
   // Cepat & Mudah: untuk malam yang penat, dan apa yang ada dalam peti beku
   const CEPAT_HARIAN = ['20-minit', 'satu-periuk', 'periuk-nasi', 'air-fryer'];
@@ -259,6 +267,18 @@ export default function Utama() {
           ))}
         </div>
         {stokBeku.length === 0 && <KadPanduan {...PANDUAN_BORONG} teks="Masak hujung minggu, bekukan — malam bekerja tinggal panaskan" />}
+      </section>
+
+      <section className="seksyen">
+        <div className="seksyen-kepala">
+          <h2>{waktuMinum.tajuk}</h2>
+          <Link to="/kategori/minuman">Semua</Link>
+        </div>
+        <div className="grid-kad">
+          {minuman.map((r) => (
+            <KadResepi key={r.id} r={r} />
+          ))}
+        </div>
       </section>
 
       {tunjukMusim && resepiMusim.length > 0 && (

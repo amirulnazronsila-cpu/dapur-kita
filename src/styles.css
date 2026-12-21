@@ -1196,3 +1196,9 @@ fieldset.medan legend { padding: 0; margin-bottom: 6px; }
 .pengimbas-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .pengimbas-bingkai { position: absolute; inset: 14%; border: 3px solid var(--kunyit); border-radius: 18px; box-shadow: 0 0 0 999px rgba(0, 0, 0, 0.35); }
 .pengimbas-status { margin: 0; text-align: center; font-weight: 700; }
+
+/* ---------- Fasa 18: Minuman ---------- */
+.suis-anak { margin: 4px 0 8px; }
+.kotak-info-minum { background: var(--pandan-lembut); border-radius: 16px; padding: 12px 16px; margin: 4px 0 12px; font-size: 14px; }
+.kotak-info-minum strong { display: block; margin-bottom: 4px; }
+.kotak-info-minum ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }

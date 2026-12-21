@@ -125,22 +125,24 @@ const SAHUR_LAIN = new Set(['nasi-goreng-kampung', 'sup-ayam', 'bubur-nasi-ikan-
 /** Resepi sedia ada yang sesuai untuk bekal tadika. */
 export const BEKAL_LAIN = new Set(['sandwich-telur', 'onigiri-tuna', 'nuget-ayam', 'bihun-goreng-anak', 'pancake-pisang', 'muffin-pisang',
   'tamagoyaki', 'nasi-goreng-cina', 'telur-dadar-sayur', 'karipap-kentang', 'pau-ayam', 'ayam-goreng-madu']);
+/** Fasa 18: minuman (kategori Minuman atau ditanda `minuman`). */
+const minuman = (r: Resepi) => r.kategori === 'minuman' || !!r.minuman || MINUMAN.has(r.id) || MINUMAN_BUKA.has(r.id);
 const juadah = (r: Resepi) => (r.musim === 'berbuka' && !MINUMAN_BUKA.has(r.id)) || JUADAH_LAIN.has(r.id);
 
 /** Resepi yang sesuai untuk satu waktu (untuk cadangan dalam pemilih). */
 export function sesuaiUntuk(r: Resepi, w: Waktu): boolean {
   if (w === 'bekal') return !!r.cara?.includes('bekal') || BEKAL_LAIN.has(r.id);
   if (w === 'sahur') return r.musim === 'sahur' || SAHUR_LAIN.has(r.id);
-  if (w === 'berbuka') return juadah(r) || MINUMAN_BUKA.has(r.id) || r.musim === 'raya' || sesuaiUntuk(r, 'malam');
-  if (w === 'moreh') return juadah(r) || MINUMAN_BUKA.has(r.id) || r.kategori === 'kuih' || r.kategori === 'pencuci-mulut' || r.musim === 'kuih-raya';
-  if (w === 'sarapan') return SARAPAN.has(r.id) || (r.kategori === 'bayi-anak' && (r.umurMin ?? 0) >= 12);
-  if (w === 'petang') return r.kategori === 'kuih' || r.kategori === 'pencuci-mulut' || MINUMAN.has(r.id) || PETANG_LAIN.has(r.id);
+  if (w === 'berbuka') return juadah(r) || minuman(r) || r.musim === 'raya' || sesuaiUntuk(r, 'malam');
+  if (w === 'moreh') return juadah(r) || minuman(r) || r.kategori === 'kuih' || r.kategori === 'pencuci-mulut' || r.musim === 'kuih-raya';
+  if (w === 'sarapan') return SARAPAN.has(r.id) || (minuman(r) && r.minuman !== 'tradisional') || (r.kategori === 'bayi-anak' && (r.umurMin ?? 0) >= 12);
+  if (w === 'petang') return r.kategori === 'kuih' || r.kategori === 'pencuci-mulut' || minuman(r) || PETANG_LAIN.has(r.id);
   return laukUtama(r) && !['roti-canai', 'thosai', 'capati'].includes(r.id);
 }
 
 /** Lauk utama: bukan minuman, kuih, sampingan, nasi impit/kuah, atau biskut raya. */
 function laukUtama(r: Resepi) {
-  if (!KAT_LAUK.has(r.kategori) || MINUMAN.has(r.id) || BUKAN_LAUK.has(r.id) || MINUMAN_BUKA.has(r.id)) return false;
+  if (!KAT_LAUK.has(r.kategori) || minuman(r) || BUKAN_LAUK.has(r.id)) return false;
   if (r.kategori === 'ramadan') return r.lauk === true;
   if (r.kategori === 'cepat') return !BUKAN_LAUK_CEPAT.has(r.id);
   return true;
@@ -171,7 +173,8 @@ export function isiAutomatik(menu: Menu, hari: Date[], opsyen: { pantang: boolea
   ).map((r) => r.id);
   const sahur = RESEPI.filter((r) => sesuaiUntuk(r, 'sahur')).map((r) => r.id);
   const kuihBuka = RESEPI.filter(juadah).map((r) => r.id);
-  const minum = [...MINUMAN_BUKA];
+  // Berbuka: air bazar, jus & smoothie (tanpa kafein supaya mudah tidur untuk tarawih & sahur)
+  const minum = RESEPI.filter((r) => minuman(r) && !r.kafein && r.minuman !== 'susu-panas').map((r) => r.id);
   const sayur = opsyen.pantang ? SAYUR_PANTANG : [...SAYUR];
   const sarapan = [...SARAPAN].filter((id) => !opsyen.pantang || resepiById(id)?.pedas === 0);
 

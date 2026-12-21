@@ -203,6 +203,23 @@ export const SPEK: Record<string, Spek> = {
   agar: { z: [306, 6.2, 81, 0.3, 7.7, 3, 102], p: 'perasa', rm: 1.2, beli: ['paket 10 g', 10], u: { paket: 10, st: 2, sb: 6 } },
   sagu: { z: [358, 0.2, 88.7, 0, 0.9, 3.4, 1], p: 'karbo', rm: kg(8), u: { sb: 12, cawan: 152 } },
   coklat: { z: [546, 4.9, 61, 31, 7, 48, 24], p: 'gula', rm: kg(40), u: { sb: 7, cawan: 170, keping: 10 } },
+  // ---------- Minuman (Fasa 18) ----------
+  // Kopi & teh: nilai ialah apa yang larut dalam air (serbuk kopi/teh sendiri dibuang).
+  kopi: { z: [20, 1, 3, 0, 0, 0, 10], p: 'perasa', rm: 32, beli: ['bungkus 1 kg', 1000], u: { sb: 6, st: 2 } },
+  'kopi-segera': { z: [353, 12, 75, 0.5, 0, 0, 37], p: 'perasa', rm: 22, beli: ['botol 200 g', 200], u: { sb: 6, st: 2, paket: 2 } },
+  teh: { z: [10, 0.5, 2, 0, 0, 0, 5], p: 'perasa', rm: 25, beli: ['bungkus 1 kg', 1000], u: { sb: 5, st: 2, biji: 2 } },
+  milo: { z: [404, 8.7, 74, 8.6, 4, 45, 120], p: 'gula', rm: 31, beli: ['paket 1 kg', 1000], u: { sb: 8, st: 3 } },
+  sirap: { z: [270, 0, 68, 0, 0, 68, 10], p: 'gula', rm: 9, beli: ['botol 2 L', 2600], d: 1.3 },
+  cincau: { z: [15, 0.1, 3.5, 0, 1, 0, 10], p: 'perasa', rm: 3, beli: ['ketul 500 g', 500], u: { ketul: 500, tin: 540 } },
+  'asam-boi': { z: [250, 1, 60, 0.5, 3, 40, 3000], p: 'perasa', rm: 5, beli: ['paket 100 g', 100], bdm: 0.8, u: { biji: 6 } },
+  barli: { z: [352, 9.9, 77.7, 1.2, 15.6, 0.8, 9], p: 'karbo', rm: 6.5, beli: ['paket 500 g', 500], u: { cawan: 200, sb: 12 } },
+  'kacang-soya': { z: [446, 36, 30, 20, 9.3, 7, 2], p: 'protein', rm: 5, beli: ['paket 500 g', 500], bdm: 0.65, u: { cawan: 190, sb: 12 } },
+  'biji-selasih': { z: [490, 20, 42, 25, 38, 1, 10], p: 'perasa', rm: 3.5, beli: ['paket 100 g', 100], u: { sb: 10, st: 4 } },
+  'ais-krim': { z: [207, 3.5, 24, 11, 0.7, 21, 80], p: 'gula', rm: 18, beli: ['tub 1.5 L', 900], d: 0.6, u: { cawan: 140, biji: 60 } },
+  tembikai: { z: [30, 0.6, 7.6, 0.2, 0.4, 6.2, 1], p: 'buah', rm: 2.5, bdm: 0.55, u: { biji: 4000, cawan: 150, potong: 1000 } },
+  oren: { z: [47, 0.9, 11.8, 0.1, 2.4, 9.4, 0], p: 'buah', rm: 8, bdm: 0.73, u: { biji: 180 } },
+  'jambu-batu': { z: [68, 2.6, 14.3, 1, 5.4, 8.9, 2], p: 'buah', rm: 7, bdm: 0.9, u: { biji: 200 } },
+  strawberi: { z: [32, 0.7, 7.7, 0.3, 2, 4.9, 1], p: 'buah', rm: 10, beli: ['kotak 250 g', 250], bdm: 0.94, u: { biji: 15, cawan: 150, kotak: 250 } },
   nori: { z: [35, 5.8, 5.1, 0.3, 0.3, 0.5, 48], p: 'sayur', rm: 4, beli: ['paket 10 helai', 25], u: { helai: 2.5, sb: 2, st: 1 } }
 };
 
@@ -277,7 +294,7 @@ function kunciUnit(unit: string): { k: UnitKunci | 'g' | 'kg' | 'ml' | 'l'; gram
     'sudu kecil': 'st', biji: 'biji', ulas: 'ulas', batang: 'batang', helai: 'helai', keping: 'keping', ekor: 'ekor',
     tangkai: 'tangkai', kuntum: 'kuntum', ketul: 'ketul', potong: 'potong', ikat: 'ikat', genggam: 'genggam',
     'genggam besar': 'genggam', inci: 'inci', cm: 'cm', secubit: 'secubit', cubit: 'secubit', tin: 'tin', kiub: 'kiub',
-    set: 'set', kotak: 'kotak', bungkus: 'bungkus', paket: 'paket', papan: 'keping'
+    set: 'set', kotak: 'kotak', bungkus: 'bungkus', paket: 'paket', papan: 'keping', uncang: 'biji', tongkol: 'biji'
   };
   const k = peta[asas];
   if (!k) return null;
