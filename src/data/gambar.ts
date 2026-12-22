@@ -2318,5 +2318,131 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Wiwik P",
     "lesen": "CC BY-SA 4.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Kering_tempe.jpg"
+  },
+  "kuih-talam-pandan": {
+    "src": "img/kuih-talam-pandan.webp",
+    "kredit": "Chunpeang1tan",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Phuket-kuih_talam.jpg"
+  },
+  "kuih-lompang": {
+    "src": "img/kuih-lompang.webp",
+    "kredit": "Wiki Farazi",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kuih_lompang_20230924_141321.jpg"
+  },
+  "apam-gula-hangus": {
+    "src": "img/apam-gula-hangus.webp",
+    "kredit": "Wiki Farazi",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Apam_gula_hangus_20230408_164727.jpg"
+  },
+  "kuih-keria": {
+    "src": "img/kuih-keria.webp",
+    "kredit": "Dr.Francostein1975",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kuih_Keria.jpg"
+  },
+  "donut-gula": {
+    "src": "img/donut-gula.webp",
+    "kredit": "Willis Lam",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Golden_Donut_Cinnamon_Sugar_Doughnut_(30801404415).jpg"
+  },
+  "pisang-goreng-rangup": {
+    "src": "img/pisang-goreng-rangup.webp",
+    "kredit": "Supardisahabu",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Pisang_Goreng.jpg"
+  },
+  "cek-mek-molek": {
+    "src": "img/cek-mek-molek.webp",
+    "kredit": "Yosri at ms.wikipedia",
+    "lesen": "GFDL",
+    "sumber": "https://commons.wikimedia.org/wiki/File:YosriCekMekMolek.jpg"
+  },
+  "kuih-bakar-pandan": {
+    "src": "img/kuih-bakar-pandan.webp",
+    "kredit": "Yosri at ms.wikipedia",
+    "lesen": "GFDL",
+    "sumber": "https://commons.wikimedia.org/wiki/File:YosriKuihBakar.jpg"
+  },
+  "kuih-cara-manis": {
+    "src": "img/kuih-cara-manis.webp",
+    "kredit": "Yosri at ms.wikipedia",
+    "lesen": "GFDL",
+    "sumber": "https://commons.wikimedia.org/wiki/File:YosriKuihCara.jpg"
+  },
+  "lepat-pisang": {
+    "src": "img/lepat-pisang.webp",
+    "kredit": "Wiki Farazi",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Lepat_pisang_dan_inti_kelapa_20230409_195913.jpg"
+  },
+  "pulut-inti": {
+    "src": "img/pulut-inti.webp",
+    "kredit": "Eden Sim",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Pulut_Inti.jpg"
+  },
+  "pulut-panggang": {
+    "src": "img/pulut-panggang.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Pulut_Panggang.jpg"
+  },
+  "wajik": {
+    "src": "img/wajik.webp",
+    "kredit": "Joseagush",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Wajik_Top_View.jpg"
+  },
+  "lepat-ubi": {
+    "src": "img/lepat-ubi.webp",
+    "kredit": "Miss Izzah",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Lepat_Ubi_Kayu_(1).jpg"
+  },
+  "popia-basah": {
+    "src": "img/popia-basah.webp",
+    "kredit": "No machine-readable author provided. Chensiyuan assumed (based on copyright clai",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Popiah_cu.JPG"
+  },
+  "cucur-badak": {
+    "src": "img/cucur-badak.webp",
+    "kredit": "Euniceyeoh07",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kuih_cucur_badak.jpg"
+  },
+  "kuih-cara-berlauk": {
+    "src": "img/kuih-cara-berlauk.webp",
+    "kredit": "Yosri at ms.wikipedia",
+    "lesen": "GFDL",
+    "sumber": "https://commons.wikimedia.org/wiki/File:YosriCaraBerlauk.jpg"
+  },
+  "jemput-bilis": {
+    "src": "img/jemput-bilis.webp",
+    "kredit": "Yosri at ms.wikipedia",
+    "lesen": "GFDL",
+    "sumber": "https://commons.wikimedia.org/wiki/File:YosriJemputBawang.jpg"
+  },
+  "keropok-lekor": {
+    "src": "img/keropok-lekor.webp",
+    "kredit": "Jpatokal",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Keropok_Lekor_Perhentians.jpg"
+  },
+  "karipap-sardin": {
+    "src": "img/karipap-sardin.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Karipap_Daging.jpg"
+  },
+  "roti-jala": {
+    "src": "img/roti-jala.webp",
+    "kredit": "Taufik",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Roti_Jala_MYAirline_01.jpg"
   }
 };

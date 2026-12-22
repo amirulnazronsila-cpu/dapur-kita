@@ -1,4 +1,4 @@
-import type { JenisLauk, Resepi } from './types';
+import type { JenisKuih, JenisLauk, Resepi } from './types';
 import { MELAYU } from './resepi/melayu';
 import { BERPANTANG } from './resepi/berpantang';
 import { BAYI_ANAK } from './resepi/bayiAnak';
@@ -32,6 +32,7 @@ import { BORNEO } from './resepi/borneo';
 import { BAKERI } from './resepi/bakeri';
 import { BISKUT_RAYA } from './resepi/biskutRaya';
 import { LAUK_HARIAN } from './resepi/laukHarian';
+import { KUIH_23 } from './resepi/kuih23';
 import { BAYI_PERTAMA, TEKSTUR_RESEPI } from './resepi/bayiPertama';
 import { SIMPAN } from './simpan';
 import { NEGERI_SUSUNAN } from './kategori';
@@ -55,9 +56,18 @@ const LAUK_SEDIA: Record<string, JenisLauk> = {
   'telur-masak-kicap': 'telur', 'telur-dadar-halia': 'telur', 'tauhu-goreng-kicap': 'telur'
 };
 
+/** Fasa 23: kuih sedia ada (termasuk dari kategori lain) yang masuk cip Kuih-muih. */
+const KUIH_SEDIA: Record<string, JenisKuih> = {
+  'seri-muka': 'pulut', 'kuih-lapis': 'kukus', 'onde-onde': 'pulut', 'kuih-ketayap': 'goreng', 'cucur-udang': 'berlauk',
+  'bingka-ubi-kayu': 'bakar', 'karipap-kentang': 'berlauk', 'apam-balik': 'bakar',
+  'cekodok-pisang': 'goreng', 'tepung-pelita': 'kukus', 'kuih-koci': 'pulut', 'kuih-cincin': 'goreng',
+  'popia-goreng': 'berlauk', 'kuih-bahulu': 'bakar', 'pau-ayam': 'berlauk'
+};
+
 export const RESEPI: Resepi[] = [
   ...MELAYU,
   ...LAUK_HARIAN,
+  ...KUIH_23,
   ...CEPAT,
   ...CEPAT_BORONG,
   ...RAMADAN,
@@ -91,6 +101,7 @@ export const RESEPI: Resepi[] = [
   ...r,
   gambar: r.gambar ?? GAMBAR[r.id],
   jenisLauk: r.jenisLauk ?? LAUK_SEDIA[r.id],
+  jenisKuih: r.jenisKuih ?? KUIH_SEDIA[r.id],
   simpan: r.simpan ?? SIMPAN[r.id],
   tekstur: r.tekstur ?? TEKSTUR_RESEPI[r.id]?.tekstur,
   kenalkan: r.kenalkan ?? TEKSTUR_RESEPI[r.id]?.kenalkan

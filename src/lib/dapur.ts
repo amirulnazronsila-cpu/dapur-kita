@@ -95,6 +95,8 @@ const DEF: Def[] = [
   ['pucuk-ubi', 'Pucuk ubi', 'Sayur'],
   ['nangka-muda', 'Nangka muda', 'Sayur'],
   ['daun-salam', 'Daun salam', 'Daun & herba'],
+  ['bunga-telang', 'Bunga telang', 'Daun & herba'],
+  ['air-kapur', 'Kapur makan (air kapur)', 'Sos & perasa'],
   ['petai', 'Petai', 'Sayur'],
 
   ['limau', 'Limau nipis / kasturi / lemon', 'Buah'],
@@ -270,6 +272,8 @@ const PERATURAN: [string, RegExp][] = [
   ['pucuk-ubi', /pucuk ubi|daun ubi kayu/],
   ['nangka-muda', /nangka muda/],
   ['daun-salam', /daun salam/],
+  ['bunga-telang', /bunga telang/],
+  ['air-kapur', /air kapur|kapur makan/],
   ['ceri', /\bceri\b/],
   ['nestum', /nestum/],
   ['ovalette', /ovalette|emulsifier/],

@@ -142,7 +142,7 @@ export function sesuaiUntuk(r: Resepi, w: Waktu): boolean {
   if (w === 'berbuka') return juadah(r) || minuman(r) || r.musim === 'raya' || sesuaiUntuk(r, 'malam');
   if (w === 'moreh') return juadah(r) || minuman(r) || r.kategori === 'kuih' || r.kategori === 'bakeri' || r.kategori === 'pencuci-mulut' || r.musim === 'kuih-raya';
   if (w === 'sarapan') return SARAPAN.has(r.id) || (minuman(r) && r.minuman !== 'tradisional') || (r.kategori === 'bayi-anak' && (r.umurMin ?? 0) >= 12);
-  if (w === 'petang') return r.kategori === 'kuih' || r.kategori === 'bakeri' || r.kategori === 'pencuci-mulut' || minuman(r) || PETANG_LAIN.has(r.id);
+  if (w === 'petang') return r.kategori === 'kuih' || !!r.jenisKuih || r.kategori === 'bakeri' || r.kategori === 'pencuci-mulut' || minuman(r) || PETANG_LAIN.has(r.id);
   return laukUtama(r) && !['roti-canai', 'thosai', 'capati'].includes(r.id);
 }
 

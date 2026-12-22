@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { RESEPI, resepiById, resepiByKategori } from '../data';
 import { WAKTU_SEMUA, kunci, useMenu } from '../lib/menu';
-import { JENIS_LAUK, KATEGORI, pautanKategori } from '../data/kategori';
+import { JENIS_KUIH, JENIS_LAUK, KATEGORI, pautanKategori } from '../data/kategori';
 import { Lencana } from '../components/Bendera';
 import { statistik, useJurnal } from '../lib/jurnal';
 import { TEKNIK } from '../data/teknik';
@@ -19,7 +19,7 @@ import { PERINGKAT } from './Kategori';
 import { useResepiSendiri } from '../lib/resepiSendiri';
 import { fasaMusim, useMusim } from '../lib/musim';
 import { StatusMusim, WaktuHariIni } from './Ramadan';
-import type { Musim } from '../data/types';
+import type { Musim, Resepi } from '../data/types';
 import { perluIngat, tundaIngat, useSandaranTerakhir } from '../lib/sandaran';
 
 /** Peringatan lembut bila data belum disandar ≥ 14 hari. */
@@ -62,9 +62,9 @@ function salam() {
 }
 
 /** Satu lauk dari setiap cip (ayam, daging, ikan…) — bertukar setiap hari, utamakan yang ada foto. */
-function giliranLauk(hari: number) {
-  return JENIS_LAUK.map((j) => {
-    const l = RESEPI.filter((r) => r.jenisLauk === j.id);
+function giliranLauk(hari: number, cip: { id: string }[] = JENIS_LAUK, jenis: (r: Resepi) => string | undefined = (r) => r.jenisLauk) {
+  return cip.map((j) => {
+    const l = RESEPI.filter((r) => jenis(r) === j.id);
     const f = l.filter((r) => r.gambar);
     const p = f.length ? f : l;
     return p[(hari + j.id.length) % p.length];
@@ -103,7 +103,8 @@ export default function Utama() {
     const l = berFoto.length >= n ? berFoto : semua;
     return l.map((_, i) => l[(hari + i) % l.length]).slice(0, n);
   };
-  const kuih = giliran(resepiByKategori('kuih'), 4);
+  // Fasa 23: satu kuih dari setiap cip (kukus, goreng, bakar…), bergilir
+  const kuih = giliranLauk(hari, JENIS_KUIH, (r) => r.jenisKuih).slice(0, 4);
   const manis = giliran(resepiByKategori('pencuci-mulut'), 4);
   const mamak = giliran(resepiByKategori('mamak-india'), 4);
   const cina = giliran(resepiByKategori('cina-halal'), 4);
@@ -514,6 +515,13 @@ export default function Utama() {
         <div className="seksyen-kepala">
           <h2>Kuih minum petang</h2>
           <Link to="/kategori/kuih">Semua</Link>
+        </div>
+        <div className="cip-baris" role="group" aria-label="Kuih ikut jenis">
+          {JENIS_KUIH.map((j) => (
+            <Link key={j.id} to={`/kategori/kuih?jenis=${j.id}`} className="cip">
+              {j.nama}
+            </Link>
+          ))}
         </div>
         <div className="grid-kad">
           {kuih.map((r) => (

@@ -26,7 +26,7 @@ export const KATEGORI: Kategori[] = [
   { id: 'sambal', nama: 'Sambal', keterangan: 'Belacan, tempoyak, mangga muda, hijau, matah, bilis garing — pedas pembuka selera' },
   { id: 'sos', nama: 'Sos & Dressing', keterangan: 'Mayonis, Thousand Island, sos tomato, BBQ, pesto — buat sendiri' },
   { id: 'bakeri', nama: 'Bakeri', keterangan: 'Kek, roti, donat, brownies, pai & biskut raya — bakar sendiri di rumah' },
-  { id: 'kuih', nama: 'Kuih-muih', keterangan: 'Seri muka, lapis, onde-onde, karipap' },
+  { id: 'kuih', nama: 'Kuih-muih', keterangan: 'Kuih minum petang — pilih ikut kukus, goreng, bakar, pulut & berlauk' },
   { id: 'pencuci-mulut', nama: 'Pencuci Mulut', keterangan: 'Bubur, cendol, agar-agar, kek batik' },
   { id: 'aiskrim', nama: 'Aiskrim & Sorbet', keterangan: 'Aiskrim tanpa mesin, aiskrim potong, sorbet buah, ABC, panna cotta & tiramisu' },
 ];
@@ -90,6 +90,13 @@ export const JENIS_LAUK: { id: import('./types').JenisLauk; nama: string; ketera
   { id: 'sup-gulai', nama: 'Sup, gulai & kari', keterangan: 'Lauk berkuah: sup daging, sup ekor, gulai ayam, kari ikan' },
   { id: 'sayur', nama: 'Sayur', keterangan: 'Lauk sayur harian — goreng, masak lemak & lodeh' },
   { id: 'telur', nama: 'Telur, tauhu & tempe', keterangan: 'Lauk murah & cepat — sambal telur, tauhu sumbat, tempe' }
+];
+export const JENIS_KUIH: { id: import('./types').JenisKuih; nama: string; keterangan: string }[] = [
+  { id: 'kukus', nama: 'Kuih kukus', keterangan: 'Lapis, talam, lompang, kosui & apam — kukus dalam loyang atau cawan kecil' },
+  { id: 'goreng', nama: 'Kuih goreng', keterangan: 'Keria, kuih bom, cekodok, donut & kuih dadar di kuali' },
+  { id: 'bakar', nama: 'Bakar & bingka', keterangan: 'Kuih bakar, bingka, bahulu & kuih cara — guna ketuhar atau acuan' },
+  { id: 'pulut', nama: 'Pulut & lepat', keterangan: 'Seri muka, onde-onde, lepat, pulut inti, wajik & koci' },
+  { id: 'berlauk', nama: 'Kuih berlauk', keterangan: 'Kuih masin: karipap, cucur, popia, pau & roti jala' }
 ];
 export const JENIS_SOS: { id: import('./types').JenisSos; nama: string; keterangan: string }[] = [
   { id: 'sos', nama: 'Sos', keterangan: 'Untuk cicah, sapu & masak — tahan seminggu dalam peti sejuk' },

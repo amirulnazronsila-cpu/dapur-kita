@@ -91,6 +91,8 @@ export type JenisSos = 'sos' | 'dressing';
 export type JenisBakeri = 'kek' | 'roti' | 'pastri';
 /** Fasa 22: bahan utama lauk harian — untuk penapis cip di halaman Melayu. */
 export type JenisLauk = 'ayam' | 'daging' | 'ikan' | 'udang' | 'sotong' | 'ketam-kerang' | 'sup-gulai' | 'sayur' | 'telur';
+/** Fasa 23: jenis kuih-muih ikut cara masak. */
+export type JenisKuih = 'kukus' | 'goreng' | 'bakar' | 'pulut' | 'berlauk';
 
 /** Bahagian dalam kategori Minuman (Fasa 18). */
 export type JenisMinuman = 'kopi' | 'teh' | 'jus' | 'smoothie' | 'tradisional' | 'susu-panas';
@@ -149,6 +151,8 @@ export interface Resepi {
   bakeri?: JenisBakeri;
   /** Fasa 22: cip bahan utama (ayam, daging, ikan…) untuk lauk harian Melayu. */
   jenisLauk?: JenisLauk;
+  /** Fasa 23: cip dalam Kuih-muih (boleh dari kategori lain). */
+  jenisKuih?: JenisKuih;
   /** Fasa 20B: sukatan satu hidangan bila bukan "orang", cth. 'sudu besar' untuk sos. */
   sukatan?: string;
   gambar?: Gambar;
