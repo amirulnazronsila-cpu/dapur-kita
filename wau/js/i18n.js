@@ -1,0 +1,100 @@
+// Every word on screen, in Bahasa Melayu and English. t('key', {n: 3}) fills {n}.
+const D = {
+  today: ['Hari ini', 'Today'], tasks: ['Tugasan', 'Tasks'], notes: ['Nota', 'Notes'], goals: ['Matlamat', 'Goals'],
+  capture: ['Catat', 'Capture'], settings: ['Tetapan', 'Settings'], close: ['Tutup', 'Close'], save: ['Simpan', 'Save'],
+  cancel: ['Batal', 'Cancel'], del: ['Padam', 'Delete'], undo: ['Buat asal', 'Undo'], edit: ['Ubah', 'Edit'], copy: ['Salin', 'Copy'],
+  copied: ['Sudah disalin', 'Copied'], work: ['Kerja', 'Work'], me: ['Peribadi', 'Personal'], all: ['Semua', 'All'], stop: ['Berhenti', 'Stop'],
+  switchTo: ['Switch to English', 'Tukar ke Bahasa Melayu'],
+
+  hi_dawn: ['Selamat pagi', 'Good morning'], hi_morning: ['Selamat pagi', 'Good morning'], hi_noon: ['Selamat tengah hari', 'Good afternoon'],
+  hi_evening: ['Selamat petang', 'Good afternoon'], hi_night: ['Selamat malam', 'Good evening'],
+  next: ['Seterusnya {time}, {what}', 'Next at {time}, {what}'],
+  skyEmpty: ['Langit lapang. Beri masa pada satu tugasan dan waunya naik di sini.', 'Open sky. Give a task a time and its kite goes up here.'],
+  skyDone: ['Semua wau hari ini sudah mendarat.', 'Every kite for today has landed.'],
+  skyLabel: ['Langit hari ini, dari 6 pagi hingga tengah malam', 'Today’s sky, from 6 am to midnight'],
+  moreKites: ['+{n} lagi', '+{n} more'], late: ['Lewat', 'Late'],
+
+  briefing: ['Taklimat', 'Briefing'],
+  setupTitle: ['Biar Wau baca peti masuk dan kalendar anda', 'Let Wau read your inbox and calendar'],
+  setupBody: ['Setiap pagi anda dapat ringkasan pendek: apa yang penting, siapa menunggu jawapan, dan apa yang boleh ditangguh. Tiada apa dihantar tanpa anda tekan hantar.',
+    'Each morning you get a short summary: what matters, who is waiting for an answer, and what can wait. Nothing is ever sent until you press send.'],
+  setupGo: ['Sediakan taklimat pertama', 'Prepare my first briefing'],
+  briefGo: ['Sediakan taklimat hari ini', 'Prepare today’s briefing'],
+  briefNone: ['Taklimat hari ini belum disediakan.', 'Today’s briefing is not ready yet.'],
+  briefAgain: ['Kemas kini', 'Update'], briefAt: ['Disediakan {time}', 'Prepared at {time}'],
+  listen: ['Dengar', 'Listen'], hush: ['Diam', 'Stop reading'],
+  st_mail: ['Membaca peti masuk…', 'Reading your inbox…'], st_cal: ['Membuka kalendar…', 'Opening your calendar…'],
+  st_think: ['Memilih apa yang penting…', 'Picking out what matters…'],
+  noMail: ['Gmail tidak dapat dibaca', 'Gmail could not be read'], noCal: ['Kalendar tidak dapat dibaca', 'The calendar could not be read'],
+  waiting: ['Menunggu anda', 'Waiting for you'], waitingNone: ['Tiada e-mel yang perlukan anda sekarang.', 'No email needs you right now.'],
+  skipped: ['{n} e-mel lain boleh tunggu.', '{n} other emails can wait.'], skipped1: ['1 e-mel lain boleh tunggu.', '1 other email can wait.'],
+  reply: ['Balas', 'Reply'], makeTask: ['Jadikan tugasan', 'Make a task'], gotIt: ['Selesai', 'Done with it'], openGmail: ['Buka di Gmail', 'Open in Gmail'],
+  replied: ['Sudah dibalas', 'Replied'], tasked: ['Jadi tugasan', 'Now a task'], drafted: ['Draf disimpan', 'Draft saved'],
+  answerChat: ['Balas WhatsApp, Telegram atau DM', 'Answer a WhatsApp, Telegram or DM'],
+  todayList: ['Senarai hari ini', 'Today’s list'], todayNone: ['Tiada tugasan untuk hari ini. Tekan Catat dan sebut apa sahaja.', 'Nothing on today’s list. Press Capture and say anything.'],
+  allDay: ['Sepanjang hari', 'All day'], fromCal: ['Kalendar', 'Calendar'], tomorrow: ['Esok', 'Tomorrow'],
+
+  addTask: ['Hantar laporan esok 3 petang', 'Send the report tomorrow 3pm'],
+  add: ['Tambah', 'Add'], g_late: ['Lewat', 'Late'], g_today: ['Hari ini', 'Today'], g_week: ['7 hari akan datang', 'Next 7 days'], g_later: ['Kemudian', 'Later'],
+  g_none: ['Tanpa tarikh', 'No date'], g_done: ['Baru selesai', 'Just done'],
+  tasksNone: ['Belum ada tugasan. Taip satu di atas; tarikh dan masa difahami dalam BM dan Inggeris.', 'No tasks yet. Type one above; dates and times are understood in Malay and English.'],
+  title: ['Tajuk', 'Title'], area: ['Bahagian', 'Area'], date: ['Tarikh', 'Date'], time: ['Masa', 'Time'], note: ['Nota', 'Note'], goal: ['Matlamat', 'Goal'], noGoal: ['Tiada', 'None'],
+  newTask: ['Tugasan baharu', 'New task'], editTask: ['Ubah tugasan', 'Edit task'], doneT: ['Selesai: {what}', 'Done: {what}'], deleted: ['Sudah dipadam', 'Deleted'], saved: ['Sudah disimpan', 'Saved'],
+  finish: ['Tandakan selesai', 'Mark as done'], unfinish: ['Tandakan belum selesai', 'Mark as not done'], needTitle: ['Beri tajuk dahulu.', 'Give it a title first.'],
+
+  newNote: ['Nota baharu', 'New note'], editNote: ['Ubah nota', 'Edit note'], searchNotes: ['Cari nota', 'Search notes'], notesNone: ['Belum ada nota. Tulis idea, nombor, apa sahaja yang tidak mahu dilupakan.', 'No notes yet. Write an idea, a number, anything you do not want to forget.'],
+  notesNoHit: ['Tiada nota dengan perkataan itu.', 'No note has those words.'], pin: ['Sematkan di atas', 'Pin to the top'], pinned: ['Disemat', 'Pinned'], noteText: ['Teks nota', 'Note text'], needText: ['Tulis sesuatu dahulu.', 'Write something first.'],
+
+  newGoal: ['Matlamat baharu', 'New goal'], editGoal: ['Ubah matlamat', 'Edit goal'], goalsNone: ['Belum ada matlamat. Setiap satu dapat wau sendiri yang naik setiap kali satu langkah selesai.', 'No goals yet. Each one gets its own kite that climbs with every step you finish.'],
+  by: ['Sasaran {date}', 'By {date}'], target: ['Tarikh sasaran', 'Target date'], steps: ['Langkah', 'Steps'], stepsHint: ['Satu langkah setiap baris', 'One step per line'], stepsOf: ['{a} daripada {b} langkah', '{a} of {b} steps'], noSteps: ['Tambah langkah untuk mula menaikkan wau.', 'Add steps to start the climb.'], goalTop: ['Sampai ke puncak', 'All the way up'],
+
+  capTitle: ['Apa dalam fikiran anda?', 'What is on your mind?'],
+  capHint: ['Sebut atau taip semuanya sekali gus. Wau asingkan jadi tugasan, tarikh, nota dan matlamat.', 'Say or type it all in one go. Wau splits it into tasks, dates, notes and goals.'],
+  capEx: ['Contoh: esok hantar RPH sebelum 10 pagi, beli hadiah hari jadi Adik hujung minggu ni, idea aktiviti kelas guna lagu', 'Example: send the lesson plan before 10 tomorrow, buy a birthday present this weekend, idea: use songs in class'],
+  capGo: ['Asingkan', 'Sort it out'], capPlain: ['Simpan sebagai nota', 'Keep as a note'], capWait: ['Sedang mengasingkan…', 'Sorting it out…'], capSave: ['Simpan {n}', 'Save {n}'], capBack: ['Ubah teks', 'Change the text'],
+  capFound: ['Ini yang saya faham', 'This is what I understood'], capSaved: ['{n} perkara disimpan', '{n} things saved'], capSaved1: ['1 perkara disimpan', '1 thing saved'], capNone: ['Tiada apa untuk disimpan dalam teks itu.', 'There was nothing to save in that text.'],
+  mic: ['Tekan dan cakap', 'Press and talk'], micOn: ['Mendengar. Tekan untuk berhenti', 'Listening. Press to stop'], micPhone: ['Di telefon, tekan mikrofon pada papan kekunci dan terus bercakap.', 'On your phone, press the microphone on the keyboard and just talk.'],
+  k_task: ['Tugasan', 'Task'], k_note: ['Nota', 'Note'], k_goal: ['Matlamat', 'Goal'], drop: ['Buang', 'Leave out'],
+
+  rTitle: ['Balas {who}', 'Reply to {who}'], rTo: ['Kepada {who}', 'To {who}'], rLoad: ['Membuka e-mel…', 'Opening the email…'], rWriting: ['Menulis draf…', 'Writing a draft…'],
+  rWant: ['Apa yang anda mahu katakan? (pilihan)', 'What do you want to say? (optional)'], rWantEx: ['Contoh: setuju, tapi minta tukar ke Khamis', 'Like: yes, but ask to move it to Thursday'],
+  rText: ['Balasan anda', 'Your reply'], rAgain: ['Tulis semula', 'Write again'], rWrite: ['Tulis balasan', 'Write a reply'], rSend: ['Hantar kepada {who}', 'Send to {who}'], rSending: ['Menghantar…', 'Sending…'], rSent: ['Balasan dihantar kepada {who}', 'Reply sent to {who}'],
+  rDraft: ['Simpan draf', 'Save draft'], rDraftOk: ['Draf disimpan di Gmail', 'Draft saved in Gmail'],
+  rMaybe: ['Tidak pasti sama ada ia sudah dihantar. Semak folder Sent di Gmail sebelum cuba lagi.', 'It is not clear whether that was sent. Check Sent in Gmail before you try again.'],
+  rNo: ['Alamat ini tidak menerima balasan. Jadikan tugasan supaya anda tidak lupa.', 'This address does not take replies. Make it a task so you do not forget.'],
+  i_yes: ['Setuju', 'Say yes'], i_no: ['Tolak dengan baik', 'Politely decline'], i_time: ['Minta masa', 'Ask for more time'], i_ask: ['Tanya lanjut', 'Ask for details'], i_thanks: ['Ucap terima kasih', 'Say thanks'],
+
+  cTitle: ['Balas mesej', 'Answer a message'], cHint: ['Tampal mesej mereka. Wau tulis jawapan, anda buka aplikasi dan tekan hantar.', 'Paste their message. Wau writes the answer, you open the app and press send.'],
+  cApp: ['Aplikasi', 'App'], cWho: ['Nama', 'Name'], cPhone: ['Nombor telefon', 'Phone number'], cUser: ['Nama pengguna', 'Username'], cMsg: ['Mesej mereka', 'Their message'],
+  cOpen: ['Buka {app}', 'Open {app}'], cOpenCopy: ['Salin dan buka {app}', 'Copy and open {app}'], cLater: ['Ingatkan saya nanti', 'Remind me later'], cLaterTask: ['Balas {who} di {app}', 'Answer {who} on {app}'], cLaterOk: ['Masuk senarai hari ini', 'Added to today’s list'], cNeed: ['Tampal mesej mereka atau tulis apa yang anda mahu katakan.', 'Paste their message or write what you want to say.'], cPaste: ['Teks sudah disalin. Tampal dalam perbualan.', 'The text is copied. Paste it in the chat.'],
+
+  sName: ['Nama panggilan', 'What should Wau call you?'], sLang: ['Bahasa', 'Language'], sTone: ['Gaya balasan', 'How replies should sound'], tone_warm: ['Mesra', 'Friendly'], tone_polite: ['Formal', 'Formal'], tone_short: ['Ringkas', 'Short'],
+  sAuto: ['Sediakan taklimat sendiri apabila Wau dibuka buat kali pertama setiap hari', 'Prepare the briefing by itself the first time Wau is opened each day'],
+  sConn: ['Sambungan', 'Connections'], sCheck: ['Semak sambungan', 'Check connections'], c_ok: ['Bersambung', 'Connected'], c_no: ['Tidak bersambung', 'Not connected'], c_wait: ['Menyemak…', 'Checking…'], c_unk: ['Belum disemak', 'Not checked yet'],
+  c_brain: ['Claude (otak Wau)', 'Claude (Wau’s brain)'], c_store: ['Simpanan', 'Storage'], c_cloud: ['Akaun Claude anda, semua peranti', 'Your Claude account, on every device'], c_device: ['Peranti ini sahaja', 'This device only'],
+
+  loading: ['Membuka…', 'Opening…'], slow: ['Data anda belum dapat dicapai. Wau terus mencuba.', 'Your data cannot be reached yet. Wau keeps trying.'], lost: ['Sambungan ke data anda terputus. Tutup dan buka semula Wau.', 'The connection to your data was lost. Close Wau and open it again.'],
+  deviceOnly: ['Dibuka di luar Claude: semuanya disimpan pada peranti ini sahaja.', 'Opened outside Claude: everything is kept on this device only.'], notSaved: ['Tidak dapat disimpan. Cuba sekali lagi.', 'That could not be saved. Try once more.'],
+  e_brain: ['Claude tidak dibenarkan untuk halaman ini. Benarkan dalam menu Permissions.', 'Claude is not allowed on this page. Turn it on in the Permissions menu.'], e_limit: ['Had penggunaan Claude anda dicapai. Cuba lagi sebentar nanti.', 'Your Claude usage limit is reached. Try again a little later.'],
+  e_fail: ['Claude tidak menjawab kali ini. Cuba sekali lagi.', 'Claude did not answer this time. Try once more.'], e_conn: ['{s} belum bersambung. Buka Settings → Connectors di claude.ai.', '{s} is not connected. Open Settings, then Connectors, on claude.ai.'],
+  e_perm: ['{s} tidak dibenarkan untuk halaman ini. Benarkan dalam menu Permissions.', '{s} is not allowed on this page. Turn it on in the Permissions menu.'], e_down: ['{s} tidak menjawab. Cuba sebentar lagi.', '{s} is not answering. Try again shortly.'],
+  h_am: ['pg', 'am'], h_noon: ['tgh', 'noon'], h_pm: ['ptg', 'pm'], h_nt: ['mlm', 'pm'],
+};
+
+let i = 0;
+try { i = localStorage.getItem('wau.lang') === 'en' ? 1 : 0; } catch { /* private mode */ }
+export const lang = () => (i ? 'en' : 'ms');
+export const locale = () => (i ? 'en-GB' : 'ms-MY');
+export function setLang(l) {
+  i = l === 'en' ? 1 : 0;
+  try { localStorage.setItem('wau.lang', l); } catch { /* fine without */ }
+  document.documentElement.lang = l;
+}
+export const has = (k) => k in D;
+export const t = (k, v) => {
+  const s = D[k] ? D[k][i] : k;
+  return v ? s.replace(/\{(\w+)\}/g, (_, n) => v[n] ?? '') : s;
+};
+// Text that Claude wrote in both languages: {ms, en}.
+export const both = (o) => (o && typeof o === 'object' ? String(o[lang()] || o.ms || o.en || '') : String(o || ''));
+export const DICT = D;

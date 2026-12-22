@@ -1,0 +1,170 @@
+// The day as a sky. Left is 6 am, right is midnight. The sun (or moon) and the person holding the strings stand at now;
+// every timed thing is a wau at its hour.
+import { t } from './i18n.js';
+import { hours, part } from './when.js';
+
+const NS = 'http://www.w3.org/2000/svg';
+const S = (n, a = {}, ...kids) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); e.append(...kids); return e; };
+const FROM = 6, SPAN = 18;
+const dial = (hm) => `${+hm.slice(0, 2) % 12 || 12}:${hm.slice(3)}`;
+
+// Paper colours: [wing, cut-out, ink line]
+const PAPER = { work: ['#0f8096', '#8fe0e2', '#07404e'], me: ['#f0a11f', '#fff0b8', '#7c4300'], cal: ['#c93a86', '#ffc4e2', '#5f0f3c'], late: ['#d0213f', '#ffb9b0', '#5c0718'] };
+
+// A wau bulan: humming bow on top, one broad leaf-shaped wing, and the crescent moon it is named for.
+// Small ones carry fewer paper-cut petals so they stay clear.
+export function wau(kind, size) {
+  const [a, b, c] = PAPER[kind] || PAPER.me, fine = size > 34;
+  const s = S('svg', { viewBox: '0 0 100 112', width: size, height: size * 1.12, class: 'wau', 'aria-hidden': 'true' });
+  const body = S('g', { fill: a, stroke: '#fff', 'stroke-width': fine ? 3.2 : 0, 'stroke-linejoin': 'round', 'paint-order': 'stroke' });
+  body.append(
+    S('path', { d: 'M16.2 56 A37 37 0 1 0 83.8 56 A33.9 33.9 0 0 1 16.2 56Z' }),
+    S('path', { d: 'M50 52 C54.5 66 54.5 78 50 90 C45.5 78 45.5 66 50 52Z' }),
+    S('path', { d: 'M1.5 41 C12 20 35 14 50 21.5 C65 14 88 20 98.5 41 C88 61 66 64 50 57 C34 64 12 61 1.5 41Z' }),
+    S('path', { d: 'M50 3 C58 10 58 18 50 27 C42 18 42 10 50 3Z' }));
+  const cut = S('g', { fill: b });
+  const leaf = (x, y, len, wide, deg) => cut.append(S('path', { d: `M0 0 C${len * 0.3} ${-wide} ${len * 0.75} ${-wide * 0.8} ${len} 0 C${len * 0.75} ${wide * 0.8} ${len * 0.3} ${wide} 0 0Z`, transform: `translate(${x} ${y}) rotate(${deg})` }));
+  for (const m of [1, -1]) {
+    // Wing: petals run out from the flower at its heart to the tips.
+    const at = (x) => 50 + m * x, turn = (d) => (m > 0 ? d : 180 - d);
+    leaf(at(9), 37.5, 17, 5.4, turn(-30)); leaf(at(9), 43, 17, 5.4, turn(26));
+    leaf(at(23), 36.5, 14.5, 4.6, turn(-17)); leaf(at(23), 45, 14.5, 4.6, turn(15)); leaf(at(35.5), 41, 9.5, 3, turn(0));
+    // Moon: petals fan around the curve.
+    for (const deg of fine ? [20, 40, 59] : [32]) {
+      const r = (deg * Math.PI) / 180, inn = -17.9 * Math.cos(r) + Math.sqrt((17.9 * Math.cos(r)) ** 2 + 828), k = inn + 2.6;
+      leaf(at(Math.sin(r) * k), 71 + Math.cos(r) * k, 34.6 - k, fine ? 3.7 : 5, turn(90 - deg));
+    }
+  }
+  cut.append(S('circle', { cx: 50, cy: 40, r: 6 }));
+  s.append(S('path', { d: 'M13 20 Q50 -14 87 20', fill: 'none', class: 'bow', style: `--bw:${c}`, 'stroke-width': 2.8, 'stroke-linecap': 'round' }), S('path', { d: 'M13 20 H87', class: 'bow', style: `--bw:${c}`, 'stroke-width': 1, opacity: 0.6 }), body, cut,
+    S('path', { d: 'M50 6 V106', stroke: c, 'stroke-width': fine ? 1.9 : 2.6, 'stroke-linecap': 'round' }), S('circle', { cx: 50, cy: 40, r: 2.6, fill: c }));
+  return s;
+}
+
+// Limestone hills: steep, round-shouldered, overlapping.
+function karst(w, base, list) {
+  let d = `M0 ${base + 60} V${base}`;
+  for (const [x, half, h] of list) {
+    const X = x * w, H = half;
+    d += ` L${X - H} ${base} C${X - H * 0.72} ${base - h * 0.55} ${X - H * 0.62} ${base - h * 0.98} ${X - H * 0.12} ${base - h} C${X + H * 0.42} ${base - h * 1.03} ${X + H * 0.62} ${base - h * 0.5} ${X + H} ${base}`;
+  }
+  return d + ` L${w} ${base} V${base + 60} Z`;
+}
+function palm(x, y, h, lean, fill) {
+  const g = S('g', { fill, stroke: fill });
+  const tx = x + lean, ty = y - h;
+  g.append(S('path', { d: `M${x} ${y} Q${x + lean * 0.15} ${y - h * 0.6} ${tx} ${ty}`, fill: 'none', 'stroke-width': Math.max(2.4, h / 22), 'stroke-linecap': 'round' }));
+  for (const [dx, dy, s] of [[-30, 6, 12], [-26, -9, 13], [-11, -20, 9], [12, -20, 9], [27, -8, 13], [30, 8, 12], [-19, 19, 7], [19, 20, 7]]) {
+    const k = h / 76, X = tx + dx * k, Y = ty + dy * k;
+    g.append(S('path', { d: `M${tx} ${ty} Q${tx + dx * k * 0.5} ${ty + dy * k * 0.5 - s * k} ${X} ${Y} Q${tx + dx * k * 0.5} ${ty + dy * k * 0.5 - s * k * 0.25} ${tx} ${ty}Z`, 'stroke-width': 0.8 }));
+  }
+  for (const [a, b] of [[-3, 3], [3, 4], [0, 6]]) g.append(S('circle', { cx: tx + a, cy: ty + b, r: 2.3, stroke: 'none' }));
+  return g;
+}
+// A kampung house on stilts, one lit window after dark.
+function house(x, y, k) {
+  const g = S('g', { transform: `translate(${x} ${y}) scale(${k})` });
+  g.append(
+    S('path', { d: 'M8 0 V-15 M26 0 V-15 M46 0 V-15 M66 0 V-15', stroke: 'var(--wood)', 'stroke-width': 3 }),
+    S('path', { d: 'M3 -14 H71 V-34 H3Z', fill: 'var(--wall)' }), S('path', { d: 'M-5 -33 L16 -60 H58 L79 -33Z', fill: 'var(--roof)' }), S('path', { d: 'M13 -60 L10 -65 H64 L61 -60Z', fill: 'var(--roof)' }),
+    S('path', { d: 'M12 -30 H24 V-19 H12Z M50 -30 H62 V-19 H50Z', fill: 'var(--lamp)' }), S('path', { d: 'M32 -30 H42 V-14 H32Z', fill: 'var(--wood)' }),
+    S('path', { d: 'M30 0 L34 -14 M44 0 L41 -14 M31 -4 H43.4 M32.3 -9 H42.2', stroke: 'var(--wood)', 'stroke-width': 2 }));
+  return g;
+}
+
+export function drawSky(host, items, { slim = false, onPick, now = new Date() } = {}) {
+  const w = host.clientWidth || 390, H = host.clientHeight || 380, hour = now.getHours() + now.getMinutes() / 60, phase = part(hour);
+  host.dataset.phase = phase;
+  const wide = w >= 900, pad = wide ? 56 : 24, rule = slim ? 0 : 34, base = H - rule - (slim ? 8 : 26);
+  const X = (h) => pad + ((Math.min(24, Math.max(FROM, h)) - FROM) / SPAN) * (w - pad * 2);
+  const old = host.querySelector('.scene'); const scene = document.createElement('div'); scene.className = 'scene';
+  const svg = S('svg', { viewBox: `0 0 ${w} ${H}`, width: w, height: H, 'aria-hidden': 'true' });
+  // Kites keep clear of the words: these are the boxes the greeting takes up.
+  const words = slim ? [] : [...host.querySelectorAll('.hello > *')].filter((e) => e.textContent).map((e) => { const g = document.createRange(); g.selectNodeContents(e); const a = g.getBoundingClientRect(), o = host.getBoundingClientRect(); return { r: a.right - o.left + 14, b: a.bottom - o.top + 4 }; });
+  const topY = slim ? 26 : wide ? 82 : Math.max(168, ...words.map((x) => x.b));
+
+  if (phase === 'night' || phase === 'dawn') {
+    const stars = S('g', { fill: '#fff' });
+    for (let i = 0; i < w / 14; i++) { const a = (i * 137.5) % 360, x = ((i * 0.6180339) % 1) * w, y = ((i * 0.7548776) % 1) * (base - 40); stars.append(S('circle', { cx: x, cy: y, r: 0.6 + (a % 10) / 10, opacity: (phase === 'dawn' ? 0.25 : 0.4) + (a % 7) / 14 })); }
+    svg.append(stars);
+  }
+  // Sun from 7.00 to 19.15, moon for the rest.
+  const nx = X(hour), dayFrac = (hour - 7) / 12.25, sun = dayFrac > 0 && dayFrac < 1;
+  const lift = sun ? Math.sin(Math.PI * dayFrac) : 0.8;
+  const R = slim ? 20 : wide ? 34 : 28, sunTop = slim ? 44 : wide ? 190 : topY + R * 1.75 - 8, cy = base - 26 - lift * (base - 26 - sunTop - 8), cx = slim ? w * (0.56 + 0.3 * Math.max(0, Math.min(1, (hour - FROM) / SPAN))) : Math.min(w - pad - 20, Math.max(pad + 24, nx));
+  if (sun) svg.append(S('circle', { cx, cy, r: R * 1.75, fill: 'var(--glow)', opacity: 0.35 }), S('circle', { cx, cy, r: R, fill: 'var(--sun)' }));
+  else svg.append(S('circle', { cx, cy, r: R * 1.6, fill: 'var(--glow)', opacity: 0.18 }), S('path', { d: `M${cx + R * 0.3} ${cy - R} A${R} ${R} 0 1 0 ${cx + R} ${cy + R * 0.3} A${R * 0.8} ${R * 0.8} 0 1 1 ${cx + R * 0.3} ${cy - R}Z`, fill: 'var(--sun)' }));
+
+  const k = slim ? (wide ? 0.54 : 0.62) : wide ? 1.15 : 0.8;
+  svg.append(
+    S('path', { d: karst(w, base, [[0.05, 70 * k, 74 * k], [0.2, 54 * k, 100 * k], [0.33, 60 * k, 62 * k], [0.62, 72 * k, 88 * k], [0.75, 50 * k, 116 * k], [0.93, 80 * k, 78 * k]]), fill: 'var(--far)' }),
+    S('path', { d: karst(w, base - 5, [[-0.01, 60 * k, 60 * k], [0.13, 52 * k, 44 * k], [0.45, 90 * k, 34 * k], [0.69, 56 * k, 58 * k], [0.86, 60 * k, 40 * k], [1.02, 70 * k, 66 * k]]), fill: 'var(--mid)' }));
+  const gy = base + (slim ? 2 : 6);
+  svg.append(S('path', { d: `M0 ${gy + 2} Q${w * 0.2} ${gy - 9} ${w * 0.46} ${gy + 1} T${w} ${gy - 3} V${H} H0Z`, fill: 'var(--land)' }));
+  if (!slim) {
+    // The house stands on whichever side the person is not.
+    const hx = w * (hour < 12.5 ? (wide ? 0.79 : 0.6) : wide ? 0.115 : 0.075);
+    svg.append(palm(hx - (wide ? 16 : 10), gy, wide ? 84 : 58, -12, 'var(--leaf)'), house(hx, gy + 3, wide ? 1 : 0.72), palm(w * 0.9, gy, wide ? 104 : 74, 14, 'var(--leaf)'), palm(w * 0.955, gy + 2, wide ? 72 : 50, -9, 'var(--leaf)'));
+    if (wide) svg.append(palm(w * 0.565, gy + 1, 58, 8, 'var(--leaf)'));
+  } else svg.append(palm(w * 0.93, gy + 2, 46, 10, 'var(--leaf)'), palm(w * 0.9, gy + 2, 32, -7, 'var(--leaf)'));
+
+  if (slim) { scene.append(svg); old ? old.replaceWith(scene) : host.prepend(scene); return; }
+
+  // Hours along the ground
+  for (const h of [6, 9, 12, 15, 18, 21]) {
+    svg.append(S('path', { d: `M${X(h)} ${H - rule + 1} v5`, stroke: '#fff', 'stroke-width': 1.5, opacity: 0.7 }));
+    const tx = S('text', { x: X(h), y: H - 11, 'text-anchor': 'middle', class: 'hr' });
+    tx.textContent = `${h % 12 || 12} ${t(h < 12 ? 'h_am' : h < 14 ? 'h_noon' : h < 19 ? 'h_pm' : 'h_nt')}`; svg.append(tx);
+  }
+
+  // Place the wau: each in the first row with room, nudged right only when every row is full.
+  const size = wide ? 68 : 50, unit = wide ? 150 : 54, rowH = size * 1.12 + (wide ? 66 : 31), rows = Math.max(1, Math.floor((base - (wide ? 40 : 22) - topY) / rowH)), ends = Array(rows).fill(-99);
+  for (let q = 0; q < rows; q++) for (const x of words) if (wide && x.b > topY + q * rowH) ends[q] = Math.max(ends[q], x.r);
+  const kites = document.createElement('div'); kites.className = 'kites';
+  const strings = S('g', { fill: 'none', stroke: 'var(--string)', 'stroke-width': 1.1 });
+  const hand = [Math.min(w - pad, Math.max(pad + 4, nx)) + 7, gy + 3 - 33.5 * (wide ? 1.2 : 1.05)];
+  let extra = 0;
+  const tie = (x, y) => strings.append(S('path', { d: `M${hand[0]} ${hand[1]} Q${hand[0] * 0.55 + x * 0.45} ${Math.max(hand[1] - 6, y + (hand[1] - y) * 0.8)} ${x} ${y}` }));
+  const timed = items.filter((x) => x.time).sort((a, b) => a.time.localeCompare(b.time));
+  timed.forEach((it, i) => {
+    const want = X(hours(it.time)) - unit / 2;
+    const order = Array.from({ length: rows }, (_, r) => (r + i) % rows);
+    let r = order.find((q) => ends[q] <= want);
+    if (r === undefined) r = order.reduce((m, q) => (ends[q] < ends[m] ? q : m), order[0]);
+    const left = Math.max(want, ends[r], 4);
+    if (left + unit > w - 2) { extra++; return; }
+    ends[r] = left + unit;
+    const top = topY + r * rowH + ((i * 7) % 3) * 4 - 2, mid = left + unit / 2;
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'kite'; b.dataset.id = it.id; b.style.cssText = `left:${left}px;top:${top}px;width:${unit}px;--d:${(i % 5) * -0.9}s`;
+    if (!wide) b.setAttribute('aria-label', `${dial(it.time)} ${it.title}`);
+    const tag = document.createElement('span'), tm = document.createElement('b'); tm.textContent = dial(it.time); tag.append(tm);
+    if (wide) { const n = document.createElement('i'); n.textContent = it.title; tag.append(n); }
+    b.append(wau(it.kind, size), tag);
+    b.onclick = () => onPick?.(it);
+    kites.append(b);
+    tie(mid, top + size * 0.46);
+  });
+  // Nothing timed today: one wau is up anyway.
+  if (!timed.length) {
+    const z = wide ? 104 : 78, left = wide ? w * 0.52 : w * 0.56, top = wide ? 128 : topY + 6, k = document.createElement('div');
+    k.className = 'kite'; k.style.cssText = `left:${left}px;top:${top}px;width:${z}px;--d:0s`; k.append(wau('late', z)); kites.append(k); tie(left + z / 2, top + z * 0.46);
+  }
+  svg.append(strings);
+  // You
+  const px = hand[0] - 7;
+  svg.append(S('g', { transform: `translate(${px} ${gy + 3}) scale(${wide ? 1.2 : 1.05})`, 'stroke-linecap': 'round', fill: 'none' },
+    S('path', { d: 'M-2.4 -11 L-3 0 M2.4 -11 L3 0', stroke: 'var(--legs)', 'stroke-width': 3.6 }), S('path', { d: 'M3.4 -22 L6.6 -33.5 M-3.6 -22 L4.8 -29.5', stroke: '#b9794d', 'stroke-width': 2.5 }),
+    S('path', { d: 'M-4.6 -24 Q0 -26 4.6 -24 L5 -10.5 H-5Z', fill: '#d0213f', stroke: '#d0213f', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }), S('circle', { cx: 0, cy: -30, r: 4.5, fill: '#b9794d' }), S('path', { d: 'M-4.9 -29.5 A4.9 4.9 0 0 1 4.4 -32.2 Q0 -32.5 -2.4 -28 Q-3.6 -26.6 -4.9 -29.5Z', fill: 'var(--hair)' })));
+  scene.append(svg, kites);
+  if (extra) { const m = document.createElement('span'); m.className = 'extra'; m.style.top = (wide ? topY : topY - 18) + 'px'; m.textContent = t('moreKites', { n: extra }); scene.append(m); }
+  old ? old.replaceWith(scene) : host.prepend(scene);
+}
+
+// Let one go: it climbs out of the sky.
+export function letGo(host, id) {
+  const k = host.querySelector(`.kite[data-id="${CSS.escape(id)}"]`);
+  if (!k || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+  k.style.zIndex = 5;
+  return k.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(14px,16px) rotate(-7deg)', opacity: 1, offset: 0.22 }, { transform: 'translate(70px,-420px) rotate(16deg)', opacity: 0.2 }], { duration: 950, easing: 'cubic-bezier(.5,0,.7,.4)', fill: 'forwards' }).finished.catch(() => {});
+}
