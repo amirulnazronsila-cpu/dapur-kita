@@ -238,6 +238,10 @@ export const SPEK: Record<string, Spek> = {
   petai: { z: [100, 6, 15, 2, 2, 0, 5], p: 'sayur', rm: 4, beli: ['papan', 100], bdm: 0.6, u: { keping: 100, genggam: 50, cawan: 120 } },
   tempoyak: { z: [150, 3, 25, 5, 3, 15, 600], p: 'perasa', rm: kg(30), u: { sb: 18, st: 6, cawan: 250 } },
   paku: { z: [34, 4.6, 5.5, 0.4, 3, 0, 1], p: 'sayur', rm: kg(10), bdm: 0.6, u: { ikat: 300, genggam: 50, cawan: 40 } },
+  // Fasa 22A
+  'pucuk-ubi': { z: [37, 3.7, 7, 0.5, 2.5, 0, 4], p: 'sayur', rm: kg(8), bdm: 0.6, u: { ikat: 300, genggam: 50, cawan: 40 } },
+  'nangka-muda': { z: [50, 2, 9, 0.3, 3, 1, 2], p: 'sayur', rm: kg(8), bdm: 0.7, u: { biji: 1500, cawan: 150, tin: 280 } },
+  'daun-salam': { z: [0, 0, 0, 0, 0, 0, 0], p: 'perasa', rm: kg(30), bdm: 0, u: { helai: 0.5 } },
   'sambal-tumis': { z: [180, 2, 15, 13, 3, 10, 600], p: 'perasa', rm: kg(25), u: { sb: 18, st: 6, cawan: 250 } },
   'tepung-ubi': { z: [358, 0.2, 88, 0, 0.9, 3, 1], p: 'karbo', rm: kg(5), u: { cawan: 120, sb: 8, st: 3 } },
   ceri: { z: [250, 0.4, 63, 0.2, 1, 50, 10], p: 'buah', rm: 6, beli: ['balang 200 g', 200], u: { biji: 5, sb: 15 } },

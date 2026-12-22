@@ -2210,5 +2210,113 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Crisco 1492",
     "lesen": "CC BY-SA 4.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Peanut_butter_cookies%2C_2015-07-12.jpg"
+  },
+  "ayam-goreng-kunyit": {
+    "src": "img/ayam-goreng-kunyit.webp",
+    "kredit": "Dr.Francostein1975",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ayam_Goreng_Kunyit.jpg"
+  },
+  "paru-goreng-berempah": {
+    "src": "img/paru-goreng-berempah.webp",
+    "kredit": "Abdul Hanif Arromy",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Paru_Goreng_102456.jpg"
+  },
+  "kambing-masak-kurma": {
+    "src": "img/kambing-masak-kurma.webp",
+    "kredit": "Shumayla Zafri",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mutton_korma.JPG"
+  },
+  "ikan-singgang": {
+    "src": "img/ikan-singgang.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Singgang_Ikan_Kembung.jpg"
+  },
+  "ikan-cencaru-sumbat": {
+    "src": "img/ikan-cencaru-sumbat.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ikan_Cencaru_Bakar_Sumbat_Sambal.jpg"
+  },
+  "ikan-goreng-berlada": {
+    "src": "img/ikan-goreng-berlada.webp",
+    "kredit": "Onyaso",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Goreng_maco_balado.jpg"
+  },
+  "ikan-pari-bakar": {
+    "src": "img/ikan-pari-bakar.webp",
+    "kredit": "Mynn97",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ikan_pari_bakar_sambal_cili.jpg"
+  },
+  "udang-goreng-berempah": {
+    "src": "img/udang-goreng-berempah.webp",
+    "kredit": "TanvirSdq",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Plated_fried_crab%2C_prawns_and_coastal_fish_at_Kuakata_Fish_Fry_Market_20261211_233147.jpg"
+  },
+  "sotong-masak-lemak": {
+    "src": "img/sotong-masak-lemak.webp",
+    "kredit": "Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gulai_cumi-cumi.JPG"
+  },
+  "gulai-ayam-kampung": {
+    "src": "img/gulai-ayam-kampung.webp",
+    "kredit": "Midori",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gulai_ayam.JPG"
+  },
+  "sup-ekor": {
+    "src": "img/sup-ekor.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sup_Ekor.jpg"
+  },
+  "kari-ikan": {
+    "src": "img/kari-ikan.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kari_Asam_Pedas_Bendi_bersama_Ikan_Kembung.jpg"
+  },
+  "gulai-nangka": {
+    "src": "img/gulai-nangka.webp",
+    "kredit": "Sakurai Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gulai_cubadak_(gulai_nangka).JPG"
+  },
+  "sayur-lodeh": {
+    "src": "img/sayur-lodeh.webp",
+    "kredit": "Anarohana70",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sayur_lodeh%2C_nasi_impit_dengan_sambal_bilis.jpg"
+  },
+  "pucuk-ubi-masak-lemak": {
+    "src": "img/pucuk-ubi-masak-lemak.webp",
+    "kredit": "Indonesiagood",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gulai_Daun_Singkong_Hijau.jpg"
+  },
+  "terung-sambal": {
+    "src": "img/terung-sambal.webp",
+    "kredit": "Gunawan Kartapranata",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Terong_Balado_1.jpg"
+  },
+  "telur-sambal": {
+    "src": "img/telur-sambal.webp",
+    "kredit": "Abdul Hanif Arromy",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Telur_Balado_101417.jpg"
+  },
+  "tempe-goreng-berlada": {
+    "src": "img/tempe-goreng-berlada.webp",
+    "kredit": "Wiwik P",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kering_tempe.jpg"
   }
 };

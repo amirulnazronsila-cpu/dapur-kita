@@ -1,4 +1,4 @@
-import type { Resepi } from './types';
+import type { JenisLauk, Resepi } from './types';
 import { MELAYU } from './resepi/melayu';
 import { BERPANTANG } from './resepi/berpantang';
 import { BAYI_ANAK } from './resepi/bayiAnak';
@@ -31,14 +31,33 @@ import { LAUT } from './resepi/laut';
 import { BORNEO } from './resepi/borneo';
 import { BAKERI } from './resepi/bakeri';
 import { BISKUT_RAYA } from './resepi/biskutRaya';
+import { LAUK_HARIAN } from './resepi/laukHarian';
 import { BAYI_PERTAMA, TEKSTUR_RESEPI } from './resepi/bayiPertama';
 import { SIMPAN } from './simpan';
 import { NEGERI_SUSUNAN } from './kategori';
 import { GAMBAR } from './gambar';
 import { bacaResepiSendiri } from '../lib/resepiSendiri';
 
+/** Fasa 22: resepi Melayu sedia ada (dari pelbagai kategori) yang masuk cip lauk harian. */
+const LAUK_SEDIA: Record<string, JenisLauk> = {
+  'ayam-masak-merah': 'ayam', 'ayam-masak-halia': 'ayam', 'ayam-kicap-cepat': 'ayam', 'ayam-kentang-kicap': 'ayam',
+  'ayam-masak-terung-asam': 'ayam', 'ayam-percik': 'ayam', 'ayam-pongteh': 'ayam', 'rendang-ayam': 'ayam',
+  'ayam-goreng-berempah-af': 'ayam', 'masak-lemak-cili-api': 'ayam', 'ayam-pansuh': 'ayam', 'hati-ayam-kicap': 'ayam',
+  'rendang-daging': 'daging', 'daging-masak-kicap': 'daging', 'daging-bakar-air-asam': 'daging', 'serunding-daging': 'daging', 'rendang-tok': 'daging',
+  'asam-pedas-ikan': 'ikan', 'ikan-goreng-kunyit': 'ikan', 'ikan-bakar-kunyit': 'ikan', 'ikan-masak-kicap-halia': 'ikan',
+  'ikan-kukus-halia': 'ikan', 'sardin-tumis-bawang': 'ikan', 'ikan-tiga-rasa': 'ikan', 'pinasakan-ikan': 'ikan',
+  'udang-masak-lemak-nenas': 'udang', 'udang-sambal-petai': 'udang', 'udang-goreng-garam-lada': 'udang',
+  'sotong-sambal': 'sotong', 'sotong-masak-hitam': 'sotong', 'sotong-goreng-tepung': 'sotong',
+  'ketam-masak-cili': 'ketam-kerang', 'ketam-lada-hitam': 'ketam-kerang', 'lala-masak-halia': 'ketam-kerang', 'kerang-rebus-sos-cili': 'ketam-kerang',
+  'sup-ayam': 'sup-gulai', 'sup-tulang': 'sup-gulai', 'sup-daging-lada-hitam': 'sup-gulai', 'sup-ikan-haruan': 'sup-gulai',
+  'gulai-kawah': 'sup-gulai', 'gulai-tempoyak-patin': 'sup-gulai', 'sup-sayur-campur': 'sup-gulai',
+  'sayur-lemak-labu': 'sayur', 'kangkung-goreng-belacan': 'sayur', 'bayam-masak-air': 'sayur', 'paku-goreng-belacan': 'sayur', 'sawi-tumis-halia': 'sayur',
+  'telur-masak-kicap': 'telur', 'telur-dadar-halia': 'telur', 'tauhu-goreng-kicap': 'telur'
+};
+
 export const RESEPI: Resepi[] = [
   ...MELAYU,
+  ...LAUK_HARIAN,
   ...CEPAT,
   ...CEPAT_BORONG,
   ...RAMADAN,
@@ -71,6 +90,7 @@ export const RESEPI: Resepi[] = [
 ].map((r) => ({
   ...r,
   gambar: r.gambar ?? GAMBAR[r.id],
+  jenisLauk: r.jenisLauk ?? LAUK_SEDIA[r.id],
   simpan: r.simpan ?? SIMPAN[r.id],
   tekstur: r.tekstur ?? TEKSTUR_RESEPI[r.id]?.tekstur,
   kenalkan: r.kenalkan ?? TEKSTUR_RESEPI[r.id]?.kenalkan

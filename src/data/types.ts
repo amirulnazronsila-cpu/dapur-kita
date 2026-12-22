@@ -89,6 +89,8 @@ export type Cara = '20-minit' | 'satu-periuk' | 'periuk-nasi' | 'air-fryer' | 'b
 export type JenisSos = 'sos' | 'dressing';
 /** Fasa 21B: jenis dalam kategori Bakeri. */
 export type JenisBakeri = 'kek' | 'roti' | 'pastri';
+/** Fasa 22: bahan utama lauk harian — untuk penapis cip di halaman Melayu. */
+export type JenisLauk = 'ayam' | 'daging' | 'ikan' | 'udang' | 'sotong' | 'ketam-kerang' | 'sup-gulai' | 'sayur' | 'telur';
 
 /** Bahagian dalam kategori Minuman (Fasa 18). */
 export type JenisMinuman = 'kopi' | 'teh' | 'jus' | 'smoothie' | 'tradisional' | 'susu-panas';
@@ -145,6 +147,8 @@ export interface Resepi {
   /** Fasa 20B: sos atau dressing (kategori Sos & Dressing). */
   sos?: JenisSos;
   bakeri?: JenisBakeri;
+  /** Fasa 22: cip bahan utama (ayam, daging, ikan…) untuk lauk harian Melayu. */
+  jenisLauk?: JenisLauk;
   /** Fasa 20B: sukatan satu hidangan bila bukan "orang", cth. 'sudu besar' untuk sos. */
   sukatan?: string;
   gambar?: Gambar;

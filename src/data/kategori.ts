@@ -2,7 +2,7 @@ import type { Kategori } from './types';
 
 export const KATEGORI: Kategori[] = [
   { id: 'sendiri', nama: 'Resepi Kita', keterangan: 'Resepi mak, simpanan TikTok & ciptaan kita sendiri' },
-  { id: 'melayu', nama: 'Melayu', keterangan: 'Lauk harian & klasik kenduri' },
+  { id: 'melayu', nama: 'Melayu', keterangan: 'Lauk harian — pilih ikut ayam, daging, ikan, udang, sotong, sup & sayur' },
   { id: 'cepat', nama: 'Cepat & Mudah', keterangan: 'Siap 20 minit, satu periuk, periuk nasi, air fryer, masak borong & bekal anak' },
   { id: 'minuman', nama: 'Minuman', keterangan: 'Kopi, teh, jus buah, smoothie, air bazar & susu panas' },
   { id: 'ramadan', nama: 'Ramadan & Raya', keterangan: 'Sahur, juadah berbuka, hidangan pagi raya, kuih raya & Aidiladha' },
@@ -78,6 +78,18 @@ export const JENIS_BAKERI: { id: import('./types').JenisBakeri | 'biskut-raya'; 
   { id: 'roti', nama: 'Roti & donat', keterangan: 'Doh yis — uli, naik, bakar. Roti sandwic, bun, cinnamon roll & donat' },
   { id: 'pastri', nama: 'Pastri, brownies & muffin', keterangan: 'Pai, tart telur, scone, brownies & muffin' },
   { id: 'biskut-raya', nama: 'Biskut raya', keterangan: 'Biskut balang — buat 2 minggu sebelum raya' }
+];
+/** Fasa 22: cip lauk harian di halaman Melayu (resepi dari semua kategori yang bertanda jenisLauk). */
+export const JENIS_LAUK: { id: import('./types').JenisLauk; nama: string; keterangan: string }[] = [
+  { id: 'ayam', nama: 'Ayam', keterangan: 'Goreng, masak merah, masak lemak, kicap & rendang' },
+  { id: 'daging', nama: 'Daging & kambing', keterangan: 'Masak hitam, cili api, lada hitam, kurma & rendang' },
+  { id: 'ikan', nama: 'Ikan', keterangan: 'Goreng, bakar, asam pedas, masak lemak & singgang' },
+  { id: 'udang', nama: 'Udang', keterangan: 'Masak lemak, sambal, masak merah & goreng berempah' },
+  { id: 'sotong', nama: 'Sotong', keterangan: 'Sambal, masak hitam, kicap, masak lemak & sotong sumbat' },
+  { id: 'ketam-kerang', nama: 'Ketam & kerang', keterangan: 'Ketam, lala & kerang — masak cili, masak lemak & rebus' },
+  { id: 'sup-gulai', nama: 'Sup, gulai & kari', keterangan: 'Lauk berkuah: sup daging, sup ekor, gulai ayam, kari ikan' },
+  { id: 'sayur', nama: 'Sayur', keterangan: 'Lauk sayur harian — goreng, masak lemak & lodeh' },
+  { id: 'telur', nama: 'Telur, tauhu & tempe', keterangan: 'Lauk murah & cepat — sambal telur, tauhu sumbat, tempe' }
 ];
 export const JENIS_SOS: { id: import('./types').JenisSos; nama: string; keterangan: string }[] = [
   { id: 'sos', nama: 'Sos', keterangan: 'Untuk cicah, sapu & masak — tahan seminggu dalam peti sejuk' },

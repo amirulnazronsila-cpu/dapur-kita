@@ -4,7 +4,7 @@ import { RESEPI, resepiByKategori } from '../data';
 import { BEKAL_LAIN } from '../lib/menu';
 import { PENAPIS_SIHAT, notaSihat, tapisSihat } from '../lib/sihat';
 import { TEKSTUR } from '../data/makananPertama';
-import { CARA, JENIS_MINUMAN, JENIS_BAKERI, JENIS_SOS, KATEGORI, MUSIM, NEGERI_SUSUNAN, kategoriById, pautanKategori } from '../data/kategori';
+import { CARA, JENIS_LAUK, JENIS_MINUMAN, JENIS_BAKERI, JENIS_SOS, KATEGORI, MUSIM, NEGERI_SUSUNAN, kategoriById, pautanKategori } from '../data/kategori';
 import { useResepiSendiri } from '../lib/resepiSendiri';
 import { KadResepi } from '../components/KadResepi';
 import { Ikon } from '../components/Ikon';
@@ -81,6 +81,11 @@ export function SatuKategori() {
   const jenisBakeri = bakeriKat ? JENIS_BAKERI.find((j) => j.id === params.get('jenis')) : undefined;
   const ikutBakeri = (j: (typeof JENIS_BAKERI)[number]['id']) =>
     j === 'biskut-raya' ? RESEPI.filter((r) => r.musim === 'kuih-raya') : semua.filter((r) => r.bakeri === j);
+  // Fasa 22: Melayu — cip ikut bahan utama; senarai ambil dari semua kategori yang bertanda jenisLauk
+  const melayuKat = id === 'melayu';
+  const laukPilih = melayuKat ? JENIS_LAUK.find((j) => j.id === params.get('lauk')) : undefined;
+  const ikutLauk = (j: (typeof JENIS_LAUK)[number]['id']) => RESEPI.filter((r) => r.jenisLauk === j);
+  const melayuLain = melayuKat ? semua.filter((r) => !r.jenisLauk) : [];
   const sosKat = id === 'sos';
   const jenisSos = sosKat ? JENIS_SOS.find((j) => j.id === params.get('jenis')) : undefined;
   const cepat = id === 'cepat';
@@ -92,7 +97,9 @@ export function SatuKategori() {
     ...semua.filter((r) => r.cara?.includes(c)),
     ...(c === '20-minit' ? laju : c === 'bekal' ? bekalLain : [])
   ];
-  const senarai: Resepi[] = jenisBakeri
+  const senarai: Resepi[] = laukPilih
+    ? ikutLauk(laukPilih.id)
+    : jenisBakeri
     ? ikutBakeri(jenisBakeri.id)
     : jenisSos
     ? semua.filter((r) => r.sos === jenisSos.id)
@@ -210,6 +217,25 @@ export function SatuKategori() {
           )}
         </>
       )}
+      {melayuKat && (
+        <div className="cip-baris" role="group" aria-label="Tapis ikut bahan utama">
+          <button type="button" className={`cip ${!laukPilih ? 'cip-aktif' : ''}`} aria-pressed={!laukPilih} onClick={() => setParams({}, { replace: true })}>
+            Semua
+          </button>
+          {JENIS_LAUK.map((j) => (
+            <button
+              key={j.id}
+              type="button"
+              className={`cip ${laukPilih?.id === j.id ? 'cip-aktif' : ''}`}
+              aria-pressed={laukPilih?.id === j.id}
+              onClick={() => setParams({ lauk: j.id }, { replace: true })}
+            >
+              {j.nama} <span className="cip-n">{ikutLauk(j.id).length}</span>
+            </button>
+          ))}
+        </div>
+      )}
+      {laukPilih && <p className="seksyen-ket">{laukPilih.keterangan}</p>}
       {bakeriKat && (
         <div className="cip-baris" role="group" aria-label="Tapis ikut jenis bakeri">
           <button type="button" className={`cip ${!jenisBakeri ? 'cip-aktif' : ''}`} aria-pressed={!jenisBakeri} onClick={() => setParams({}, { replace: true })}>
@@ -346,6 +372,42 @@ export function SatuKategori() {
             <KadResepi key={h.r.id} r={h.r} nota={notaSihat(h)} />
           ))}
         </div>
+      ) : melayuKat && !laukPilih ? (
+        <>
+          {JENIS_LAUK.map((j) => (
+            <section key={j.id} className="seksyen" aria-labelledby={`lauk-${j.id}`}>
+              <div className="seksyen-kepala">
+                <div>
+                  <h2 id={`lauk-${j.id}`}>{j.nama}</h2>
+                  <p className="seksyen-ket">{j.keterangan}</p>
+                </div>
+                <Link to={`/kategori/melayu?lauk=${j.id}`} replace>
+                  Semua
+                </Link>
+              </div>
+              <div className="grid-kad">
+                {[...ikutLauk(j.id)].sort((x, y) => Number(!!y.gambar) - Number(!!x.gambar)).slice(0, 4).map((r) => (
+                  <KadResepi key={r.id} r={r} />
+                ))}
+              </div>
+            </section>
+          ))}
+          {melayuLain.length > 0 && (
+            <section className="seksyen" aria-labelledby="lauk-lain">
+              <div className="seksyen-kepala">
+                <div>
+                  <h2 id="lauk-lain">Nasi & lain-lain</h2>
+                  <p className="seksyen-ket">Nasi lemak, nasi goreng & hidangan sepinggan</p>
+                </div>
+              </div>
+              <div className="grid-kad">
+                {melayuLain.map((r) => (
+                  <KadResepi key={r.id} r={r} />
+                ))}
+              </div>
+            </section>
+          )}
+        </>
       ) : bakeriKat && !jenisBakeri ? (
         JENIS_BAKERI.map((j) => (
           <section key={j.id} className="seksyen" aria-labelledby={`bakeri-${j.id}`}>

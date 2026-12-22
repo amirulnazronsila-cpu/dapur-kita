@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { RESEPI, resepiById, resepiByKategori } from '../data';
 import { WAKTU_SEMUA, kunci, useMenu } from '../lib/menu';
-import { KATEGORI, pautanKategori } from '../data/kategori';
+import { JENIS_LAUK, KATEGORI, pautanKategori } from '../data/kategori';
 import { Lencana } from '../components/Bendera';
 import { statistik, useJurnal } from '../lib/jurnal';
 import { TEKNIK } from '../data/teknik';
@@ -61,6 +61,16 @@ function salam() {
   return 'Selamat malam';
 }
 
+/** Satu lauk dari setiap cip (ayam, daging, ikan…) — bertukar setiap hari, utamakan yang ada foto. */
+function giliranLauk(hari: number) {
+  return JENIS_LAUK.map((j) => {
+    const l = RESEPI.filter((r) => r.jenisLauk === j.id);
+    const f = l.filter((r) => r.gambar);
+    const p = f.length ? f : l;
+    return p[(hari + j.id.length) % p.length];
+  }).filter(Boolean).map((_, i, a) => a[(hari + i) % a.length]);
+}
+
 /** Pilihan hari ini berubah setiap hari, tetapi sama sepanjang hari. */
 function pilihanHariIni() {
   const calon = RESEPI.filter((r) => r.kategori === 'melayu');
@@ -84,7 +94,8 @@ export default function Utama() {
     .filter((l) => l.length)
     .map((l) => l[hari % l.length]);
   const pantang = resepiByKategori('berpantang').map((_, i, l) => l[(hari + i) % l.length]).slice(0, 4);
-  const melayu = resepiByKategori('melayu').filter((r) => r.id !== pilihan.id);
+  // Fasa 22: lauk harian — 4 resepi bergilir dari semua cip lauk
+  const melayu = giliranLauk(hari).filter((r) => r.id !== pilihan.id).slice(0, 4);
   // Empat kuih / pencuci mulut, bertukar setiap hari
   // Baris laman utama: utamakan resepi yang ada foto (jika cukup), digilir ikut hari.
   const giliran = <T extends { gambar?: unknown },>(semua: T[], n: number) => {
@@ -525,8 +536,15 @@ export default function Utama() {
 
       <section className="seksyen">
         <div className="seksyen-kepala">
-          <h2>Lauk Melayu</h2>
+          <h2>Lauk harian</h2>
           <Link to="/kategori/melayu">Semua</Link>
+        </div>
+        <div className="cip-baris" role="group" aria-label="Lauk ikut bahan utama">
+          {JENIS_LAUK.map((j) => (
+            <Link key={j.id} to={`/kategori/melayu?lauk=${j.id}`} className="cip">
+              {j.nama}
+            </Link>
+          ))}
         </div>
         <div className="grid-kad">
           {melayu.map((r) => (

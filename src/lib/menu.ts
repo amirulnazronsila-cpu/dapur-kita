@@ -104,6 +104,8 @@ const SARAPAN = new Set([
 ]);
 const SAYUR = new Set(['kangkung-goreng-belacan', 'sayur-lemak-labu', 'bayam-masak-air', 'sawi-tumis-halia', 'sup-sayur-campur', 'sayur-campur-sos-tiram', 'telur-tomato',
   'kailan-ikan-masin', 'somtam', 'sup-miso']);
+// Fasa 22: semua lauk bertanda sayur juga boleh jadi sayur waktu malam
+for (const r of RESEPI) if (r.jenisLauk === 'sayur') SAYUR.add(r.id);
 const SAYUR_PANTANG = ['bayam-masak-air', 'sawi-tumis-halia', 'sup-sayur-campur'];
 const MINUMAN = new Set(['teh-tarik', 'air-halia-kurma']);
 /** Kategori untuk hidangan utama tengah hari / malam. */

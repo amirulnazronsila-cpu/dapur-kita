@@ -2574,5 +2574,131 @@
     "kredit": "Crisco 1492",
     "lesen": "CC BY-SA 4.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Peanut_butter_cookies%2C_2015-07-12.jpg"
+  },
+  "ayam-goreng-kunyit": {
+    "fail": "File:Ayam Goreng Kunyit.jpg",
+    "src": "img/ayam-goreng-kunyit.webp",
+    "kredit": "Dr.Francostein1975",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ayam_Goreng_Kunyit.jpg"
+  },
+  "paru-goreng-berempah": {
+    "fail": "File:Paru Goreng 102456.jpg",
+    "src": "img/paru-goreng-berempah.webp",
+    "kredit": "Abdul Hanif Arromy",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Paru_Goreng_102456.jpg"
+  },
+  "kambing-masak-kurma": {
+    "fail": "File:Mutton korma.JPG",
+    "src": "img/kambing-masak-kurma.webp",
+    "kredit": "Shumayla Zafri",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mutton_korma.JPG"
+  },
+  "ikan-singgang": {
+    "fail": "File:Singgang Ikan Kembung.jpg",
+    "src": "img/ikan-singgang.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Singgang_Ikan_Kembung.jpg"
+  },
+  "ikan-cencaru-sumbat": {
+    "fail": "File:Ikan Cencaru Bakar Sumbat Sambal.jpg",
+    "src": "img/ikan-cencaru-sumbat.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ikan_Cencaru_Bakar_Sumbat_Sambal.jpg"
+  },
+  "ikan-goreng-berlada": {
+    "fail": "File:Goreng maco balado.jpg",
+    "src": "img/ikan-goreng-berlada.webp",
+    "kredit": "Onyaso",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Goreng_maco_balado.jpg"
+  },
+  "ikan-pari-bakar": {
+    "fail": "File:Ikan pari bakar sambal cili.jpg",
+    "src": "img/ikan-pari-bakar.webp",
+    "kredit": "Mynn97",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ikan_pari_bakar_sambal_cili.jpg"
+  },
+  "udang-goreng-berempah": {
+    "fail": "File:Plated fried crab, prawns and coastal fish at Kuakata Fish Fry Market 20261211 233147.jpg",
+    "src": "img/udang-goreng-berempah.webp",
+    "kredit": "TanvirSdq",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Plated_fried_crab%2C_prawns_and_coastal_fish_at_Kuakata_Fish_Fry_Market_20261211_233147.jpg"
+  },
+  "sotong-masak-lemak": {
+    "fail": "File:Gulai cumi-cumi.JPG",
+    "src": "img/sotong-masak-lemak.webp",
+    "kredit": "Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gulai_cumi-cumi.JPG"
+  },
+  "gulai-ayam-kampung": {
+    "fail": "File:Gulai ayam.JPG",
+    "src": "img/gulai-ayam-kampung.webp",
+    "kredit": "Midori",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gulai_ayam.JPG"
+  },
+  "sup-ekor": {
+    "fail": "File:Sup Ekor.jpg",
+    "src": "img/sup-ekor.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sup_Ekor.jpg"
+  },
+  "kari-ikan": {
+    "fail": "File:Kari Asam Pedas Bendi bersama Ikan Kembung.jpg",
+    "src": "img/kari-ikan.webp",
+    "kredit": "Mdsheth1986",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kari_Asam_Pedas_Bendi_bersama_Ikan_Kembung.jpg"
+  },
+  "gulai-nangka": {
+    "fail": "File:Gulai cubadak (gulai nangka).JPG",
+    "src": "img/gulai-nangka.webp",
+    "kredit": "Sakurai Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gulai_cubadak_(gulai_nangka).JPG"
+  },
+  "sayur-lodeh": {
+    "fail": "File:Sayur lodeh, nasi impit dengan sambal bilis.jpg",
+    "src": "img/sayur-lodeh.webp",
+    "kredit": "Anarohana70",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sayur_lodeh%2C_nasi_impit_dengan_sambal_bilis.jpg"
+  },
+  "pucuk-ubi-masak-lemak": {
+    "fail": "File:Gulai Daun Singkong Hijau.jpg",
+    "src": "img/pucuk-ubi-masak-lemak.webp",
+    "kredit": "Indonesiagood",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gulai_Daun_Singkong_Hijau.jpg"
+  },
+  "terung-sambal": {
+    "fail": "File:Terong Balado 1.jpg",
+    "src": "img/terung-sambal.webp",
+    "kredit": "Gunawan Kartapranata",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Terong_Balado_1.jpg"
+  },
+  "telur-sambal": {
+    "fail": "File:Telur Balado 101417.jpg",
+    "src": "img/telur-sambal.webp",
+    "kredit": "Abdul Hanif Arromy",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Telur_Balado_101417.jpg"
+  },
+  "tempe-goreng-berlada": {
+    "fail": "File:Kering tempe.jpg",
+    "src": "img/tempe-goreng-berlada.webp",
+    "kredit": "Wiwik P",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kering_tempe.jpg"
   }
 }
