@@ -393,7 +393,7 @@ export const BORNEO: Resepi[] = [
     pedas: 1,
     hidangan: 6,
     tag: ['nasi', 'sabah', 'tawau', 'sarapan', 'ikan', 'daun pisang'],
-    simpan: { peti: 2, beku: 4, panaskan: 'Kukus nasi bungkus 10 minit; panaskan ikan dalam kuali.' },
+    simpan: { peti: 1, beku: 4, panaskan: 'Kukus nasi bungkus 10 minit; panaskan ikan dalam kuali.' },
     bahan: [
       {
         tajuk: 'Nasi kuning',
@@ -489,7 +489,7 @@ export const BORNEO: Resepi[] = [
     pedas: 0,
     hidangan: 30,
     tag: ['kuih', 'sabah', 'raya', 'goreng', 'balang', 'tak pedas'],
-    simpan: { peti: 0, beku: 0, nota: 'Simpan dalam balang kedap udara pada suhu bilik — rangup sehingga 3 minggu.' },
+    simpan: { bilik: '3 minggu', peti: 0, beku: 0, nota: 'Simpan dalam balang kedap udara supaya kekal rangup.' },
     bahan: [
       {
         bahan: [

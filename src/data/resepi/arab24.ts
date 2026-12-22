@@ -15,7 +15,7 @@ export const ARAB_24: Resepi[] = [
     pedas: 0,
     hidangan: 6,
     tag: ['nasi', 'ayam', 'terung', 'tetamu', 'hujung minggu', 'mesra-anak'],
-    simpan: { peti: 2, beku: 6, panaskan: 'Percik air dan kukus sehingga panas berasap.', nota: 'Masukkan nasi ke dalam peti dalam masa 1 jam.' },
+    simpan: { peti: 1, beku: 4, panaskan: 'Percik air dan kukus sehingga panas berasap.', nota: 'Masukkan nasi ke dalam peti dalam masa 1 jam.' },
     bahan: [
       {
         tajuk: 'Ayam & stok',

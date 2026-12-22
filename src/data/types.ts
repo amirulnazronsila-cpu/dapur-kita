@@ -101,9 +101,11 @@ export type JenisMinuman = 'kopi' | 'teh' | 'jus' | 'smoothie' | 'tradisional' |
 
 /** Berapa lama tahan selepas dimasak, dan cara panaskan semula. */
 export interface Simpan {
-  /** Hari dalam peti sejuk (4°C). */
+  /** Tempoh pada suhu bilik dalam bekas kedap (teks), cth. '3–4 minggu' untuk biskut. */
+  bilik?: string;
+  /** Hari dalam peti sejuk (4°C). 0 = jangan / tak perlu masuk peti. */
   peti?: number;
-  /** Minggu dalam peti beku (-18°C). 0 = tidak sesuai dibekukan. */
+  /** MINGGU (bukan hari) dalam peti beku (-18°C). 0 = tidak sesuai dibekukan. */
   beku?: number;
   panaskan?: string;
   nota?: string;

@@ -35,7 +35,7 @@ export const AISKRIM: Resepi[] = [
     ],
     versiAnak: ANAK_AIS,
     petua: [KRIM, LEMBUT, 'Asas ini boleh jadi apa-apa perisa: Milo, durian, cendol, coklat cip, Oreo hancur, mangga — lihat resepi lain dalam kategori ini.'],
-    simpan: { beku: 8, nota: 'Tutup rapat supaya tak berbau peti beku.' }
+    simpan: { peti: 0, beku: 8, nota: 'Tutup rapat supaya tak berbau peti beku.' }
   },
   {
     id: 'aiskrim-milo',
@@ -66,7 +66,7 @@ export const AISKRIM: Resepi[] = [
     ],
     versiAnak: ANAK_AIS + ' Milo ada sedikit kafein (dari koko) — beri pada waktu siang.',
     petua: [KRIM, LEMBUT],
-    simpan: { beku: 8 }
+    simpan: { peti: 0, beku: 8 }
   },
   {
     id: 'aiskrim-durian',
@@ -96,7 +96,7 @@ export const AISKRIM: Resepi[] = [
     ],
     versiAnak: ANAK_AIS,
     petua: [KRIM, LEMBUT, 'Durian beku (musim habis)? Isi durian beku boleh terus dikisar.', 'Guna bekas bertutup rapat — bau durian akan "pindah" ke ais batu dan makanan lain dalam peti beku!'],
-    simpan: { beku: 8 }
+    simpan: { peti: 0, beku: 8 }
   },
   {
     id: 'aiskrim-potong',
@@ -133,7 +133,7 @@ export const AISKRIM: Resepi[] = [
     ],
     versiAnak: 'Si 5 tahun boleh pegang sendiri. Si 2 tahun: kacang merah dan jagung boleh tercekik — guna versi jagung krim sahaja.',
     petua: ['Tiada acuan? Guna cawan kertas/plastik kecil — tuang, beku 1 jam, cucuk batang.', 'Perisa lain: durian, kacang hijau, keladi, milo.'],
-    simpan: { beku: 8, nota: 'Bungkus setiap batang dengan plastik selepas dipotong.' }
+    simpan: { peti: 0, beku: 8, nota: 'Bungkus setiap batang dengan plastik selepas dipotong.' }
   },
   {
     id: 'aiskrim-cendol',
@@ -175,7 +175,7 @@ export const AISKRIM: Resepi[] = [
     ],
     versiAnak: ANAK_AIS + ' Cendol licin boleh tercekik — potong pendek untuk si 2 tahun.',
     petua: [KRIM, LEMBUT, 'Hidang dengan sedikit kacang merah dan siraman gula Melaka tambahan.'],
-    simpan: { beku: 6 }
+    simpan: { peti: 0, beku: 6 }
   },
   {
     id: 'sorbet-mangga',
@@ -206,7 +206,7 @@ export const AISKRIM: Resepi[] = [
     ],
     versiAnak: 'Sangat sesuai untuk anak — buah sebenar. Untuk si 2 tahun, kurangkan gula separuh. Bayi 6 bulan+: mangga lenyek beku dalam picit makanan (feeder) baik untuk gusi tumbuh gigi.',
     petua: ['Gula bukan hanya manis — ia yang buat sorbet lembut. Kurang gula = lebih keras seperti ais.', LEMBUT],
-    simpan: { beku: 4 }
+    simpan: { peti: 0, beku: 4 }
   },
   {
     id: 'sorbet-tembikai-laici',
@@ -237,7 +237,7 @@ export const AISKRIM: Resepi[] = [
     versiAnak: 'Sesuai untuk anak. Laici utuh boleh tercekik — dikisar dalam sorbet, selamat.',
     petua: ['Tembikai banyak air — sorbet ini lebih "berais" seperti granita. Sedap juga!', 'Tuang ke acuan aiskrim batang untuk "ais krim" buah anak-anak.'],
     amaran: ['Laici & tembikai berbiji utuh: potong/buang biji untuk kanak-kanak bawah 5 tahun.'],
-    simpan: { beku: 4 }
+    simpan: { peti: 0, beku: 4 }
   },
   {
     id: 'ais-kacang',
@@ -281,7 +281,7 @@ export const AISKRIM: Resepi[] = [
     versiAnak: 'Si 5 tahun suka! Si 2 tahun: elakkan kacang tanah tumbuk kasar dan jagung utuh (tercekik); jeli dipotong kecil.',
     petua: ['Jeli/agar-agar halal: guna serbuk agar-agar, bukan jeli gelatin.', 'Tambah aiskrim vanila di puncak untuk "ais kacang special".'],
     amaran: ['Kacang tanah — alahan & risiko tercekik bawah 5 tahun.', 'Jeli kenyal: potong kecil untuk kanak-kanak.'],
-    simpan: { beku: 0, nota: 'Siapkan dan makan segera. Isi boleh disediakan awal dan disimpan 3 hari dalam peti sejuk.' }
+    simpan: { peti: 0, beku: 0, nota: 'Siapkan dan makan segera. Isi boleh disediakan awal dan disimpan 3 hari dalam peti sejuk.' }
   },
   {
     id: 'panna-cotta-agar',

@@ -525,7 +525,7 @@ export const RAMADAN: Resepi[] = [
     pedas: 0,
     hidangan: 10,
     tag: ['raya', 'nasi', 'ketupat', 'pagi raya', 'rumah terbuka'],
-    buatAwal: { hari: 1, simpan: 'Malam raya. Tutup dengan kain bersih, suhu bilik sehingga pagi raya. Jangan masuk peti — nasi jadi keras.' },
+    buatAwal: { hari: 1, simpan: 'Malam raya. Selepas sejuk dan padat, balut rapat dan masuk peti sejuk. Pagi raya, kukus 10 minit supaya lembut semula.' },
     bahan: [
       {
         bahan: [

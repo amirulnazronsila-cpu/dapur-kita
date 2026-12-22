@@ -162,7 +162,7 @@ export default function PanduanBayi() {
       <section className="seksyen-panduan">
         <h2>Simpanan & kebersihan</h2>
         <ul className="senarai-tanda">
-          <li>Puri dalam peti sejuk: sehingga 2 hari</li>
+          <li>Puri sayur & buah dalam peti sejuk: sehingga 2 hari. Yang ada nasi, daging, ayam, ikan atau telur: 1 hari sahaja</li>
           <li>Dalam peti beku (acuan ais bertutup): sehingga 1 bulan</li>
           <li>Jangan bekukan semula makanan yang sudah dicairkan</li>
           <li>Cedok ke mangkuk dahulu — jangan suap terus dari bekas simpanan</li>

@@ -626,7 +626,7 @@ export const ANIME: Resepi[] = [
       { tajuk: 'Bakar', teks: 'Bakar 180°C sampai kulit keemasan pucat.', minit: 15, petua: 'Jangan terlalu perang — melon pan sepatutnya kuning keemasan.' }
     ],
     versiAnak: 'Anak 5 tahun boleh tolong menoreh corak petak dan celup gula. Sesuai untuk minum petang.',
-    simpan: { peti: 0, beku: 4, nota: 'Paling sedap hari yang sama. Bakar semula 160°C 5 minit supaya kulit rangup semula.' }
+    simpan: { bilik: '1 hari', peti: 0, beku: 4, nota: 'Paling sedap hari yang sama. Bakar semula 160°C 5 minit supaya kulit rangup semula.' }
   },
   {
     id: 'daging-manga',

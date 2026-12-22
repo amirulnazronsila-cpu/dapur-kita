@@ -88,7 +88,7 @@ export const ARAB: Resepi[] = [
       'Limau kering (loomi) dijual di kedai bahan Arab atau dalam talian. Boleh tinggal jika tiada.'
     ],
     amaran: [ARANG],
-    simpan: { peti: 3, beku: 8, panaskan: 'Percik sedikit air, tutup dan panaskan dalam microwave atau kukus.' }
+    simpan: { peti: 1, beku: 4, panaskan: 'Percik sedikit air, tutup dan panaskan dalam microwave atau kukus.' }
   },
   {
     id: 'kabsah-daging',
@@ -157,7 +157,7 @@ export const ARAB: Resepi[] = [
       'Kabsah (kabsa) ialah hidangan kebangsaan Arab Saudi. Bezanya dengan mandy: kabsah dimasak satu periuk dengan tomato, mandy diasap dan lebih kuning.',
       'Boleh guna kambing atau ayam — ayam hanya perlu 30 minit direbus.'
     ],
-    simpan: { peti: 3, beku: 8, panaskan: 'Percik sedikit air, tutup dan panaskan dalam microwave atau kukus.' }
+    simpan: { peti: 1, beku: 4, panaskan: 'Percik sedikit air, tutup dan panaskan dalam microwave atau kukus.' }
   },
   {
     id: 'shawarma-ayam',

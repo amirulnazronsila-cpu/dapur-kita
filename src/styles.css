@@ -842,7 +842,7 @@ fieldset.medan legend { padding: 0; margin-bottom: 6px; }
 .kotak-simpan h3 { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 18px; color: #24465e; }
 .kotak-simpan p { margin: 0; line-height: 1.55; font-size: 15px; }
 .kotak-simpan .simpan-nota { font-size: 13.5px; color: var(--coklat); }
-.simpan-fakta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.simpan-fakta { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; }
 .simpan-fakta > div { background: var(--kertas); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
 .kotak-simpan .btn { background: var(--kertas); }
 

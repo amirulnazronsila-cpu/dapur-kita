@@ -4,7 +4,7 @@ import type { Resepi } from '../data/types';
 import { Lembaran } from './Lembaran';
 import { Ikon } from './Ikon';
 import { kunci, tarikhPenuh, tambahHari, dariKunci } from '../lib/menu';
-import { bolehBeku, tahanHari, tambahStok, usePeti, type Tempat } from '../lib/peti';
+import { bolehBeku, bolehPeti, tahanHari, tambahStok, usePeti, type Tempat } from '../lib/peti';
 
 /** Kotak "Simpan & panaskan" pada halaman resepi. */
 export function KotakSimpan({ r }: { r: Resepi }) {
@@ -18,9 +18,15 @@ export function KotakSimpan({ r }: { r: Resepi }) {
         <Ikon n="salji" size={20} /> Simpan & panaskan
       </h3>
       <div className="simpan-fakta">
+        {s.bilik && (
+          <div>
+            <span className="fakta-label">Suhu bilik</span>
+            <span className="fakta-nilai">{s.bilik}</span>
+          </div>
+        )}
         <div>
           <span className="fakta-label">Peti sejuk</span>
-          <span className="fakta-nilai">{s.peti ? `${s.peti} hari` : '—'}</span>
+          <span className="fakta-nilai">{s.peti ? `${s.peti} hari` : s.bilik ? 'Tak perlu' : beku > 0 ? 'Tidak sesuai' : 'Makan segera'}</span>
         </div>
         <div>
           <span className="fakta-label">Peti beku</span>
@@ -29,9 +35,11 @@ export function KotakSimpan({ r }: { r: Resepi }) {
       </div>
       {s.panaskan && <p>{s.panaskan}</p>}
       {s.nota && <p className="simpan-nota">{s.nota}</p>}
-      <button type="button" className="btn btn-garis penuh" onClick={() => setBuka(true)}>
-        <Ikon n="salji" size={18} /> Simpan baki ke Peti Beku Kita
-      </button>
+      {(bolehPeti(r) || bolehBeku(r)) && (
+        <button type="button" className="btn btn-garis penuh" onClick={() => setBuka(true)}>
+          <Ikon n="salji" size={18} /> Simpan baki ke Peti Beku Kita
+        </button>
+      )}
       {buka && <LembaranSimpan r={r} tutup={() => setBuka(false)} />}
     </section>
   );
@@ -41,6 +49,7 @@ export function KotakSimpan({ r }: { r: Resepi }) {
 export function LembaranSimpan({ r, tutup }: { r: Resepi; tutup: () => void }) {
   const [, setPeti] = usePeti();
   const boleh = bolehBeku(r);
+  const bolehSejuk = bolehPeti(r);
   const [tempat, setTempat] = useState<Tempat>(boleh ? 'beku' : 'peti');
   const [bekas, setBekas] = useState(2);
   const [dibuat, setDibuat] = useState(kunci(new Date()));
@@ -73,11 +82,12 @@ export function LembaranSimpan({ r, tutup }: { r: Resepi; tutup: () => void }) {
               <button type="button" className={`cip ${tempat === 'beku' ? 'cip-aktif' : ''}`} aria-pressed={tempat === 'beku'} disabled={!boleh} onClick={() => setTempat('beku')}>
                 Peti beku
               </button>
-              <button type="button" className={`cip ${tempat === 'peti' ? 'cip-aktif' : ''}`} aria-pressed={tempat === 'peti'} onClick={() => setTempat('peti')}>
+              <button type="button" className={`cip ${tempat === 'peti' ? 'cip-aktif' : ''}`} aria-pressed={tempat === 'peti'} disabled={!bolehSejuk} onClick={() => setTempat('peti')}>
                 Peti sejuk
               </button>
             </div>
             {!boleh && <small className="medan-nota">Resepi ini tidak sesuai dibekukan.</small>}
+            {!bolehSejuk && <small className="medan-nota">Resepi ini tidak disimpan dalam peti sejuk.</small>}
           </div>
           <div className="medan">
             Berapa bekas?

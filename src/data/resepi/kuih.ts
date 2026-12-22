@@ -68,7 +68,7 @@ export const KUIH: Resepi[] = [
       { tajuk: 'Sejukkan', teks: 'Biar sejuk sepenuhnya, sekurang-kurangnya 3 jam, sebelum dipotong.', minit: 180 },
       { tajuk: 'Potong', teks: 'Potong dengan pisau plastik atau pisau yang disapu minyak.' }
     ],
-    petua: ['Api terlalu kuat menyebabkan permukaan berlubang. Kecilkan api jika nampak buih.', 'Tahan 2 hari pada suhu bilik yang sejuk, atau 4 hari dalam peti sejuk (kukus semula sekejap).'],
+    petua: ['Api terlalu kuat menyebabkan permukaan berlubang. Kecilkan api jika nampak buih.', 'Tahan sehari pada suhu bilik yang sejuk, atau 3 hari dalam peti sejuk (kukus semula sekejap).'],
     versiAnak: 'Pulut melekit — potong kecil untuk si 2 tahun dan pastikan dia duduk semasa makan.'
   },
   {

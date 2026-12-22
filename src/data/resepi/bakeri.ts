@@ -4,8 +4,8 @@ import type { Resepi } from '../types';
 // Halal: mentega, marjerin, krim keju, esen, pewarna, yis & ovalette — semak logo halal.
 // Tiada rum, wain, likur kopi atau gelatin. Esen vanila dipilih (bukan ekstrak beralkohol).
 
-const KEK_SIMPAN = { peti: 5, beku: 60, nota: 'Balut rapat dengan plastik pembalut. Suhu bilik 2 hari.' } as const;
-const ROTI_SIMPAN = { peti: 4, beku: 30, panaskan: 'Ketuhar 160°C 5 minit atau microwave 15 saat.', nota: 'Suhu bilik 2 hari dalam bekas kedap.' } as const;
+const KEK_SIMPAN = { peti: 5, beku: 8, nota: 'Balut rapat dengan plastik pembalut. Suhu bilik 2 hari.' } as const;
+const ROTI_SIMPAN = { peti: 4, beku: 4, panaskan: 'Ketuhar 160°C 5 minit atau microwave 15 saat.', nota: 'Suhu bilik 2 hari dalam bekas kedap.' } as const;
 const ALAHAN_KEK = 'Mengandungi gluten, telur & susu.';
 
 export const BAKERI: Resepi[] = [
@@ -60,7 +60,7 @@ export const BAKERI: Resepi[] = [
     hidangan: 12,
     tag: ['kek', 'coklat', 'bakar', 'manis', 'hari jadi', 'tak pedas'],
     tukarHalal: [{ asal: 'Likur kopi / rum dalam kek', ganti: 'Kopi segera dibancuh air panas' }],
-    simpan: KEK_SIMPAN,
+    simpan: { peti: 5, beku: 8, nota: 'Ada krim — simpan dalam peti sejuk, balut rapat. Keluarkan 20 minit sebelum makan; jangan tinggal di suhu bilik lebih 2 jam.' },
     bahan: [
       {
         tajuk: 'Kek',
@@ -112,7 +112,7 @@ export const BAKERI: Resepi[] = [
     pedas: 0,
     hidangan: 12,
     tag: ['kek', 'mentega', 'coklat', 'bakar', 'manis', 'tak pedas'],
-    simpan: { peti: 7, beku: 60, nota: 'Suhu bilik 4 hari dalam bekas kedap — kek mentega tahan lama.' },
+    simpan: { peti: 7, beku: 8, nota: 'Suhu bilik 4 hari dalam bekas kedap — kek mentega tahan lama.' },
     bahan: [
       {
         bahan: [
@@ -150,7 +150,7 @@ export const BAKERI: Resepi[] = [
     pedas: 0,
     hidangan: 10,
     tag: ['kek', 'pandan', 'gula melaka', 'bakar', 'manis', 'tak pedas'],
-    simpan: KEK_SIMPAN,
+    simpan: { peti: 4, beku: 8, nota: 'Ada santan — simpan dalam peti sejuk, balut rapat. Jangan tinggal di suhu bilik lebih 2 jam.' },
     bahan: [
       {
         tajuk: 'Jus pandan',
@@ -205,7 +205,7 @@ export const BAKERI: Resepi[] = [
     pedas: 0,
     hidangan: 16,
     tag: ['kek', 'cupcake', 'red velvet', 'hari jadi', 'bakar', 'manis', 'tak pedas'],
-    simpan: { peti: 4, beku: 30, nota: 'Ada krim keju — simpan dalam peti sejuk; keluarkan 20 minit sebelum makan.' },
+    simpan: { peti: 4, beku: 4, nota: 'Ada krim keju — simpan dalam peti sejuk; keluarkan 20 minit sebelum makan.' },
     bahan: [
       {
         tajuk: 'Cupcake',
@@ -257,7 +257,7 @@ export const BAKERI: Resepi[] = [
     pedas: 0,
     hidangan: 10,
     tag: ['kek', 'cheesecake', 'keju', 'bakar', 'manis', 'tanpa gelatin', 'tak pedas'],
-    simpan: { peti: 4, beku: 30, nota: 'Mesti disimpan dalam peti sejuk.' },
+    simpan: { peti: 4, beku: 4, nota: 'Mesti disimpan dalam peti sejuk.' },
     bahan: [
       {
         bahan: [
@@ -330,7 +330,7 @@ export const BAKERI: Resepi[] = [
     pedas: 0,
     hidangan: 12,
     tag: ['kek', 'lobak merah', 'kayu manis', 'bakar', 'manis', 'tak pedas'],
-    simpan: { peti: 5, beku: 60, nota: 'Ada krim keju — simpan dalam peti sejuk.' },
+    simpan: { peti: 5, beku: 8, nota: 'Ada krim keju — simpan dalam peti sejuk.' },
     bahan: [
       {
         tajuk: 'Kek',
@@ -418,7 +418,7 @@ export const BAKERI: Resepi[] = [
     hidangan: 12,
     tag: ['roti', 'yis', 'sosej', 'bekal', 'bakar', 'tak pedas'],
     tukarHalal: [{ asal: 'Sosej babi', ganti: 'Sosej ayam halal' }],
-    simpan: ROTI_SIMPAN,
+    simpan: { peti: 3, beku: 4, panaskan: 'Ketuhar 160°C 5 minit atau microwave sehingga sosej panas berasap.', nota: 'Ada sosej — jangan tinggal di suhu bilik lebih 2 jam. Untuk bekal, guna beg sejuk.' },
     bahan: [
       {
         bahan: [
@@ -458,7 +458,7 @@ export const BAKERI: Resepi[] = [
     pedas: 0,
     hidangan: 12,
     tag: ['roti', 'yis', 'kelapa', 'gula melaka', 'bakar', 'manis', 'tak pedas'],
-    simpan: ROTI_SIMPAN,
+    simpan: { peti: 4, beku: 4, panaskan: 'Ketuhar 160°C 5 minit atau microwave 15 saat.', nota: 'Suhu bilik sehari sahaja — inti kelapa cepat basi.' },
     bahan: [
       {
         tajuk: 'Inti',
@@ -598,7 +598,7 @@ export const BAKERI: Resepi[] = [
     pedas: 0,
     hidangan: 8,
     tag: ['roti', 'yis', 'itali', 'tanpa uli', 'bakar', 'tak pedas'],
-    simpan: { peti: 3, beku: 30, panaskan: 'Ketuhar 180°C 5 minit supaya rangup semula.', nota: 'Suhu bilik 1 hari.' },
+    simpan: { peti: 3, beku: 4, panaskan: 'Ketuhar 180°C 5 minit supaya rangup semula.', nota: 'Suhu bilik 1 hari.' },
     bahan: [
       {
         bahan: [
@@ -634,7 +634,7 @@ export const BAKERI: Resepi[] = [
     pedas: 0,
     hidangan: 15,
     tag: ['donat', 'yis', 'goreng', 'manis', 'minum petang', 'tak pedas'],
-    simpan: { peti: 2, beku: 30, panaskan: 'Microwave 10 saat.', nota: 'Paling sedap hari yang sama.' },
+    simpan: { peti: 2, beku: 4, panaskan: 'Microwave 10 saat.', nota: 'Paling sedap hari yang sama.' },
     bahan: [
       {
         tajuk: 'Doh',
@@ -682,7 +682,7 @@ export const BAKERI: Resepi[] = [
     pedas: 0,
     hidangan: 16,
     tag: ['brownies', 'coklat', 'bakar', 'manis', 'satu mangkuk', 'tak pedas'],
-    simpan: { peti: 7, beku: 60, nota: 'Suhu bilik 3 hari dalam bekas kedap.' },
+    simpan: { peti: 7, beku: 8, nota: 'Suhu bilik 3 hari dalam bekas kedap.' },
     bahan: [
       {
         bahan: [
@@ -720,7 +720,7 @@ export const BAKERI: Resepi[] = [
     pedas: 0,
     hidangan: 12,
     tag: ['muffin', 'coklat', 'bakar', 'manis', 'bekal', 'tak pedas'],
-    simpan: { peti: 4, beku: 60, panaskan: 'Microwave 15 saat.', nota: 'Suhu bilik 2 hari.' },
+    simpan: { peti: 4, beku: 8, panaskan: 'Microwave 15 saat.', nota: 'Suhu bilik 2 hari.' },
     bahan: [
       {
         bahan: [
@@ -760,7 +760,7 @@ export const BAKERI: Resepi[] = [
     pedas: 0,
     hidangan: 8,
     tag: ['scone', 'bakar', 'minum petang', 'manis', 'tak pedas'],
-    simpan: { peti: 3, beku: 60, panaskan: 'Ketuhar 160°C 5 minit.', nota: 'Paling sedap hari yang sama.' },
+    simpan: { peti: 3, beku: 8, panaskan: 'Ketuhar 160°C 5 minit.', nota: 'Paling sedap hari yang sama.' },
     bahan: [
       {
         bahan: [
@@ -800,7 +800,7 @@ export const BAKERI: Resepi[] = [
     pedas: 0,
     hidangan: 8,
     tag: ['pai', 'epal', 'kayu manis', 'pastri', 'bakar', 'manis', 'tak pedas'],
-    simpan: { peti: 4, beku: 60, panaskan: 'Ketuhar 170°C 10 minit.', nota: 'Suhu bilik 1 hari.' },
+    simpan: { peti: 4, beku: 8, panaskan: 'Ketuhar 170°C 10 minit.', nota: 'Suhu bilik 1 hari.' },
     bahan: [
       {
         tajuk: 'Pastri',
@@ -894,7 +894,7 @@ export const BAKERI: Resepi[] = [
     hidangan: 6,
     tag: ['pai', 'ayam', 'pastri', 'bakar', 'tak pedas'],
     tukarHalal: [{ asal: 'Bacon / wain putih dalam inti', ganti: 'Tiada — guna stok ayam & sedikit lada hitam' }],
-    simpan: { peti: 3, beku: 30, panaskan: 'Ketuhar 180°C 15 minit (bukan microwave, nanti pastri lembik).' },
+    simpan: { peti: 3, beku: 4, panaskan: 'Ketuhar 180°C 15 minit (bukan microwave, nanti pastri lembik).' },
     bahan: [
       {
         tajuk: 'Pastri',

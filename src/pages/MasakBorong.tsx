@@ -50,7 +50,7 @@ export default function MasakBorong() {
   const [mesej, setMesej] = useState('');
 
   const dipilih = p.hidangan.map((h) => ({ ...h, r: resepiById(h.id) })).filter((h): h is typeof h & { r: Resepi } => !!h.r);
-  const calon = RESEPI.filter((r) => bolehBeku(r) && r.simpan && r.kategori !== 'bayi-anak' && !p.hidangan.some((h) => h.id === r.id));
+  const calon = RESEPI.filter((r) => bolehBeku(r) && r.simpan && !r.simpan.bilik && r.kategori !== 'bayi-anak' && !p.hidangan.some((h) => h.id === r.id));
   const calonCepat = calon.filter((r) => r.cara?.includes('borong'));
   const calonLain = calon.filter((r) => !r.cara?.includes('borong'));
   const jumlahBekas = dipilih.reduce((n, h) => n + bilBekas(h.r, h.kali), 0);

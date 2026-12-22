@@ -30,12 +30,16 @@ export const HARI_CAIR = 2;
 
 /** Bilangan hari tahan untuk satu resepi di satu tempat. null = tidak sesuai (cth. sayur hijau dalam peti beku). */
 export function tahanHari(r: Resepi | undefined, tempat: Tempat): number | null {
-  if (tempat === 'peti') return r?.simpan?.peti ?? LALAI.peti;
+  if (tempat === 'peti') {
+    const h = r?.simpan?.peti ?? LALAI.peti;
+    return h > 0 ? h : null;
+  }
   const m = r?.simpan?.beku ?? LALAI.beku;
   return m > 0 ? m * 7 : null;
 }
 
 export const bolehBeku = (r: Resepi | undefined) => tahanHari(r, 'beku') != null;
+export const bolehPeti = (r: Resepi | undefined) => tahanHari(r, 'peti') != null;
 
 export const bezaHari = (a: string, b: string) => Math.round((dariKunci(b).getTime() - dariKunci(a).getTime()) / 86400000);
 

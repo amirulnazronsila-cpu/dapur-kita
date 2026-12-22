@@ -362,6 +362,6 @@ export const GREEK_TURKI: Resepi[] = [
     ],
     amaran: ['Kacang — alahan. Kacang cincang halus boleh menyebabkan tercekik pada anak bawah 4 tahun; beri secubit kecil sahaja dan pantau.'],
     petua: ['Simpan dalam bekas TANPA ditutup rapat pada suhu bilik sampai 1 minggu — dalam peti sejuk filo jadi lembik.'],
-    simpan: { peti: 0, beku: 0, nota: 'Suhu bilik, bekas tidak bertutup rapat, sampai 7 hari.' }
+    simpan: { bilik: '7 hari', peti: 0, beku: 0, nota: 'Guna bekas yang tidak bertutup rapat supaya filo kekal rangup.' }
   }
 ];
