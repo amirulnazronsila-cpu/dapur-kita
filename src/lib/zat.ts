@@ -120,6 +120,8 @@ export const SPEK: Record<string, Spek> = {
   susu: { z: [61, 3.2, 4.8, 3.3, 0, 5, 43], p: 'susu', rm: 8.5, beli: ['kotak 1 liter', 1030], d: 1.03 },
   mentega: { z: [717, 0.9, 0.1, 81, 0, 0.1, 580], p: 'lemak', rm: 12, beli: ['blok 250 g', 250], u: { sb: 14, st: 5, cawan: 227 } },
   keju: { z: [350, 22, 2, 28, 0, 1, 650], p: 'susu', rm: kg(50), u: { keping: 20, cawan: 110, sb: 7 } },
+  // Fasa 24B
+  paneer: { z: [300, 18, 4, 24, 0, 3, 25], p: 'susu', rm: kg(45), u: { cawan: 130, kiub: 8 } },
   yogurt: { z: [61, 3.5, 4.7, 3.3, 0, 4.7, 46], p: 'susu', rm: kg(12), d: 1.03 },
   kimchi: { z: [15, 1.1, 2.4, 0.5, 1.6, 1.1, 500], p: 'sayur', rm: kg(30), u: { cawan: 150 } },
   krim: { z: [340, 2, 3, 36, 0, 3, 30], p: 'lemak', rm: kg(25), d: 1.0 },
@@ -192,7 +194,7 @@ export const SPEK: Record<string, Spek> = {
   sardin: { z: [180, 16, 4, 11, 0, 2, 400], p: 'protein', rm: 3.5, beli: ['tin 155 g', 155], u: { tin: 155 } },
   'tomato-tin': { z: [32, 1.6, 7.3, 0.3, 1.9, 4.4, 180], p: 'sayur', rm: 5, beli: ['tin 400 g', 400], u: { tin: 400, sb: 16 } },
   'susu-tin': { z: [134, 6.8, 10, 7.6, 0, 10, 106], p: 'susu', rm: 3.8, beli: ['tin 390 g', 390], d: 1.05, u: { tin: 390 } },
-  'kacang-tanah': { z: [585, 24, 21, 50, 8, 4, 6], p: 'lemak', rm: kg(12), u: { cawan: 146, sb: 9, genggam: 30 } },
+  'kacang-tanah': { z: [585, 24, 21, 50, 8, 4, 6], p: 'lemak', rm: kg(12), u: { cawan: 146, sb: 9, genggam: 30, biji: 1.5 } },
   'kacang-hijau': { z: [347, 24, 63, 1.2, 16, 6.6, 15], p: 'protein', rm: kg(8), u: { cawan: 200, sb: 12 } },
   'kacang-dal': { z: [352, 24.6, 63, 1.1, 10.7, 2, 6], p: 'protein', rm: kg(9), u: { cawan: 190, sb: 12 } },
   'kacang-merah': { z: [127, 8.7, 22.8, 0.5, 6.4, 0.3, 250], p: 'protein', rm: 5, beli: ['tin 400 g', 400], u: { tin: 400, cawan: 180, sb: 11 }, bdm: 0.6 },
@@ -275,6 +277,8 @@ const VARIAN: Varian[] = [
   ['tauhu', /sutera|lembut|telur/, { z: [55, 5, 2, 3, 0.2, 0.7, 7] }],
   ['tauhu', /fucuk|kulit tauhu|tauhu (pok|goreng)/, { z: [270, 20, 9, 18, 1, 1, 15] }],
   ['cili-kering', /cili boh|cili kisar|pes cili/, { z: [90, 3, 15, 3, 6, 9, 30], bdm: 1, rm: kg(15), u: { sb: 15, st: 5, cawan: 240 } }],
+  // Kulit beras kering (bánh tráng) lebih nipis daripada kulit popia gandum
+  ['kulit-pastri', /rice paper/, { z: [340, 4, 82, 0.3, 1, 0, 300], rm: kg(25), u: { keping: 9, helai: 9 } }],
   ['susu-tin', /pekat/, { z: [321, 7.9, 54, 8.7, 0, 54, 127], d: 1.3, rm: 3.6, beli: ['tin 500 g', 500], u: { tin: 500 } }],
   ['susu-tin', /tepung/, { z: [496, 26, 38, 27, 0, 38, 371], rm: 32, beli: ['paket 1 kg', 1000], u: { cawan: 128, sb: 8, st: 2.6 } }],
   ['tomato-tin', /pes tomato/, { z: [82, 4.3, 19, 0.5, 4.1, 12, 59], rm: 4, beli: ['tin 170 g', 170], u: { tin: 170, sb: 16 } }],

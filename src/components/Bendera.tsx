@@ -20,6 +20,7 @@ import se from 'flag-icons/flags/4x3/se.svg';
 import gr from 'flag-icons/flags/4x3/gr.svg';
 import tr from 'flag-icons/flags/4x3/tr.svg';
 import mx from 'flag-icons/flags/4x3/mx.svg';
+import vn from 'flag-icons/flags/4x3/vn.svg';
 import { Ikon, type NamaIkon } from './Ikon';
 
 const BENDERA = {
@@ -42,7 +43,8 @@ const BENDERA = {
   se: [se, 'Sweden'],
   gr: [gr, 'Greece'],
   tr: [tr, 'Turki'],
-  mx: [mx, 'Mexico']
+  mx: [mx, 'Mexico'],
+  vn: [vn, 'Vietnam']
 } as const;
 export type KodBendera = keyof typeof BENDERA;
 export const adaBendera = (k?: string): k is KodBendera => !!k && k in BENDERA;
@@ -72,6 +74,8 @@ export const IDENTITI: Record<string, { bendera?: KodBendera[]; ikon?: NamaIkon;
   eropah: { bendera: ['it', 'fr', 'es'], wakil: 'lasagna-daging', asal: 'Itali, Perancis, Sepanyol, Hungary, UK & Sweden' },
   'greek-turki': { bendera: ['gr', 'tr'], wakil: 'souvlaki-ayam', asal: 'Greece & Turki' },
   mexico: { bendera: ['mx'], wakil: 'taco-ayam', asal: 'Mexico' },
+  vietnam: { bendera: ['vn'], wakil: 'pho-bo', asal: 'Vietnam' },
+  'india-utara': { bendera: ['in'], wakil: 'butter-chicken', asal: 'India Utara (Punjab, Delhi & Kashmir)' },
   anime: { ikon: 'anime', wakil: 'omurice' },
   sihat: { ikon: 'daun', wakil: 'salad-greek' },
   sos: { ikon: 'botol', wakil: 'mayonis-rumah' },

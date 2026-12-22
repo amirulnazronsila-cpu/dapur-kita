@@ -2033,5 +2033,110 @@
     "fail": "File:Roti Jala MYAirline 01.jpg",
     "nama": "Roti_Jala_MYAirline_01.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Roti_Jala_MYAirline_01.jpg/960px-Roti_Jala_MYAirline_01.jpg"
+  },
+  "pho-bo": {
+    "fail": "File:Pho Bo by Banh & Mee in Kirkgate Market.jpg",
+    "nama": "Pho_Bo_by_Banh_%26_Mee_in_Kirkgate_Market.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Pho_Bo_by_Banh_%26_Mee_in_Kirkgate_Market.jpg/960px-Pho_Bo_by_Banh_%26_Mee_in_Kirkgate_Market.jpg"
+  },
+  "pho-ga": {
+    "fail": "File:Chicken-pho-vietnamese-soup.JPG",
+    "nama": "Chicken-pho-vietnamese-soup.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Chicken-pho-vietnamese-soup.JPG/960px-Chicken-pho-vietnamese-soup.JPG"
+  },
+  "banh-mi-ayam": {
+    "fail": "File:Grilled Lemongrass Chicken Bánh Mì with Sate Sauce, Viet Sub, Vancouver, BC.jpg",
+    "nama": "Grilled_Lemongrass_Chicken_B%C3%A1nh_M%C3%AC_with_Sate_Sauce,_Viet_Sub,_Vancouver,_BC.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Grilled_Lemongrass_Chicken_B%C3%A1nh_M%C3%AC_with_Sate_Sauce,_Viet_Sub,_Vancouver,_BC.jpg/960px-Grilled_Lemongrass_Chicken_B%C3%A1nh_M%C3%AC_with_Sate_Sauce,_Viet_Sub,_Vancouver,_BC.jpg"
+  },
+  "goi-cuon": {
+    "fail": "File:Spring rolls with peanut sauce.jpg",
+    "nama": "Spring_rolls_with_peanut_sauce.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Spring_rolls_with_peanut_sauce.jpg/960px-Spring_rolls_with_peanut_sauce.jpg"
+  },
+  "banh-xeo": {
+    "fail": "File:Banh Xeo with fish sauce and vegetables.jpg",
+    "nama": "Banh_Xeo_with_fish_sauce_and_vegetables.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Banh_Xeo_with_fish_sauce_and_vegetables.jpg/960px-Banh_Xeo_with_fish_sauce_and_vegetables.jpg"
+  },
+  "cha-gio": {
+    "fail": "File:Cha gio re.jpg",
+    "nama": "Cha_gio_re.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Cha_gio_re.jpg/960px-Cha_gio_re.jpg"
+  },
+  "ca-kho-to": {
+    "fail": "File:Cá kho tộ, cá hú.jpg",
+    "nama": "C%C3%A1_kho_t%E1%BB%99,_c%C3%A1_h%C3%BA.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/C%C3%A1_kho_t%E1%BB%99,_c%C3%A1_h%C3%BA.jpg/960px-C%C3%A1_kho_t%E1%BB%99,_c%C3%A1_h%C3%BA.jpg"
+  },
+  "canh-chua": {
+    "fail": "File:Canhchua2.jpg",
+    "nama": "Canhchua2.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/Canhchua2.jpg/960px-Canhchua2.jpg"
+  },
+  "kopi-susu-vietnam": {
+    "fail": "File:Cà phê sữa đá VN.jpg",
+    "nama": "C%C3%A0_ph%C3%AA_s%E1%BB%AFa_%C4%91%C3%A1_VN.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/C%C3%A0_ph%C3%AA_s%E1%BB%AFa_%C4%91%C3%A1_VN.jpg/960px-C%C3%A0_ph%C3%AA_s%E1%BB%AFa_%C4%91%C3%A1_VN.jpg"
+  },
+  "butter-chicken": {
+    "fail": "File:Butter Chicken & Butter Naan - Home - Chandigarh - India - 0006.jpg",
+    "nama": "Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/41/Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg/960px-Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg"
+  },
+  "chicken-tikka": {
+    "fail": "File:Chicken Tikka Kebab.jpg",
+    "nama": "Chicken_Tikka_Kebab.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Chicken_Tikka_Kebab.jpg/960px-Chicken_Tikka_Kebab.jpg"
+  },
+  "rogan-josh": {
+    "fail": "File:Rogan Josh Kashmiri.jpg",
+    "nama": "Rogan_Josh_Kashmiri.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Rogan_Josh_Kashmiri.jpg/960px-Rogan_Josh_Kashmiri.jpg"
+  },
+  "dal-makhani": {
+    "fail": "File:Punjabi style Dal Makhani.jpg",
+    "nama": "Punjabi_style_Dal_Makhani.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/Punjabi_style_Dal_Makhani.jpg/960px-Punjabi_style_Dal_Makhani.jpg"
+  },
+  "chana-masala": {
+    "fail": "File:Chana masala.jpg",
+    "nama": "Chana_masala.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Chana_masala.jpg/960px-Chana_masala.jpg"
+  },
+  "palak-paneer": {
+    "fail": "File:Cottage cheese in spinach gravy(palak paneer).jpg",
+    "nama": "Cottage_cheese_in_spinach_gravy(palak_paneer).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Cottage_cheese_in_spinach_gravy(palak_paneer).jpg/960px-Cottage_cheese_in_spinach_gravy(palak_paneer).jpg"
+  },
+  "paneer-rumah": {
+    "fail": "File:Panir Paneer Indian cheese fresh.jpg",
+    "nama": "Panir_Paneer_Indian_cheese_fresh.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/Panir_Paneer_Indian_cheese_fresh.jpg/960px-Panir_Paneer_Indian_cheese_fresh.jpg"
+  },
+  "aloo-gobi": {
+    "fail": "File:Aloo gobi (cauliflower and potato) (3170159574).jpg",
+    "nama": "Aloo_gobi_(cauliflower_and_potato)_(3170159574).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Aloo_gobi_(cauliflower_and_potato)_(3170159574).jpg/960px-Aloo_gobi_(cauliflower_and_potato)_(3170159574).jpg"
+  },
+  "naan-kuali": {
+    "fail": "File:Annapurna Naan.jpg",
+    "nama": "Annapurna_Naan.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Annapurna_Naan.jpg/960px-Annapurna_Naan.jpg"
+  },
+  "nasi-jeera-raita": {
+    "fail": "File:Jeera-rice.JPG",
+    "nama": "Jeera-rice.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Jeera-rice.JPG/960px-Jeera-rice.JPG"
+  },
+  "gulab-jamun": {
+    "fail": "File:Gulab-jamun-wallpaper-1.jpg",
+    "nama": "Gulab-jamun-wallpaper-1.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Gulab-jamun-wallpaper-1.jpg/960px-Gulab-jamun-wallpaper-1.jpg"
+  },
+  "kheer": {
+    "fail": "File:Kheer.jpg",
+    "nama": "Kheer.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Kheer.jpg/960px-Kheer.jpg"
   }
 }

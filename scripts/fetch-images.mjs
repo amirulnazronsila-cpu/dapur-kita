@@ -4,7 +4,7 @@
 import sharp from 'sharp';
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 
-const UA = 'DapurKitaFamilyRecipeApp/0.1 (private, non-commercial)';
+const UA = 'recipe-photo-tool/1.0';
 const pilihan = JSON.parse(readFileSync('scripts/pilihan-foto.json', 'utf8'));
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 const bersih = (s = '') =>

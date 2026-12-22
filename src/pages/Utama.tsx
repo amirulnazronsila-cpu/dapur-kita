@@ -116,6 +116,8 @@ export default function Utama() {
   const indonesia = giliran(resepiByKategori('indonesia'), 4);
   const barat = giliran(resepiByKategori('barat'), 4);
   const antarabangsa = [
+    { id: 'vietnam', tajuk: 'Vietnam', l: giliran(resepiByKategori('vietnam'), 4) },
+    { id: 'india-utara', tajuk: 'India Utara', l: giliran(resepiByKategori('india-utara'), 4) },
     { id: 'eropah', tajuk: 'Eropah', l: giliran(resepiByKategori('eropah'), 4) },
     { id: 'anime', tajuk: 'Hidangan anime', l: giliran(resepiByKategori('anime'), 4) },
     { id: 'mexico', tajuk: 'Mexico', l: giliran(resepiByKategori('mexico'), 4) },

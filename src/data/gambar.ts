@@ -2444,5 +2444,131 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "Taufik",
     "lesen": "CC BY-SA 4.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Roti_Jala_MYAirline_01.jpg"
+  },
+  "pho-bo": {
+    "src": "img/pho-bo.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Pho_Bo_by_Banh_%26_Mee_in_Kirkgate_Market.jpg"
+  },
+  "pho-ga": {
+    "src": "img/pho-ga.webp",
+    "kredit": "Anonymous Cow",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken-pho-vietnamese-soup.JPG"
+  },
+  "banh-mi-ayam": {
+    "src": "img/banh-mi-ayam.webp",
+    "kredit": "StoppedTime",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Grilled_Lemongrass_Chicken_B%C3%A1nh_M%C3%AC_with_Sate_Sauce%2C_Viet_Sub%2C_Vancouver%2C_BC.jpg"
+  },
+  "goi-cuon": {
+    "src": "img/goi-cuon.webp",
+    "kredit": "T.Tseng",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Spring_rolls_with_peanut_sauce.jpg"
+  },
+  "banh-xeo": {
+    "src": "img/banh-xeo.webp",
+    "kredit": "HungryHuy",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Banh_Xeo_with_fish_sauce_and_vegetables.jpg"
+  },
+  "cha-gio": {
+    "src": "img/cha-gio.webp",
+    "kredit": "Jame Healy",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Cha_gio_re.jpg"
+  },
+  "ca-kho-to": {
+    "src": "img/ca-kho-to.webp",
+    "kredit": "Charles Haynes",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:C%C3%A1_kho_t%E1%BB%99%2C_c%C3%A1_h%C3%BA.jpg"
+  },
+  "canh-chua": {
+    "src": "img/canh-chua.webp",
+    "kredit": "Jason Hutchens",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Canhchua2.jpg"
+  },
+  "kopi-susu-vietnam": {
+    "src": "img/kopi-susu-vietnam.webp",
+    "kredit": "Dương Vinh Hoàng",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:C%C3%A0_ph%C3%AA_s%E1%BB%AFa_%C4%91%C3%A1_VN.jpg"
+  },
+  "butter-chicken": {
+    "src": "img/butter-chicken.webp",
+    "kredit": "Yuvraj Singh 97",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Butter_Chicken_%26_Butter_Naan_-_Home_-_Chandigarh_-_India_-_0006.jpg"
+  },
+  "chicken-tikka": {
+    "src": "img/chicken-tikka.webp",
+    "kredit": "Sumit Surai",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chicken_Tikka_Kebab.jpg"
+  },
+  "rogan-josh": {
+    "src": "img/rogan-josh.webp",
+    "kredit": "Spice Eats",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Rogan_Josh_Kashmiri.jpg"
+  },
+  "dal-makhani": {
+    "src": "img/dal-makhani.webp",
+    "kredit": "Radhikamprabhu82",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Punjabi_style_Dal_Makhani.jpg"
+  },
+  "chana-masala": {
+    "src": "img/chana-masala.webp",
+    "kredit": "Simon Law (sfllaw) from Montréal , QC , Canada",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chana_masala.jpg"
+  },
+  "palak-paneer": {
+    "src": "img/palak-paneer.webp",
+    "kredit": "Radhikamprabhu82",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Cottage_cheese_in_spinach_gravy(palak_paneer).jpg"
+  },
+  "paneer-rumah": {
+    "src": "img/paneer-rumah.webp",
+    "kredit": "Sonja Pauen - Stanhopea",
+    "lesen": "CC BY 2.0 de",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Panir_Paneer_Indian_cheese_fresh.jpg"
+  },
+  "aloo-gobi": {
+    "src": "img/aloo-gobi.webp",
+    "kredit": "Geoff Peters from Vancouver, BC, Canada",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Aloo_gobi_(cauliflower_and_potato)_(3170159574).jpg"
+  },
+  "naan-kuali": {
+    "src": "img/naan-kuali.webp",
+    "kredit": "snowpea&bokchoi",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Annapurna_Naan.jpg"
+  },
+  "nasi-jeera-raita": {
+    "src": "img/nasi-jeera-raita.webp",
+    "kredit": "Sonia Goyal",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Jeera-rice.JPG"
+  },
+  "gulab-jamun": {
+    "src": "img/gulab-jamun.webp",
+    "kredit": "Sapra5379",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gulab-jamun-wallpaper-1.jpg"
+  },
+  "kheer": {
+    "src": "img/kheer.webp",
+    "kredit": "stu spivack",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kheer.jpg"
   }
 };

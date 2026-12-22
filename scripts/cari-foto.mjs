@@ -5,7 +5,7 @@ import { writeFileSync, existsSync, readFileSync } from 'node:fs';
 
 const OUT = process.argv[2];
 const HANYA = process.argv.slice(3);
-const UA = 'DapurKitaFamilyRecipeApp/0.1 (private, non-commercial)';
+const UA = 'recipe-photo-tool/1.0';
 export const CARIAN = {
   'nasi-lemak': ['nasi lemak'],
   'ayam-masak-merah': ['ayam masak merah'],
@@ -476,7 +476,31 @@ export const CARIAN = {
   'jemput-bilis': ['cucur ikan bilis', 'jemput jemput'],
   'keropok-lekor': ['keropok lekor', 'keropok lekor terengganu'],
   'karipap-sardin': ['karipap', 'curry puff malaysia'],
-  'roti-jala': ['roti jala', 'roti jala kari']
+  'roti-jala': ['roti jala', 'roti jala kari'],
+  // Fasa 24B
+  'pho-bo': ['pho bo', 'beef pho'],
+  'pho-ga': ['pho ga', 'chicken pho'],
+  'banh-mi-ayam': ['banh mi ga', 'banh mi chicken'],
+  'goi-cuon': ['goi cuon', 'vietnamese summer rolls shrimp'],
+  'bun-cha-ayam': ['bun cha', 'bun cha hanoi'],
+  'banh-xeo': ['banh xeo'],
+  'cha-gio': ['cha gio', 'vietnamese fried spring rolls'],
+  'ca-kho-to': ['ca kho to', 'ca kho'],
+  'canh-chua': ['canh chua ca', 'canh chua'],
+  'kopi-susu-vietnam': ['ca phe sua da', 'vietnamese iced coffee'],
+  'butter-chicken': ['butter chicken', 'murgh makhani'],
+  'chicken-tikka': ['chicken tikka', 'chicken tikka kebab'],
+  'rogan-josh': ['rogan josh', 'mutton rogan josh'],
+  'dal-makhani': ['dal makhani'],
+  'chana-masala': ['chana masala', 'chole'],
+  'palak-paneer': ['palak paneer'],
+  'paneer-rumah': ['paneer cubes', 'paneer cheese'],
+  'aloo-gobi': ['aloo gobi'],
+  'naan-kuali': ['naan bread', 'naan'],
+  'aloo-paratha': ['aloo paratha'],
+  'nasi-jeera-raita': ['jeera rice'],
+  'gulab-jamun': ['gulab jamun'],
+  'kheer': ['rice kheer', 'kheer']
 };
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 async function ambil(url) {

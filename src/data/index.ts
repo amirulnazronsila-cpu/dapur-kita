@@ -22,6 +22,8 @@ import { MINUMAN } from './resepi/minuman';
 import { EROPAH } from './resepi/eropah';
 import { GREEK_TURKI } from './resepi/greekTurki';
 import { MEXICO } from './resepi/mexico';
+import { VIETNAM } from './resepi/vietnam';
+import { INDIA_UTARA } from './resepi/indiaUtara';
 import { ANIME } from './resepi/anime';
 import { SIHAT } from './resepi/sihat';
 import { SOS } from './resepi/sos';
@@ -91,6 +93,8 @@ export const RESEPI: Resepi[] = [
   ...EROPAH,
   ...GREEK_TURKI,
   ...MEXICO,
+  ...VIETNAM,
+  ...INDIA_UTARA,
   ...ANIME,
   ...SIHAT,
   ...SAMBAL,

@@ -23,6 +23,8 @@ export type KategoriId =
   | 'eropah'
   | 'greek-turki'
   | 'mexico'
+  | 'vietnam'
+  | 'india-utara'
   | 'anime'
   | 'sihat'
   | 'sos'
