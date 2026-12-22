@@ -2138,5 +2138,125 @@
     "fail": "File:Kheer.jpg",
     "nama": "Kheer.jpg",
     "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Kheer.jpg/960px-Kheer.jpg"
+  },
+  "kimbap": {
+    "fail": "File:Gimbap (pixabay).jpg",
+    "nama": "Gimbap_(pixabay).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Gimbap_(pixabay).jpg/960px-Gimbap_(pixabay).jpg"
+  },
+  "nasi-goreng-kimchi": {
+    "fail": "File:Kimchi fried rice.jpg",
+    "nama": "Kimchi_fried_rice.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Kimchi_fried_rice.jpg/960px-Kimchi_fried_rice.jpg"
+  },
+  "sundubu-jjigae": {
+    "fail": "File:Sundubu-jjigae.jpg",
+    "nama": "Sundubu-jjigae.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Sundubu-jjigae.jpg/960px-Sundubu-jjigae.jpg"
+  },
+  "samgyetang": {
+    "fail": "File:Samgyetang in Korea.jpg",
+    "nama": "Samgyetang_in_Korea.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/Samgyetang_in_Korea.jpg/960px-Samgyetang_in_Korea.jpg"
+  },
+  "dakgalbi": {
+    "fail": "File:Korean cuisine-Dakgalbi-01.jpg",
+    "nama": "Korean_cuisine-Dakgalbi-01.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Korean_cuisine-Dakgalbi-01.jpg/960px-Korean_cuisine-Dakgalbi-01.jpg"
+  },
+  "haemul-pajeon": {
+    "fail": "File:Haemul-pajeon 3.jpg",
+    "nama": "Haemul-pajeon_3.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Haemul-pajeon_3.jpg/960px-Haemul-pajeon_3.jpg"
+  },
+  "gyeran-jjim": {
+    "fail": "File:Korean.Banchan-Gyeran.jjim-01.jpg",
+    "nama": "Korean.Banchan-Gyeran.jjim-01.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Korean.Banchan-Gyeran.jjim-01.jpg/960px-Korean.Banchan-Gyeran.jjim-01.jpg"
+  },
+  "hotteok": {
+    "fail": "File:Hotteok.jpg",
+    "nama": "Hotteok.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Hotteok.jpg/960px-Hotteok.jpg"
+  },
+  "maqluba-ayam": {
+    "fail": "File:Makluba.JPG",
+    "nama": "Makluba.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Makluba.JPG/960px-Makluba.JPG"
+  },
+  "kofta-kambing": {
+    "fail": "File:Mixed grill - Khan el-Khalili - Cairo, Egypt.jpg",
+    "nama": "Mixed_grill_-_Khan_el-Khalili_-_Cairo,_Egypt.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Mixed_grill_-_Khan_el-Khalili_-_Cairo,_Egypt.jpg/960px-Mixed_grill_-_Khan_el-Khalili_-_Cairo,_Egypt.jpg"
+  },
+  "fattoush": {
+    "fail": "File:Fattoush mixed-salad.jpg",
+    "nama": "Fattoush_mixed-salad.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Fattoush_mixed-salad.jpg/960px-Fattoush_mixed-salad.jpg"
+  },
+  "tabbouleh": {
+    "fail": "File:Tabouleh 1.JPG",
+    "nama": "Tabouleh_1.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Tabouleh_1.JPG/960px-Tabouleh_1.JPG"
+  },
+  "baba-ghanoush": {
+    "fail": "File:Baba ganoush and pita.jpg",
+    "nama": "Baba_ganoush_and_pita.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Baba_ganoush_and_pita.jpg/960px-Baba_ganoush_and_pita.jpg"
+  },
+  "ful-medames": {
+    "fail": "File:Ful medames (arabic meal).jpg",
+    "nama": "Ful_medames_(arabic_meal).jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Ful_medames_(arabic_meal).jpg/960px-Ful_medames_(arabic_meal).jpg"
+  },
+  "umm-ali": {
+    "fail": "File:Umm Ali.JPG",
+    "nama": "Umm_Ali.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Umm_Ali.JPG/960px-Umm_Ali.JPG"
+  },
+  "basbousa": {
+    "fail": "File:Basbousa2.JPG",
+    "nama": "Basbousa2.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Basbousa2.JPG/960px-Basbousa2.JPG"
+  },
+  "nasi-goreng-jawa": {
+    "fail": "File:Nasi Goreng Breakfast Set in Solo.JPG",
+    "nama": "Nasi_Goreng_Breakfast_Set_in_Solo.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Nasi_Goreng_Breakfast_Set_in_Solo.JPG/960px-Nasi_Goreng_Breakfast_Set_in_Solo.JPG"
+  },
+  "mi-goreng-jawa": {
+    "fail": "File:Mi goreng tek-tek.JPG",
+    "nama": "Mi_goreng_tek-tek.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Mi_goreng_tek-tek.JPG/960px-Mi_goreng_tek-tek.JPG"
+  },
+  "sate-padang": {
+    "fail": "File:Sate padang Mak Sharil Yogyakarta.jpg",
+    "nama": "Sate_padang_Mak_Sharil_Yogyakarta.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Sate_padang_Mak_Sharil_Yogyakarta.jpg/960px-Sate_padang_Mak_Sharil_Yogyakarta.jpg"
+  },
+  "rawon-daging": {
+    "fail": "File:Rawon Setan II.jpg",
+    "nama": "Rawon_Setan_II.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Rawon_Setan_II.jpg/960px-Rawon_Setan_II.jpg"
+  },
+  "ayam-bakar-taliwang": {
+    "fail": "File:Ayam bakar khas Taliwang 2.JPG",
+    "nama": "Ayam_bakar_khas_Taliwang_2.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Ayam_bakar_khas_Taliwang_2.JPG/960px-Ayam_bakar_khas_Taliwang_2.JPG"
+  },
+  "pempek-palembang": {
+    "fail": "File:Pempek Palembang.jpg",
+    "nama": "Pempek_Palembang.jpg",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Pempek_Palembang.jpg/960px-Pempek_Palembang.jpg"
+  },
+  "martabak-manis": {
+    "fail": "File:Hoklopan-Martabak Bangka.JPG",
+    "nama": "Hoklopan-Martabak_Bangka.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Hoklopan-Martabak_Bangka.JPG/960px-Hoklopan-Martabak_Bangka.JPG"
+  },
+  "perkedel-kentang": {
+    "fail": "File:Perkedel kentang tanpa daging.JPG",
+    "nama": "Perkedel_kentang_tanpa_daging.JPG",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Perkedel_kentang_tanpa_daging.JPG/960px-Perkedel_kentang_tanpa_daging.JPG"
   }
 }

@@ -2570,5 +2570,149 @@ export const GAMBAR: Record<string, Gambar> = {
     "kredit": "stu spivack",
     "lesen": "CC BY-SA 2.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Kheer.jpg"
+  },
+  "kimbap": {
+    "src": "img/kimbap.webp",
+    "kredit": "changupn",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Gimbap_(pixabay).jpg"
+  },
+  "nasi-goreng-kimchi": {
+    "src": "img/nasi-goreng-kimchi.webp",
+    "kredit": "Sharon Ang",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Kimchi_fried_rice.jpg"
+  },
+  "sundubu-jjigae": {
+    "src": "img/sundubu-jjigae.webp",
+    "kredit": "행복한 초록개구리",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sundubu-jjigae.jpg"
+  },
+  "samgyetang": {
+    "src": "img/samgyetang.webp",
+    "kredit": "Manju Shakya",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Samgyetang_in_Korea.jpg"
+  },
+  "dakgalbi": {
+    "src": "img/dakgalbi.webp",
+    "kredit": "by shizu k (shezzz) at Flickr",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Korean_cuisine-Dakgalbi-01.jpg"
+  },
+  "haemul-pajeon": {
+    "src": "img/haemul-pajeon.webp",
+    "kredit": "bryan...",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Haemul-pajeon_3.jpg"
+  },
+  "gyeran-jjim": {
+    "src": "img/gyeran-jjim.webp",
+    "kredit": "stuart_spivack (a flickr user)",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Korean.Banchan-Gyeran.jjim-01.jpg"
+  },
+  "hotteok": {
+    "src": "img/hotteok.webp",
+    "kredit": "Korea.net / Korean Culture and Information Service",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Hotteok.jpg"
+  },
+  "maqluba-ayam": {
+    "src": "img/maqluba-ayam.webp",
+    "kredit": "Arafataslan",
+    "lesen": "Domain awam",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Makluba.JPG"
+  },
+  "kofta-kambing": {
+    "src": "img/kofta-kambing.webp",
+    "kredit": "David Berkowitz",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mixed_grill_-_Khan_el-Khalili_-_Cairo%2C_Egypt.jpg"
+  },
+  "fattoush": {
+    "src": "img/fattoush.webp",
+    "kredit": "Arousing Appetites",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Fattoush_mixed-salad.jpg"
+  },
+  "tabbouleh": {
+    "src": "img/tabbouleh.webp",
+    "kredit": "Miansari66",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Tabouleh_1.JPG"
+  },
+  "baba-ghanoush": {
+    "src": "img/baba-ghanoush.webp",
+    "kredit": "takaokun",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Baba_ganoush_and_pita.jpg"
+  },
+  "ful-medames": {
+    "src": "img/ful-medames.webp",
+    "kredit": "Abdullah Geelah",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ful_medames_(arabic_meal).jpg"
+  },
+  "umm-ali": {
+    "src": "img/umm-ali.webp",
+    "kredit": "Miansari66",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Umm_Ali.JPG"
+  },
+  "basbousa": {
+    "src": "img/basbousa.webp",
+    "kredit": "Aldousari",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Basbousa2.JPG"
+  },
+  "nasi-goreng-jawa": {
+    "src": "img/nasi-goreng-jawa.webp",
+    "kredit": "Gunawan Kartapranata",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Nasi_Goreng_Breakfast_Set_in_Solo.JPG"
+  },
+  "mi-goreng-jawa": {
+    "src": "img/mi-goreng-jawa.webp",
+    "kredit": "Midori",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Mi_goreng_tek-tek.JPG"
+  },
+  "sate-padang": {
+    "src": "img/sate-padang.webp",
+    "kredit": "Sabjan Badio",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Sate_padang_Mak_Sharil_Yogyakarta.jpg"
+  },
+  "rawon-daging": {
+    "src": "img/rawon-daging.webp",
+    "kredit": "christian razukas from Honolulu, Hawaii",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Rawon_Setan_II.jpg"
+  },
+  "ayam-bakar-taliwang": {
+    "src": "img/ayam-bakar-taliwang.webp",
+    "kredit": "Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Ayam_bakar_khas_Taliwang_2.JPG"
+  },
+  "pempek-palembang": {
+    "src": "img/pempek-palembang.webp",
+    "kredit": "Prambors FM",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Pempek_Palembang.jpg"
+  },
+  "martabak-manis": {
+    "src": "img/martabak-manis.webp",
+    "kredit": "Taman Renyah",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Hoklopan-Martabak_Bangka.JPG"
+  },
+  "perkedel-kentang": {
+    "src": "img/perkedel-kentang.webp",
+    "kredit": "Midori",
+    "lesen": "CC BY 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Perkedel_kentang_tanpa_daging.JPG"
   }
 };

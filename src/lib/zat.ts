@@ -120,6 +120,10 @@ export const SPEK: Record<string, Spek> = {
   susu: { z: [61, 3.2, 4.8, 3.3, 0, 5, 43], p: 'susu', rm: 8.5, beli: ['kotak 1 liter', 1030], d: 1.03 },
   mentega: { z: [717, 0.9, 0.1, 81, 0, 0.1, 580], p: 'lemak', rm: 12, beli: ['blok 250 g', 250], u: { sb: 14, st: 5, cawan: 227 } },
   keju: { z: [350, 22, 2, 28, 0, 1, 650], p: 'susu', rm: kg(50), u: { keping: 20, cawan: 110, sb: 7 } },
+  // Fasa 24A
+  'kacang-fava': { z: [100, 7.5, 16, 0.5, 5.5, 1.5, 260], p: 'protein', rm: 9, beli: ['tin 400 g', 400], u: { tin: 400, cawan: 170 } },
+  bulgur: { z: [342, 12.3, 76, 1.3, 12.5, 0.4, 17], p: 'karbo', rm: 12, beli: ['paket 500 g', 500], u: { cawan: 150, sb: 10 } },
+  keluak: { z: [270, 10, 13, 24, 2, 0, 5], p: 'perasa', rm: kg(40), bdm: 0.4, u: { biji: 15 } },
   // Fasa 24B
   paneer: { z: [300, 18, 4, 24, 0, 3, 25], p: 'susu', rm: kg(45), u: { cawan: 130, kiub: 8 } },
   yogurt: { z: [61, 3.5, 4.7, 3.3, 0, 4.7, 46], p: 'susu', rm: kg(12), d: 1.03 },
@@ -277,6 +281,7 @@ const VARIAN: Varian[] = [
   ['tauhu', /sutera|lembut|telur/, { z: [55, 5, 2, 3, 0.2, 0.7, 7] }],
   ['tauhu', /fucuk|kulit tauhu|tauhu (pok|goreng)/, { z: [270, 20, 9, 18, 1, 1, 15] }],
   ['cili-kering', /cili boh|cili kisar|pes cili/, { z: [90, 3, 15, 3, 6, 9, 30], bdm: 1, rm: kg(15), u: { sb: 15, st: 5, cawan: 240 } }],
+  ['kulit-pastri', /puff/, { z: [551, 7.3, 45, 38, 1.5, 0.8, 250], rm: kg(24) }],
   // Kulit beras kering (bánh tráng) lebih nipis daripada kulit popia gandum
   ['kulit-pastri', /rice paper/, { z: [340, 4, 82, 0.3, 1, 0, 300], rm: kg(25), u: { keping: 9, helai: 9 } }],
   ['susu-tin', /pekat/, { z: [321, 7.9, 54, 8.7, 0, 54, 127], d: 1.3, rm: 3.6, beli: ['tin 500 g', 500], u: { tin: 500 } }],

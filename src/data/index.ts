@@ -15,6 +15,9 @@ import { JEPUN } from './resepi/jepun';
 import { KOREA } from './resepi/korea';
 import { ARAB } from './resepi/arab';
 import { INDONESIA } from './resepi/indonesia';
+import { KOREA_24 } from './resepi/korea24';
+import { ARAB_24 } from './resepi/arab24';
+import { INDONESIA_24 } from './resepi/indonesia24';
 import { RAMADAN } from './resepi/ramadan';
 import { CEPAT } from './resepi/cepat';
 import { CEPAT_BORONG } from './resepi/cepatBorong';
@@ -87,8 +90,11 @@ export const RESEPI: Resepi[] = [
   ...THAI,
   ...JEPUN,
   ...KOREA,
+  ...KOREA_24,
   ...ARAB,
+  ...ARAB_24,
   ...INDONESIA,
+  ...INDONESIA_24,
   ...BARAT,
   ...EROPAH,
   ...GREEK_TURKI,
