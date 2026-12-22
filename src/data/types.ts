@@ -31,7 +31,10 @@ export type KategoriId =
   | 'aiskrim'
   | 'sambal'
   | 'laut'
-  | 'bakeri';
+  | 'bakeri'
+  | 'telur'
+  | 'puas-hati'
+  | 'fine-dining';
 
 export type Tahap = 'Mudah' | 'Sederhana' | 'Mencabar';
 

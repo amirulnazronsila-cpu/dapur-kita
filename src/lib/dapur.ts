@@ -436,7 +436,7 @@ const PERATURAN: [string, RegExp][] = [
   ['ikan', /ikan|patin|siakap|kembung|tenggiri|haruan|dori|tongkol|kurau|pari|jenahak|selayang|gelama|salmon/],
   ['udang', /udang/],
   ['sotong', /sotong/],
-  ['kerang', /kerang|lala/],
+  ['kerang', /kerang|lala|kekapis/],
   ['telur', /telur/],
   ['tauhu', /tauhu|fucuk/],
   ['tempe', /tempe/],
@@ -451,7 +451,7 @@ const PERATURAN: [string, RegExp][] = [
   ['bihun', /bihun|so.?un|suhun/],
   ['pasta', /spag|pasta|makaroni|macaroni|fettuccine|penne/],
   ['beras', /beras|nasi/],
-  ['roti', /roti|tortilla|baguette/],
+  ['roti', /roti|tortilla|baguette|\bbun\b/],
   ['oat', /\boat\b/],
   ['garam', /garam/]
 ];

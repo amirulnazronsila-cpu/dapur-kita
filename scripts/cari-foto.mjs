@@ -500,7 +500,19 @@ export const CARIAN = {
   'aloo-paratha': ['aloo paratha'],
   'nasi-jeera-raita': ['jeera rice'],
   'gulab-jamun': ['gulab jamun'],
-  'kheer': ['rice kheer', 'kheer']
+  'kheer': ['rice kheer', 'kheer'],
+  // Milestone 500
+  'telur-rebus-3-tahap': ['soft boiled egg halves', 'boiled eggs cut', 'boiled egg'],
+  'telur-poach': ['poached egg avocado toast', 'poached egg toast'],
+  'telur-mata-3-gaya': ['sunny side up eggs', 'fried egg pan'],
+  'telur-hancur-omelet': ['scrambled eggs plate', 'french omelette'],
+  'burger-jalanan': ['ramly burger', 'burger ramly special'],
+  'ayam-goreng-rangup-pedas': ['crispy fried chicken pieces', 'spicy fried chicken'],
+  'corn-dog-mozzarella': ['korean corn dog', 'mozzarella corn dog', 'hotdog korea mozzarella'],
+  'kentang-banjir-keju': ['chili cheese fries', 'loaded fries cheese beef'],
+  'beef-wellington': ['beef wellington'],
+  'kekapis-puri-kacang': ['seared scallops pea puree', 'seared scallops'],
+  'lava-coklat': ['molten chocolate cake', 'chocolate lava cake']
 };
 const tidur = (ms) => new Promise((r) => setTimeout(r, ms));
 async function ambil(url) {

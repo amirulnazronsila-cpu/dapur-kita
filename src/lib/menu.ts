@@ -148,8 +148,10 @@ export function sesuaiUntuk(r: Resepi, w: Waktu): boolean {
   if (w === 'berbuka') return juadah(r) || minuman(r) || r.musim === 'raya' || sesuaiUntuk(r, 'malam');
   if (w === 'moreh') return juadah(r) || minuman(r) || r.kategori === 'kuih' || r.kategori === 'bakeri' || r.kategori === 'pencuci-mulut' || r.musim === 'kuih-raya';
   // Ful medames: boleh dipilih sendiri, tetapi tidak pernah diisi automatik (kacang fava bahaya jika ada G6PD)
-  if (w === 'sarapan') return SARAPAN.has(r.id) || r.id === 'ful-medames' || (minuman(r) && r.minuman !== 'tradisional') || (r.kategori === 'bayi-anak' && (r.umurMin ?? 0) >= 12);
-  if (w === 'petang') return r.kategori === 'kuih' || !!r.jenisKuih || r.kategori === 'bakeri' || r.kategori === 'pencuci-mulut' || minuman(r) || PETANG_LAIN.has(r.id);
+  // Koleksi 500: boleh dipilih sendiri, tetapi tidak pernah diisi automatik (telur kuning cair, makanan berat & hidangan istimewa)
+  if (w === 'sarapan') return SARAPAN.has(r.id) || r.kategori === 'telur' || r.id === 'ful-medames' || (minuman(r) && r.minuman !== 'tradisional') || (r.kategori === 'bayi-anak' && (r.umurMin ?? 0) >= 12);
+  if (w === 'petang') return r.kategori === 'kuih' || !!r.jenisKuih || r.kategori === 'bakeri' || r.kategori === 'pencuci-mulut' || minuman(r) || PETANG_LAIN.has(r.id) || ['corn-dog-mozzarella', 'kentang-banjir-keju', 'lava-coklat'].includes(r.id);
+  if (r.kategori === 'puas-hati' || r.kategori === 'fine-dining') return !['corn-dog-mozzarella', 'kentang-banjir-keju', 'lava-coklat'].includes(r.id);
   return laukUtama(r) && !['roti-canai', 'thosai', 'capati'].includes(r.id);
 }
 

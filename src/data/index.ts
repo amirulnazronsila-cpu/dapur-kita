@@ -39,6 +39,7 @@ import { BISKUT_RAYA } from './resepi/biskutRaya';
 import { LAUK_HARIAN } from './resepi/laukHarian';
 import { KUIH_23 } from './resepi/kuih23';
 import { BAYI_PERTAMA, TEKSTUR_RESEPI } from './resepi/bayiPertama';
+import { KOLEKSI_500 } from './resepi/koleksi500';
 import { SIMPAN } from './simpan';
 import { VERSI_ANAK } from './versiAnak';
 import { NEGERI_SUSUNAN } from './kategori';
@@ -68,6 +69,21 @@ const KUIH_SEDIA: Record<string, JenisKuih> = {
   'bingka-ubi-kayu': 'bakar', 'karipap-kentang': 'berlauk', 'apam-balik': 'bakar',
   'cekodok-pisang': 'goreng', 'tepung-pelita': 'kukus', 'kuih-koci': 'pulut', 'kuih-cincin': 'goreng',
   'popia-goreng': 'berlauk', 'kuih-bahulu': 'bakar', 'pau-ayam': 'berlauk'
+};
+
+/** Tiga koleksi: resepi sedia ada dari kategori lain yang turut dipaparkan (kategori asalnya kekal). */
+export const KOLEKSI: Record<string, string[]> = {
+  telur: [
+    'telur-dadar-sayur', 'telur-dadar-halia', 'omurice', 'tamagoyaki', 'chawanmushi', 'gyeran-jjim', 'tortilla-espanola', 'menemen',
+    'telur-tomato', 'telur-masak-kicap', 'telur-sambal', 'telur-balado', 'telur-bistik', 'kacang-panjang-goreng-telur', 'sandwich-telur'
+  ],
+  'puas-hati': [
+    'ayam-goreng-korea', 'pizza-rumah', 'mac-and-cheese', 'nachos-guacamole', 'burger-daging', 'kentang-goreng', 'fish-and-chips', 'sotong-goreng-tepung',
+    'quesadilla-ayam', 'martabak-manis', 'churros', 'donut-gula', 'cinnamon-roll', 'cheesecake-bakar', 'brownies-coklat', 'milkshake-strawberi'
+  ],
+  'fine-dining': [
+    'lamb-chop', 'risotto-cendawan', 'daging-bourguignon', 'salmon-bakar-lemon', 'paella-ayam-makanan-laut', 'ratatouille', 'panna-cotta-agar', 'tiramisu-tanpa-alkohol'
+  ]
 };
 
 export const RESEPI: Resepi[] = [
@@ -103,6 +119,7 @@ export const RESEPI: Resepi[] = [
   ...VIETNAM,
   ...INDIA_UTARA,
   ...ANIME,
+  ...KOLEKSI_500,
   ...SIHAT,
   ...SAMBAL,
   ...SOS,
@@ -128,7 +145,10 @@ export const resepiByKategori = (k: string) =>
     : k === 'minuman'
       ? // Minuman: termasuk minuman dari kategori lain (teh tarik, sirap bandung, air halia kurma…)
         RESEPI.filter((r) => r.kategori === 'minuman' || !!r.minuman)
-      : RESEPI.filter((r) => r.kategori === k);
+      : KOLEKSI[k]
+        ? // Koleksi: resepi kategori ini dahulu, kemudian pilihan dari kategori lain ikut susunan
+          [...RESEPI.filter((r) => r.kategori === k), ...KOLEKSI[k].flatMap((id) => RESEPI.find((r) => r.id === id) ?? [])]
+        : RESEPI.filter((r) => r.kategori === k);
 
 const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 

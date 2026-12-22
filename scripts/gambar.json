@@ -3162,5 +3162,82 @@
     "kredit": "Midori",
     "lesen": "CC BY 3.0",
     "sumber": "https://commons.wikimedia.org/wiki/File:Perkedel_kentang_tanpa_daging.JPG"
+  },
+  "telur-rebus-3-tahap": {
+    "fail": "File:Soft boiled egg cut in half in Japan - 2024 July 9.jpeg",
+    "src": "img/telur-rebus-3-tahap.webp",
+    "kredit": "Nesnad",
+    "lesen": "CC BY 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Soft_boiled_egg_cut_in_half_in_Japan_-_2024_July_9.jpeg"
+  },
+  "telur-poach": {
+    "fail": "File:Smashed avocado & poached eggs - M&S Café 2023-12-28.jpg",
+    "src": "img/telur-poach.webp",
+    "kredit": "Andy Li",
+    "lesen": "CC0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Smashed_avocado_%26_poached_eggs_-_M%26S_Caf%C3%A9_2023-12-28.jpg"
+  },
+  "telur-hancur-omelet": {
+    "fail": "File:Carluccios, Canonbury, London (1530796859).jpg",
+    "src": "img/telur-hancur-omelet.webp",
+    "kredit": "Ewan Munro from London, UK",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Carluccios%2C_Canonbury%2C_London_(1530796859).jpg"
+  },
+  "burger-jalanan": {
+    "fail": "File:Burger Ramli (Gerai Burger).jpg",
+    "src": "img/burger-jalanan.webp",
+    "kredit": "DominicTei",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Burger_Ramli_(Gerai_Burger).jpg"
+  },
+  "ayam-goreng-rangup-pedas": {
+    "fail": "File:Classic Fried Chicken.jpg",
+    "src": "img/ayam-goreng-rangup-pedas.webp",
+    "kredit": "TheCulinaryGeek",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Classic_Fried_Chicken.jpg"
+  },
+  "kentang-banjir-keju": {
+    "fail": "File:Chili cheese fries mexico.jpg",
+    "src": "img/kentang-banjir-keju.webp",
+    "kredit": "Ambed888",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Chili_cheese_fries_mexico.jpg"
+  },
+  "beef-wellington": {
+    "fail": "File:Beef Wellington - rare, sliced.jpg",
+    "src": "img/beef-wellington.webp",
+    "kredit": "Jerry Pank",
+    "lesen": "CC BY 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Beef_Wellington_-_rare%2C_sliced.jpg"
+  },
+  "telur-mata-3-gaya": {
+    "fail": "File:Fried egg cooking in a pan.jpg",
+    "src": "img/telur-mata-3-gaya.webp",
+    "kredit": "Horacio Cambeiro",
+    "lesen": "CC BY-SA 3.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Fried_egg_cooking_in_a_pan.jpg"
+  },
+  "corn-dog-mozzarella": {
+    "fail": "File:Korean corn dog on stick.jpg",
+    "src": "img/corn-dog-mozzarella.webp",
+    "kredit": "Aerous",
+    "lesen": "CC BY-SA 4.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Korean_corn_dog_on_stick.jpg"
+  },
+  "kekapis-puri-kacang": {
+    "fail": "File:Seared scallops.jpg",
+    "src": "img/kekapis-puri-kacang.webp",
+    "kredit": "Jon Sullivan",
+    "lesen": "Domain awam",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Seared_scallops.jpg"
+  },
+  "lava-coklat": {
+    "fail": "File:Molten chocolate cake.jpg",
+    "src": "img/lava-coklat.webp",
+    "kredit": "stu_spivack",
+    "lesen": "CC BY-SA 2.0",
+    "sumber": "https://commons.wikimedia.org/wiki/File:Molten_chocolate_cake.jpg"
   }
 }

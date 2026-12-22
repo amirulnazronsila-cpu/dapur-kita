@@ -219,7 +219,7 @@ export const TEKNIK: Teknik[] = [
     langkah: [
       { teks: 'Guna telur pada suhu bilik (keluarkan dari peti 15 minit awal) — kurang retak.' },
       { teks: 'Didihkan air dahulu, kemudian turunkan telur perlahan-lahan dengan sudu. Kecilkan api ke didih perlahan.' },
-      { teks: 'Masa: 6 minit = kuning cair; 8 minit = kuning lembut berjem; 10–11 minit = masak penuh.', minit: 10 },
+      { teks: 'Masa: 6 minit = kuning cair; 8 minit = kuning lembut berjem; 11 minit = masak penuh.', minit: 11 },
       { teks: 'Pindahkan terus ke air berais 5 minit — hentikan masak dan senang dikupas.', minit: 5 },
       { teks: 'Ketuk keliling, kupas di bawah air mengalir bermula dari hujung yang lebar (ada ruang udara).' }
     ],
@@ -229,7 +229,7 @@ export const TEKNIK: Teknik[] = [
       { salah: 'Biarkan telur sejuk sendiri dalam air panas', betul: 'Rendam air ais supaya berhenti masak.' }
     ],
     awas: 'Bayi, kanak-kanak bawah 5 tahun, ibu mengandung dan warga emas: hanya telur MASAK PENUH (kuning keras).',
-    resepi: ['nasi-lemak', 'telur-masak-kicap', 'sandwich-telur', 'telur-balado'],
+    resepi: ['telur-rebus-3-tahap', 'nasi-lemak', 'telur-masak-kicap', 'sandwich-telur', 'telur-balado'],
     padan: /telur rebus|rebus telur/i
   },
   {
