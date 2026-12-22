@@ -28,7 +28,7 @@ const D = {
   noMail: ['Gmail tidak dapat dibaca', 'Gmail could not be read'], noCal: ['Kalendar tidak dapat dibaca', 'The calendar could not be read'],
   waiting: ['Menunggu anda', 'Waiting for you'], waitingNone: ['Tiada e-mel yang perlukan anda sekarang.', 'No email needs you right now.'],
   skipped: ['{n} e-mel lain boleh tunggu.', '{n} other emails can wait.'], skipped1: ['1 e-mel lain boleh tunggu.', '1 other email can wait.'],
-  reply: ['Balas', 'Reply'], makeTask: ['Jadikan tugasan', 'Make a task'], gotIt: ['Selesai', 'Done with it'], openGmail: ['Buka di Gmail', 'Open in Gmail'],
+  reply: ['Balas', 'Reply'], makeTask: ['Jadikan tugasan', 'Make a task'], gotIt: ['Selesai', 'Done with it'], openGmail: ['Buka di Gmail', 'Open in Gmail'], openIt: ['Buka', 'Open'],
   replied: ['Sudah dibalas', 'Replied'], tasked: ['Jadi tugasan', 'Now a task'], drafted: ['Draf disimpan', 'Draft saved'],
   answerChat: ['Balas WhatsApp, Telegram atau DM', 'Answer a WhatsApp, Telegram or DM'],
   todayList: ['Senarai hari ini', 'Today’s list'], todayNone: ['Tiada tugasan untuk hari ini. Tekan Catat dan sebut apa sahaja.', 'Nothing on today’s list. Press Capture and say anything.'],

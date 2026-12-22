@@ -148,6 +148,7 @@ function mailRow(m) {
       m.do === 'reply' && h('button.pill.on', { type: 'button', onclick: () => replyMail(m) }, ic('reply'), t('reply')),
       m.do !== 'read' && h('button.pill', { type: 'button', onclick: () => mailTask(m) }, t('makeTask')),
       m.do === 'read' && m.url && h('a.pill', { href: m.url, target: '_blank', rel: 'noopener' }, t('openGmail')),
+      m.do === 'act' && m.url && h('a.pill.bare', { href: m.url, target: '_blank', rel: 'noopener', 'aria-label': t('openGmail') }, t('openIt')),
       h('button.pill.bare', { type: 'button', onclick: () => { setMail(m.id, 'done'); brain.markRead(m.id); } }, t('gotIt'))));
 }
 

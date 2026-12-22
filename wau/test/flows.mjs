@@ -109,6 +109,11 @@ const T = {
     const p = await visit({ data: ON, hash: '#notes' }); await p.click('.quick .go'); await p.fill('#nt-text', 'Nombor lif\n42'); await p.keyboard.press('Escape'); await p.click('.quick .go'); assert.equal(await p.inputValue('#nt-text'), 'Nombor lif\n42'); await p.click('label.switch'); await p.click('dialog >> text=Simpan >> nth=-1'); await nap(p, 150); const n = (await saved(p, 'notes')).at(-1); assert.equal(n.pinned, true);
     await p.fill('#find', 'sambal'); await nap(p, 100); assert.equal(await p.locator('.paper').count(), 1); await p.fill('#find', 'zzz'); await nap(p, 100); assert.match(await text(p, 'main'), /Tiada nota dengan/); return p;
   },
+  async 'an email that needs doing can be opened in Gmail'() {
+    const d = { ...AUTO, missing: [], mail: [{ id: 't9', from: 'Google', subject: 'Amaran', date: '2026-12-21T08:06:23Z', url: 'https://mail.google.com/mail/#all/x', do: 'act', gist: { ms: 'Semak akses.', en: 'Check access.' }, next: { ms: 'Semak', en: 'Check' }, due: null, state: null }] };
+    const p = await visit({ data: { days: { '2026-12-22': d }, prefs: { me: { sched: SCHED } } } }); const a = p.locator('.mail a'); assert.equal(await a.getAttribute('href'), 'https://mail.google.com/mail/#all/x'); assert.equal(await a.getAttribute('aria-label'), 'Buka di Gmail');
+    const top = (n) => p.locator('.mail .acts > *').nth(n).evaluate((e) => e.getBoundingClientRect().top); assert.equal(await top(0), await top(2), 'the buttons do not fit on one line'); return p;
+  },
   async 'both languages, everywhere'() {
     const p = await visit({ data: ON }); await p.click('#langbtn'); await nap(p, 200); assert.match(await text(p, 'h1'), /Good morning, Mira/); assert.match(await text(p, '.say'), /needs your workshop/); assert.equal(await p.getAttribute('html', 'lang'), 'en');
     await p.click('#setbtn'); await p.click('dialog .seg button >> nth=0'); await nap(p, 200); assert.match(await text(p, 'dialog'), /Tetapan/); await p.keyboard.press('Escape'); assert.match(await text(p, 'h1'), /Selamat pagi/); return p;
