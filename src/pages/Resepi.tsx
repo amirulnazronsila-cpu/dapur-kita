@@ -372,7 +372,7 @@ export default function Resepi() {
           {r.versiAnak && (
             <div className="kotak-anak">
               <h3>
-                <Ikon n="budak" size={20} /> Versi anak
+                <Ikon n="budak" size={20} /> {(r.umurMin ?? 99) < 12 ? 'Untuk si 2 & 5 tahun' : 'Versi anak'}
               </h3>
               <p>{r.versiAnak}</p>
             </div>

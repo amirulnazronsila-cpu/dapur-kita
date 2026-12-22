@@ -40,6 +40,7 @@ import { LAUK_HARIAN } from './resepi/laukHarian';
 import { KUIH_23 } from './resepi/kuih23';
 import { BAYI_PERTAMA, TEKSTUR_RESEPI } from './resepi/bayiPertama';
 import { SIMPAN } from './simpan';
+import { VERSI_ANAK } from './versiAnak';
 import { NEGERI_SUSUNAN } from './kategori';
 import { GAMBAR } from './gambar';
 import { bacaResepiSendiri } from '../lib/resepiSendiri';
@@ -113,6 +114,7 @@ export const RESEPI: Resepi[] = [
   jenisLauk: r.jenisLauk ?? LAUK_SEDIA[r.id],
   jenisKuih: r.jenisKuih ?? KUIH_SEDIA[r.id],
   simpan: r.simpan ?? SIMPAN[r.id],
+  versiAnak: r.versiAnak ?? VERSI_ANAK[r.id],
   tekstur: r.tekstur ?? TEKSTUR_RESEPI[r.id]?.tekstur,
   kenalkan: r.kenalkan ?? TEKSTUR_RESEPI[r.id]?.kenalkan
 }));

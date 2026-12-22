@@ -146,7 +146,7 @@ export const LAUK_DARAT_IKAN: Resepi[] = [
       { tajuk: 'Sos', teks: 'Masukkan air, sos tiram, kicap manis dan gula. Didihkan. Masukkan semula ayam dan masak 5 minit sehingga ayam masak sepenuhnya.', minit: 5 },
       { tajuk: 'Pekatkan', teks: 'Masukkan bawang besar dan lada benggala, kacau 1 minit (biar masih rangup). Tuang bancuhan tepung jagung, kacau sehingga sos pekat berkilat. Tutup api.' }
     ],
-    versiAnak: 'Asingkan beberapa ketul ayam selepas langkah 4 sebelum lada hitam ditambah lebih — atau kurangkan lada hitam kepada 1 sudu teh untuk seluruh keluarga. Si 2 tahun: potong ayam kecil, buang lada benggala jika dia tak suka.',
+    versiAnak: 'Asingkan beberapa ketul ayam selepas langkah 2, sebelum lada hitam masuk. Masak sendiri dengan sedikit kicap manis, sos tiram dan air 5–8 minit sehingga ayam masak penuh, tiada merah jambu. Si 2 tahun: potong ayam kecil, buang lada benggala jika dia tak suka.',
     petua: ['Lada hitam yang ditumbuk sendiri jauh lebih wangi daripada serbuk.', 'Sedap juga dengan daging hiris nipis — masa langkah 2 cukup 2–3 minit sahaja.']
   },
 

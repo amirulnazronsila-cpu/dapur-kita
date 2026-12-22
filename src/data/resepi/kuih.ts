@@ -161,7 +161,7 @@ export const KUIH: Resepi[] = [
     petua: ['Paling sedap dimakan pada hari yang sama.'],
     amaran: [
       'Gula melaka di dalam sangat panas sejurus selepas direbus. Biar sejuk sebelum diberi kepada anak.',
-      'Bulat dan melekit — potong dua untuk budak bawah 4 tahun.'
+      'Bulat dan melekit — potong empat untuk budak bawah 4 tahun.'
     ]
   },
   {
