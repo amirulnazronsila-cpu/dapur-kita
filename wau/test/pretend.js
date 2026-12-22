@@ -43,13 +43,23 @@
   };
   sample.json = async (input) => { log.push(['json', input]); await wait(P.think || P.delay); if (P.fail.sample) throw err(P.fail.sample); return structuredClone(/daily briefing/.test(input) ? BRIEF : SORT); };
   const EV = { c1: [{ id: 'e1', summary: 'Mesyuarat panitia', start: { dateTime: iso(T, '14:30') }, end: { dateTime: iso(T, '15:30') }, location: 'Bilik gerakan', htmlLink: 'https://calendar.google.com/x', status: 'confirmed' }], c2: [{ id: 'e2', summary: 'Cuti sekolah', start: { date: Y }, end: { date: '2026-12-30' }, htmlLink: 'https://calendar.google.com/y', status: 'confirmed' }], c3: null };
+  let made = 0; window.CAL = EV; P.mute ||= 0;
   const mcp = { async callTool(server, tool, input) {
     log.push(['mcp', server, tool, input]); await wait();
     if (P.fail[server]) throw err(P.fail[server]); if (P.fail[tool]) throw err(P.fail[tool]);
     const ok = (payload) => ({ payload });
     if (tool === 'search_threads') return ok({ threads: MAIL }); if (tool === 'get_thread') return ok(MAIL.find((m) => m.id === input.threadId));
     if (tool === 'list_calendars') return ok({ calendars: Object.keys(EV).map((id) => ({ id, summary: id, timeZone: 'Asia/Kuala_Lumpur' })) });
+    if (tool === 'list_events' && !input.calendarId) return ok({ events: EV.c1 });
     if (tool === 'list_events') return ok(EV[input.calendarId] ? { events: EV[input.calendarId], timeZone: 'Asia/Kuala_Lumpur' } : { timeZone: 'Asia/Kuala_Lumpur' });
+    if (tool === 'create_event') {
+      const e = { id: 'w' + ++made, summary: input.summary, description: input.description, status: 'confirmed', start: { dateTime: input.startTime + '+08:00' }, htmlLink: 'https://calendar.google.com/w' }; EV.c1.push(e);
+      if (P.mute-- > 0) throw err('server_unavailable'); return ok(e);
+    }
+    if (tool === 'update_event' || tool === 'delete_event') {
+      const n = EV.c1.findIndex((e) => e.id === input.eventId); if (n < 0) throw Object.assign(err('tool_error'), { message: 'Not Found' });
+      if (tool === 'delete_event') EV.c1.splice(n, 1); else Object.assign(EV.c1[n], { summary: input.summary, start: { dateTime: input.startTime + '+08:00' } }); return ok({ id: input.eventId });
+    }
     return ok({ id: 'done' });
   } };
   const H = { final: [], partial: [], state: [] }, on = (k) => (f) => { H[k].push(f); return () => (H[k] = H[k].filter((x) => x !== f)); };

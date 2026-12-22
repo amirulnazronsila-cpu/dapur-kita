@@ -2,6 +2,10 @@
 import assert from 'node:assert/strict';
 import { visit, DAY, end } from './kit.mjs';
 const ON = { ...DAY, prefs: { me: { name: 'Mira', on: true, auto: true } } };
+const SCHED = { id: 'trig_x', at: '06:00', on: true };
+// What a careless morning run might leave: a bad link, a missing field, an unknown kind.
+const AUTO = { date: '2026-12-22', at: '05:52', by: 'auto', say: { ms: 'Puan Rohani menunggu jawapan.', en: 'Puan Rohani is waiting.' }, rest: '3', missing: [{ ms: 'Kalendar tidak dapat dibaca.', en: 'The calendar could not be read.' }], events: [{ id: 'e9', title: 'Taklimat', date: '2026-12-22', time: '10:00', url: 'javascript:alert(1)' }, { id: 'bad' }],
+  mail: [{ id: 't1', from: 'Puan Rohani', subject: 'Bengkel', date: 'semalam', url: 'javascript:alert(1)', do: 'reply', gist: { ms: 'Sahkan kehadiran.' }, next: { ms: 'Sahkan' }, due: 'esok' }, { id: 't2', do: 'wave' }, null] };
 const log = (p, kind) => p.evaluate((k) => window.LOG.filter((x) => !k || x[0] === k), kind);
 const calls = async (p, tool) => (await log(p, 'mcp')).filter((x) => x[2] === tool);
 const saved = async (p, l) => (await log(p, 'set')).filter((x) => x[1].endsWith('/' + l)).map((x) => x[3]);
@@ -112,6 +116,51 @@ const T = {
   async 'outside Claude: works on this device'() {
     const p = await visit({ caps: [], hash: '#tasks' }); await p.fill('#quick', 'beli susu'); await p.keyboard.press('Enter'); await nap(p, 150); await p.reload(); await nap(p, 400); assert.match(await text(p, 'main'), /beli susu/i);
     await p.goto(p.url().replace('#tasks', '#today')); await nap(p, 200); assert.match(await text(p), /peranti ini sahaja/); await p.click('.catch'); await p.fill('#cap-text', 'bayar bil esok'); await p.click('.foot .go'); await nap(p, 200); assert.equal(await p.locator('.found li').count(), 1); return p;
+  },
+  async 'alerts: offered, set, moved, removed, brought back'() {
+    const p = await visit({ data: ON }); await nap(p, 400); assert.equal((await calls(p, 'create_event')).length, 0); await p.click('text=Ya, hidupkan');
+    await p.waitForFunction(() => window.LOG.filter((x) => x[2] === 'create_event').length === 4 && document.querySelectorAll('.bell').length === 3); await p.waitForFunction(() => /akan berbunyi/.test(document.querySelector('#toast').innerText)); assert.equal(await p.locator('.offer').count(), 0);
+    const b = (await calls(p, 'create_event')).map((x) => x[3]).find((x) => x.summary === 'Telefon klinik gigi');
+    assert.equal(b.startTime, '2026-12-22T11:30:00'); assert.equal(b.endTime, '2026-12-22T11:45:00'); assert.equal(b.timeZone, 'Asia/Kuala_Lumpur'); assert.deepEqual(b.overrideReminders, [{ method: 'popup', minutes: 10 }]); assert.match(b.description, /wau:b$/); assert.equal(b.visibility, 'private'); assert.ok(!('attendees' in b));
+    await p.click('text=Kemas kini'); await nap(p, 700); assert.equal(await p.locator('.rows >> text=Telefon klinik gigi').count(), 1, 'its own calendar entry is shown twice');
+    await p.click('.rows .row:has-text("klinik")'); await p.fill('#tk-time', '12:15'); await p.click('dialog >> text=Simpan'); await nap(p, 700); let u = await calls(p, 'update_event'); assert.equal(u.length, 1); assert.equal(u[0][3].startTime, '2026-12-22T12:15:00'); assert.equal((await calls(p, 'create_event')).length, 4);
+    await p.click('.rows .tick[aria-label*="klinik"]'); await p.waitForFunction(() => window.LOG.some((x) => x[2] === 'delete_event')); assert.equal((await calls(p, 'delete_event'))[0][3].eventId, u[0][3].eventId);
+    await p.click('text=Buat asal'); await p.waitForFunction(() => window.LOG.filter((x) => x[2] === 'create_event').length === 5); await nap(p, 200); assert.equal(await p.locator('.bell').count(), 3); return p;
+  },
+  async 'alerts: no answer from the calendar never makes a second one'() {
+    const p = await visit({ data: { ...ON, tasks: { b: ON.tasks.b } }, mute: 1 }); await nap(p, 400); await p.click('text=Ya, hidupkan'); await nap(p, 500); assert.match(await text(p, '#toast'), /belum dibuat/); assert.equal(await p.locator('.bell').count(), 0);
+    await p.click('.rows .row:has-text("klinik")'); await p.fill('#tk-note', 'x'); await p.click('dialog >> text=Simpan'); await nap(p, 900); assert.equal((await calls(p, 'create_event')).length, 1); assert.equal(await p.evaluate(() => window.CAL.c1.length), 2); assert.equal(await p.locator('.bell').count(), 1); return p;
+  },
+  async 'alerts: refused, says so and how to fix it'() {
+    const p = await visit({ data: ON, fail: { create_event: 'not_granted' } }); await nap(p, 400); await p.click('text=Ya, hidupkan'); await nap(p, 500); assert.match(await text(p, '#toast'), /Google Calendar tidak dibenarkan/); assert.equal((await calls(p, 'create_event')).length, 1);
+    await p.click('#setbtn'); assert.match(await text(p, '.auto .warn >> visible=true'), /Permissions/); return p;
+  },
+  async 'alerts: one task its own way, then all off'() {
+    const p = await visit({ data: { ...ON, prefs: { me: { ...ON.prefs.me, remind: { on: true, lead: 30 } } } } }); await p.waitForFunction(() => window.LOG.filter((x) => x[2] === 'create_event').length === 4); await nap(p, 200);
+    assert.equal((await calls(p, 'create_event'))[0][3].overrideReminders[0].minutes, 30); await p.click('.rows .row:has-text("Bola sepak")'); await p.selectOption('#tk-lead', '60'); await p.click('dialog >> text=Simpan'); await nap(p, 700); assert.equal((await calls(p, 'update_event')).at(-1)[3].overrideReminders[0].minutes, 60);
+    await p.click('.rows .row:has-text("Bola sepak")'); assert.equal(await p.inputValue('#tk-lead'), '60'); await p.selectOption('#tk-lead', '-1'); await p.click('dialog >> text=Simpan'); await nap(p, 700); assert.equal((await calls(p, 'delete_event')).length, 1);
+    await p.click('#setbtn'); assert.match(await text(p, '.auto'), /3 peringatan/); await p.click('label:has(#st-ring)'); await nap(p, 900); assert.equal((await calls(p, 'delete_event')).length, 4); assert.equal(await p.evaluate(() => window.CAL.c1.length), 1); assert.equal(await p.locator('.auto .seg').count(), 0); return p;
+  },
+  async 'alerts: a task that is minutes away rings on time'() {
+    const p = await visit({ data: { ...ON, tasks: { b: { ...ON.tasks.b, time: '09:25' } }, prefs: { me: { ...ON.prefs.me, remind: { on: true, lead: 60 } } } } }); await nap(p, 500); assert.equal((await calls(p, 'create_event'))[0][3].overrideReminders[0].minutes, 0); assert.match(await p.getAttribute('.bell', 'aria-label'), /9:25 pagi/); return p;
+  },
+  async 'morning run: its briefing is shown, and Gmail is asked for only on a press'() {
+    const p = await visit({ data: { days: { '2026-12-22': AUTO }, prefs: { me: { sched: SCHED } } } }); await nap(p, 300); assert.equal((await log(p, 'json')).length, 0); assert.equal((await log(p, 'mcp')).length, 0);
+    assert.match(await text(p), /Siap sendiri 5:52 pagi/); assert.equal(await p.locator('.mail li').count(), 2); assert.match(await text(p, '.warn'), /Kalendar tidak dapat dibaca/); assert.equal(await p.locator('a[href^="javascript"]').count(), 0);
+    await p.click('.offer button'); await nap(p, 300); assert.equal((await saved(p, 'prefs')).at(-1).on, true); assert.equal((await saved(p, 'prefs')).at(-1).sched.id, 'trig_x'); assert.equal(await p.locator('.offer').count(), 0); return p;
+  },
+  async 'morning run: Wau waits for it, then steps in if it never came'() {
+    const p = await visit({ data: { ...ON, prefs: { me: { ...ON.prefs.me, sched: SCHED } } }, time: '2026-12-22T05:40:00+08:00' }); await nap(p, 300); assert.equal((await log(p, 'json')).length, 0); assert.match(await text(p, '.say'), /siap pada 6 pagi/);
+    await p.clock.setFixedTime(new Date('2026-12-22T06:09:00+08:00')); await p.evaluate(() => { location.hash = '#tasks'; }); await nap(p); await p.fill('#quick', 'x'); await p.keyboard.press('Enter'); await nap(p, 600); assert.equal((await log(p, 'json')).length, 1); return p;
+  },
+  async 'morning run: a new hour, and off'() {
+    const p = await visit({ data: { ...ON, prefs: { me: { ...ON.prefs.me, sched: SCHED } } } }); await p.click('#setbtn'); assert.match(await text(p, '.auto'), /Siap pada 6 pagi/); await p.focus('#st-at'); for (let i = 0; i < 3; i++) await p.keyboard.press('ArrowRight'); assert.match(await text(p, '.auto'), /Siap pada 6:45 pagi/); await nap(p, 900);
+    let c = await calls(p, 'update_trigger'); assert.equal(c.length, 1); assert.deepEqual(c[0][3], { trigger_id: 'trig_x', enabled: true, cron_expression: 'CRON_TZ=Asia/Kuala_Lumpur 33 6 * * *' }); assert.equal((await saved(p, 'prefs')).at(-1).sched.at, '06:45');
+    await p.click('label:has(#st-auto)'); await nap(p, 400); c = await calls(p, 'update_trigger'); assert.deepEqual(c[1][3], { trigger_id: 'trig_x', enabled: false }); assert.equal((await saved(p, 'prefs')).at(-1).auto, false); assert.equal(await p.locator('.dawn').count(), 0); return p;
+  },
+  async 'morning run: a change that fails is put back'() {
+    const p = await visit({ data: { ...ON, prefs: { me: { ...ON.prefs.me, sched: SCHED } } }, fail: { update_trigger: 'not_granted' } }); await p.click('#setbtn'); await p.focus('#st-at'); await p.keyboard.press('ArrowRight'); await nap(p, 900); assert.match(await text(p, '.auto'), /Siap pada 6 pagi/); assert.match(await text(p, '.auto .warn'), /Minta Claude/);
+    await p.click('label:has(#st-auto)'); await nap(p, 400); assert.ok(await p.isChecked('#st-auto')); assert.equal((await saved(p, 'prefs')).at(-1).sched.on, true); return p;
   },
   async 'listen reads the briefing aloud'() {
     const p = await visit({ data: ON }); await p.click('text=Dengar'); await nap(p, 100); const s = (await log(p, 'speak'))[0]; assert.match(s[1], /Puan Rohani/); assert.deepEqual(s[2], { language: 'ms' }); return p;

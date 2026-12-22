@@ -1,8 +1,9 @@
 // Your data. Inside Claude it lives in the page's private store (only you can read it, on every device).
 // Outside Claude it falls back to this browser.
-const LISTS = ['tasks', 'notes', 'goals', 'people', 'prefs', 'days'];
+const LISTS = ['tasks', 'notes', 'goals', 'people', 'prefs', 'days', 'rems'];
 export const S = Object.fromEntries(LISTS.map((l) => [l, new Map()]));
 export const state = { mode: 'opening', ready: false, slow: false, lost: false };
+export const hooks = { tasks: () => {} }; // told when this device changes a task
 let root = null, tell = () => {}, oops = () => {};
 const chains = {};
 
@@ -49,13 +50,13 @@ function write(l, id, job) {
 export function put(l, id, data) {
   const clean = JSON.parse(JSON.stringify(data));
   S[l] = new Map(S[l]).set(id, clean);
-  tell(l);
+  tell(l); if (l === 'tasks') hooks.tasks();
   if (!root) return keep(l);
   return write(l, id, () => root(l).doc(id).set(clean));
 }
 export function del(l, id) {
   S[l] = new Map(S[l]); S[l].delete(id);
-  tell(l);
+  tell(l); if (l === 'tasks') hooks.tasks();
   if (!root) return keep(l);
   return write(l, id, () => root(l).doc(id).delete());
 }

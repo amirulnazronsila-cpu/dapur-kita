@@ -3,7 +3,7 @@ import { use } from './store.js';
 import { t, has, lang } from './i18n.js';
 import { day, plus, longDay, nowHM, isDay, isTime } from './when.js';
 
-const GMAIL = 'Gmail', GCAL = 'Google Calendar';
+const GMAIL = 'Gmail', GCAL = 'Google Calendar', MARK = 'wau:';
 const lazy = (name) => { let p; return () => (p ||= use(name)); };
 export const claude = lazy('sample'), mcp = lazy('mcp'), voice = lazy('tts'), dictation = lazy('dictation');
 
@@ -21,7 +21,7 @@ export function why(e, server) {
   return t('e_fail');
 }
 
-async function call(server, tool, input, opts) {
+export async function call(server, tool, input, opts) {
   const m = await mcp();
   if (!m) throw { code: 'server_not_connected' };
   const r = await m.callTool(server, tool, input, opts);
@@ -72,7 +72,7 @@ export async function agenda() {
   if (got.every((g) => g.status === 'rejected')) throw got[0].reason;
   const seen = new Set(), out = [];
   for (const g of got) for (const e of g.value?.events || []) {
-    if (e.status === 'cancelled' || seen.has(e.id)) continue;
+    if (e.status === 'cancelled' || seen.has(e.id) || String(e.description || '').includes(MARK)) continue; // its own alerts are already tasks
     seen.add(e.id);
     const at = e.start?.dateTime ? new Date(e.start.dateTime) : null;
     const d = at ? day(at) : e.start?.date;
@@ -81,6 +81,21 @@ export async function agenda() {
     out.push({ id: e.id, title: clean(e.summary, 120) || '…', date: d < from ? from : d, time: at && d >= from ? nowHM(at) : null, place: clean(e.location, 100), url: safeUrl(e.htmlLink) });
   }
   return out.filter((e) => e.date < to).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+}
+
+// A saved day may come from the morning run, so its shape is checked before it reaches the screen.
+const two = (o) => ({ ms: clean(o?.ms || o?.en, 400), en: clean(o?.en || o?.ms, 400) });
+const DO = ['reply', 'act', 'read'], known = new WeakMap();
+export function tidyDay(d) {
+  if (!d || known.has(d)) return d && known.get(d);
+  const arr = (a) => (Array.isArray(a) ? a.filter((x) => x && typeof x === 'object') : []), say = two(d.say);
+  const r = {
+    ...d, at: isTime(d.at) ? d.at : null, say: say.ms ? say : null, rest: Math.max(0, Math.floor(+d.rest) || 0),
+    mail: arr(d.mail).filter((m) => m.id).slice(0, 12).map((m) => ({ id: String(m.id), from: clean(m.from, 60) || '…', subject: clean(m.subject, 160), date: Number.isNaN(Date.parse(m.date)) ? null : m.date, url: safeUrl(m.url), do: DO.includes(m.do) ? m.do : 'read', gist: two(m.gist), next: two(m.next), due: isDay(m.due) ? m.due : null, state: m.state || null })),
+    events: arr(d.events).filter((e) => isDay(e.date)).map((e) => ({ id: String(e.id), title: clean(e.title, 120) || '…', date: e.date, time: isTime(e.time) ? e.time : null, place: clean(e.place, 100), url: safeUrl(e.url) })),
+    missing: (Array.isArray(d.missing) ? d.missing : []).map((m) => (typeof m === 'string' ? m : two(m))),
+  };
+  known.set(d, r); return r;
 }
 
 // ---- Claude
@@ -109,10 +124,9 @@ Do not claim anything the data does not show.${missing.length ? ` Could not be r
 ${JSON.stringify({ emails: mails.map(({ url, ...m }) => m), calendar: events, tasks, goals })}
 </data>`, { cache: false });
   const byId = new Map(mails.map((m) => [m.id, m]));
-  const two = (o) => ({ ms: clean(o?.ms || o?.en, 400), en: clean(o?.en || o?.ms, 400) });
   const mail = (Array.isArray(r?.mail) ? r.mail : []).filter((m) => byId.has(m?.id)).slice(0, 8).map((m) => {
     const src = byId.get(m.id);
-    return { id: m.id, from: src.from, subject: src.subject, date: src.date || null, url: src.url, do: src.robot && m.do === 'reply' ? 'act' : ['reply', 'act', 'read'].includes(m.do) ? m.do : 'read', gist: two(m.gist), next: two(m.next), due: isDay(m.due) ? m.due : null };
+    return { id: m.id, from: src.from, subject: src.subject, date: src.date || null, url: src.url, do: src.robot && m.do === 'reply' ? 'act' : DO.includes(m.do) ? m.do : 'read', gist: two(m.gist), next: two(m.next), due: isDay(m.due) ? m.due : null };
   });
   if (!r?.say) throw { code: 'invalid_json' };
   return { say: two(r.say), mail, rest: Math.max(0, mails.length - mail.length) };
@@ -166,4 +180,4 @@ export async function check() {
   return { mail, cal, brain };
 }
 export const speakLang = () => (lang() === 'en' ? 'en' : 'ms');
-export { has, GMAIL, GCAL };
+export { has, GMAIL, GCAL, MARK };
