@@ -44,7 +44,7 @@ export function tidyMsg(m) {
 const byTime = (a, b) => String(a.at).localeCompare(String(b.at)) || (+a.key || 0) - (+b.key || 0);
 export function tidyChat(c, apps = new Map()) {
   const others = (c.participants?.items || []).filter((p) => !p.isSelf);
-  return { id: String(c.id), app: apps.get(c.accountID) || appOf(c.network, c.accountID), group: c.type === 'group', name: one(c.title, 80) || one(others[0]?.fullName, 80) || '…', unread: Math.max(0, +c.unreadCount || 0), at: when(c.lastActivity), last: c.preview ? tidyMsg(c.preview) : null,
+  return { id: String(c.id), app: apps.get(c.accountID) || appOf(c.network, c.accountID), group: c.type === 'group', name: one(c.title, 80) || one(others[0]?.fullName, 80) || (c.type !== 'group' && c.participants?.items?.length === 1 && c.participants.items[0].isSelf ? t('t_self') : '…'), unread: Math.max(0, +c.unreadCount || 0), at: when(c.lastActivity), last: c.preview ? tidyMsg(c.preview) : null,
     ...(c.isMuted && { muted: true }), ...((c.isLowPriority || c.isArchived || c.snooze) && { low: true }), ...(c.isReadOnly && { ro: true }), ...(+c.unreadMentionsCount > 0 && { named: true }), ...(c.type !== 'group' && others.length === 1 && others[0].isNetworkBot && { bot: true }) };
 }
 
