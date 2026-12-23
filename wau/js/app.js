@@ -3,7 +3,7 @@ import { state, hooks, open, put, del, list, get, patch, newId } from './store.j
 import { day, plus, gap, hours, nowHM, clock, short, longDay, near, part, parse, toDate, weekday } from './when.js';
 import * as brain from './brain.js';
 import * as auto from './auto.js';
-import { drawSky, letGo, wau } from './sky.js';
+import { drawSky, letGo, wau, picture } from './sky.js';
 import { $, h, ic, link, seg, field, mem, dictate, toast, sheet, shut, whenShut } from './ui.js';
 import * as post from './mail.js';
 import { mountMail, headline, leave } from './inbox.js';
@@ -11,6 +11,8 @@ import * as drive from './drive.js';
 import * as ask from './files.js';
 import * as week from './week.js';
 import * as review from './review.js';
+import * as chats from './chats.js';
+import * as table from './talk.js';
 
 const prefs = () => get('prefs', 'me') || {};
 const setPref = (o) => put('prefs', 'me', { ...prefs(), ...o });
@@ -55,7 +57,7 @@ function editTask(id, preset = {}) {
   };
   sheet(t(id ? 'editTask' : 'newTask'), field(t('title'), ti), err, seg([['work', t('work')], ['me', t('me')]], x.area, (v) => { x.area = v; }, t('area')),
     h('div.two', null, field(t('date'), da), field(t('time'), tm)), ldF, field(t('note'), no), goals.length > 0 && field(t('goal'), go),
-    x.link?.url && h('a.pill', { href: x.link.url, target: '_blank', rel: 'noopener', style: 'justify-self:start' }, ic('out'), x.link.kind === 'mail' ? t('openGmail') : t('cOpen', { app: x.link.app || '' })),
+    x.link?.url && h('a.pill', { href: x.link.url, target: '_blank', rel: 'noopener', style: 'justify-self:start' }, ic('out'), x.link.kind === 'mail' ? t('openGmail') : t('cOpen', { app: x.link.app || '' })), x.link?.kind === 'wau' && h('a.pill', { href: '#chats', onclick: shut, style: 'justify-self:start' }, ic('chat'), t('t_all')),
     h('div.foot', null, id && link(null, t('del'), () => { const was = get('tasks', id); shut(); del('tasks', id); toast(t('deleted'), t('undo'), () => put('tasks', id, was)); }), h('button.go', { type: 'button', onclick: save }, t('save'))));
   ti.addEventListener('keydown', (e) => e.key === 'Enter' && save());
 }
@@ -133,7 +135,7 @@ function mountToday(root) {
         d?.say && (mail.length ? h('ul.mail', null, mail.map(mailRow)) : h('p.soft', null, t('waitingNone'))),
         d?.rest > 0 && h('p.soft.small', { style: 'margin-top:10px' }, d.rest === 1 ? t('skipped1') : t('skipped', { n: d.rest })),
         d?.say && able?.mcp && h('a.pill.toall', { href: '#mail' }, ic('mail'), t('m_all')),
-        link('chat', t('answerChat'), () => replyChat())));
+        chatPart(), link('chat', t('answerChat'), () => replyChat())));
     const now = day(), tasks = list('tasks').filter((x) => (x.done ? x.doneAt && day(new Date(x.doneAt)) === now : x.due && x.due <= now)).sort((x, y) => x.done - y.done || order(x, y));
     const evs = todays();
     const rows = [...evs.map((e) => ({ k: e.time || '', el: h('li.cal', null, h('span.dot', null, wau('cal', 24)), h(e.url ? 'a.row' : 'div.row', e.url && { href: e.url, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, h('b', null, e.title), h('span.meta', null, h('span', null, e.time ? clock(e.time) : t('allDay')), h('span.tag', null, t('fromCal')), e.place && h('span', null, e.place)))) })),
@@ -142,6 +144,13 @@ function mountToday(root) {
     b.replaceChildren(h('section', null, h('div.head', null, h('h2', null, t('todayList')), h('button.round', { type: 'button', 'aria-label': t('newTask'), onclick: () => editTask(null, { due: now }) }, ic('plus'))), status(), rows.length ? h('ul.rows', null, rows.map((r) => r.el)) : state.ready && h('p.soft', null, t('todayNone')),
       able?.mcp && prefs().on && auto.remind().on === undefined && tasks.some(auto.ahead) && h('div.offer', null, h('p', null, t('rem_ask')), h('div.acts', null, h('button.pill.on', { type: 'button', onclick: async () => { if (await alerts({ on: true, lead: 10 })) toast(t('rem_ok')); } }, ic('bell'), t('rem_yes')), h('button.pill.bare', { type: 'button', onclick: () => setPref({ remind: { on: false } }) }, t('rem_nah')))), weekCard()));
   };
+}
+// People waiting in WhatsApp, Telegram or Instagram, where this device can read them. A quiet way in where it could be set up.
+function chatPart() {
+  if (!chats.ready()) return able?.mcp && (chats.pc.here || chats.mode() === 'phone' || ['available', 'installed'].includes(chats.pc.install)) && h('a.pill.toall', { href: '#chats' }, ic('chat'), t(chats.mode() === 'phone' ? 't_all' : 't_setup'));
+  const w = chats.waiting(); if (!w.length) return h('a.pill.toall', { href: '#chats' }, ic('chat'), t('t_all'));
+  return h('div.chats', null, h('div.head', null, h('h2', null, t('chats')), h('span.count', null, w.length)), h('ul.mail', null, w.slice(0, 3).map((c) => h('li', null, h('h3', null, h('span', null, c.name), h('small', null, c.app)), h('p', { dir: 'auto' }, table.says(c)), h('div.acts', null, h('button.pill.on', { type: 'button', 'aria-label': `${t('reply')}: ${c.name}`, onclick: () => table.openChat(c.id) }, ic('reply'), t('reply')))))),
+    h('a.pill.toall', { href: '#chats' }, ic('chat'), t('t_all')));
 }
 // The way to the week: a proper invitation when it is time to look back, a quiet link until then.
 function weekCard() {
@@ -475,7 +484,7 @@ function automatic() {
 function settings() {
   const p = prefs(), name = h('input.field', { id: 'st-name', value: p.name || '', maxlength: 40, autocomplete: 'given-name', onchange: () => { setPref({ name: name.value.trim() }); } });
   const conn = h('ul.conn'), row = (l, v) => h('li', null, h('span', null, l), h('span', { class: v === 'ok' ? 'ok' : v && v !== '…' ? 'no' : 'soft' }, v === 'ok' ? t('c_ok') : v === '…' ? t('c_wait') : v || t('c_unk')));
-  const draw = (r = {}) => conn.replaceChildren(row('Gmail', r.mail), row('Google Calendar', r.cal), row('Google Drive', r.drive), row(t('c_brain'), r.brain), h('li', null, h('span', null, t('c_store')), h('span', { class: state.mode === 'cloud' ? 'ok' : 'soft' }, t(state.mode === 'cloud' ? 'c_cloud' : 'c_device'))));
+  const draw = (r = {}) => conn.replaceChildren(row('Gmail', r.mail), row('Google Calendar', r.cal), row('Google Drive', r.drive), row(t('c_brain'), r.brain), h('li', null, h('span', null, t('c_chats')), h('span', { class: chats.ready() && !chats.box.err ? 'ok' : 'soft' }, chats.box.err || t(chats.ready() ? 'c_ok' : 'c_later'))), h('li', null, h('span', null, t('c_store')), h('span', { class: state.mode === 'cloud' ? 'ok' : 'soft' }, t(state.mode === 'cloud' ? 'c_cloud' : 'c_device'))));
   draw();
   sheet(t('settings'), automatic(), field(t('sName'), name), h('div.f', null, h('b', null, t('sLang')), h('div', { style: 'margin-top:5px' }, seg([['ms', 'Bahasa Melayu'], ['en', 'English']], lang(), (v) => { flip(v); settings(); }, t('sLang')))),
     h('div', null, h('b', null, t('sTone')), h('div', { style: 'margin-top:5px' }, seg(['warm', 'polite', 'short'].map((k) => [k, t('tone_' + k)]), p.tone || 'warm', (v) => setPref({ tone: v }), t('sTone')))),
@@ -489,24 +498,29 @@ const files = (root) => ask.mountFiles(root, { able: () => able, ready: () => st
 drive.watch(() => paint());
 const weekly = (root) => review.mountWeek(root, { able: () => able, ready: () => state.ready, pref: prefs, paint: () => paint(), task: (o) => editTask(null, o), edit: (id) => editTask(id), add: newTask, goal: (id) => editGoal(id) });
 week.watch(() => paint());
-const VIEWS = { today: mountToday, mail, files, tasks: mountTasks, notes: mountNotes, goals: mountGoals, week: weekly };
+const talks = (root) => table.mountTalk(root, { able: () => able, ready: () => state.ready, pref: (o) => (o ? setPref(o) : prefs()), task: (o) => editTask(null, o), safe: () => replyChat() });
+chats.watch(() => paint(), prefs, picture); hooks.chats = hooks.outbox = hooks.prefs = () => chats.arrive();
+// On a phone, email and messages share one place.
+const duo = h('nav.seg.duo');
+const drawDuo = () => { const n = chats.ready() ? chats.waiting().length : 0, k = [view, lang(), n].join(); if (duo.dataset.k === k) return; duo.dataset.k = k; duo.setAttribute('aria-label', t('mailchat')); duo.replaceChildren(...['mail', 'chats'].map((v) => h('a', { href: '#' + v, 'aria-current': v === view && 'page' }, t(v), v === 'chats' && n > 0 && h('b', null, n)))); };
+const VIEWS = { today: mountToday, mail, chats: talks, files, tasks: mountTasks, notes: mountNotes, goals: mountGoals, week: weekly };
 let view = '', update = () => {}, queued = false;
 const paint = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; frame(); update(); }); } };
 
 function frame() {
-  const now = new Date(), sky = $('sky'), today = view === 'today', yard = ['mail', 'files', 'week'].includes(view), H = now.getHours() + now.getMinutes() / 60;
-  sky.classList.toggle('slim', !today && !yard); sky.classList.toggle('yardsky', yard && view !== 'week'); sky.classList.toggle('weeksky', view === 'week'); sky.classList.toggle('linesky', view === 'files');
+  const now = new Date(), sky = $('sky'), today = view === 'today', yard = ['mail', 'chats', 'files', 'week'].includes(view), H = now.getHours() + now.getMinutes() / 60;
+  sky.classList.toggle('slim', !today && !yard); sky.classList.toggle('yardsky', yard && view !== 'week'); sky.classList.toggle('weeksky', view === 'week'); sky.classList.toggle('linesky', view === 'files'); sky.classList.toggle('stallsky', view === 'chats'); drawDuo();
   const name = prefs().name, wk = view === 'week' && review.headline();
   $('hi').textContent = today ? t('hi_' + part(H)) + (name ? `, ${name}` : '') : wk ? wk.title : t(view === 'files' ? 'f_title' : view);
   $('hi').classList.toggle('long', $('hi').textContent.length > 20);
-  const line = wk ? wk.lines : view === 'files' ? ask.headline() : yard ? headline() : null; $('date').textContent = line ? line[0] : longDay(now);
+  const line = wk ? wk.lines : view === 'files' ? ask.headline() : view === 'chats' ? table.headline() : yard ? headline() : null; $('date').textContent = line ? line[0] : longDay(now);
   const hm = nowHM(now), hour = hours(hm);
   const items = [...list('tasks').filter((x) => !x.done && x.due === day() && x.time).map((x) => ({ id: x.id, time: x.time, title: x.title, kind: isLate(x) ? 'late' : x.area, go: () => editTask(x.id) })),
     ...todays().filter((e) => e.time && hours(e.time) + 1 > hour).map((e) => ({ id: e.id, time: e.time, title: e.title, kind: 'cal', go: () => sheet(e.title, h('p', null, clock(e.time)), e.place && h('p.soft', null, e.place), e.url && h('a.go', { href: e.url, target: '_blank', rel: 'noopener' }, t('cOpen', { app: 'Google Calendar' }))) }))];
   const nx = items.filter((x) => x.time >= hm).sort((a, b) => a.time.localeCompare(b.time))[0];
   $('nextup').textContent = line ? line[1] || '' : !state.ready ? '' : nx ? t('next', { time: clock(nx.time), what: nx.title.length > 46 ? nx.title.slice(0, 45) + '…' : nx.title }) : items.length ? '' : t(list('tasks').some((x) => x.done && x.due === day() && x.time) ? 'skyDone' : 'skyEmpty');
   // A longer greeting makes the sky taller, so the kites keep their room.
-  sky.style.height = today && sky.clientWidth < 900 ? Math.max(430, $('hi').parentNode.offsetTop + $('hi').parentNode.offsetHeight + 268) + 'px' : '';
+  const under = $('hi').parentNode.offsetTop + $('hi').parentNode.offsetHeight; sky.style.height = sky.clientWidth >= 900 ? '' : today ? Math.max(430, under + 268) + 'px' : view === 'chats' ? Math.max(392, under + 256) + 'px' : '';
   const key = [view, sky.clientWidth, sky.clientHeight, Math.floor(hour * 12), lang(), JSON.stringify(items)].join();
   if (key !== frame.key) { frame.key = key; drawSky(sky, items, { slim: !today, yard: yard && view, now, onPick: (x) => x.go() }); }
 }
@@ -516,16 +530,16 @@ function chrome() {
   $('tabs').replaceChildren(a('today'), a('tasks'), h('button.catch', { type: 'button', onclick: capture }, h('span', null, ic('mic')), h('em', null, t('capture'))), a('notes'), a('goals'));
   $('topnav').replaceChildren(...Object.keys(VIEWS).map((v) => h('a', { href: '#' + v, 'aria-current': v === view && 'page' }, t(v))), h('button.go.red', { type: 'button', onclick: capture }, ic('mic'), t('capture')));
   $('langbtn').textContent = lang() === 'ms' ? 'EN' : 'BM'; $('langbtn').setAttribute('aria-label', `${$('langbtn').textContent}: ${t('switchTo')}`);
-  $('mailbtn').replaceChildren(ic('mail')); $('mailbtn').setAttribute('aria-label', t('mail')); $('mailbtn').toggleAttribute('aria-current', view === 'mail');
+  $('mailbtn').replaceChildren(ic('mail')); $('mailbtn').setAttribute('aria-label', t('mailchat')); $('mailbtn').toggleAttribute('aria-current', view === 'mail' || view === 'chats');
   $('filebtn').replaceChildren(ic('files')); $('filebtn').setAttribute('aria-label', t('f_title')); $('filebtn').toggleAttribute('aria-current', view === 'files');
   $('setbtn').replaceChildren(ic('gear')); $('setbtn').setAttribute('aria-label', t('settings'));
 }
 function show(force) {
   const v = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'today';
   if (v === view && !force) return;
-  if (v !== view) { scrollTo(0, 0); leave(); ask.leave(); review.leave(); }
+  if (v !== view) { scrollTo(0, 0); leave(); ask.leave(); review.leave(); table.leave(); }
   view = v; chrome();
-  $('view').replaceChildren(); update = VIEWS[v]($('view'));
+  $('view').replaceChildren(...(v === 'mail' || v === 'chats' ? [duo] : [])); update = VIEWS[v]($('view'));
   frame(); update();
 }
 function flip(l) { setLang(l); if (prefs().on) setPref({ lang: l }); show(true); }
@@ -555,3 +569,4 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) { if 
 setLang(lang()); show();
 open(() => { paint(); settle(); }, () => toast(t('notSaved')));
 Promise.all([brain.claude(), brain.mcp(), brain.voice(), brain.dictation()]).then(([claude, mcp, tts, dictation]) => { able = { claude, mcp, tts, dictation }; paint(); settle(); });
+chats.start();

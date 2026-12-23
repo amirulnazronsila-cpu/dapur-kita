@@ -112,7 +112,7 @@ export function drawSky(host, items, { slim = false, yard = false, onPick, now =
     const hx = w * (hour < 12.5 ? (wide ? 0.79 : 0.6) : wide ? 0.115 : 0.075);
     svg.append(palm(hx - (wide ? 16 : 10), gy, wide ? 84 : 58, -12, 'var(--leaf)'), house(hx, gy + 3, wide ? 1 : 0.72), palm(w * 0.9, gy, wide ? 104 : 74, 14, 'var(--leaf)'), palm(w * 0.955, gy + 2, wide ? 72 : 50, -9, 'var(--leaf)'));
     if (wide) svg.append(palm(w * 0.565, gy + 1, 58, 8, 'var(--leaf)'));
-  } else if (yard) { if (wide && !(yard === 'week' && w < 1180)) svg.append(palm(w * 0.075, gy, 84, -12, 'var(--leaf)'), house(w * 0.095, gy + 3, 0.95), yard === 'week' ? '' : palm(w * 0.355, gy + 1, 62, 9, 'var(--leaf)')); } else svg.append(palm(w * 0.93, gy + 2, 46, 10, 'var(--leaf)'), palm(w * 0.9, gy + 2, 32, -7, 'var(--leaf)'));
+  } else if (yard) { if (wide && !(yard === 'week' && w < 1180)) svg.append(yard === 'chats' ? '' : palm(w * 0.075, gy, 84, -12, 'var(--leaf)'), house(w * 0.095, gy + 3, 0.95), yard === 'week' ? '' : palm(w * 0.355, gy + 1, 62, 9, 'var(--leaf)')); } else svg.append(palm(w * 0.93, gy + 2, 46, 10, 'var(--leaf)'), palm(w * 0.9, gy + 2, 32, -7, 'var(--leaf)'));
 
   if (slim) { scene.append(svg); old ? old.replaceWith(scene) : host.prepend(scene); return; }
 
@@ -321,10 +321,84 @@ const paper = (k) => ({
   image: () => small('M3 3h24v16H3zM3 17l8-8 6 6 4-4 6 6M20.5 7.2h.1'), video: () => small('M3 3h24v16H3zM12.5 7.5v7l6-3.5z'), other: () => small('M4 6h8l2.5 3H26v10H4z'),
 }[k] || (() => { const s = small(); const t = S('text', { x: 0, y: 17 }); t.textContent = 'PDF'; s.append(t); return s; }))();
 
+
+// ---------- the messages: everyone who is waiting sits at one long table under the awning of a warung ----------
+// Each has a glass of teh tarik. It steams while the message is fresh and goes cold the longer they wait.
+const SHIRT = ['#0f8096', '#f0a11f', '#c93a86', '#3d63b8', '#d0213f', '#4b8f4a'], SKIN = ['#b9794d', '#a5683f', '#c98f63'], pickOf = (s, n) => [...String(s)].reduce((a, c) => (a * 31 + c.codePointAt(0)) >>> 0, 7) % n;
+export const seats = (host) => { const w = host.clientWidth || 390; return w >= 900 ? Math.max(3, Math.min(7, Math.floor((w - 2 * sideOf(host) - 400) / 98))) : w >= 640 ? 7 : w >= 350 ? 5 : 4; };
+// Four ordinary heads of hair, given by name so the same person always looks the same.
+const HAIR = ['M17 34 Q15.5 19 30 18.5 Q44.5 19 43 34 Q41.6 27 37 25.4 Q27 28.4 21.5 25.6 Q18 28 17 34Z', 'M17 33 Q15 17 31 17.4 Q46 18 43 33 Q42 28 39.4 26.6 Q31 28 24.6 23.6 Q22 28.6 17 33Z',
+  'M16.6 34 Q13.6 30 16.4 26.6 Q15.6 21.4 20.4 20.4 Q22.6 15.8 27.6 17.6 Q31.8 14.4 35.4 17.8 Q41 17.6 41.8 22.4 Q45.8 25 43.6 29.4 Q45 32 43.2 34 Q41.4 28.8 37.6 27.4 Q34.6 25 31 27 Q27 24.8 23.4 27.4 Q19 28.6 16.6 34Z', 'M17 34 Q15 20 27 18.6 L25.6 15 L31.4 18 L34.6 15.4 L35.4 19.2 Q44.6 21 43 34 Q41.8 28 38.6 26.2 L33 27.6 L29.6 25.6 L25 27.6 L21.4 26 Q18.4 28.4 17 34Z'];
+const glass = (warm) => S('g', { class: 'teh' }, ...(warm ? [S('path', { d: warm > 1 ? 'M47 55 q-4 -5 0 -10 t0 -10 M53 53 q-4 -5 0 -10 t0 -9' : 'M50 55 q-3 -4 0 -8 t0 -7', class: 'steam' })] : []),
+  S('path', { d: 'M42.5 60 H57.5 L55.6 79 H44.4Z', fill: '#fff', opacity: 0.55 }), S('path', { d: 'M43.4 65 H56.6 L55.2 78 H44.8Z', fill: '#c9793a' }), S('path', { d: 'M43 61.5 Q46 58.4 50 60 Q54 58.4 57 61.5 L56.6 66 H43.4Z', fill: '#f6dfbd' }), S('path', { d: 'M57.4 64 q5.4 0.6 4.4 5.4 q-1 3.6 -5.6 3', fill: 'none', stroke: '#fff', 'stroke-width': 1.7, opacity: 0.8 }));
+// A person keeps the look they were first given. Whoever sits next to somebody alike gets the next head of hair or shirt instead.
+const looks = new Map();
+function lookOf(p, beside) {
+  if (!looks.has(p.id)) { const o = beside && looks.get(beside.id), next = (n, of, k) => (o && o[k] === n ? (n + 1) % of : n); looks.set(p.id, { hair: next(pickOf(p.name + 'h', 4), 4, 'hair'), shirt: next(pickOf(p.name, 6), 6, 'shirt'), skin: pickOf(p.name + 'k', 3) }); }
+  return looks.get(p.id);
+}
+function guest(p) {
+  const l = looks.get(p.id), c = SHIRT[l.shirt], k = SKIN[l.skin];
+  const s = S('svg', { viewBox: '0 0 64 82', class: 'guest', 'aria-hidden': 'true' });
+  s.append(S('g', { class: 'body' }, S('path', { d: 'M9 82 Q8 55 22 51 Q30 48.5 38 51 Q52 55 51 82Z', fill: c }), S('path', { d: 'M25 50 Q30 57 35 50 L34 43 H26Z', fill: k }), S('path', { d: 'M22.5 51 Q30 61 37.5 51', fill: 'none', stroke: '#fff', 'stroke-width': 2, opacity: 0.7 }),
+    S('circle', { cx: 30, cy: 33, r: 12.5, fill: k }), S('path', { d: HAIR[l.hair], fill: 'var(--hair)' }), pickOf(p.name + 'g', 4) === 0 ? S('path', { d: 'M21.4 34 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M30.6 34 a4 4 0 1 0 8 0 a4 4 0 1 0 -8 0 M29.4 33.4 h1.2', fill: 'none', stroke: '#22120e', 'stroke-width': 1.5 }) : S('g'),
+    S('circle', { cx: 25.6, cy: 34, r: 1.5, fill: '#22120e' }), S('circle', { cx: 34.4, cy: 34, r: 1.5, fill: '#22120e' }), S('path', { d: p.warm > 1 ? 'M26 40 Q30 43.2 34 40' : p.warm ? 'M26.4 40.6 Q30 41.8 33.6 40.6' : 'M27 41 H33', fill: 'none', stroke: '#22120e', 'stroke-width': 1.7, 'stroke-linecap': 'round' })), glass(p.warm));
+  return s;
+}
+const cat = () => S('svg', { viewBox: '0 0 104 46', class: 'cat', 'aria-hidden': 'true' }, S('path', { d: 'M20 45 Q8 45 9 34 Q12 16 40 13 Q70 9 80 27 Q87 45 66 45Z', fill: '#f0a11f', class: 'breath' }), S('path', { d: 'M34 13.6 q5 8 1 14 M46 11.6 q5 8 1 15 M58 12 q5 8 1 14', stroke: '#b5651b', 'stroke-width': 3.4, fill: 'none', 'stroke-linecap': 'round', class: 'breath' }),
+  S('path', { d: 'M12 41 Q-2 46 14 46 H52 Q61 45 57 41 Q40 42 12 41Z', fill: '#e08e14' }), S('path', { d: 'M62 27 L64 14.5 L73 21 Q79 19.6 85 21 L94 14.5 L96 27 Q100 45 79 45 Q58 45 62 27Z', fill: '#f0a11f' }), S('path', { d: 'M76 20.6 V26 M79.4 20 V27 M82.8 20.6 V26', stroke: '#b5651b', 'stroke-width': 2, 'stroke-linecap': 'round' }),
+  S('path', { d: 'M68 33 Q71 36 74 33 M84 33 Q87 36 90 33 M77 38 L79 39.6 L81 38 M79 39.6 V41', stroke: '#22120e', 'stroke-width': 1.7, fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }));
+function frontage(w, h, lit) {
+  const top = h - 62, s = S('svg', { viewBox: `0 0 ${w} ${h}`, width: w, height: h, 'aria-hidden': 'true' }), n = Math.round(w / 26 / 2) * 2 + 1, a = w / n, b = (w - 20) / n;
+  s.append(S('path', { d: `M12 26 H${w - 12} V${top + 4} H12Z`, class: 'wall' }));
+  let planks = ''; for (let y = 58; y < top - 6; y += 22) planks += `M12 ${y} H${w - 12} `; s.append(S('path', { d: planks, class: 'plank' }));
+  s.append(S('path', { d: `M8 20 h7 V${h - 6} h-7Z M${w - 15} 20 h7 V${h - 6} h-7Z`, class: 'post' }));
+  if (lit) for (let i = 0; i < 3; i++) { const x = w * (0.2 + i * 0.3); s.append(S('path', { d: `M${x} 34 V50`, stroke: '#22120e', 'stroke-width': 1.4 }), S('circle', { cx: x, cy: 55, r: 24, fill: '#ffdf8a', opacity: 0.28 }), S('circle', { cx: x, cy: 55, r: 5.5, fill: '#fff1c4' })); }
+  for (let i = 0; i < n; i++) { const x = i * a, u = 10 + i * b; s.append(S('path', { d: `M${u} 0 H${u + b + 0.4} L${x + a + 0.4} 30 V34 A${a / 2} ${a / 2.3} 0 0 1 ${x} 34 V30Z`, class: i % 2 ? 'aw' : 'ar' })); }
+  s.append(S('path', { d: `M0 31 H${w}`, stroke: '#0003', 'stroke-width': 2 }));
+  const f = S('svg', { viewBox: `0 0 ${w} 66`, width: w, height: 66, class: 'front', 'aria-hidden': 'true' }, S('path', { d: `M14 9 H${w - 14} V60 H14Z`, class: 'cloth1' }));
+  let dots = ''; for (let x = 24; x < w - 20; x += 15) dots += `M${x} 50 l4 4 l-4 4 l-4 -4Z `; f.append(S('path', { d: dots, class: 'motif' }), S('path', { d: `M3 0 H${w - 3} Q${w} 0 ${w} 3 V7 Q${w} 10 ${w - 3} 10 H3 Q0 10 0 7 V3 Q0 0 3 0Z`, class: 'top1' }));
+  return [s, f];
+}
+// guests: [{id, name, short, n, warm, label, state}]
+export function drawStall(host, guests, { picked, more = 0, onPick, label }) {
+  let y = host.querySelector('.stall'); if (!y) { y = document.createElement('div'); y.className = 'stall'; const back = document.createElement('div'), row = document.createElement('div'), front = document.createElement('div'); back.className = 'back'; row.className = 'seats'; row.setAttribute('role', 'group'); front.className = 'fore'; y.append(back, row, front); host.append(y); }
+  const [back, row, front] = y.children, w = y.clientWidth, h = y.clientHeight, lit = ['evening', 'night', 'dawn'].includes(host.dataset.phase), size = [w, h, lit].join();
+  if (y.dataset.size !== size) { y.dataset.size = size; const [a, b] = frontage(w, h, lit); back.replaceChildren(a); front.replaceChildren(b); }
+  row.setAttribute('aria-label', label); row.style.setProperty('--n', Math.max(guests.length, 1));
+  const had = new Map([...row.querySelectorAll('.seat')].map((e) => [e.dataset.id, e])), first = !row.dataset.drawn; row.dataset.drawn = 1;
+  const now = guests.map((p, i) => {
+    lookOf(p, guests[i - 1]); let b = had.get(p.id); const look = [p.name, p.n, p.warm, p.state].join('|');
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'seat' + (first ? '' : ' in'); b.dataset.id = p.id; }
+    if (b.dataset.look !== look) {
+      b.dataset.look = look; const bub = document.createElement('span'), nm = document.createElement('span'); bub.className = 'bub' + (p.state ? ' ok' : ''); bub.setAttribute('aria-hidden', 'true'); nm.className = 'nm'; nm.textContent = p.short;
+      if (p.state) bub.append(S('svg', { viewBox: '0 0 24 24', class: 'ic' }, S('path', { d: 'M4.5 12.8l4.8 4.7L19.5 7' }))); else if (p.n > 0) bub.dataset.n = p.n > 99 ? '99+' : p.n; else bub.append(S('svg', { viewBox: '0 0 22 8', width: 22, height: 8 }, ...[3, 11, 19].map((cx) => S('circle', { cx, cy: 4, r: 2.4, fill: 'currentColor' }))));
+      b.replaceChildren(bub, guest(p), nm);
+    }
+    b.setAttribute('aria-label', p.label); b.setAttribute('aria-pressed', String(p.id === picked)); b.style.setProperty('--i', i); b.onclick = () => onPick(p.id); return b;
+  });
+  if (now.length !== row.children.length || now.some((b, i) => row.children[i] !== b)) row.replaceChildren(...now);
+  y.querySelector('.more')?.remove(); if (more > 0) { const e = document.createElement('span'); e.className = 'more'; e.textContent = '+' + more; e.setAttribute('aria-hidden', 'true'); y.append(e); }
+  const asleep = y.querySelector('.cat'); if (!guests.length && !asleep) { const sign = document.createElement('span'); sign.className = 'sign'; sign.textContent = 'Warung Wau'; sign.setAttribute('aria-hidden', 'true'); y.append(sign, cat()); } else if (guests.length && asleep) { asleep.remove(); y.querySelector('.sign').remove(); }
+}
+// Answered: they get up, happy, and leave the table.
+export function leaveTable(host, id) {
+  const b = host.querySelector(`.seat[data-id="${CSS.escape(id)}"]`); if (!b || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+  const bub = b.querySelector('.bub'); bub.classList.add('ok'); bub.replaceChildren(S('svg', { viewBox: '0 0 24 24', class: 'ic' }, S('path', { d: 'M4.5 12.8l4.8 4.7L19.5 7' })));
+  return b.animate([{ transform: 'none', opacity: 1 }, { transform: 'translateY(-9px)', opacity: 1, offset: 0.35 }, { transform: 'none', opacity: 1, offset: 0.6 }, { transform: 'translateX(-26px)', opacity: 0 }], { duration: 900, easing: 'ease-in-out' }).finished.catch(() => {});
+}
+
 // Let one go: it climbs out of the sky.
 export function letGo(host, id) {
   const k = host.querySelector(`.kite[data-id="${CSS.escape(id)}"]`);
   if (!k || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
   k.style.zIndex = 5;
   return k.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(14px,16px) rotate(-7deg)', opacity: 1, offset: 0.22 }, { transform: 'translate(70px,-420px) rotate(16deg)', opacity: 0.2 }], { duration: 950, easing: 'cubic-bezier(.5,0,.7,.4)', fill: 'forwards' }).finished.catch(() => {});
+}
+
+// The app's own picture: a wau in a morning sky, as an image the computer can show.
+export function picture(size) {
+  const k = wau('late', 100), box = S('svg', { xmlns: NS, viewBox: '0 0 128 128', width: size, height: size }, S('defs', {}, S('linearGradient', { id: 'g', x1: 0, y1: 0, x2: 0, y2: 1 }, S('stop', { offset: 0, 'stop-color': '#3fa8e4' }), S('stop', { offset: 1, 'stop-color': '#fdeccb' }))), S('rect', { width: 128, height: 128, rx: size > 100 ? 0 : 26, fill: 'url(#g)' }), S('path', { d: 'M0 108 Q40 94 74 106 T128 100 V128 H0Z', fill: '#1d6652' }), S('g', { transform: 'translate(15 8) scale(.98)' }, ...k.childNodes));
+  box.querySelectorAll('.bow').forEach((e) => e.setAttribute('stroke', '#7c4300'));
+  return new Promise((ok) => { const im = new Image(), c = document.createElement('canvas'); c.width = c.height = size; im.onload = () => { try { c.getContext('2d').drawImage(im, 0, 0, size, size); ok(c.toDataURL('image/png')); } catch { ok(null); } }; im.onerror = () => ok(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(box)); });
 }

@@ -5,13 +5,16 @@
   window.HEAL = () => { P.fail = {}; };
   const log = (window.LOG = []), wait = (n = P.delay) => new Promise((r) => setTimeout(r, n));
   const err = (code) => Object.assign(new Error(code), { code });
-  const D = {}, subs = new Set();
+  const D = {}, subs = new Set(), leases = {};
+  window.FROMOTHER = (path, id, v) => { D[path] ||= new Map(); if (v) D[path].set(id, v); else D[path].delete(id); fire(path); }; // another device wrote this
   for (const [l, docs] of Object.entries(P.data)) D[`data/users/u1/lists/${l}`] = new Map(Object.entries(docs));
   const col = (path, ord, lim) => ({
     orderBy: (f, dir) => col(path, [f, dir], lim), limit: (n) => col(path, ord, n),
     doc: (id) => ({
-      async set(v) { await wait(5); if (P.fail.db) throw err('unavailable'); (D[path] ||= new Map()).set(id, structuredClone(v)); log.push(['set', path, id, v]); fire(path); },
-      async delete() { await wait(5); D[path]?.delete(id); log.push(['delete', path, id]); fire(path); },
+      async set(v) { await wait(5); if (P.fail.db) throw err('unavailable'); (D[path] ||= new Map()).set(id, structuredClone(v)); log.push(['set', path, id, v]); fire(path); window.SHARED?.(path, id, v); },
+      async delete() { await wait(5); D[path]?.delete(id); log.push(['delete', path, id]); fire(path); window.SHARED?.(path, id, null); },
+      async get() { await wait(5); const v = D[path]?.get(id); return { exists: !!v, data: () => v && structuredClone(v) }; },
+      async acquire({ holder }) { await wait(5); const k = path + '/' + id; if (window.LEASE) return { acquired: await window.LEASE(k, holder) }; leases[k] ||= holder; return { acquired: leases[k] === holder }; },
     }),
     onSnapshot(ok) { const s = { path, ord, lim, ok }; subs.add(s); setTimeout(() => send(s), 20); return () => subs.delete(s); },
   });
@@ -92,7 +95,7 @@
     let out = ''; for (const w of say === DRAFT || file ? say.split(/(?<= )/) : say.split(/(?<=\n)/)) { if (o.signal?.aborted) throw err('cancelled'); out += w; o.onText?.({ text: out }); await wait(P.slow || 4); if (P.break && out.length > P.break) throw Object.assign(err('upstream_error'), { text: out }); }
     return { text: out };
   };
-  sample.json = async (input, o = {}) => { log.push(['json', input, o.modelTier]); await wait(P.think || P.delay); if (P.fail.sample) throw err(P.fail.sample); if (P.fail.json) throw err(P.fail.json); if (o.signal?.aborted) throw err('cancelled'); if (/search box/.test(input)) return structuredClone(PLAN(input.match(/\nQuestion: (.*)/)[1])); if (/weekly review/.test(input)) return structuredClone(P.week || {}); return structuredClone(/daily briefing/.test(input) ? BRIEF : SORT); };
+  sample.json = async (input, o = {}) => { log.push(['json', input, o.modelTier]); await wait(P.think || P.delay); if (P.fail.sample) throw err(P.fail.sample); if (P.fail.json) throw err(P.fail.json); if (o.signal?.aborted) throw err('cancelled'); if (/search box/.test(input)) return structuredClone(PLAN(input.match(/\nQuestion: (.*)/)[1])); if (/weekly review/.test(input)) return structuredClone(P.week || {}); if (/^Suggest answers/.test(input)) return { replies: P.replies || (/Hafiz/.test(input.split('\n<data>\n').pop()) ? ['Jadi! Aku bawa air, jumpa pukul 6.15', 'Sorry, petang ni tak dapat. Esok boleh?', 'Padang mana? Aku confirm lepas mesyuarat'] : ['Boleh, tiada masalah.', 'Maaf, kali ini tak dapat.', 'Bila perlu jawapan muktamad?']) }; if (/^Tidy up a chat/.test(input)) return { replies: ['Jadi! Saya bawa air, jumpa di padang pukul 6.15.', 'Jadi, saya bawa air. Jumpa 6.15 di padang ya!'] }; if (/^Sum up a/.test(input)) return { gist: { ms: 'Encik Raj minta anda ambil slot petang di meja pendaftaran. Siti sudah ambil slot pagi.', en: 'Encik Raj asks you to take the afternoon slot at the registration table. Siti has the morning.' } }; return structuredClone(/daily briefing/.test(input) ? BRIEF : SORT); };
   const EV = { c1: [{ id: 'e1', summary: 'Mesyuarat panitia', start: { dateTime: iso(T, '14:30') }, end: { dateTime: iso(T, '15:30') }, location: 'Bilik gerakan', htmlLink: 'https://calendar.google.com/x', status: 'confirmed' }], c2: [{ id: 'e2', summary: 'Cuti sekolah', start: { date: Y }, end: { date: '2026-12-30' }, htmlLink: 'https://calendar.google.com/y', status: 'confirmed' }], c3: null };
   let made = 0; window.CAL = EV; P.mute ||= 0;
   const mcp = { async callTool(server, tool, input) {
@@ -127,6 +130,20 @@
   const H = { final: [], partial: [], state: [] }, on = (k) => (f) => { H[k].push(f); return () => (H[k] = H[k].filter((x) => x !== f)); };
   const dictation = { onFinal: on('final'), onPartial: on('partial'), onState: on('state'), async start(o) { log.push(['dictate', o]); H.state.forEach((f) => f({ state: 'listening' })); await wait(60); H.partial.forEach((f) => f({ text: 'esok hantar' })); await wait(60); H.final.forEach((f) => f({ text: 'esok hantar RPH pukul 10 pagi' })); }, async stop() { H.state.forEach((f) => f({ state: 'idle', reason: 'stopped' })); } };
   const tts = { speak: async (x, o) => { log.push(['speak', x, o]); await wait(400); }, stop() {} };
-  const all = { db: { collection: (p) => col(p) }, user: { id: async () => 'u1' }, sample, mcp, dictation, tts };
+  // A pretend Windows computer. Its only program is curl, and curl only finds the pretend Beeper, which lives in the test itself.
+  const X = (window.DESK = { access: 'granted', install: 'available', closed: false, os: 'win32', ran: [], ...(P.desk || {}) }), file = { get: () => JSON.parse(localStorage.getItem('pretend.fs') || 'null') || X.files || {}, set: (o) => localStorage.setItem('pretend.fs', JSON.stringify(o)) };
+  const may = () => { if (X.access !== 'granted') throw new Error('EPERM: full-access is not allowed'); }, unquote = (s) => s.slice(1, -1).replace(/\\(.)/g, (_, c) => ({ n: '\n', t: '\t', r: '\r' })[c] || c);
+  const desktop = X.window ? { install: { state: async () => X.install, request: async () => { log.push(['install']); X.install = 'installed'; return 'installed'; }, open: async () => { log.push(['openapp']); } } } : {
+    os: { platform: async () => X.os }, app: { dock: { setIcon: async (u) => { log.push(['icon', u.slice(0, 22), u.length]); } } }, window: { setOptions: async (o) => { log.push(['window', o]); }, show: async () => {} }, tray: { set: async (o) => { log.push(['tray', o.toolTip]); X.click = o.click; } },
+    permissions: { state: async (n) => (n === 'menu-bar' && X.access === 'granted' ? 'granted' : X.access), request: async () => { log.push(['asked']); X.access = X.answer || 'granted'; return { 'full-access': X.access }; }, manage: async () => { X.access = 'granted'; } },
+    fs: { readFile: async (p) => { may(); const v = file.get()[p]; if (v === undefined) throw new Error('ENOENT: no such file'); return v; }, writeFile: async (p, v) => { may(); file.set({ ...file.get(), [p]: v }); }, mkdir: async () => may(), exists: async (p) => { may(); return p in file.get(); }, rm: async (p) => { may(); const o = file.get(); delete o[p]; file.set(o); } },
+    childProcess: { exec: async (cmd, { input }) => {
+      may(); X.ran.push(cmd); await wait(8); if (X.nocurl) return { stdout: '', stderr: 'The system cannot find the path specified.', code: 1 }; if (X.closed) return { stdout: '', stderr: 'curl: (7) Failed to connect', code: 7 };
+      const o = {}; for (const l of input.split('\n')) { const i = l.indexOf(' = '); if (i > 0) (o[l.slice(0, i)] ||= []).push(l.slice(i + 3)); }
+      const [st, out] = await window.BEEP(unquote(o.request[0]), unquote(o.url[0]).replace('http://localhost:23373', ''), (o.header || []).map(unquote).find((x) => /^Auth/.test(x))?.slice(15), o['data-raw'] ? JSON.parse(unquote(o['data-raw'][0])) : null);
+      return { stdout: JSON.stringify(out) + '\n' + st, stderr: '', code: 0, truncated: false };
+    } },
+  };
+  const all = { desktop, db: { collection: (p) => col(p) }, user: { id: async () => 'u1' }, sample, mcp, dictation, tts };
   if (P.caps.length) window.claude = { use: async (n) => { await wait(10); return P.caps.includes(n) ? all[n] : null; } };
 })();

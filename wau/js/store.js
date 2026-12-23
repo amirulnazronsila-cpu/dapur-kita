@@ -1,9 +1,9 @@
 // Your data. Inside Claude it lives in the page's private store (only you can read it, on every device).
 // Outside Claude it falls back to this browser.
-const LISTS = ['tasks', 'notes', 'goals', 'people', 'prefs', 'days', 'rems', 'mail', 'asks', 'weeks'];
+const LISTS = ['tasks', 'notes', 'goals', 'people', 'prefs', 'days', 'rems', 'mail', 'asks', 'weeks', 'chats', 'outbox'];
 export const S = Object.fromEntries(LISTS.map((l) => [l, new Map()]));
 export const state = { mode: 'opening', ready: false, slow: false, lost: false };
-export const hooks = { tasks: () => {} }; // told when this device changes a task
+export const hooks = { tasks: () => {} }; // tasks: told when this device changes one. chats, outbox, prefs: told of any change, from any device
 let root = null, tell = () => {}, oops = () => {};
 const chains = {};
 
@@ -27,7 +27,7 @@ export async function open(onChange, onError) {
       if (!snap.metadata.fromCache || !snap.empty) heard.add(l);
       if (!snap.metadata.fromCache) settle();
       state.ready = heard.size === LISTS.length;
-      tell(l);
+      tell(l); if (l !== 'tasks') hooks[l]?.();
     }, () => { settle(); state.lost = true; tell(); });
   }
 }
@@ -50,16 +50,22 @@ function write(l, id, job) {
 export function put(l, id, data) {
   const clean = JSON.parse(JSON.stringify(data));
   S[l] = new Map(S[l]).set(id, clean);
-  tell(l); if (l === 'tasks') hooks.tasks();
+  tell(l); hooks[l]?.();
   if (!root) return keep(l);
   return write(l, id, () => root(l).doc(id).set(clean));
 }
 export function del(l, id) {
   S[l] = new Map(S[l]); S[l].delete(id);
-  tell(l); if (l === 'tasks') hooks.tasks();
+  tell(l); hooks[l]?.();
   if (!root) return keep(l);
   return write(l, id, () => root(l).doc(id).delete());
 }
 export const list = (l) => [...S[l]].map(([id, d]) => ({ id, ...d }));
 export const get = (l, id) => S[l].get(id);
 export const patch = (l, id, d) => (S[l].has(id) ? put(l, id, { ...S[l].get(id), ...d }) : null);
+// Only one open Wau may take an item: whoever holds it reads what is really stored now.
+export async function claim(l, id, holder) {
+  if (!root) return get(l, id) || null;
+  const d = root(l).doc(id);
+  try { if (!(await d.acquire({ holder, ttlMs: 60000 })).acquired) return null; const s = await d.get(); return s.exists ? s.data() : null; } catch { return null; }
+}

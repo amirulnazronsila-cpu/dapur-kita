@@ -18,13 +18,13 @@ Separate from Dapur Kita: nothing here is part of that app or its build.
 | 2 | Automation: the briefing is ready before you wake, and tasks remind you on the phone | A briefing is waiting at the chosen time without opening the app | Done |
 | 3 | Full email helper: sort the whole inbox into four piles, read, draft in batches, write new emails, archive, move to bin with undo | A full inbox can be cleared from one screen | Done |
 | 4 | Ask my files: questions answered from Google Drive, with a link to the file each answer came from | Every answer names its source | Done |
-| 5 | Weekly review: what was done, what slipped, what next week needs | One page each week, with goals moved on from it | Built and tested with a made-up week. Waiting for the owner's go-ahead |
-| 6 | Windows app plus Beeper on the computer, so WhatsApp, Telegram and Instagram messages can really be read and answered from Wau (computer must be on) | A real message is read and answered from Wau | |
+| 5 | Weekly review: what was done, what slipped, what next week needs | One page each week, with goals moved on from it | Done |
+| 6 | Windows app plus Beeper on the computer, so WhatsApp, Telegram and Instagram messages can really be read and answered from Wau (computer must be on) | A real message is read and answered from Wau | Built and tested with a pretend Beeper. Waiting for the owner to connect the real one |
 | 7 | YouTube, Instagram and TikTok: comments and numbers for your own channels | New comments appear in the briefing | |
 
 ## Limits worth knowing
 
-- WhatsApp gives personal accounts no official way in. Unofficial links risk a ban, so phase 1 opens WhatsApp with the reply already typed.
+- WhatsApp gives personal accounts no official way in, and Instagram none for private messages. Beeper is a separate company's app that links to them the way a second device does. Those companies could block such links or ask you to confirm a new device. The safe way (Claude writes, you press send in the app itself) stays for anyone who does not want that risk, and for TikTok.
 - On iPhone the page cannot use its own microphone button. The microphone on the keyboard works the same way.
 
 ## What happens by itself
@@ -62,13 +62,32 @@ Separate from Dapur Kita: nothing here is part of that app or its build.
 - **Which day a week begins on** is Monday, or Sunday where the weekend is Friday and Saturday (in the settings).
 - **Limits.** A task let go is deleted, and can be brought back only from the message that appears. A past week shows what was finished, not what was late at the time.
 
+## Messages
+
+- **How it is joined.** Beeper runs on the owner's Windows computer and holds WhatsApp, Telegram and Instagram. Wau, installed as a Windows app from the Claude desktop app, talks to Beeper on that same computer. Three steps, once: open Beeper, allow Wau, paste the key Beeper gives.
+- **The scene is a warung.** Whoever waits for an answer sits at the table, the longest wait first. The tea steams for a new message and goes cold for an old one. When everyone is answered, the cat sleeps on the counter.
+- **Who counts as waiting.** One person whose last message is still open, up to 14 days old. "Ok", "terima kasih", a thumbs up or a sticker closes a chat. Groups stand apart, those that name the owner first. Muted, archived and read-only chats never ask for an answer.
+- **Sending.** Only a press on Send sends, and it sends once. If the app refuses, the words stay in the box. If it is unclear whether it arrived, Wau says so and never tries again by itself.
+- **Opening a chat in Wau does not mark it as read.** Answering does, and so does the button for it.
+- **What Claude sees.** Nothing, until Suggest, Tidy up or Sum it up is pressed, and then that one chat only. Chat words are never put in the briefing, in tasks or in Wau's store as plain text.
+- **The key** lives in one small file on the computer. It never goes to Claude, to Wau's store or into a command, is never shown again, and one press removes it.
+- **One command.** The app runs a single fixed command, `curl`, which can only reach Beeper on the same computer. The address, key and message are handed over beside it, so nothing anybody writes can become part of a command.
+
+### From the phone
+
+- **Off until switched on.** Then the computer leaves copies of up to 20 waiting chats, the last 14 messages of each, in Wau's store, locked with a 10-character code. The code is typed once on the phone and is kept on those two devices only, so the store holds nothing that can be read.
+- **Answers from the phone** are locked the same way and sent by the computer. Each is taken by one open Wau, written down as taken, then sent once. One that waited more than 12 hours is not sent, and the phone says so. Something put in the store by anyone without the code is thrown away.
+- **Switching off** on either device deletes every copy.
+- **Limits.** The computer, Wau and Beeper have to be on. The app asks to be allowed again after each update of Wau. Pictures and voice messages are named, and open in Beeper.
+
 ## Working on it
 
 Plain HTML, CSS and JavaScript modules; no build step. `index.html`, `css/` and `js/` are what gets published.
 
 ```
 node test/when.test.mjs     dates and words in both languages
-node test/flows.mjs         what a person does, with a made-up inbox and Drive  [name part] [1/3]
+node test/beeper.test.mjs   the link to Beeper and the phone lock, through real curl
+node test/flows.mjs         what a person does, with a made-up inbox, Drive and Beeper  [name part] [1/3]
 node test/fit.mjs           every screen, size, theme and language  [axe.min.js] [1/4] [name part]
 node test/shots.mjs <dir>   pictures of every screen
 ```
@@ -84,6 +103,11 @@ node test/shots.mjs <dir>   pictures of every screen
 | `js/files.js` | The Ask my files screen |
 | `js/week.js` | The week: what was finished, what slipped, where there is room |
 | `js/review.js` | The week screen |
+| `js/talk.js` | The messages screen, its three steps and the phone's code |
+| `js/chats.js` | Who is waiting, sending, and passing chats to the phone |
+| `js/beeper.js` | Beeper: chats, messages, sending one |
+| `js/desk.js` | The Windows app: its one command, its one file, its permissions |
+| `js/seal.js` | The lock between computer and phone |
 | `js/brain.js` | Gmail, Calendar, Drive and Claude |
 | `js/auto.js` | The clocks of the briefing and the weekly review, and the phone reminders |
 | `js/store.js` | Your data |

@@ -262,6 +262,41 @@ ${text || '(none given)'}
   return r.text.trim();
 }
 
+// Chats. Only ever asked by a press, one chat at a time, and what comes back is only a suggestion in your box.
+const said = (msgs, max) => { const out = []; let n = 0; for (const m of [...msgs].reverse()) { const l = JSON.stringify({ from: m.me ? 'me' : m.who || 'them', at: String(m.at).slice(0, 16), ...(m.kind && { sent: m.kind }), ...(m.text && { text: m.text.slice(0, 1200) }) }); if ((n += l.length) > max) break; out.unshift(l); } return out.join('\n').replace(/</g, '\\u003c'); }, about = (o) => JSON.stringify(o).replace(/</g, '\\u003c');
+export async function suggest({ app, who, group, msgs, words, tone, name }, { signal } = {}) {
+  const s = await ask();
+  const r = await s.json(`${words ? `Tidy up a chat message` : 'Suggest answers'} for ${name || 'the person using this app'} in Malaysia to send on ${app} ${group ? 'in a group chat' : 'to one person'}. Now: ${longDay(new Date())} (${day()}), ${nowHM()}. In the data, "me" is ${name || 'the person using this app'}.
+${DATA}
+
+Reply with only this JSON object: {"replies":["…"]}
+${words ? `Give 2 versions of what the person typed. Keep their meaning, facts and language exactly; fix spelling and make it read well. They typed: ${JSON.stringify(words)}` : 'Give 3 answers to what is still open in the chat, each taking a different line: the most likely yes, a kind no or "another time", and a question back or a holding answer. Where a fact is missing, leave a short gap in square brackets instead of inventing it.'}
+Write in the same language and mix as the chat (Malaysian Bahasa Melayu, English, or the mix they use, short forms included; never Indonesian). Tone: ${TONE[tone] || TONE.warm}. The length of a normal chat message, no sign-off, no quotation marks around it.
+Never invent facts, promises, dates or prices.
+
+<data>
+${about({ chat: who })}
+${said(msgs, 9000)}
+</data>`, { signal, cache: false });
+  const out = (Array.isArray(r?.replies) ? r.replies : []).filter((x) => typeof x === 'string').map((x) => x.replace(/[\u200b\u200e\u200f\u202a-\u202e\u2060-\u2069]/g, '').trim().slice(0, 1500)).filter(Boolean).slice(0, 3);
+  if (!out.length) throw { code: 'invalid_json' }; return out;
+}
+export async function gistChat({ app, who, msgs, name }, { signal } = {}) {
+  const s = await ask();
+  const r = await s.json(`Sum up a ${app} chat for ${name || 'one person'}, who has not read it ("me" in the data). Now: ${longDay(new Date())}, ${nowHM()}.
+${DATA}
+
+Reply with only this JSON object: {"gist":{"ms":"…","en":"…"}}
+"gist": at most 3 short sentences, 45 words. First what is asked of or matters to "me", then what was decided, with real names, dates and times. If nothing is needed from "me", say so.
+${LANGS}
+
+<data>
+${about({ chat: who })}
+${said(msgs, 14000)}
+</data>`, { signal, cache: false });
+  const g = two(r?.gist); if (!g.ms) throw { code: 'invalid_json' }; return g;
+}
+
 // A new email from a few words. The subject comes first, on its own line.
 export async function compose({ want, to, tone, name, now }, { onText, signal }) {
   const s = await ask(), cut = (x) => { const m = x.match(/^\s*subject:[ \t]*(.*)(?:\n+([\s\S]*))?$/i); return m ? { subject: m[1].trim(), text: (m[2] || '').trim() } : { subject: '', text: x.trim() }; };
