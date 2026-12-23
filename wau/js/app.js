@@ -1,6 +1,6 @@
 import { t, lang, setLang, both } from './i18n.js';
 import { state, hooks, open, put, del, list, get, patch, newId } from './store.js';
-import { day, plus, gap, hours, nowHM, clock, short, longDay, near, part, parse, toDate } from './when.js';
+import { day, plus, gap, hours, nowHM, clock, short, longDay, near, part, parse, toDate, weekday } from './when.js';
 import * as brain from './brain.js';
 import * as auto from './auto.js';
 import { drawSky, letGo, wau } from './sky.js';
@@ -9,6 +9,8 @@ import * as post from './mail.js';
 import { mountMail, headline, leave } from './inbox.js';
 import * as drive from './drive.js';
 import * as ask from './files.js';
+import * as week from './week.js';
+import * as review from './review.js';
 
 const prefs = () => get('prefs', 'me') || {};
 const setPref = (o) => put('prefs', 'me', { ...prefs(), ...o });
@@ -21,8 +23,8 @@ const newTask = (o) => { const id = newId(); put('tasks', id, { title: '', area:
 async function toggle(x) {
   const done = !x.done;
   if (done && view === 'today') await letGo($('sky'), x.id);
-  patch('tasks', x.id, { done, doneAt: done ? Date.now() : null });
-  if (done) toast(t('doneT', { what: x.title.length > 34 ? x.title.slice(0, 33) + '…' : x.title }), t('undo'), () => patch('tasks', x.id, { done: false, doneAt: null }));
+  week.finish(x.id, done);
+  if (done) toast(t('doneT', { what: x.title.length > 34 ? x.title.slice(0, 33) + '…' : x.title }), t('undo'), () => week.finish(x.id, false));
 }
 function taskRow(x, { date = true } = {}) {
   const late = isLate(x), goal = x.goal && get('goals', x.goal);
@@ -138,8 +140,14 @@ function mountToday(root) {
       ...tasks.map((x) => ({ k: x.done ? '~' : x.due < now ? ' ' : x.time || '}', el: taskRow(x, { date: x.due < now && !x.done }) }))].sort((x, y) => x.k.localeCompare(y.k, 'en') || 0);
     rows.sort((x, y) => (x.k < y.k ? -1 : x.k > y.k ? 1 : 0));
     b.replaceChildren(h('section', null, h('div.head', null, h('h2', null, t('todayList')), h('button.round', { type: 'button', 'aria-label': t('newTask'), onclick: () => editTask(null, { due: now }) }, ic('plus'))), status(), rows.length ? h('ul.rows', null, rows.map((r) => r.el)) : state.ready && h('p.soft', null, t('todayNone')),
-      able?.mcp && prefs().on && auto.remind().on === undefined && tasks.some(auto.ahead) && h('div.offer', null, h('p', null, t('rem_ask')), h('div.acts', null, h('button.pill.on', { type: 'button', onclick: async () => { if (await alerts({ on: true, lead: 10 })) toast(t('rem_ok')); } }, ic('bell'), t('rem_yes')), h('button.pill.bare', { type: 'button', onclick: () => setPref({ remind: { on: false } }) }, t('rem_nah'))))));
+      able?.mcp && prefs().on && auto.remind().on === undefined && tasks.some(auto.ahead) && h('div.offer', null, h('p', null, t('rem_ask')), h('div.acts', null, h('button.pill.on', { type: 'button', onclick: async () => { if (await alerts({ on: true, lead: 10 })) toast(t('rem_ok')); } }, ic('bell'), t('rem_yes')), h('button.pill.bare', { type: 'button', onclick: () => setPref({ remind: { on: false } }) }, t('rem_nah')))), weekCard()));
   };
+}
+// The way to the week: a proper invitation when it is time to look back, a quiet link until then.
+function weekCard() {
+  const s = week.ripe(), n = state.ready && review.line(s || week.pick());
+  if (!n) return null;
+  return s ? h('div.offer', null, h('p', null, t('w_ripe', { line: n.charAt(0).toLowerCase() + n.slice(1) })), h('a.pill.on', { href: '#week' }, ic('week'), t('w_go'))) : h('a.pill.toall', { href: '#week' }, ic('week'), t('w_sofar', { line: n.charAt(0).toLowerCase() + n.slice(1) }));
 }
 async function allow() {
   const r = await brain.check(), no = [r.mail, r.cal].filter((v) => v !== 'ok');
@@ -368,7 +376,7 @@ function mountTasks(root) {
     const G = { late: [], today: [], week: [], later: [], none: [] };
     for (const x of openT) (!x.due ? G.none : x.due < now ? G.late : x.due === now ? G.today : gap(now, x.due) <= 7 ? G.week : G.later).push(x);
     const done = all.filter((x) => x.done).sort((a, b) => b.doneAt - a.doneAt).slice(0, 15);
-    const grp = (k, xs) => xs.length > 0 && h('div.group', { class: k === 'late' ? 'hot' : '' }, h('h2', null, t('g_' + k), h('span.count', null, xs.length)), h('ul.rows', null, xs.map((x) => taskRow(x, { date: k !== 'today' }))));
+    const grp = (k, xs) => xs.length > 0 && h('div.group', { class: k === 'late' ? 'hot' : '' }, h('h2', null, t('g_' + k), h('span.count', null, xs.length)), h('ul.rows', null, xs.map((x) => taskRow(x, { date: k !== 'today' }))), k === 'late' && filter === 'all' && xs.length > 1 && link('week', t('w_one'), () => { location.hash = '#week'; }));
     const L = [grp('late', G.late), grp('today', G.today), grp('week', G.week)], R = [grp('later', G.later), grp('none', G.none), grp('done', done)];
     const st = status();
     out.replaceChildren(...[st, all.length ? h('div.cols', null, L.some(Boolean) && h('div', null, L), R.some(Boolean) && h('div', null, R)) : !st && h('p.soft', { style: 'margin-top:20px;max-width:52ch' }, t('tasksNone'))].filter(Boolean));
@@ -421,7 +429,7 @@ function mountGoals(root) {
       let air = was.get(g.id);
       if (!air || air.dataset.area !== g.area) { air = h('div.air', { 'data-area': g.area, 'aria-hidden': 'true', style: `--up:${up}` }, h('u'), wau(g.area, 58)); } else requestAnimationFrame(() => air.style.setProperty('--up', up));
       return h('article.climb', { 'data-id': g.id, class: g.area }, air, h('div', null, h('button', { type: 'button', onclick: () => editGoal(g.id) }, h('h2', null, g.title)), h('p.meta', null, g.by && h('span', { class: g.by < day() && up < 1 ? 'hot' : '' }, t('by', { date: near(g.by) })), n > 0 && h('span', null, up === 1 ? t('goalTop') : t('stepsOf', { a: g.steps.filter((s) => s.done).length, b: n }))),
-        n ? h('ul.rows', null, g.steps.map((s) => h('li', { class: `${g.area} ${s.done ? 'done' : ''}` }, h('button.tick', { type: 'button', role: 'checkbox', 'aria-checked': String(s.done), 'aria-label': s.text, onclick: () => patch('goals', g.id, { steps: get('goals', g.id).steps.map((y) => (y.id === s.id ? { ...y, done: !y.done } : y)) }) }, h('i')), h('span.row', null, h('b', null, s.text))))) : h('p.soft.small', { style: 'margin-top:8px' }, t('noSteps'))));
+        n ? h('ul.rows', null, g.steps.map((s) => h('li', { class: `${g.area} ${s.done ? 'done' : ''}` }, h('button.tick', { type: 'button', role: 'checkbox', 'aria-checked': String(s.done), 'aria-label': s.text, onclick: () => week.tick(g.id, s.id) }, h('i')), h('span.row', null, h('b', null, s.text))))) : h('p.soft.small', { style: 'margin-top:8px' }, t('noSteps'))));
     })) : !st && h('p.soft', { style: 'max-width:52ch' }, t('goalsNone'))].filter(Boolean));
   };
 }
@@ -436,6 +444,15 @@ function dawn(at, onPick) {
   let wait; r.addEventListener('input', draw); r.addEventListener('change', () => { clearTimeout(wait); wait = setTimeout(() => onPick(auto.hm(+r.value)), 500); });
   air.append(r); draw(); return [label, air];
 }
+// The weekly review: its day, its hour, and the day a week begins on.
+function weekClock(box, warn, draw) {
+  const c = auto.weekClock(), pick = (id, label, val, opts, on) => { const e = h('select.field', { id, onchange: () => on(e.value) }, opts.map(([v, l]) => h('option', { value: v }, l))); e.value = val; return field(label, e); };
+  const named = (d) => weekday(plus('2026-12-27', d)), say = (o) => `${named(o.day)}, ${clock(o.at)}`;
+  const change = async (o) => { warn.hidden = true; try { const n = await auto.setWeekClock(o); setPref({ wsched: n }); toast(n.on ? t('a_wnew', { when: say(n) }) : t('a_woff')); } catch { warn.textContent = t('a_fail'); warn.hidden = false; } draw(); };
+  return [c && swi('st-week', c.on, t('a_week'), (e) => change({ on: e.target.checked })),
+    c?.on && h('div.two.wset', null, pick('st-wday', t('a_wday'), c.day, [1, 2, 3, 4, 5, 6, 0].map((d) => [d, named(d)]), (v) => change({ day: +v })), pick('st-wtime', t('a_wtime'), c.at, [...new Set([...Array.from({ length: 17 }, (_, i) => auto.hm((i + 6) * 60)), c.at])].sort().map((v) => [v, clock(v)]), (v) => change({ at: v }))),
+    h('div.wset', null, h('b', null, t('a_wstart')), seg([[1, named(1)], [0, named(0)]], week.firstDay(), (v) => setPref({ wstart: v }), t('a_wstart')))];
+}
 function automatic() {
   const box = h('section.auto', { 'aria-label': t('autoT') }), warn = h('p.warn', { role: 'alert', hidden: true });
   const change = async (o) => {
@@ -446,7 +463,7 @@ function automatic() {
     const c = auto.clockOf(), d = dayDoc(), r = auto.remind(), n = list('tasks').filter((x) => auto.ringAt(x)).length, all = () => [...box.querySelectorAll('button,input')], had = all().indexOf(document.activeElement), id = had >= 0 && document.activeElement.id;
     box.replaceChildren(...[h('h3', null, t('autoT')),
       c ? swi('st-auto', c.on, t('a_brief'), (e) => { const on = e.target.checked; setPref({ sched: { ...c, on } }); draw(); change({ on }).then(() => { if (!warn.hidden) { setPref({ sched: c }); draw(); } }); }) : swi('st-auto', prefs().auto !== false, t('sAuto'), (e) => setPref({ auto: e.target.checked })),
-      c?.on && dawn(c.at, (at) => change({ at })), c?.on && h('p.soft.small', null, [d?.by === 'auto' && d.say && d.at && t('a_done', { time: clock(d.at) }), t('a_ping')].filter(Boolean).join(' ')), warn,
+      c?.on && dawn(c.at, (at) => change({ at })), c?.on && h('p.soft.small', null, [d?.by === 'auto' && d.say && d.at && t('a_done', { time: clock(d.at) }), t('a_ping')].filter(Boolean).join(' ')), warn, weekClock(box, warn, draw),
       able?.mcp && state.mode === 'cloud' && [swi('st-ring', !!r.on, t('rem_on'), async (e) => { const go = alerts({ on: e.target.checked }); draw(); await go; draw(); }),
         r.on && seg(auto.LEADS.map((k) => [k, t('rem_' + k)]), r.lead ?? 10, async (v) => { await alerts({ lead: v }); draw(); }, t('rem_lead')),
         h('p.soft.small', null, r.on && !auto.job.err ? [auto.job.busy ? t('rem_busy') : n === 1 ? t('rem_n1') : n ? t('rem_n', { n }) : t('rem_n0'), ' '] : null, t('rem_hint')), r.on && auto.job.err && h('p.warn', { role: 'alert' }, auto.job.err)]].flat(9).filter(Boolean));
@@ -470,17 +487,19 @@ const mail = (root) => mountMail(root, { able: () => able, ready: () => state.re
 post.watch(() => paint(), (ms, out) => (out ? setDay(ms.map((m) => m.id), 'done') : ms.forEach((m) => setDay([m.id], post.stateOf(m)))));
 const files = (root) => ask.mountFiles(root, { able: () => able, ready: () => state.ready, pref: (o) => (o ? setPref(o) : prefs()), task: (o) => editTask(null, o), note: (text) => newNote({ text, area: 'me' }) });
 drive.watch(() => paint());
-const VIEWS = { today: mountToday, mail, files, tasks: mountTasks, notes: mountNotes, goals: mountGoals };
+const weekly = (root) => review.mountWeek(root, { able: () => able, ready: () => state.ready, pref: prefs, paint: () => paint(), task: (o) => editTask(null, o), edit: (id) => editTask(id), add: newTask, goal: (id) => editGoal(id) });
+week.watch(() => paint());
+const VIEWS = { today: mountToday, mail, files, tasks: mountTasks, notes: mountNotes, goals: mountGoals, week: weekly };
 let view = '', update = () => {}, queued = false;
 const paint = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; frame(); update(); }); } };
 
 function frame() {
-  const now = new Date(), sky = $('sky'), today = view === 'today', yard = view === 'mail' || view === 'files', H = now.getHours() + now.getMinutes() / 60;
-  sky.classList.toggle('slim', !today && !yard); sky.classList.toggle('yardsky', yard); sky.classList.toggle('linesky', view === 'files');
-  const name = prefs().name;
-  $('hi').textContent = today ? t('hi_' + part(H)) + (name ? `, ${name}` : '') : t(view === 'files' ? 'f_title' : view);
+  const now = new Date(), sky = $('sky'), today = view === 'today', yard = ['mail', 'files', 'week'].includes(view), H = now.getHours() + now.getMinutes() / 60;
+  sky.classList.toggle('slim', !today && !yard); sky.classList.toggle('yardsky', yard && view !== 'week'); sky.classList.toggle('weeksky', view === 'week'); sky.classList.toggle('linesky', view === 'files');
+  const name = prefs().name, wk = view === 'week' && review.headline();
+  $('hi').textContent = today ? t('hi_' + part(H)) + (name ? `, ${name}` : '') : wk ? wk.title : t(view === 'files' ? 'f_title' : view);
   $('hi').classList.toggle('long', $('hi').textContent.length > 20);
-  const line = view === 'files' ? ask.headline() : yard ? headline() : null; $('date').textContent = line ? line[0] : longDay(now);
+  const line = wk ? wk.lines : view === 'files' ? ask.headline() : yard ? headline() : null; $('date').textContent = line ? line[0] : longDay(now);
   const hm = nowHM(now), hour = hours(hm);
   const items = [...list('tasks').filter((x) => !x.done && x.due === day() && x.time).map((x) => ({ id: x.id, time: x.time, title: x.title, kind: isLate(x) ? 'late' : x.area, go: () => editTask(x.id) })),
     ...todays().filter((e) => e.time && hours(e.time) + 1 > hour).map((e) => ({ id: e.id, time: e.time, title: e.title, kind: 'cal', go: () => sheet(e.title, h('p', null, clock(e.time)), e.place && h('p.soft', null, e.place), e.url && h('a.go', { href: e.url, target: '_blank', rel: 'noopener' }, t('cOpen', { app: 'Google Calendar' }))) }))];
@@ -504,7 +523,7 @@ function chrome() {
 function show(force) {
   const v = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'today';
   if (v === view && !force) return;
-  if (v !== view) { scrollTo(0, 0); leave(); ask.leave(); }
+  if (v !== view) { scrollTo(0, 0); leave(); ask.leave(); review.leave(); }
   view = v; chrome();
   $('view').replaceChildren(); update = VIEWS[v]($('view'));
   frame(); update();

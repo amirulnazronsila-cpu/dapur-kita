@@ -26,6 +26,12 @@ export function near(s, today = day()) {
   const o = n > 1 && n < 7 ? { weekday: 'long' } : { day: 'numeric', month: 'short', ...(s.slice(0, 4) !== today.slice(0, 4) && { year: 'numeric' }) };
   return new Intl.DateTimeFormat(locale(), o).format(toDate(s));
 }
+export const weekday = (s, how = 'long') => new Intl.DateTimeFormat(locale(), { weekday: how }).format(toDate(s));
+// "21 hingga 27 Disember", "28 December to 3 January"
+export function span(a, b, today = day()) {
+  const f = (s, o) => new Intl.DateTimeFormat(locale(), o).format(toDate(s)), year = b.slice(0, 4) !== today.slice(0, 4) && a.slice(0, 4) !== today.slice(0, 4) && { year: 'numeric' };
+  return `${a.slice(0, 7) === b.slice(0, 7) ? +a.slice(8) : f(a, { day: 'numeric', month: 'long' })} ${t('to')} ${f(b, { day: 'numeric', month: 'long', ...year })}`;
+}
 export const part = (h) => (h < 4 ? 'night' : h < 7 ? 'dawn' : h < 11.5 ? 'morning' : h < 14 ? 'noon' : h < 19.25 ? 'evening' : 'night');
 
 // "hantar laporan esok 3 petang" / "call Ali friday 8.30am" -> {title, due, time}

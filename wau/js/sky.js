@@ -72,6 +72,12 @@ function house(x, y, k) {
   return g;
 }
 
+// The person on the ground, about 36 high, arms as given.
+const person = (arms, a = {}) => S('g', { ...a, 'stroke-linecap': 'round', fill: 'none' },
+  S('path', { d: 'M-2.4 -11 L-3 0 M2.4 -11 L3 0', stroke: 'var(--legs)', 'stroke-width': 3.6 }), S('path', { d: arms, stroke: '#b9794d', 'stroke-width': 2.5 }),
+  S('path', { d: 'M-4.6 -24 Q0 -26 4.6 -24 L5 -10.5 H-5Z', fill: '#d0213f', stroke: '#d0213f', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }), S('circle', { cx: 0, cy: -30, r: 4.5, fill: '#b9794d' }), S('path', { d: 'M-4.9 -29.5 A4.9 4.9 0 0 1 4.4 -32.2 Q0 -32.5 -2.4 -28 Q-3.6 -26.6 -4.9 -29.5Z', fill: 'var(--hair)' }));
+
+const sideOf = (host) => parseFloat(getComputedStyle(host.querySelector('.hello')).paddingLeft) || 20;
 export function drawSky(host, items, { slim = false, yard = false, onPick, now = new Date() } = {}) {
   const w = host.clientWidth || 390, H = host.clientHeight || 380, hour = now.getHours() + now.getMinutes() / 60, phase = part(hour);
   host.dataset.phase = phase;
@@ -91,7 +97,7 @@ export function drawSky(host, items, { slim = false, yard = false, onPick, now =
   // Sun from 7.00 to 19.15, moon for the rest.
   const nx = X(hour), dayFrac = (hour - 7) / 12.25, sun = dayFrac > 0 && dayFrac < 1;
   const lift = sun ? Math.sin(Math.PI * dayFrac) : 0.8;
-  const R = slim ? 20 : wide ? 34 : 28, sunTop = yard ? (wide ? 74 : 122) : slim ? 44 : wide ? 190 : topY + R * 1.75 - 8, cy = base - 26 - lift * (base - 26 - sunTop - 8), cx = slim ? w * (0.56 + 0.3 * Math.max(0, Math.min(1, (hour - FROM) / SPAN))) : Math.min(w - pad - 20, Math.max(pad + 24, nx));
+  const R = slim ? 20 : wide ? 34 : 28, sunTop = yard === 'week' && !wide ? 178 : yard ? (wide ? 74 : 122) : slim ? 44 : wide ? 190 : topY + R * 1.75 - 8, cy = base - 26 - lift * (base - 26 - sunTop - 8), cx = yard === 'week' ? Math.max(wide ? sideOf(host) + 390 : pad + 24, Math.min(nx, wide ? w - sideOf(host) - 380 : w * 0.5)) : slim ? w * (0.56 + 0.3 * Math.max(0, Math.min(1, (hour - FROM) / SPAN))) : Math.min(w - pad - 20, Math.max(pad + 24, nx)); // on the week, clear of the words and the coconut palm
   if (sun) svg.append(S('circle', { cx, cy, r: R * 1.75, fill: 'var(--glow)', opacity: 0.35 }), S('circle', { cx, cy, r: R, fill: 'var(--sun)' }));
   else svg.append(S('circle', { cx, cy, r: R * 1.6, fill: 'var(--glow)', opacity: 0.18 }), S('path', { d: `M${cx + R * 0.3} ${cy - R} A${R} ${R} 0 1 0 ${cx + R} ${cy + R * 0.3} A${R * 0.8} ${R * 0.8} 0 1 1 ${cx + R * 0.3} ${cy - R}Z`, fill: 'var(--sun)' }));
 
@@ -106,7 +112,7 @@ export function drawSky(host, items, { slim = false, yard = false, onPick, now =
     const hx = w * (hour < 12.5 ? (wide ? 0.79 : 0.6) : wide ? 0.115 : 0.075);
     svg.append(palm(hx - (wide ? 16 : 10), gy, wide ? 84 : 58, -12, 'var(--leaf)'), house(hx, gy + 3, wide ? 1 : 0.72), palm(w * 0.9, gy, wide ? 104 : 74, 14, 'var(--leaf)'), palm(w * 0.955, gy + 2, wide ? 72 : 50, -9, 'var(--leaf)'));
     if (wide) svg.append(palm(w * 0.565, gy + 1, 58, 8, 'var(--leaf)'));
-  } else if (yard) { if (wide) svg.append(palm(w * 0.075, gy, 84, -12, 'var(--leaf)'), house(w * 0.095, gy + 3, 0.95), palm(w * 0.355, gy + 1, 62, 9, 'var(--leaf)')); } else svg.append(palm(w * 0.93, gy + 2, 46, 10, 'var(--leaf)'), palm(w * 0.9, gy + 2, 32, -7, 'var(--leaf)'));
+  } else if (yard) { if (wide && !(yard === 'week' && w < 1180)) svg.append(palm(w * 0.075, gy, 84, -12, 'var(--leaf)'), house(w * 0.095, gy + 3, 0.95), yard === 'week' ? '' : palm(w * 0.355, gy + 1, 62, 9, 'var(--leaf)')); } else svg.append(palm(w * 0.93, gy + 2, 46, 10, 'var(--leaf)'), palm(w * 0.9, gy + 2, 32, -7, 'var(--leaf)'));
 
   if (slim) { scene.append(svg); old ? old.replaceWith(scene) : host.prepend(scene); return; }
 
@@ -153,9 +159,7 @@ export function drawSky(host, items, { slim = false, yard = false, onPick, now =
   svg.append(strings);
   // You
   const px = hand[0] - 7;
-  svg.append(S('g', { transform: `translate(${px} ${gy + 3}) scale(${wide ? 1.2 : 1.05})`, 'stroke-linecap': 'round', fill: 'none' },
-    S('path', { d: 'M-2.4 -11 L-3 0 M2.4 -11 L3 0', stroke: 'var(--legs)', 'stroke-width': 3.6 }), S('path', { d: 'M3.4 -22 L6.6 -33.5 M-3.6 -22 L4.8 -29.5', stroke: '#b9794d', 'stroke-width': 2.5 }),
-    S('path', { d: 'M-4.6 -24 Q0 -26 4.6 -24 L5 -10.5 H-5Z', fill: '#d0213f', stroke: '#d0213f', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }), S('circle', { cx: 0, cy: -30, r: 4.5, fill: '#b9794d' }), S('path', { d: 'M-4.9 -29.5 A4.9 4.9 0 0 1 4.4 -32.2 Q0 -32.5 -2.4 -28 Q-3.6 -26.6 -4.9 -29.5Z', fill: 'var(--hair)' })));
+  svg.append(person('M3.4 -22 L6.6 -33.5 M-3.6 -22 L4.8 -29.5', { transform: `translate(${px} ${gy + 3}) scale(${wide ? 1.2 : 1.05})` }));
   scene.append(svg, kites);
   if (extra) { const m = document.createElement('span'); m.className = 'extra'; m.style.top = (wide ? topY : topY - 18) + 'px'; m.textContent = t('moreKites', { n: extra }); scene.append(m); }
   old ? old.replaceWith(scene) : host.prepend(scene);
@@ -178,9 +182,7 @@ export function drawYard(host, piles, { picked, up, onPick }) {
     const lift = document.createElement('div'), cord = document.createElement('u'), row = document.createElement('div');
     lift.className = 'lift'; lift.setAttribute('aria-hidden', 'true'); row.className = 'piles'; row.setAttribute('role', 'group');
     const you = S('svg', { viewBox: '-9 -36 18 37', class: 'you' });
-    you.append(S('g', { 'stroke-linecap': 'round', fill: 'none' },
-      S('path', { d: 'M-2.4 -11 L-3 0 M2.4 -11 L3 0', stroke: 'var(--legs)', 'stroke-width': 3.6 }), S('path', { d: 'M3.4 -22 L5.5 -33 M-3.6 -22 L4.4 -29.5', stroke: '#b9794d', 'stroke-width': 2.5 }),
-      S('path', { d: 'M-4.6 -24 Q0 -26 4.6 -24 L5 -10.5 H-5Z', fill: '#d0213f', stroke: '#d0213f', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }), S('circle', { cx: 0, cy: -30, r: 4.5, fill: '#b9794d' }), S('path', { d: 'M-4.9 -29.5 A4.9 4.9 0 0 1 4.4 -32.2 Q0 -32.5 -2.4 -28 Q-3.6 -26.6 -4.9 -29.5Z', fill: 'var(--hair)' })));
+    you.append(person('M3.4 -22 L5.5 -33 M-3.6 -22 L4.4 -29.5'));
     const k = document.createElement('div'); k.className = 'kite'; k.append(wau('late', 62));
     lift.append(cord, k, you); y.append(row, lift); host.append(y);
   }
@@ -212,6 +214,81 @@ export function sendOff(host, id, n, how) {
     const end = how === 'bin' ? [{ transform: 'none', opacity: 1 }, { transform: `translate(${-14 - i * 3}px,-34px) rotate(-24deg)`, opacity: 1, offset: 0.35 }, { transform: `translate(${-34 - i * 5}px,96px) rotate(-150deg)`, opacity: 0 }] : [{ transform: 'none', opacity: 1 }, { transform: `translate(${60 + i * 12}px,-${host.clientHeight * 0.9}px) rotate(${14 + i * 6}deg) scale(.6)`, opacity: 0.1 }];
     e.animate(end, { duration: how === 'bin' ? 620 : 900, delay: i * 70, easing: how === 'bin' ? 'cubic-bezier(.4,.1,.7,1)' : 'cubic-bezier(.5,0,.7,.4)', fill: 'both' }).finished.catch(() => {}).then(() => e.remove());
   }
+}
+
+// ---------- the week: finished waus stacked under their day, slipped ones caught in the coconut palm ----------
+// A palm seen close: ringed trunk, and fronds whose leaflets hang from a curved rib.
+function coconut(x, y, h, lean, L) {
+  const g = S('g', {}), cx = x + lean, cy = y - h, r = L / 72;
+  const at = (t) => [(1 - t) ** 2 * x + 2 * t * (1 - t) * (x + lean * 0.1) + t * t * cx, (1 - t) ** 2 * y + 2 * t * (1 - t) * (y - h * 0.62) + t * t * cy];
+  let rings = ''; for (let t = 0.07; t < 0.97; t += 0.052) { const [a, b] = at(t), k = (5.6 - 2.4 * t) * r; rings += `M${(a - k).toFixed(1)} ${b.toFixed(1)} q${k.toFixed(1)} ${(2.4 * r).toFixed(1)} ${(2 * k).toFixed(1)} 0`; }
+  g.append(S('path', { d: `M${x - 8 * r} ${y + 2} Q${x + lean * 0.1 - 5 * r} ${y - h * 0.62} ${cx - 3 * r} ${cy} L${cx + 3 * r} ${cy} Q${x + lean * 0.1 + 5 * r} ${y - h * 0.62} ${x + 8 * r} ${y + 2}Z`, class: 'wtrunk' }), S('path', { d: rings, class: 'wrings' }));
+  const frond = (deg, len, cls) => {
+    const a = (deg * Math.PI) / 180, l = len * L, ex = cx + Math.cos(a) * l, ey = cy - Math.sin(a) * l * 0.62 + l * 0.34, mx = cx + Math.cos(a) * l * 0.56, my = cy - Math.sin(a) * l * 0.9 - l * 0.2;
+    const p = (t) => [(1 - t) ** 2 * cx + 2 * t * (1 - t) * mx + t * t * ex, (1 - t) ** 2 * cy + 2 * t * (1 - t) * my + t * t * ey];
+    let d = `M${cx} ${cy} Q${mx} ${my} ${ex} ${ey}`;
+    for (let t = 0.14; t <= 1.001; t += 0.062) {
+      const [px, py] = p(t), [qx, qy] = p(Math.min(1, t + 0.02)), [ox, oy] = p(t - 0.02), th = Math.atan2(qy - oy, qx - ox), n = l * 0.3 * Math.sin(Math.PI * Math.min(1, 0.16 + t * 0.8));
+      for (const m of [1, -1]) { const w = th + m * 0.95, vx = Math.cos(w) * n, vy = Math.sin(w) * n + n * 0.42; d += `M${px.toFixed(1)} ${py.toFixed(1)} q${(vx * 0.6).toFixed(1)} ${(vy * 0.4).toFixed(1)} ${vx.toFixed(1)} ${vy.toFixed(1)}`; }
+    }
+    g.append(S('path', { d, class: cls, 'stroke-width': 2.1 * r }));
+  };
+  for (const [a, l] of [[152, 0.96], [58, 0.8], [116, 0.84], [22, 0.98]]) frond(a, l, 'wfar');
+  for (const [a, l] of [[186, 0.92], [-8, 0.92], [88, 0.74], [214, 0.78], [-36, 0.78], [134, 0.94], [40, 0.94]]) frond(a, l, 'wnear');
+  for (const [a, b] of [[-5, 5], [4, 6], [0, 10]]) g.append(S('circle', { cx: cx + a * r, cy: cy + b * r, r: 4.2 * r, class: 'wnut' }));
+  return g;
+}
+export const TREE = (w) => (w >= 900 ? 5 : 3); // how many it can hold and still be told apart
+export function drawWeek(host, { days, stuck, picked, onPick, words }) {
+  let el = host.querySelector('.wscene');
+  if (!el) { el = document.createElement('div'); el.className = 'wscene'; el.append(...['wland', 'wrack', 'wpole', 'wkites'].map((c) => { const e = document.createElement(c === 'wrack' ? 'ul' : c === 'wpole' ? 'u' : 'div'); e.className = c; return e; })); el.children[3].setAttribute('role', 'group'); host.append(el); }
+  const [land, rack, pole, kites] = el.children, w = host.clientWidth, H = host.clientHeight, wide = w >= 900, side = sideOf(host);
+  const floor = H - (wide ? 66 : 58), L = wide ? 112 : 74, foot = wide ? w - side - 104 : w - 66, tall = wide ? 208 : 170, lean = wide ? -26 : -18, cx = foot + lean, cy = floor - tall, me = [wide ? foot - 150 : foot - 58, wide ? 1.35 : 1.12];
+  const size = wide ? 60 : 46, spots = wide ? [[-88, 20], [-22, -30], [52, -2], [-28, 66], [80, 65]] : [[-46, 6], [6, -28], [38, 30]], shown = stuck.slice(0, spots.length), tilt = [-32, 14, 34, -12, 40];
+  const box = [w, H].join();
+  if (land.dataset.key !== box) { land.dataset.key = box; land.replaceChildren(S('svg', { viewBox: `0 0 ${w} ${H}`, width: w, height: H, 'aria-hidden': 'true' }, coconut(foot, floor + 3, tall, lean, L), person('M3.4 -22 L6.6 -30.5 M-3.6 -22 L5.2 -27.5', { transform: `translate(${me[0]} ${floor + 3}) scale(${me[1]})` }))); }
+
+  // Under each day, the waus that came down on it.
+  const right = me[0] - (wide ? 60 : 14), far = wide ? (w < 1180 ? side : Math.max(side + 360, w * 0.36)) : side - 6, col = Math.min(wide ? 74 : 60, (right - far) / 7), left = wide ? right - col * 7 : far, small = Math.min(wide ? 42 : 30, col - 3), cap = 7;
+  const key = JSON.stringify([box, days]);
+  if (rack.dataset.key !== key) {
+    rack.dataset.key = key; rack.setAttribute('aria-label', words.racks); rack.style.cssText = `left:${left}px;width:${col * 7}px`;
+    rack.replaceChildren(...days.map((d, i) => {
+      const li = document.createElement('li'), pile = document.createElement('span'), name = document.createElement('b'), n = document.createElement('i'), step = small * 0.42; li.className = `${d.today ? 'now' : ''}${d.future ? ' yet' : ''}`; pile.className = 'wpile'; pile.setAttribute('aria-hidden', 'true');
+      d.areas.slice(-cap).forEach((a, j) => { const k = wau(a, small); k.style.cssText = `bottom:${(j * step).toFixed(1)}px;z-index:${9 - j};rotate:${((i * 5 + j * 7) % 9) - 4}deg`; pile.append(k); });
+      name.textContent = col < 32 ? d.letter : d.name; n.textContent = d.areas.length || ''; li.append(pile, name, ' ', n); return li;
+    }));
+  }
+
+  // The ones still caught. Each is a button; the pole reaches for the one being decided.
+  const kk = JSON.stringify([box, shown.map((x) => [x.id, x.title]), stuck.length]), had = kites.contains(document.activeElement) && document.activeElement.dataset.id;
+  if (kites.dataset.key !== kk) {
+    kites.dataset.key = kk; kites.setAttribute('aria-label', words.tree);
+    kites.replaceChildren(...shown.map((x, i) => {
+      const b = document.createElement('button'), k = wau('late', size), [dx, dy] = spots[i]; b.type = 'button'; b.className = 'kite'; b.dataset.id = x.id; b.setAttribute('aria-label', x.title); b.title = x.title;
+      b.style.cssText = `left:${cx + dx - size / 2}px;top:${cy + dy - size / 2}px;width:${size}px;height:${size * 1.12}px;--d:${i * -1.3}s;--tilt:${tilt[i]}deg`;
+      b.append(k); b.onclick = () => onPick(x.id); return b;
+    }));
+    if (stuck.length > shown.length) { const m = document.createElement('span'); m.className = 'wmore'; m.textContent = '+' + (stuck.length - shown.length); m.style.cssText = `left:${foot}px;top:${floor + (wide ? 26 : 23)}px`; kites.append(m); } // on the ground, at the foot of the tree
+    if (had) (kites.querySelector(`[data-id="${CSS.escape(had)}"]`) || kites.querySelector('button'))?.focus({ preventScroll: true });
+  }
+  for (const b of kites.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.dataset.id === picked));
+  const i = Math.max(0, shown.findIndex((x) => x.id === picked)), hx = me[0] + 6.6 * me[1], hy = floor + 3 - 29.5 * me[1], to = shown.length ? [cx + spots[i][0] - size * 0.12, cy + spots[i][1] + size * 0.3] : [hx + 5, hy - 64], len = Math.hypot(to[0] - hx, to[1] - hy);
+  pole.style.cssText = `left:${hx}px;top:${hy}px;width:${len + 16}px;rotate:${Math.atan2(to[1] - hy, to[0] - hx)}rad`;
+}
+// Out of the tree: over the hills to its new day, down onto today's stack, or away on the wind.
+// With the sky scrolled out of view, the kite beside the words does it instead.
+export function fly(host, id, how, beside) {
+  const k = host.querySelector(`.wkites .kite[data-id="${CSS.escape(id)}"]`), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (beside && !still && host.getBoundingClientRect().bottom < 150) {
+    const to = { move: 'translate(70px,-64px) rotate(26deg) scale(.7)', done: 'translate(0,46px) scale(.7)', drop: 'translate(34px,-58px) rotate(150deg) scale(.4)' }[how];
+    return beside.animate([{ transform: 'none', opacity: 1 }, { transform: to, opacity: 0 }], { duration: 340, easing: 'cubic-bezier(.45,0,.6,1)', fill: 'forwards' }).finished.catch(() => {});
+  }
+  if (!k || still) return Promise.resolve();
+  const a = k.getBoundingClientRect(), now = host.querySelector('.wrack .now') || host.querySelector('.wrack li:last-child'), b = now.getBoundingClientRect(), y = b.bottom - 62 - (now.querySelector('.wpile').childElementCount * 13);
+  const end = { done: [{ transform: 'translate(-14px,-12px) rotate(10deg)', offset: 0.25 }, { transform: `translate(${b.left + b.width / 2 - a.left - a.width / 2}px,${y - a.top}px) scale(.62) rotate(-4deg)` }], move: [{ transform: 'translate(-10px,-14px) rotate(-12deg)', offset: 0.22 }, { transform: `translate(-150px,${-a.top - 90}px) scale(.8) rotate(-22deg)`, opacity: 0.3 }], drop: [{ transform: 'translate(8px,-20px) rotate(24deg)', offset: 0.25 }, { transform: 'translate(90px,-190px) scale(.5) rotate(200deg)', opacity: 0 }] }[how];
+  k.style.zIndex = 5;
+  return k.animate([{ transform: 'none', opacity: 1 }, ...end], { duration: how === 'done' ? 620 : 700, easing: 'cubic-bezier(.45,0,.6,1)', fill: 'forwards' }).finished.catch(() => {});
 }
 
 // ---------- the clothesline: your files, pegged up like paper ----------

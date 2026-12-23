@@ -25,12 +25,15 @@ const IC = {
   gear: '<path d="M4 7h9M18 7h2M4 17h2M11 17h9"/><circle cx="15.5" cy="7" r="2.4"/><circle cx="8.5" cy="17" r="2.4"/>',
   x: '<path d="M6 6l12 12M18 6L6 18"/>', plus: '<path d="M12 5v14M5 12h14"/>', reply: '<path d="M9.5 6L4 11.3l5.5 5.3M4.5 11.3H14a6 6 0 0 1 6 6v1.2"/>',
   sound: '<path d="M4 9.5v5h3.6L12.5 19V5L7.6 9.5zM16 9a4.2 4.2 0 0 1 0 6M18.6 6.4a8 8 0 0 1 0 11.2"/>', again: '<path d="M20 11.5A8 8 0 1 0 18 17.6M20.3 5.8v5.8h-5.8"/>',
+  week: '<path d="M3.5 5.5h17v15h-17zM3.5 10h17M8 3v4M16 3v4M7.5 14h2M11 14h2M14.5 14h2M7.5 17.3h2M11 17.3h2"/>',
   check: '<path d="M4.5 12.8l4.8 4.7L19.5 7"/>', bell: '<path d="M6 16.8V11a6 6 0 0 1 12 0v5.8l1.6 1.7H4.4zM10 21h4M12 5V3"/>', chat: '<path d="M4 5h16v11.5h-8.4L7 20.5v-4H4z"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="1.5"/>', out: '<path d="M9 5H5v14h14v-4M13 5h6v6M19 5l-9 9"/>',
   pen: '<path d="M4.6 19.4l1.1-4.3L16.2 4.6a1.7 1.7 0 0 1 2.4 0l.8.8a1.7 1.7 0 0 1 0 2.4L8.9 18.3zM14.2 6.6l3.2 3.2"/>', mail: '<path d="M3.5 5.8h17v12.8h-17zM4 6.6l8 6.4 8-6.4"/>', box: '<path d="M3.5 4.8h17V9h-17zM5.2 9v10.2h13.6V9M9.8 12.8h4.4"/>', files: '<path d="M18.5 10V7.2L14.8 3.5H5v17h5.2M8.3 8.3h5.4M8.3 12h2.4"/><circle cx="15.6" cy="15.8" r="3.7"/><path d="M18.4 18.6l2.6 2.6"/>', search: '<circle cx="10.8" cy="10.8" r="6.3"/><path d="M15.6 15.6l4.9 4.9"/>', copy: '<path d="M8.5 8.5h11v11h-11zM15.5 8.5v-4h-11v11h4"/>', bin: '<path d="M4.5 7h15M9.5 7V4.3h5V7M6.4 7l1 12.7h9.2l1-12.7M10.3 10.8v5.4M13.7 10.8v5.4"/>',
 };
 export const ic = (n) => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true'); s.innerHTML = IC[n]; return s; };
 export const link = (icon, text, onclick) => h('button.link', { type: 'button', onclick }, icon && ic(icon), text);
 export const seg = (opts, val, on, label) => { const el = h('div.seg', { role: 'group', 'aria-label': label }); const draw = (v) => el.replaceChildren(...opts.map(([k, l]) => h('button', { type: 'button', 'aria-pressed': String(k === v), onclick: () => { draw(k); on(k); } }, l))); draw(val); return el; };
+// Draw a part of a screen again only when what it shows has changed, so nothing moves under a finger or a reader.
+export const painter = () => { const keys = new Map(); return (el, key, make) => { const k = JSON.stringify([key, lang()]); if (keys.get(el) === k) return false; keys.set(el, k); el.replaceChildren(...[make()].flat(3).filter(Boolean)); return true; }; };
 export const field = (label, input) => h('label.f', null, label, input);
 export const mem = { get(k) { try { return sessionStorage.getItem('wau.' + k) || ''; } catch { return ''; } }, set(k, v) { try { v ? sessionStorage.setItem('wau.' + k, v) : sessionStorage.removeItem('wau.' + k); } catch { /* fine */ } } };
 

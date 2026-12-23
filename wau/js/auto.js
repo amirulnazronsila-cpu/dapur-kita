@@ -18,6 +18,15 @@ export async function setClock(change) {
   await call('Claude Code Remote', 'update_trigger', { trigger_id: next.id, enabled: !!next.on, ...(next.on && { cron_expression: `CRON_TZ=${zone()} ${m % 60} ${Math.floor(m / 60)} * * *` }) });
   return next;
 }
+// The weekly review has its own clock: a day of the week and an hour.
+export const weekClock = () => { const c = get('prefs', 'me')?.wsched; return c?.id && isTime(c.at) && c.day >= 0 && c.day < 7 ? c : null; };
+export async function setWeekClock(change) {
+  const next = { ...weekClock(), ...change }, m = mins(next.at) - EARLY;
+  await call('Claude Code Remote', 'update_trigger', { trigger_id: next.id, enabled: !!next.on, ...(next.on && { cron_expression: `CRON_TZ=${zone()} ${m % 60} ${Math.floor(m / 60)} * * ${next.day}` }) });
+  return next;
+}
+// The next time it is due, as a day, with a few minutes of grace on the day itself. Null when it is off.
+export const weekDue = () => { const c = weekClock(); if (!c?.on) return null; const n = (c.day - new Date().getDay() + 7) % 7; return plus(day(), n || mins(nowHM()) <= mins(c.at) + GRACE ? n : 7); };
 export const stillComing = () => { const c = clockOf(); return !!c?.on && mins(nowHM()) <= mins(c.at) + GRACE; };
 
 // ---------- phone alerts ----------

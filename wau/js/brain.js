@@ -1,7 +1,7 @@
 // Everything that leaves the page: Gmail, Google Calendar, Google Drive, Claude, voice.
 import { use } from './store.js';
 import { t, has, lang } from './i18n.js';
-import { day, plus, longDay, nowHM, isDay, isTime } from './when.js';
+import { day, plus, longDay, nowHM, isDay, isTime, toDate } from './when.js';
 
 const GMAIL = 'Gmail', GCAL = 'Google Calendar', GDRIVE = 'Google Drive', MARK = 'wau:';
 const lazy = (name) => { let p; return () => (p ||= use(name)); };
@@ -83,12 +83,12 @@ export async function bringBack(threadId, how) {
   return call(GMAIL, 'label_thread', { threadId, labelIds: ['INBOX'] });
 }
 
-// ---- Google Calendar: today and tomorrow, from every calendar in the list
-export async function agenda() {
-  const from = day(), to = plus(from, 2);
+// ---- Google Calendar: today and tomorrow, or a week ahead, from every calendar in the list
+export async function agenda(from = day(), days = 2) {
+  const to = plus(from, days);
   const cals = (await call(GCAL, 'list_calendars', { pageSize: 50 })).calendars || [];
   const got = await Promise.allSettled((cals.length ? cals : [{}]).slice(0, 10).map((c) =>
-    call(GCAL, 'list_events', { ...(c.id && { calendarId: c.id }), startTime: `${from}T00:00:00`, endTime: `${to}T00:00:00`, orderBy: 'startTime', pageSize: 50 })));
+    call(GCAL, 'list_events', { ...(c.id && { calendarId: c.id }), startTime: `${from}T00:00:00`, endTime: `${to}T00:00:00`, orderBy: 'startTime', pageSize: days > 2 ? 100 : 50 })));
   if (got.every((g) => g.status === 'rejected')) throw got[0].reason;
   const seen = new Set(), out = [];
   for (const g of got) for (const e of g.value?.events || []) {
@@ -98,7 +98,8 @@ export async function agenda() {
     const d = at ? day(at) : e.start?.date;
     if (!isDay(d)) continue;
     // A holiday or trip that began earlier still counts for today.
-    out.push({ id: e.id, title: clean(e.summary, 120) || '…', date: d < from ? from : d, time: at && d >= from ? nowHM(at) : null, place: clean(e.location, 100), url: safeUrl(e.htmlLink) });
+    const last = !at && isDay(e.end?.date) ? plus(e.end.date, -1) : d;
+    out.push({ id: e.id, title: clean(e.summary, 120) || '…', date: d < from ? from : d, time: at && d >= from ? nowHM(at) : null, place: clean(e.location, 100), url: safeUrl(e.htmlLink), ...(days > 2 && last > d && last > from && { until: last }) });
   }
   return out.filter((e) => e.date < to).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
 }
@@ -124,6 +125,7 @@ export async function readFile(id) {
 
 // A saved day may come from the morning run, so its shape is checked before it reaches the screen.
 const two = (o) => ({ ms: clean(o?.ms || o?.en, 400), en: clean(o?.en || o?.ms, 400) });
+export const pair = two;
 const DO = ['reply', 'act', 'read'], known = new WeakMap();
 export function tidyDay(d) {
   if (!d || known.has(d)) return d && known.get(d);
@@ -169,6 +171,33 @@ ${JSON.stringify({ emails: mails.map(({ id, from, robot, subject, snippet, date 
   });
   if (!r?.say) throw { code: 'invalid_json' };
   return { say: two(r.say), mail, rest: Math.max(0, mails.length - mail.length) };
+}
+
+// One page about a week: how it went, and the few things the days ahead need most.
+export async function weekly({ name, start, end, days, missing, data }) {
+  const s = await ask(), over = day() > end, long = (d) => `${longDay(toDate(d))} (${d})`;
+  const r = await s.json(`You write the weekly review for one person${name ? ` called ${name}` : ''} in Malaysia. The week: ${long(start)} to ${long(end)}. Now: ${longDay(new Date())} (${day()}), ${nowHM()}.${over || day() === end ? '' : ' The week is not over yet, so speak of it so far.'}
+${DATA}
+
+Reply with only this JSON object:
+{"say":{"ms":"…","en":"…"},"need":[{"do":{"ms":"…","en":"…"},"why":{"ms":"…","en":"…"},"area":"work","task":null,"due":null}]}
+
+"say": how the week went, 2 or 3 short sentences, at most 45 words. First what got finished that matters, by name. Then what slipped, with a pattern only when the data really shows one (the same kind of thing slipping, one thing moved again and again, a goal that has not moved). Honest and calm: no praise, no scolding, no advice, no list of numbers.
+"need": what the days ahead (${days[0]} to ${days[6]}) need most, most important first, at most 3, fewer when fewer matter. Look at deadlines, at what must be ready before an event, and at the next step of a goal.
+  "do": what to do, starting with a verb, at most 9 words.
+  "why": the date, event or goal that makes it matter, at most 14 words.
+  "area": "work" or "me" (their own life).
+  "task": the "id" when it is one of their tasks in the data, else null.
+  "due": when it is not a task yet, the best day for it as "YYYY-MM-DD" from ${days[0]} to ${days[6]}, else null.
+${LANGS}
+Do not claim anything the data does not show.${missing ? ` Could not be read this time: ${missing}` : ''}
+
+<data>
+${JSON.stringify(data).replace(/<\/?data>/gi, ' ')}
+</data>`, { cache: false });
+  if (!two(r?.say).ms) throw { code: 'invalid_json' };
+  const ids = new Set([...data.days_ahead.flatMap((d) => d.tasks), ...data.later, ...data.slipped].map((x) => x.id));
+  return { say: two(r.say), need: (Array.isArray(r.need) ? r.need : []).filter((n) => two(n?.do).ms).slice(0, 3).map((n) => ({ do: two(n.do), why: two(n.why), area: n.area === 'me' ? 'me' : 'work', task: ids.has(n.task) ? n.task : null, due: days.includes(n.due) ? n.due : null })) };
 }
 
 // Sort emails onto four piles. Claude answers one line per email, so each lands on its pile as soon as its line is written.

@@ -92,7 +92,7 @@
     let out = ''; for (const w of say === DRAFT || file ? say.split(/(?<= )/) : say.split(/(?<=\n)/)) { if (o.signal?.aborted) throw err('cancelled'); out += w; o.onText?.({ text: out }); await wait(P.slow || 4); if (P.break && out.length > P.break) throw Object.assign(err('upstream_error'), { text: out }); }
     return { text: out };
   };
-  sample.json = async (input, o = {}) => { log.push(['json', input, o.modelTier]); await wait(P.think || P.delay); if (P.fail.sample) throw err(P.fail.sample); if (P.fail.json) throw err(P.fail.json); if (o.signal?.aborted) throw err('cancelled'); if (/search box/.test(input)) return structuredClone(PLAN(input.match(/\nQuestion: (.*)/)[1])); return structuredClone(/daily briefing/.test(input) ? BRIEF : SORT); };
+  sample.json = async (input, o = {}) => { log.push(['json', input, o.modelTier]); await wait(P.think || P.delay); if (P.fail.sample) throw err(P.fail.sample); if (P.fail.json) throw err(P.fail.json); if (o.signal?.aborted) throw err('cancelled'); if (/search box/.test(input)) return structuredClone(PLAN(input.match(/\nQuestion: (.*)/)[1])); if (/weekly review/.test(input)) return structuredClone(P.week || {}); return structuredClone(/daily briefing/.test(input) ? BRIEF : SORT); };
   const EV = { c1: [{ id: 'e1', summary: 'Mesyuarat panitia', start: { dateTime: iso(T, '14:30') }, end: { dateTime: iso(T, '15:30') }, location: 'Bilik gerakan', htmlLink: 'https://calendar.google.com/x', status: 'confirmed' }], c2: [{ id: 'e2', summary: 'Cuti sekolah', start: { date: Y }, end: { date: '2026-12-30' }, htmlLink: 'https://calendar.google.com/y', status: 'confirmed' }], c3: null };
   let made = 0; window.CAL = EV; P.mute ||= 0;
   const mcp = { async callTool(server, tool, input) {
