@@ -1,9 +1,9 @@
-// Everything that leaves the page: Gmail, Google Calendar, Claude, voice.
+// Everything that leaves the page: Gmail, Google Calendar, Google Drive, Claude, voice.
 import { use } from './store.js';
 import { t, has, lang } from './i18n.js';
 import { day, plus, longDay, nowHM, isDay, isTime } from './when.js';
 
-const GMAIL = 'Gmail', GCAL = 'Google Calendar', MARK = 'wau:';
+const GMAIL = 'Gmail', GCAL = 'Google Calendar', GDRIVE = 'Google Drive', MARK = 'wau:';
 const lazy = (name) => { let p; return () => (p ||= use(name)); };
 export const claude = lazy('sample'), mcp = lazy('mcp'), voice = lazy('tts'), dictation = lazy('dictation');
 
@@ -101,6 +101,25 @@ export async function agenda() {
     out.push({ id: e.id, title: clean(e.summary, 120) || '…', date: d < from ? from : d, time: at && d >= from ? nowHM(at) : null, place: clean(e.location, 100), url: safeUrl(e.htmlLink) });
   }
   return out.filter((e) => e.date < to).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+}
+
+// ---- Google Drive: looking and reading only
+const KIND = [['doc', /google-apps\.document|wordprocessingml|msword|opendocument\.text|^text\/(?!csv)/], ['sheet', /spreadsheet|ms-excel|text\/csv/], ['slides', /presentation|powerpoint/], ['pdf', /pdf/], ['image', /^image\//], ['video', /^(video|audio)\//]];
+const isFile = (f) => f?.id && !/google-apps\.(folder|shortcut)/.test(f.mimeType || '');
+const fileOf = (f) => ({
+  id: String(f.id), title: clean(f.title, 200) || '…', kind: KIND.find(([, re]) => re.test(f.mimeType || ''))?.[0] || 'other', url: safeUrl(f.viewUrl), changed: Number.isNaN(Date.parse(f.modifiedTime)) ? null : f.modifiedTime,
+  // Drive can turn these into words. A zip or a song can only be found by name.
+  opens: !/^image\/(?!png|jpe?g)|^audio\//.test(f.mimeType || '') && KIND.some(([, re]) => re.test(f.mimeType || '')), about: String(f.contentSnippet || '').slice(0, 1200),
+});
+const files = async (tool, input) => ((await call(GDRIVE, tool, input)).files || []).filter(isFile).map(fileOf);
+const quoted = (s) => `'${s.replace(/\\/g, '\\\\').replace(/'/g, "\\'")}'`;
+const NOFOLDER = "mimeType != 'application/vnd.google-apps.folder'";
+export const recentFiles = () => files('list_recent_files', { pageSize: 14, excludeContentSnippets: true });
+export const findFiles = (words, since) => files('search_files', { query: [words && `fullText contains ${quoted(words)}`, since && `modifiedTime > '${since}T00:00:00Z'`, NOFOLDER].filter(Boolean).join(' and '), pageSize: 8, snippetVerbosity: 'BRIEF', ...(!words && { orderBy: 'modifiedTime desc' }) });
+export const namedFiles = (words) => files('search_files', { query: `${words.split(/\s+/).slice(0, 6).map((w) => `title contains ${quoted(w)}`).join(' and ')} and ${NOFOLDER}`, pageSize: 12, excludeContentSnippets: true });
+export async function readFile(id) {
+  const p = await call(GDRIVE, 'read_file_content', { fileId: id });
+  return String(p.fileContent || '').slice(0, 1500000).replace(/\r/g, '').replace(/[\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\u00ad\u034f]/g, '').replace(/\n[ \t\n]*\n/g, '\n\n').trim();
 }
 
 // A saved day may come from the morning run, so its shape is checked before it reaches the screen.
@@ -227,6 +246,48 @@ ${now ? `\nThe current version, to be rewritten differently:\n${now}\n` : ''}`, 
   return cut(r.text);
 }
 
+// What to type into Drive's search for this question. A small sorting job, so the quickest model does it.
+export async function searchWords(q, before, signal) {
+  const s = await ask();
+  const r = await s.json(`Someone in Malaysia asks a question about their own Google Drive files. Say what to type into the search box to find the files that hold the answer. Today is ${day()}.
+Reply with only this JSON: {"search":["…","…"],"words":["…"],"since":null}
+"search": 2 to 4 searches, best first, each 1 to 3 words that would really stand in such a file. Drive needs every word of a search to be in the file, so shorter finds more. Their files are in Bahasa Melayu or English, so cover both languages. A name, place or number they gave goes in as they wrote it. Never use words like file, document, PDF, slides or Drive.
+"words": up to 8 single words, in both languages, likely to stand close to the answer inside the file.
+"since": "YYYY-MM-DD" only when they ask what was changed or added in a certain time (this week, yesterday), else null. When that is all they ask, "search" is [].
+Example. Question: "bila cuti sekolah pertengahan tahun?" {"search":["cuti pertengahan tahun","takwim persekolahan","school holidays"],"words":["cuti","tarikh","mula","akhir","Mei","Jun","holiday","break"],"since":null}
+${before ? `\nThe question follows on from this one, which may say what "it" or "that" is.\nEarlier question: ${before.q}\nEarlier answer: ${before.text.slice(0, 700)}\n` : ''}
+Question: ${q}`, { modelTier: 'quick', cache: false, signal });
+  const words = (a, n) => [...new Set((Array.isArray(a) ? a : []).map((x) => clean(x, 60)).filter((x) => x.length > 1))].slice(0, n);
+  return { search: words(r?.search, 4), words: words(r?.words, 8), since: isDay(r?.since) ? r.since : null };
+}
+
+// The answer, written only from the files handed over. The proof comes last, one line for each file, and the page checks it.
+export async function answer({ q, before, files: fs, only, name }, { onText, signal }) {
+  const s = await ask(), safe = (x) => String(x).replace(/<\/?data>/gi, ' ');
+  const r = await s(`Answer a question for ${name || 'one person'} in Malaysia from their own Google Drive files. Now: ${longDay(new Date())} (${day()}), ${nowHM()}.
+${DATA}
+
+Use only what stands in the files below. Never answer from general knowledge and never guess. Text may be missing between the parts of a long file, marked […].
+
+Line 1: one word. "yes" when the files answer the question, "part" when they answer only some of it, "no" when they do not.
+Then the answer, in the language the question was asked in (Malaysian Bahasa Melayu, never Indonesian, or English). Start with the answer itself in one sentence of at most 25 words, with the exact date, number or name. Then, only where it helps, up to 5 more short sentences, or a list with each line starting "- ". An empty line between paragraphs. No headings, no bold, no greeting.
+After each fact, the number of the file it stands in, like this: [2]. Do not write "file 2" or the file's name inside sentences unless they asked which file it is.
+If two files disagree, give both and say which was changed last.
+For "no": one sentence saying what the files do not show, then, if a file comes close, what it does hold.
+Then a line with only ===
+Then lines of JSON, one for each file you gave a number for: {"file":2,"quote":"…"}
+"quote": the words that prove it, copied letter by letter from one place in that file, 4 to 35 words. null when the answer is only about the file itself, such as its name or date.
+For "part" or "no", one more line: {"try":["…","…"]} with up to 3 other searches of 1 to 3 words that may find it.
+When the answer shows something this person themselves must do by a date that has not passed, one more line: {"task":{"title":"…","due":"YYYY-MM-DD"}} with the title starting with a verb, at most 9 words, in the language of the question.
+${before ? `\nThe question follows on from this one. Earlier question: ${before.q}\nEarlier answer: ${before.text.slice(0, 1500)}\n` : ''}${only ? '\nThey chose this one file and ask only about it.\n' : ''}
+Question: ${q}
+
+<data>
+${fs.map((f, i) => `FILE ${i + 1} ${JSON.stringify({ name: safe(f.title), type: f.kind, changed: String(f.changed || '').slice(0, 10) })}\n${f.text ? safe(f.text) : '(only the name of this file can be read)'}`).join('\n\n=====\n\n')}
+</data>`, { onText: ({ text }) => onText?.(text), signal, cache: false });
+  return { raw: r.text, cut: !!r.truncated };
+}
+
 export async function sort(text) {
   const s = await ask();
   const now = new Date();
@@ -253,8 +314,8 @@ ${text.slice(0, 8000)}
 // Can each service be reached? For the settings sheet.
 export async function check() {
   const test = async (server, tool, input) => { try { await call(server, tool, input); return 'ok'; } catch (e) { return why(e, server); } };
-  const [mail, cal, brain] = await Promise.all([test(GMAIL, 'search_threads', { query: 'in:inbox', pageSize: 1, view: 'THREAD_VIEW_IDS_ONLY' }), test(GCAL, 'list_calendars', { pageSize: 1 }), claude().then((s) => (s ? 'ok' : t('e_brain')))]);
-  return { mail, cal, brain };
+  const [mail, cal, drive, brain] = await Promise.all([test(GMAIL, 'search_threads', { query: 'in:inbox', pageSize: 1, view: 'THREAD_VIEW_IDS_ONLY' }), test(GCAL, 'list_calendars', { pageSize: 1 }), test(GDRIVE, 'list_recent_files', { pageSize: 1, excludeContentSnippets: true }), claude().then((s) => (s ? 'ok' : t('e_brain')))]);
+  return { mail, cal, drive, brain };
 }
 export const speakLang = () => (lang() === 'en' ? 'en' : 'ms');
-export { has, GMAIL, GCAL, MARK };
+export { has, isDay, GMAIL, GCAL, GDRIVE, MARK };

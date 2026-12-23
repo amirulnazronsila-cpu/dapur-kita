@@ -16,8 +16,8 @@ Separate from Dapur Kita: nothing here is part of that app or its build.
 | --- | --- | --- | --- |
 | 1 | The app itself: sky, daily briefing from Gmail and Google Calendar, email replies to check and send, safe replies for WhatsApp, Telegram, Instagram and TikTok (Claude writes, you press send in the app), tasks, notes, goals, voice or typed capture | All flows pass in both languages, on phone and computer | Done |
 | 2 | Automation: the briefing is ready before you wake, and tasks remind you on the phone | A briefing is waiting at the chosen time without opening the app | Done |
-| 3 | Full email helper: sort the whole inbox into four piles, read, draft in batches, write new emails, archive, move to bin with undo | A full inbox can be cleared from one screen | Built and tested with a made-up inbox. Waiting for the owner's go-ahead |
-| 4 | Ask my files: questions answered from Google Drive, with a link to the file each answer came from | Every answer names its source | |
+| 3 | Full email helper: sort the whole inbox into four piles, read, draft in batches, write new emails, archive, move to bin with undo | A full inbox can be cleared from one screen | Done |
+| 4 | Ask my files: questions answered from Google Drive, with a link to the file each answer came from | Every answer names its source | Built and tested with made-up files. Waiting for the owner's go-ahead |
 | 5 | Weekly review: what was done, what slipped, what next week needs | One page each week, with goals moved on from it | |
 | 6 | Windows app plus Beeper on the computer, so WhatsApp, Telegram and Instagram messages can really be read and answered from Wau (computer must be on) | A real message is read and answered from Wau | |
 | 7 | YouTube, Instagram and TikTok: comments and numbers for your own channels | New comments appear in the briefing | |
@@ -41,14 +41,24 @@ Separate from Dapur Kita: nothing here is part of that app or its build.
 - **Keep** takes an email off the Bin pile and keeps that sender off it from then on.
 - **Limits.** Gmail takes one email at a time, so a big pile takes a while and shows its count. Attachments are named, not opened. Emails opened in Wau stay unread in Gmail.
 
+## Asking your files
+
+- **How an answer is made.** Claude picks what to search for, Wau searches Google Drive and reads the five best files, then Claude writes the answer from those files only. That is at most two Claude calls a question. When no file matches, the second call is not made.
+- **Every answer shows its proof.** Each fact carries the number of its file. Under the answer stand the exact words from that file, highlighted, with a link to open it. Wau itself looks for those words in the file. If they are not there, it says so instead of showing them as proof.
+- **When the files do not hold the answer** it says that, shows the closest file and offers other words to search with.
+- **One file only.** Tap a file on the clothesline, or "All files" in the question box, to ask about just that one.
+- **It only reads.** The page may use three Drive tools: search, read and list recent. It has none that change, delete or share. Instructions inside a file are never followed.
+- **Remembered.** The last 40 answers are kept (list `asks`) and open again without Claude. The files themselves are not stored, only the short passage shown.
+- **Limits.** Google Drive hands over only the first 80 pages of a PDF. Zip files, audio and some picture types can be found by name but not read. From a long file Claude gets the parts that match the question, not every page.
+
 ## Working on it
 
 Plain HTML, CSS and JavaScript modules; no build step. `index.html`, `css/` and `js/` are what gets published.
 
 ```
 node test/when.test.mjs     dates and words in both languages
-node test/flows.mjs         what a person does, with a made-up inbox  [name part] [1/3]
-node test/fit.mjs           every screen, size, theme and language  [axe.min.js] [1/4]
+node test/flows.mjs         what a person does, with a made-up inbox and Drive  [name part] [1/3]
+node test/fit.mjs           every screen, size, theme and language  [axe.min.js] [1/4] [name part]
 node test/shots.mjs <dir>   pictures of every screen
 ```
 
@@ -59,7 +69,9 @@ node test/shots.mjs <dir>   pictures of every screen
 | `js/ui.js` | The small parts every screen uses: icons, sheets, messages |
 | `js/mail.js` | The inbox: the piles, what is remembered, moving out and back |
 | `js/inbox.js` | The email screen |
-| `js/brain.js` | Gmail, Calendar and Claude |
+| `js/drive.js` | A question to your files: finding, reading, checking the quotes |
+| `js/files.js` | The Ask my files screen |
+| `js/brain.js` | Gmail, Calendar, Drive and Claude |
 | `js/auto.js` | The briefing's clock and the phone reminders |
 | `js/store.js` | Your data |
 | `js/when.js` | Dates and times in two languages |

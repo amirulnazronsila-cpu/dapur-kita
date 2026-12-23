@@ -25,7 +25,7 @@ export const DAY = {
 const live = new Set();
 export async function visit({ time = '2026-12-22T09:20:00+08:00', width = 390, height = 844, dark = false, lang = 'ms', scale = 1, touch = width < 700, hash = '', theme, ...pretend } = {}) {
   const c = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: scale, colorScheme: dark ? 'dark' : 'light', timezoneId: 'Asia/Kuala_Lumpur', locale: 'en-GB', hasTouch: touch, isMobile: touch, permissions: ['clipboard-read', 'clipboard-write'] });
-  const page = await c.newPage(); page.errors = [];
+  const page = await c.newPage(); page.errors = []; page.setDefaultTimeout(15000);
   page.on('pageerror', (e) => page.errors.push(String(e.stack || e))); page.on('console', (m) => m.type() === 'error' && !/ERR_|Failed to load/.test(m.text()) && page.errors.push(m.text()));
   await page.clock.setFixedTime(new Date(time));
   await page.addInitScript(([l, p, th]) => { try { if (!localStorage.getItem('wau.lang')) localStorage.setItem('wau.lang', l); } catch {} window.PRETEND = p; if (th) document.documentElement.dataset.theme = th; }, [lang, pretend, theme]);

@@ -4,9 +4,11 @@ import { day, plus, gap, hours, nowHM, clock, short, longDay, near, part, parse,
 import * as brain from './brain.js';
 import * as auto from './auto.js';
 import { drawSky, letGo, wau } from './sky.js';
-import { $, h, ic, link, seg, field, mem, toast, sheet, shut, whenShut } from './ui.js';
+import { $, h, ic, link, seg, field, mem, dictate, toast, sheet, shut, whenShut } from './ui.js';
 import * as post from './mail.js';
 import { mountMail, headline, leave } from './inbox.js';
+import * as drive from './drive.js';
+import * as ask from './files.js';
 
 const prefs = () => get('prefs', 'me') || {};
 const setPref = (o) => put('prefs', 'me', { ...prefs(), ...o });
@@ -300,25 +302,20 @@ function replyChat() {
 
 // ---------- capture ----------
 async function capture() {
-  let live = false, offs = [];
   const box = h('textarea.field', { id: 'cap-text', placeholder: t('capEx'), 'aria-label': t('capTitle'), value: mem.get('cap'), style: 'min-height:170px', oninput: () => mem.set('cap', box.value) });
   const err = h('p.warn', { role: 'alert', hidden: true }), guess = h('p.soft.mid', { 'aria-live': 'polite' });
   const go = h('button.go.red', { type: 'button' }, t('capGo'));
   const plain = link(null, t('capPlain'), () => { const s = box.value.trim(); if (!s) return box.focus(); newNote({ text: s }); mem.set('cap', ''); shut(); toast(t('saved')); });
   const dict = able?.dictation;
   const mic = dict && h('button.mic', { type: 'button', 'aria-label': t('mic') }, ic('mic'));
-  if (dict) {
-    guess.textContent = t('mic');
-    offs = [dict.onFinal(({ text }) => { box.value = (box.value + text).replace(/^\s+/, ''); mem.set('cap', box.value); guess.textContent = t('micOn'); }), dict.onPartial(({ text }) => { if (text) guess.textContent = text; }),
-      dict.onState(({ state: s, reason }) => { live = s === 'listening' || s === 'starting'; mic.classList.toggle('live', live); mic.setAttribute('aria-label', t(live ? 'micOn' : 'mic')); if (s === 'listening') guess.textContent = t('micOn'); if (s === 'idle') { guess.textContent = t('mic'); if (reason === 'unavailable' && lang() === 'ms') mem.set('nomsdict', '1'); else if (['not_granted', 'unavailable'].includes(reason)) { mic.hidden = true; guess.textContent = t('micPhone'); } } })];
-    mic.onclick = () => { if (live) dict.stop(); else dict.start(lang() === 'ms' && !mem.get('nomsdict') ? { language: 'ms' } : {}).catch(() => {}); };
-  }
+  const ear = dict && dictate(dict, mic, { add: (x) => { box.value = (box.value + x).replace(/^\s+/, ''); mem.set('cap', box.value); }, say: (x) => { guess.textContent = x || t('mic'); }, gone: () => { guess.textContent = t('micPhone'); } });
+  if (dict) guess.textContent = t('mic');
   const first = () => [h('p.soft', null, t('capHint')), mic, dict && guess, box, !dict && matchMedia('(pointer:coarse)').matches && h('p.soft.small', null, t('micPhone')), err, h('div.foot', null, plain, go)];
   const body = sheet(t('capTitle'), ...first());
-  whenShut(() => { offs.forEach((f) => f()); if (live) dict.stop(); });
+  whenShut(() => ear?.off());
   if (!dict) box.focus();
   go.onclick = async () => {
-    if (live) await dict.stop();
+    await ear?.stop();
     const text = box.value.trim(); if (!text) return box.focus();
     err.hidden = true; go.disabled = true; go.textContent = t('capWait');
     let items;
@@ -389,13 +386,13 @@ function editNote(id) {
   if (!id) box.focus();
 }
 function mountNotes(root) {
-  let q = '';
+  let q = '', said = '';
   const out = h('div');
-  root.append(h('div.quick', null, h('input', { id: 'find', type: 'search', placeholder: t('searchNotes'), 'aria-label': t('searchNotes'), oninput: (e) => { q = e.target.value.toLowerCase().trim(); paint(); } }), h('button.go.red', { type: 'button', 'aria-label': t('newNote'), onclick: () => editNote() }, ic('plus'))), out);
+  root.append(h('div.quick', null, h('input', { id: 'find', type: 'search', placeholder: t('searchNotes'), 'aria-label': t('searchNotes'), oninput: (e) => { said = e.target.value.trim(); q = said.toLowerCase(); paint(); } }), h('button.go.red', { type: 'button', 'aria-label': t('newNote'), onclick: () => editNote() }, ic('plus'))), out);
   return () => {
     const all = list('notes').sort((a, b) => b.pinned - a.pinned || b.updated - a.updated), hit = all.filter((n) => !q || n.text.toLowerCase().includes(q));
     const st = status();
-    out.replaceChildren(...[st, hit.length ? h('ul.notes', null, hit.map((n) => { const [a, ...rest] = n.text.split('\n'), long = a.length > 70; return h('li', { class: n.area }, h('button.paper', { type: 'button', onclick: () => editNote(n.id) }, !long && h('b', null, a), h('span.body', null, long ? n.text : rest.join('\n').trim()), h('span.small', null, h('span', null, near(day(new Date(n.updated)))), n.pinned && h('span', null, t('pinned'))))); })) : !st && h('p.soft', { style: 'margin-top:14px;max-width:52ch' }, t(all.length ? 'notesNoHit' : 'notesNone'))].filter(Boolean));
+    out.replaceChildren(...[st, hit.length ? h('ul.notes', null, hit.map((n) => { const [a, ...rest] = n.text.split('\n'), long = a.length > 70; return h('li', { class: n.area }, h('button.paper', { type: 'button', onclick: () => editNote(n.id) }, !long && h('b', null, a), h('span.body', null, long ? n.text : rest.join('\n').trim()), h('span.small', null, h('span', null, near(day(new Date(n.updated)))), n.pinned && h('span', null, t('pinned'))))); })) : !st && h('p.soft', { style: 'margin-top:14px;max-width:52ch' }, t(all.length ? 'notesNoHit' : 'notesNone')), q.length > 2 && prefs().files && link('files', t('f_ask', { q: said }), () => { mem.set('ask', said); drive.box.show = ''; location.hash = '#files'; })].filter(Boolean));
   };
 }
 
@@ -461,27 +458,29 @@ function automatic() {
 function settings() {
   const p = prefs(), name = h('input.field', { id: 'st-name', value: p.name || '', maxlength: 40, autocomplete: 'given-name', onchange: () => { setPref({ name: name.value.trim() }); } });
   const conn = h('ul.conn'), row = (l, v) => h('li', null, h('span', null, l), h('span', { class: v === 'ok' ? 'ok' : v && v !== '…' ? 'no' : 'soft' }, v === 'ok' ? t('c_ok') : v === '…' ? t('c_wait') : v || t('c_unk')));
-  const draw = (r = {}) => conn.replaceChildren(row('Gmail', r.mail), row('Google Calendar', r.cal), row(t('c_brain'), r.brain), h('li', null, h('span', null, t('c_store')), h('span', { class: state.mode === 'cloud' ? 'ok' : 'soft' }, t(state.mode === 'cloud' ? 'c_cloud' : 'c_device'))));
+  const draw = (r = {}) => conn.replaceChildren(row('Gmail', r.mail), row('Google Calendar', r.cal), row('Google Drive', r.drive), row(t('c_brain'), r.brain), h('li', null, h('span', null, t('c_store')), h('span', { class: state.mode === 'cloud' ? 'ok' : 'soft' }, t(state.mode === 'cloud' ? 'c_cloud' : 'c_device'))));
   draw();
   sheet(t('settings'), automatic(), field(t('sName'), name), h('div.f', null, h('b', null, t('sLang')), h('div', { style: 'margin-top:5px' }, seg([['ms', 'Bahasa Melayu'], ['en', 'English']], lang(), (v) => { flip(v); settings(); }, t('sLang')))),
     h('div', null, h('b', null, t('sTone')), h('div', { style: 'margin-top:5px' }, seg(['warm', 'polite', 'short'].map((k) => [k, t('tone_' + k)]), p.tone || 'warm', (v) => setPref({ tone: v }), t('sTone')))),
-    h('div', null, h('b', null, t('sConn')), conn), h('button.go.quiet', { type: 'button', onclick: async () => { draw({ mail: '…', cal: '…', brain: '…' }); draw(await brain.check()); } }, t('sCheck')));
+    h('div', null, h('b', null, t('sConn')), conn), h('button.go.quiet', { type: 'button', onclick: async () => { draw({ mail: '…', cal: '…', drive: '…', brain: '…' }); draw(await brain.check()); } }, t('sCheck')));
 }
 
 // ---------- frame ----------
 const mail = (root) => mountMail(root, { able: () => able, ready: () => state.ready, pref: (o) => (o ? setPref(o) : prefs()), reply: (m) => replyMail(m), replyAll, task: mailTask, taskAll: mailTasks, write: () => newMail() });
 post.watch(() => paint(), (ms, out) => (out ? setDay(ms.map((m) => m.id), 'done') : ms.forEach((m) => setDay([m.id], post.stateOf(m)))));
-const VIEWS = { today: mountToday, mail, tasks: mountTasks, notes: mountNotes, goals: mountGoals };
+const files = (root) => ask.mountFiles(root, { able: () => able, ready: () => state.ready, pref: (o) => (o ? setPref(o) : prefs()), task: (o) => editTask(null, o), note: (text) => newNote({ text, area: 'me' }) });
+drive.watch(() => paint());
+const VIEWS = { today: mountToday, mail, files, tasks: mountTasks, notes: mountNotes, goals: mountGoals };
 let view = '', update = () => {}, queued = false;
 const paint = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; frame(); update(); }); } };
 
 function frame() {
-  const now = new Date(), sky = $('sky'), today = view === 'today', yard = view === 'mail', H = now.getHours() + now.getMinutes() / 60;
-  sky.classList.toggle('slim', !today && !yard); sky.classList.toggle('yardsky', yard);
+  const now = new Date(), sky = $('sky'), today = view === 'today', yard = view === 'mail' || view === 'files', H = now.getHours() + now.getMinutes() / 60;
+  sky.classList.toggle('slim', !today && !yard); sky.classList.toggle('yardsky', yard); sky.classList.toggle('linesky', view === 'files');
   const name = prefs().name;
-  $('hi').textContent = today ? t('hi_' + part(H)) + (name ? `, ${name}` : '') : t(view);
+  $('hi').textContent = today ? t('hi_' + part(H)) + (name ? `, ${name}` : '') : t(view === 'files' ? 'f_title' : view);
   $('hi').classList.toggle('long', $('hi').textContent.length > 20);
-  const line = yard ? headline() : null; $('date').textContent = line ? line[0] : longDay(now);
+  const line = view === 'files' ? ask.headline() : yard ? headline() : null; $('date').textContent = line ? line[0] : longDay(now);
   const hm = nowHM(now), hour = hours(hm);
   const items = [...list('tasks').filter((x) => !x.done && x.due === day() && x.time).map((x) => ({ id: x.id, time: x.time, title: x.title, kind: isLate(x) ? 'late' : x.area, go: () => editTask(x.id) })),
     ...todays().filter((e) => e.time && hours(e.time) + 1 > hour).map((e) => ({ id: e.id, time: e.time, title: e.title, kind: 'cal', go: () => sheet(e.title, h('p', null, clock(e.time)), e.place && h('p.soft', null, e.place), e.url && h('a.go', { href: e.url, target: '_blank', rel: 'noopener' }, t('cOpen', { app: 'Google Calendar' }))) }))];
@@ -490,7 +489,7 @@ function frame() {
   // A longer greeting makes the sky taller, so the kites keep their room.
   sky.style.height = today && sky.clientWidth < 900 ? Math.max(430, $('hi').parentNode.offsetTop + $('hi').parentNode.offsetHeight + 268) + 'px' : '';
   const key = [view, sky.clientWidth, sky.clientHeight, Math.floor(hour * 12), lang(), JSON.stringify(items)].join();
-  if (key !== frame.key) { frame.key = key; drawSky(sky, items, { slim: !today, yard, now, onPick: (x) => x.go() }); }
+  if (key !== frame.key) { frame.key = key; drawSky(sky, items, { slim: !today, yard: yard && view, now, onPick: (x) => x.go() }); }
 }
 function chrome() {
   document.documentElement.lang = lang();
@@ -499,12 +498,13 @@ function chrome() {
   $('topnav').replaceChildren(...Object.keys(VIEWS).map((v) => h('a', { href: '#' + v, 'aria-current': v === view && 'page' }, t(v))), h('button.go.red', { type: 'button', onclick: capture }, ic('mic'), t('capture')));
   $('langbtn').textContent = lang() === 'ms' ? 'EN' : 'BM'; $('langbtn').setAttribute('aria-label', `${$('langbtn').textContent}: ${t('switchTo')}`);
   $('mailbtn').replaceChildren(ic('mail')); $('mailbtn').setAttribute('aria-label', t('mail')); $('mailbtn').toggleAttribute('aria-current', view === 'mail');
+  $('filebtn').replaceChildren(ic('files')); $('filebtn').setAttribute('aria-label', t('f_title')); $('filebtn').toggleAttribute('aria-current', view === 'files');
   $('setbtn').replaceChildren(ic('gear')); $('setbtn').setAttribute('aria-label', t('settings'));
 }
 function show(force) {
   const v = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'today';
   if (v === view && !force) return;
-  if (v !== view) { scrollTo(0, 0); leave(); }
+  if (v !== view) { scrollTo(0, 0); leave(); ask.leave(); }
   view = v; chrome();
   $('view').replaceChildren(); update = VIEWS[v]($('view'));
   frame(); update();

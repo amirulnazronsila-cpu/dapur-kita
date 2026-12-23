@@ -214,6 +214,36 @@ export function sendOff(host, id, n, how) {
   }
 }
 
+// ---------- the clothesline: your files, pegged up like paper ----------
+export function drawLine(host, items, { blank = 0, label, onPick }) {
+  let l = host.querySelector('.ampai');
+  if (!l) { l = document.createElement('ul'); l.className = 'ampai'; host.append(l); }
+  const show = items.length ? items : Array.from({ length: blank }, (_, i) => ({ id: 'blank' + i, blank: true })), key = JSON.stringify([label, show.map((f) => [f.id, f.title, f.n, f.dim, f.on])]);
+  l.setAttribute('aria-label', label); if (l.dataset.key === key) return;
+  const had = new Set([...l.querySelectorAll('[data-id]')].map((e) => e.dataset.id)), focus = l.contains(document.activeElement) && document.activeElement.dataset.id, same = show.filter((f) => had.has(f.id)).length > show.length / 2, x = l.scrollLeft;
+  l.dataset.key = key;
+  const N = show.length, sag = (k) => 5 + 13 * (1 - ((k / N) * 2 - 1) ** 2), el = (t, c, ...kids) => { const e = document.createElement(t); if (c) e.className = c; e.append(...kids); return e; };
+  const rope = (a, b) => S('svg', { viewBox: '0 0 100 24', preserveAspectRatio: 'none', class: 'rope', 'aria-hidden': 'true' }, S('path', { d: `M0 ${a} L100 ${b}`, 'vector-effect': 'non-scaling-stroke' }));
+  const hang = (f, i) => {
+    const b = el(f.blank ? 'span' : 'button', `cloth k-${f.kind || 'none'}${f.dim ? ' dim' : ''}${f.on ? ' on' : ''}`, el('i'), el('i'));
+    if (!f.blank) {
+      b.type = 'button'; b.dataset.id = f.id; b.title = f.title; b.append(el('b', '', f.title.replace(/\.(pdf|docx?|xlsx?|pptx?|csv|txt)$/i, '').replace(/_/g, ' ')), paper(f.kind)); if (f.n) b.append(el('em', 'num', String(f.n)));
+      if (f.on) b.setAttribute('aria-pressed', 'true'); b.onclick = () => onPick(f);
+    }
+    b.style.setProperty('--d', `${(i % 5) * -1.1}s`);
+    const li = el('li', had.has(f.id) || f.blank ? '' : 'in', rope(sag(i), sag(i + 1)), b); li.style.cssText = `--y:${((sag(i) + sag(i + 1)) / 2).toFixed(1)}px;--i:${i}`; if (f.blank) li.setAttribute('aria-hidden', 'true'); return li;
+  };
+  l.replaceChildren(...show.map(hang));
+  l.scrollLeft = same ? x : 0;
+  if (focus) (l.querySelector(`[data-id="${CSS.escape(focus)}"]`) || l.querySelector('button'))?.focus({ preventScroll: true });
+}
+const small = (...d) => S('svg', { viewBox: '0 0 30 22', width: 30, height: 22, class: 'fkind', 'aria-hidden': 'true' }, ...d.map((x) => S('path', { d: x })));
+// What kind of file it is, drawn the way its page looks.
+const paper = (k) => ({
+  doc: () => small('M3 4h22M3 9h24M3 14h20M3 19h13'), sheet: () => small('M3 3h24v16H3zM3 8.3h24M3 13.6h24M11 3v16M19 3v16'), slides: () => small('M3 3h24v14H3zM15 17v3M8 13v-3M13 13V7M18 13v-4M23 13V8'),
+  image: () => small('M3 3h24v16H3zM3 17l8-8 6 6 4-4 6 6M20.5 7.2h.1'), video: () => small('M3 3h24v16H3zM12.5 7.5v7l6-3.5z'), other: () => small('M4 6h8l2.5 3H26v10H4z'),
+}[k] || (() => { const s = small(); const t = S('text', { x: 0, y: 17 }); t.textContent = 'PDF'; s.append(t); return s; }))();
+
 // Let one go: it climbs out of the sky.
 export function letGo(host, id) {
   const k = host.querySelector(`.kite[data-id="${CSS.escape(id)}"]`);
