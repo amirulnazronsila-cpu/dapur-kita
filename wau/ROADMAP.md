@@ -19,7 +19,7 @@ Separate from Dapur Kita: nothing here is part of that app or its build.
 | 3 | Full email helper: sort the whole inbox into four piles, read, draft in batches, write new emails, archive, move to bin with undo | A full inbox can be cleared from one screen | Done |
 | 4 | Ask my files: questions answered from Google Drive, with a link to the file each answer came from | Every answer names its source | Done |
 | 5 | Weekly review: what was done, what slipped, what next week needs | One page each week, with goals moved on from it | Done |
-| 6 | Windows app plus Beeper on the computer, so WhatsApp, Telegram and Instagram messages can really be read and answered from Wau (computer must be on) | A real message is read and answered from Wau | Joined to a real Beeper, and chats are read. The first real answer did not arrive, so sending was tightened and can now be tested with one press. Waiting for that test |
+| 6 | Windows app plus Beeper on the computer, so WhatsApp, Telegram and Instagram messages can really be read and answered from Wau (computer must be on) | A real message is read and answered from Wau | Done: the owner reads real WhatsApp chats in Wau and says the sending test passed (23 December 2026). To check: that test left no record in Wau's store, so find out whether the Windows app saves there |
 | 7 | YouTube, Instagram and TikTok: comments and numbers for your own channels | New comments appear in the briefing | |
 
 ## Limits worth knowing
