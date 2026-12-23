@@ -3,7 +3,9 @@ import { state, hooks, open, put, del, list, get, patch, newId } from './store.j
 import { day, plus, gap, hours, nowHM, clock, short, longDay, near, part, parse, toDate, weekday } from './when.js';
 import * as brain from './brain.js';
 import * as auto from './auto.js';
-import { drawSky, letGo, wau, picture } from './sky.js';
+import { drawSky, letGo, wau } from './sky.js';
+import { iconPng } from './icon.js';
+import { placeCard, placeRow } from './place.js';
 import { $, h, ic, link, seg, field, mem, dictate, toast, sheet, shut, whenShut } from './ui.js';
 import * as post from './mail.js';
 import { mountMail, headline, leave } from './inbox.js';
@@ -142,7 +144,7 @@ function mountToday(root) {
       ...tasks.map((x) => ({ k: x.done ? '~' : x.due < now ? ' ' : x.time || '}', el: taskRow(x, { date: x.due < now && !x.done }) }))].sort((x, y) => x.k.localeCompare(y.k, 'en') || 0);
     rows.sort((x, y) => (x.k < y.k ? -1 : x.k > y.k ? 1 : 0));
     b.replaceChildren(h('section', null, h('div.head', null, h('h2', null, t('todayList')), h('button.round', { type: 'button', 'aria-label': t('newTask'), onclick: () => editTask(null, { due: now }) }, ic('plus'))), status(), rows.length ? h('ul.rows', null, rows.map((r) => r.el)) : state.ready && h('p.soft', null, t('todayNone')),
-      able?.mcp && prefs().on && auto.remind().on === undefined && tasks.some(auto.ahead) && h('div.offer', null, h('p', null, t('rem_ask')), h('div.acts', null, h('button.pill.on', { type: 'button', onclick: async () => { if (await alerts({ on: true, lead: 10 })) toast(t('rem_ok')); } }, ic('bell'), t('rem_yes')), h('button.pill.bare', { type: 'button', onclick: () => setPref({ remind: { on: false } }) }, t('rem_nah')))), weekCard()));
+      able?.mcp && prefs().on && auto.remind().on === undefined && tasks.some(auto.ahead) && h('div.offer', null, h('p', null, t('rem_ask')), h('div.acts', null, h('button.pill.on', { type: 'button', onclick: async () => { if (await alerts({ on: true, lead: 10 })) toast(t('rem_ok')); } }, ic('bell'), t('rem_yes')), h('button.pill.bare', { type: 'button', onclick: () => setPref({ remind: { on: false } }) }, t('rem_nah')))), weekCard(), placeCard(() => paint())));
   };
 }
 // People waiting in WhatsApp, Telegram or Instagram, where this device can read them. A quiet way in where it could be set up.
@@ -486,7 +488,7 @@ function settings() {
   const conn = h('ul.conn'), row = (l, v) => h('li', null, h('span', null, l), h('span', { class: v === 'ok' ? 'ok' : v && v !== '…' ? 'no' : 'soft' }, v === 'ok' ? t('c_ok') : v === '…' ? t('c_wait') : v || t('c_unk')));
   const draw = (r = {}) => conn.replaceChildren(row('Gmail', r.mail), row('Google Calendar', r.cal), row('Google Drive', r.drive), row(t('c_brain'), r.brain), h('li', null, h('span', null, t('c_chats')), h('span', { class: chats.ready() && !chats.box.err ? 'ok' : 'soft' }, chats.box.err || t(chats.ready() ? 'c_ok' : 'c_later'))), h('li', null, h('span', null, t('c_store')), h('span', { class: state.mode === 'cloud' ? 'ok' : 'soft' }, t(state.mode === 'cloud' ? 'c_cloud' : 'c_device'))));
   draw();
-  sheet(t('settings'), automatic(), field(t('sName'), name), h('div.f', null, h('b', null, t('sLang')), h('div', { style: 'margin-top:5px' }, seg([['ms', 'Bahasa Melayu'], ['en', 'English']], lang(), (v) => { flip(v); settings(); }, t('sLang')))),
+  sheet(t('settings'), placeRow(), automatic(), field(t('sName'), name), h('div.f', null, h('b', null, t('sLang')), h('div', { style: 'margin-top:5px' }, seg([['ms', 'Bahasa Melayu'], ['en', 'English']], lang(), (v) => { flip(v); settings(); }, t('sLang')))),
     h('div', null, h('b', null, t('sTone')), h('div', { style: 'margin-top:5px' }, seg(['warm', 'polite', 'short'].map((k) => [k, t('tone_' + k)]), p.tone || 'warm', (v) => setPref({ tone: v }), t('sTone')))),
     h('div', null, h('b', null, t('sConn')), conn), h('button.go.quiet', { type: 'button', onclick: async () => { draw({ mail: '…', cal: '…', drive: '…', brain: '…' }); draw(await brain.check()); } }, t('sCheck')));
 }
@@ -499,7 +501,7 @@ drive.watch(() => paint());
 const weekly = (root) => review.mountWeek(root, { able: () => able, ready: () => state.ready, pref: prefs, paint: () => paint(), task: (o) => editTask(null, o), edit: (id) => editTask(id), add: newTask, goal: (id) => editGoal(id) });
 week.watch(() => paint());
 const talks = (root) => table.mountTalk(root, { able: () => able, ready: () => state.ready, pref: (o) => (o ? setPref(o) : prefs()), task: (o) => editTask(null, o), safe: () => replyChat() });
-chats.watch(() => paint(), prefs, picture); hooks.chats = hooks.outbox = hooks.prefs = () => chats.arrive();
+chats.watch(() => paint(), prefs, (size) => iconPng(size, { round: true, tiny: size < 100 })); hooks.chats = hooks.outbox = hooks.prefs = () => chats.arrive();
 // On a phone, email and messages share one place.
 const duo = h('nav.seg.duo');
 const drawDuo = () => { const n = chats.ready() ? chats.waiting().length : 0, k = [view, lang(), n].join(); if (duo.dataset.k === k) return; duo.dataset.k = k; duo.setAttribute('aria-label', t('mailchat')); duo.replaceChildren(...['mail', 'chats'].map((v) => h('a', { href: '#' + v, 'aria-current': v === view && 'page' }, t(v), v === 'chats' && n > 0 && h('b', null, n)))); };

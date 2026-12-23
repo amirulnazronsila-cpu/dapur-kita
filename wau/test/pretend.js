@@ -140,7 +140,7 @@
     childProcess: { exec: async (cmd, { input }) => {
       may(); X.ran.push(cmd); await wait(8); if (X.nocurl) return { stdout: '', stderr: 'The system cannot find the path specified.', code: 1 }; if (X.closed) return { stdout: '', stderr: 'curl: (7) Failed to connect', code: 7 };
       const o = {}; for (const l of input.split('\n')) { const i = l.indexOf(' = '); if (i > 0) (o[l.slice(0, i)] ||= []).push(l.slice(i + 3)); }
-      const [st, out] = await window.BEEP(unquote(o.request[0]), unquote(o.url[0]).replace('http://localhost:23373', ''), (o.header || []).map(unquote).find((x) => /^Auth/.test(x))?.slice(15), o['data-raw'] ? JSON.parse(unquote(o['data-raw'][0])) : null);
+      const [st, out] = await window.BEEP(unquote(o.request[0]), unquote(o.url[0]).replace('http://localhost:23373', ''), (o.header || []).map(unquote).find((x) => /^Auth/.test(x))?.slice(15), o['data-raw'] ? ((x) => (/^\{/.test(x) ? JSON.parse(x) : x))(unquote(o['data-raw'][0])) : null);
       return { stdout: JSON.stringify(out) + '\n' + st, stderr: '', code: 0, truncated: false };
     } },
   };

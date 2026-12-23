@@ -8,7 +8,8 @@ import { newLink, seal, unseal, tag, isCode } from './seal.js';
 export { pc };
 
 // step: '' not known yet, access, beeper, key, apps, on
-export const box = { step: '', err: '', busy: false, apps: [], chats: [], alive: false, seen: 0, codeBad: false };
+// rights: what the key may do, null when Beeper does not say
+export const box = { step: '', err: '', busy: false, apps: [], chats: [], alive: false, seen: 0, codeBad: false, rights: null };
 let tell = () => {}, pref = () => ({}), icon = null, timer = 0, full = 0;
 const now = () => Date.now(), HOLDER = 'pc-' + newId();
 export const watch = (f, prefs, picture) => { tell = f; pref = prefs; icon = picture; };
@@ -56,16 +57,17 @@ export async function connect() {
   box.busy = true; tell();
   try {
     await bee.alive(); box.alive = true;
-    if (!bee.hasKey() && !(await bee.load())) { box.step = 'key'; box.err = ''; } else { box.apps = await bee.accounts(); if (box.apps.length) await refresh(true); box.step = box.apps.length ? 'on' : 'apps'; box.err = ''; }
+    if (!bee.hasKey() && !(await bee.load())) { box.step = 'key'; box.err = ''; } else { box.apps = await bee.accounts(); if (box.apps.length) await refresh(true); box.step = box.apps.length ? 'on' : 'apps'; box.err = ''; if (!box.rights) bee.rights().then((r) => { if (r) { box.rights = r; tell(); } }); }
   } catch (e) { trouble(e); }
   box.busy = false; tell(); if (box.step !== 'access' && !(box.step === 'key' && box.alive)) again(); if (box.step === 'on') passOn();
 }
 export async function allow() { try { await askAccess(); box.err = ''; } catch (e) { box.err = bee.why(e); } return connect(); }
 export async function reallow() { await manage(); return connect(); }
 export async function giveKey(key) { // tried first, kept only if it works
-  await bee.accounts(key); await bee.setKey(key); box.step = ''; return connect();
+  await bee.accounts(key); const r = await bee.rights(key); if (r && !r.write) throw { code: 'no_right' }; // one that can only read would fail at the first answer
+  await bee.setKey(key); box.rights = r; box.step = ''; return connect();
 }
-export async function takeKey(set) { if (bee.link()) await unlink(set); await bee.dropKey(); clearTimeout(timer); talks.clear(); Object.assign(box, { step: '', err: '', chats: [], apps: [] }); return connect(); }
+export async function takeKey(set) { if (bee.link()) await unlink(set); await bee.dropKey(); clearTimeout(timer); talks.clear(); Object.assign(box, { step: '', err: '', chats: [], apps: [], rights: null }); return connect(); }
 export const check = async () => { clearTimeout(timer); full = 0; await tick(); };
 async function refresh(all) {
   all ||= now() - full > 6e5; const got = await bee.chats(all ? 90 : 40); if (all) full = now();
@@ -86,6 +88,7 @@ export async function read(id, again) {
   try {
     const p = await bee.messages(id), have = new Set(p.items.map((m) => m.id)), first = p.items[0]?.at || '', mine = p.items.filter((m) => m.me);
     const older = (k.items || []).filter((m) => !m.own && !have.has(m.id) && m.at < first), own = (k.items || []).filter((m) => m.own && now() - Date.parse(m.at) < 6e5 && !mine.some((x) => flat(x.text) === flat(m.text) && Date.parse(x.at) > Date.parse(m.at) - 12e4));
+    for (const m of mine) if (lost.some((x) => x.chat === id && flat(x.text) === flat(m.text) && Math.abs(Date.parse(m.at) - x.at) < 12e4)) m.bad = true;
     k.items = [...older, ...p.items, ...own]; if (!older.length) { k.more = p.more; k.cursor = p.cursor; }
   } catch (e) { k.err = bee.why(e); }
   k.busy = false; tell();
@@ -96,12 +99,44 @@ export async function earlier(id) {
   k.busy = false; tell();
 }
 // Sends once. Resolves to sent, going (Beeper is still at it), queued (the computer will do it) or fails with the reason.
-export async function send(id, text) {
+export async function send(id, text, onLate) {
   if (mode() === 'phone') return queue(id, { do: 'reply', text });
-  const at = new Date().toISOString(), r = await bee.send(id, text); if (r.st === 'fail') throw { code: 'fail', note: r.note };
-  const said = { id: 'own' + newId(), me: true, own: true, at, text }, k = talks.get(id), c = find(id);
+  const at = new Date().toISOString(); let r; try { r = await bee.send(id, text); } catch (e) { if (e?.code === 'no_right') { box.rights = { read: true, write: false }; tell(); } throw e; } if (r.st === 'fail') throw { code: 'fail', note: r.note };
+  const said = { id: 'own' + newId(), me: true, own: true, at, text, ...(r.st === 'going' && { going: true }) }, k = talks.get(id), c = find(id);
+  if (r.ref) follow(r.ref, said, c, onLate); else if (r.st === 'sent') prove();
   if (k?.items) k.items = [...k.items, said]; if (c) { c.last = c.said = said; c.unread = 0; }
   bee.markRead(id).catch(() => {}); setTimeout(() => read(id, true), 2500); if (icon) tray(icon, tip()); tell(); passOn(); return r.st;
+}
+// An answer whose last word is not in yet is watched for ten minutes. One that fails late comes back to the person, words and all.
+let lost = []; const nap = (s) => new Promise((r) => setTimeout(r, s * 1000));
+async function follow(ref, said, c, onLate) {
+  for (const s of [2, 3, 5, 10, 20, 40, 80, 160, 280]) {
+    await nap(s); let f; try { f = await bee.fate(ref); } catch { continue; } if (f.st === 'going') continue;
+    delete said.going; if (f.st === 'taken') { tell(); continue; }
+    if (f.st === 'ok') prove(); else { said.bad = true; if (onLate) onLate(f.note); lost = [{ id: 'late' + newId(), chat: ref.chat, who: c?.name || '…', app: c?.app, text: said.text, at: Date.parse(said.at), st: 'fail', why: f.note }, ...lost].slice(0, 20); }
+    if (c) read(c.id, true); return tell();
+  }
+}
+// Whether a real message has been taken by a real app from this computer at least once.
+const prove = () => { try { localStorage.setItem('wau.sent', '1'); } catch { /* asked again next time */ } };
+export const proven = () => { try { return !!localStorage.getItem('wau.sent'); } catch { return true; } };
+// One real message, sent only when the person presses the button, with every step looked at.
+// What it found is kept in Wau's own store without any name, number, message or key, so a fault can be found without guessing.
+const plain = (s) => (String(s || '').match(/\b[a-z]{2,20}\b/g) || []).slice(0, 16).join(' '), coded = (s) => String(s || '').replace(/[^A-Za-z_. ]/g, '').slice(0, 60);
+export function arrived() { const { id, ...r } = list('prefs').find((x) => x.id === 'trial') || {}; put('prefs', 'trial', { ...r, st: 'ok', last: 'seen' }); prove(); tell(); } // the person saw it on the phone, though the app never said so
+export async function trial(id, text, on) {
+  const c = find(id), at = now(), r = { at, self: !!c.self, app: c.app, step: '' }, go = (k) => { r.step = k; on(k); };
+  const end = async (st, o) => { await put('prefs', 'trial', { ...r, st, ms: now() - at }); check(); return { st, app: c.app, step: r.step, ...o }; };
+  try {
+    go('open'); r.beeper = (await bee.alive()).version;
+    go('key'); const g = await bee.rights(); r.key = g ? (g.write ? 'write' : 'read') : 'unknown'; if (g) box.rights = g; if (g && !g.write) throw { code: 'no_right' };
+    go('app'); const a = (await bee.accounts()).filter((x) => x.app === c.app); if (a.length && !a.some((x) => x.ok)) throw { code: 'app_off' };
+    go('send'); const s = await bee.send(id, text); if (s.st === 'fail') { r.step = 'taken'; r.why = coded(s.why); throw { code: 'fail', note: s.note }; }
+    go('taken'); let f = { st: s.ref ? 'going' : s.st === 'sent' ? 'ok' : 'going' };
+    for (const n of s.ref ? [2, 3, 5, 10, 15, 25] : []) { await nap(n); f = await bee.fate(s.ref).catch(() => f); if (['ok', 'fail'].includes(f.st) || (f.st === 'taken' && now() - at > 2e4)) break; }
+    r.last = f.st; if (f.st === 'fail') { r.why = coded(f.why); throw { code: 'fail', note: f.note }; }
+    if (f.st !== 'ok') return await end('slow'); prove(); return await end('ok', { at: now() });
+  } catch (e) { r.code = String(e?.code || 'other').slice(0, 20); r.http = e?.status || 0; r.words = plain(e?.note || e?.detail); return await end('fail', { code: r.code, note: e?.note, why: bee.why(e) }); }
 }
 export function skip(id, back) { const c = find(id); if (!c) return; note(c.id, back ? '' : mark(c)); if (mode() === 'phone') queue(id, { do: back ? 'unskip' : 'skip', n: mark(c) }).catch(() => {}); tell(); passOn(); }
 export async function seen(id) { if (mode() === 'phone') { await queue(id, { do: 'read' }); note(id, mark(find(id))); } else { await bee.markRead(id); const c = find(id); if (c) { c.unread = 0; c.named = false; } passOn(); } tell(); }
@@ -148,7 +183,7 @@ export async function deliver() {
       await bee.setDone(oid);
       if (x.do !== 'reply') { if (x.do === 'read') { await bee.markRead(c.id).catch(() => {}); c.unread = 0; } else if (x.n === farMark(c)) note(c.id, x.do === 'skip' ? mark(c) : ''); await del('outbox', oid); tell(); setTimeout(passOn, 50); continue; }
       o.took = now(); await end('sending');
-      try { await send(c.id, String(x.text).slice(0, 4000)); await end('sent'); } catch (e) { await end(e?.code === 'unsure' ? 'unsure' : 'fail', e?.note || ''); }
+      try { await send(c.id, String(x.text).slice(0, 4000), (why) => end('fail', why || '')); await end('sent'); } catch (e) { await end(e?.code === 'unsure' ? 'unsure' : 'fail', e?.note || ''); }
     }
   } finally { posting = false; if (more) { more = false; setTimeout(deliver, 50); } }
 }
@@ -171,7 +206,7 @@ export const pcSeen = () => list('chats').find((x) => x.id === 'pc')?.at || 0;
 export const pcOn = () => now() - pcSeen() < 11 * 6e4;
 async function queue(chat, x) { const id = newId(), at = now(), c = find(chat), all = { ...x, chat, at, who: c?.name, app: c?.app }; notes.set(id, all); await put('outbox', id, { st: 'wait', at, box: await seal(code(), 'outbox/' + id, all) }); return 'queued'; }
 const sentFrom = (chat) => list('outbox').filter((o) => { const x = notes.get(o.id); return x?.do === 'reply' && x.chat === chat && !(o.st === 'sent' && far.get(chat)?.msgs.some((m) => m.me && flat(m.text) === flat(x.text))); }).sort((a, b) => a.at - b.at).map((o) => ({ id: o.id, me: true, at: new Date(o.at).toISOString(), text: notes.get(o.id).text, st: o.st, why: whys.get(o.id), out: true }));
-export const cancel = (id) => del('outbox', id);
+export const cancel = (id) => { if (!lost.some((x) => x.id === id)) return del('outbox', id); lost = lost.filter((x) => x.id !== id); tell(); };
 // Answered from here already, unless they have written again since.
 const answered = (c) => mode() === 'phone' && sentFrom(c.id).some((m) => ['wait', 'sending', 'sent'].includes(m.st) && m.at > late(c));
-export const outs = () => (mode() === 'phone' && code() ? list('outbox') : []).map((o) => ({ ...o, x: notes.get(o.id) })).filter((o) => o.x?.do === 'reply' && o.st !== 'sent').sort((a, b) => b.at - a.at).map((o) => ({ id: o.id, chat: o.x.chat, who: o.x.who || '…', app: o.x.app, text: o.x.text, st: o.st, why: whys.get(o.id) }));
+export const outs = () => (mode() === 'pc' ? lost : (mode() === 'phone' && code() ? list('outbox') : []).map((o) => ({ ...o, x: notes.get(o.id) })).filter((o) => o.x?.do === 'reply' && o.st !== 'sent').sort((a, b) => b.at - a.at).map((o) => ({ id: o.id, chat: o.x.chat, who: o.x.who || '…', app: o.x.app, text: o.x.text, st: o.st, why: whys.get(o.id) })));

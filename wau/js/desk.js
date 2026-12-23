@@ -12,11 +12,11 @@ const CURL = { win32: '%SystemRoot%\\System32\\curl.exe -q -sS -K -' }, UNIX = '
 export const HOME = 'http://localhost:23373', KEY = /^[\x21-\x7e]{8,2000}$/;
 const quoted = (s) => `"${String(s).replace(/[\\"]/g, '\\$&').replace(/\n/g, '\\n').replace(/\r/g, '\\r').replace(/\t/g, '\\t')}"`;
 const ascii = (s) => s.replace(/[^\x20-\x7e]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
-export function settings({ method = 'GET', path, key, body, wait = 20 }) {
-  if (!/^\/v1\/[\x21-\x7e]*$/.test(path) || !/^(GET|POST)$/.test(method)) throw { code: 'bad_call' };
+export function settings({ method = 'GET', path, key, body, form, wait = 20 }) {
+  if (!/^(\/v1\/[\x21-\x7e]*|\/oauth\/(introspect|userinfo))$/.test(path) || !/^(GET|POST)$/.test(method)) throw { code: 'bad_call' };
   if (key && !KEY.test(key)) throw { code: 'bad_key' };
   return [`url = ${quoted(HOME + path)}`, `request = ${quoted(method)}`, 'proto = "=http"', 'noproxy = "*"', 'globoff', 'connect-timeout = 5', `max-time = ${+wait}`, `write-out = ${quoted('\n%{http_code}')}`,
-    key && `header = ${quoted(`Authorization: Bearer ${key}`)}`, ...(body ? ['header = "Content-Type: application/json"', `data-raw = ${quoted(ascii(JSON.stringify(body)))}`] : [])].filter(Boolean).join('\n') + '\n';
+    key && `header = ${quoted(`Authorization: Bearer ${key}`)}`, ...(body ? ['header = "Content-Type: application/json"', `data-raw = ${quoted(ascii(JSON.stringify(body)))}`] : []), form && `data-raw = ${quoted(Object.entries(form).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join('&'))}`].filter(Boolean).join('\n') + '\n';
 }
 export function answer({ stdout = '', stderr = '', code, truncated }) {
   if (code === 7) throw { code: 'closed' }; // nobody home: Beeper is not running, or its switch is off
@@ -49,7 +49,7 @@ export async function begin(icon) {
   if (d?.fs) {
     pc.here = true; pc.os = await d.os.platform().catch(() => 'win32');
     pc.access = await d.permissions.state('full-access').catch(() => 'unavailable');
-    icon?.(256).then((png) => png && d.app.dock.setIcon(png)).catch(() => {});
+    icon?.(512).then((png) => png && d.app.dock.setIcon(png)).catch(() => {});
     d.window.setOptions({ width: 1240, height: 860, minWidth: 380, minHeight: 560 }).catch(() => {}); // the same every time, or the window would reload for ever
   } else if (d?.install) pc.install = await d.install.state().catch(() => 'unavailable');
   pc.known = true; return pc;

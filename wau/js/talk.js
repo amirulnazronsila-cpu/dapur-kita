@@ -32,7 +32,7 @@ function wordsOf(text) {
 }
 const KIND = { voice: 'sound', audio: 'sound', file: 'files', gone: 'x' };
 function bubble(m, c, join, act) {
-  const st = m.st && t(m.st === 'fail' && m.why === 'gone' ? 'o_gone' : 'o_' + m.st);
+  const st = m.going && !m.bad ? t('o_going') : m.st && t(m.st === 'fail' && m.why === 'gone' ? 'o_gone' : 'o_' + m.st);
   return h('li', { class: `${m.me ? 'mine' : ''} ${join ? 'join' : ''} ${m.notice ? 'notice' : ''}` }, c.group && !m.me && !join && !m.notice && h('b.from', null, m.who),
     h('div.said', { dir: 'auto' }, m.kind && h('span.kind', null, KIND[m.kind] && ic(KIND[m.kind]), kindOf(m)), m.text && h('p', null, wordsOf(m.text))),
     m.lone && h('small', null, t('t_onlyin')), h('small', null, clock(nowHM(new Date(m.at))), (st || m.bad) && h('span', { class: m.bad || ['fail', 'unsure', 'old'].includes(m.st) ? 'no' : '' }, `, ${st || t('o_fail')}`)),
@@ -105,7 +105,7 @@ export function mountTalk(root, app) {
   const err = () => box.err && h('p.warn', { role: 'alert' }, box.err);
 
   // On the computer, until Beeper is joined: three steps that tick themselves.
-  let trying = false, keyErr = '';
+  let trying = false, keyErr = '', testing = false;
   function steps() {
     const ok2 = pc.access === 'granted', ok1 = box.alive, again = pc.access === 'prompt' && localStorage.getItem('wau.pc');
     const allow = h('button.go.red', { type: 'button', onclick: () => ch.allow() }, t('b_2go'));
@@ -121,6 +121,29 @@ export function mountTalk(root, app) {
       step(3, false, [h('p', null, t('b_3B')), trying ? h('p.soft', { role: 'status' }, t('b_trying')) : ok1 && ok2 && [field(t('b_key'), key), h('p.soft.small', null, t('b_keyB')), (keyErr || err()) && h('p.warn', { role: 'alert' }, keyErr || box.err), h('button.go.red', { type: 'button', onclick: save }, t('b_3go'))]])),
       h('div.narrow', null, facts()));
   }
+  // One real message, to a chat the person picks, with each step ticked as it happens.
+  function trial() {
+    const words = t('x_text'), all = [...ch.waiting(), ...ch.rest()].filter((c) => !c.group && !c.ro && !c.bot), selves = all.filter((c) => c.self), picks = [...selves, ...all.filter((c) => !c.self).slice(0, selves.length ? 4 : 6)]; let to = selves[0]?.id || '';
+    const go = h('button.go.red', { type: 'button', disabled: !to }, t('x_go')), out = h('div', { role: 'status' }), pick = h('fieldset.picks', null, h('legend', null, t('x_who')), picks.map((c) => h('label', null, h('input', { type: 'radio', name: 'x-to', checked: c.id === to, onchange: () => { to = c.id; go.disabled = false; } }), h('span', null, h('b', null, c.self ? t('x_self', { app: c.app }) : c.name), h('small', null, c.self ? t('x_selfB') : c.app)))));
+    const STEPS = ['open', 'key', 'app', 'send', 'taken'];
+    go.onclick = async () => {
+      if (testing) return; const c = ch.find(to); if (!c) return; testing = true; [intro, pick, hint, go].forEach((e) => { if (e) e.hidden = true; });
+      const rows = Object.fromEntries(STEPS.map((k) => [k, h('li', null, h('i'), h('span', null, t('x_' + k, { app: c.app })))])), mark = (now, st) => { const at = STEPS.indexOf(now); STEPS.forEach((k, n) => { const v = n < at || st === 'ok' ? 'ok' : n === at ? st || 'now' : ''; rows[k].className = v; rows[k].firstChild.replaceChildren(...(v === 'ok' ? [ic('check')] : v === 'no' ? [ic('x')] : [])); }); };
+      const tail = h('div.tail'); out.replaceChildren(h('p.soft', null, `“${words}”, ${c.self ? t('x_self', { app: c.app }) : `${c.name}, ${c.app}`}`), h('ol.ticks', null, STEPS.map((k) => rows[k])), tail);
+      const r = await ch.trial(to, words, (k) => mark(k)); testing = false; mark(r.step, r.st === 'ok' ? 'ok' : r.st === 'fail' ? 'no' : 'now');
+      const who = c.name, app = c.app, say = r.st === 'ok' ? [h('h3', null, t('x_ok', { app })), h('p', null, t(c.self ? 'x_okSelf' : 'x_okOther', { app, who }))] : r.st === 'slow' ? [h('h3', null, t('x_slow', { app })), h('p', null, t('x_slowB', { app }))]
+        : [h('h3', null, t('x_bad')), h('p.warn', null, r.code === 'app_off' ? t('x_off', { app }) : r.code === 'fail' ? `${t('x_no', { app })} ${r.note || ''}`.trim() : r.code === 'unsure' ? t('t_unsure') : r.why)];
+      tail.replaceChildren(...say, h('div.tight', null, r.st === 'slow' && h('button.go.red', { type: 'button', onclick: () => { ch.arrived(); shut(); toast(t('x_gotOk')); } }, t('x_got')), r.code === 'no_right' && h('button.go.red', { type: 'button', onclick: newKey }, t('b_swap')), h('button.go.quiet', { type: 'button', onclick: () => ch.openIn(to) }, ic('out'), t('t_beeper')), h('button.go.quiet', { type: 'button', onclick: trial }, t('x_again'))), h('p.soft.small', null, t('x_kept'))); tail.scrollIntoView({ block: 'nearest' });
+    };
+    const intro = h('p', null, t('x_B', { text: words })), hint = !selves.length && h('p.soft.small', null, t('x_noself')); sheet(t('x_T'), intro, picks.length ? pick : h('p.soft', null, t('t_noneB')), hint, go, out);
+  }
+  // A key that can only read cannot answer anyone. Another one can take its place without starting over.
+  function newKey() {
+    const key = h('input.field', { id: 'bk-new', type: 'password', autocomplete: 'off', autocapitalize: 'off', spellcheck: 'false' }), e = h('p.warn', { role: 'alert', hidden: true }), go = h('button.go.red', { type: 'button' }, t('b_3go'));
+    const save = async () => { const k = key.value.replace(/^\s*bearer\s+/i, '').trim(); if (!k || go.disabled) return key.focus(); go.disabled = true; e.hidden = true; try { await ch.giveKey(k); shut(); toast(t('b_swapped')); } catch (x) { e.textContent = why(x); e.hidden = false; go.disabled = false; } };
+    go.onclick = save; key.addEventListener('keydown', (x) => x.key === 'Enter' && save()); sheet(t('b_swap'), h('p', null, t('b_3B')), field(t('b_key'), key), h('p.soft.small', null, t('b_keyB')), e, go);
+  }
+  const prove = () => ch.mode() === 'pc' && (box.rights && !box.rights.write ? h('div.offer.stop', null, h('p', null, t('b_ro')), h('button.pill.on', { type: 'button', onclick: newKey }, t('b_swap'))) : !ch.proven() && h('div.offer', null, h('p', null, t('x_ask')), h('button.pill.on', { type: 'button', onclick: trial }, t('x_T'))));
   const facts = () => [h('h3', null, t('b_know')), h('ul.facts', null, ['b_open', 'b_keyB', 'b_again', 'b_risk'].map((k) => h('li', null, t(k))))];
   // Anywhere else: where to go to set it up.
   function away() {
@@ -138,7 +161,7 @@ export function mountTalk(root, app) {
   }
   const off = async () => { if ($('sheet').open) shut(); await ch.unlink(app.pref); toast(t('p_offOk')); };
   const status = () => ch.mode() === 'phone' && h('p.pcline', { class: ch.pcOn() ? 'on' : '' }, h('i'), ch.pcOn() ? t('p_on') : t('p_last', { when: ch.pcSeen() ? `${whenOf(ch.pcSeen())}${dayOf(ch.pcSeen()) === day() ? '' : `, ${clock(nowHM(new Date(ch.pcSeen())))}`}` : '…' }));
-  const outbox = (os) => os.length > 0 && h('section.outs', { 'aria-label': t('o_T') }, h('div.mhead', null, h('h2', null, t('o_T'))), h('ul', null, os.map((o) => { const bad = ['fail', 'unsure', 'old'].includes(o.st); return h('li', null, h('div', null, h('b', null, o.who), h('p', null, o.text), h('span', { class: bad ? 'no' : 'soft' }, t(o.st === 'fail' && o.why === 'gone' ? 'o_gone' : 'o_' + o.st), o.st === 'fail' && o.why && o.why !== 'gone' && `: ${o.why}`)),
+  const outbox = (os) => os.length > 0 && h('section.outs', { 'aria-label': t('o_T') }, h('div.mhead', null, h('h2', null, t(pc.here ? 'o_Tpc' : 'o_T'))), h('ul', null, os.map((o) => { const bad = ['fail', 'unsure', 'old'].includes(o.st); return h('li', null, h('div', null, h('b', null, o.who), h('p', null, o.text), h('span', { class: bad ? 'no' : 'soft' }, t(o.st === 'fail' && o.why === 'gone' ? 'o_gone' : 'o_' + o.st), o.st === 'fail' && o.why && o.why !== 'gone' && `: ${o.why}`)),
     o.st === 'wait' ? h('button.pill', { type: 'button', 'aria-label': `${t('o_cancel')}: ${o.who}`, onclick: () => ch.cancel(o.id) }, t('o_cancel')) : bad && h('button.pill', { type: 'button', onclick: () => { const c = ch.find(o.chat); ch.cancel(o.id); if (c && o.st !== 'unsure') { mem.set('k.' + c.id, o.text); act.open(c); } } }, t(ch.find(o.chat) && o.st !== 'unsure' ? 'o_again' : 'gotIt'))); })));
 
   // Connections, the phone, and taking the key away again.
@@ -147,7 +170,7 @@ export function mountTalk(root, app) {
     const draw = () => {
       const code = ch.linkCode(), phone = ch.mode() === 'phone';
       if (phone) return body.replaceChildren(status(), h('p', null, t('p_noneB')), h('button.go.quiet', { type: 'button', onclick: off }, t('p_offPhone')));
-      body.replaceChildren(h('section', null, h('h3', null, t('t_apps')), rows), h('section.phone', null, h('h3', null, t('p_T')), h('p.soft', null, t('p_B')),
+      body.replaceChildren(h('section', null, h('h3', null, t('t_apps')), rows, h('button.go.quiet', { type: 'button', onclick: trial }, t('x_T'))), h('section.phone', null, h('h3', null, t('p_T')), h('p.soft', null, t('p_B')),
         code ? [h('p', null, t('p_code')), h('p.bigcode', { 'aria-label': [...code].join(' ') }, show(code)), h('button.go.quiet', { type: 'button', onclick: async (e) => { e.currentTarget.disabled = true; await ch.unlink(app.pref); toast(t('p_offOk')); draw(); } }, t('p_off'))]
           : h('button.go', { type: 'button', onclick: async (e) => { e.currentTarget.disabled = true; try { await ch.linkUp(app.pref); } catch (x) { toast(why(x)); } draw(); } }, t('p_start'))),
       h('section', null, h('h3', null, t('b_forget')), h('p.soft', null, t('b_forgetB')), h('button.go.quiet', { type: 'button', onclick: async () => { shut(); await ch.takeKey(app.pref); toast(t('b_forgot')); } }, t('b_forget'))), h('p.soft.small', null, t('b_risk')));
@@ -166,8 +189,8 @@ export function mountTalk(root, app) {
     if (box.step === 'on') try { localStorage.setItem('wau.pc', '1'); } catch { /* asked in full next time */ }
     const m = ch.mode(), state = !pc.known || !app.ready() ? 'wait' : m === 'pc' ? (box.step === '' ? 'wait' : on ? 'on' : 'steps') : m === 'phone' ? (ch.needsCode() ? 'code' : 'on') : 'away';
     const had = list.contains(document.activeElement) && document.activeElement, at = had && had.closest('.mrow')?.dataset.id, nth = had && at && [...had.closest('.mrow').querySelectorAll('button')].indexOf(had), slim = (c) => [c.id, c.name, c.unread, says(c), c.last?.at || c.at, c.named, c.app];
-    const key = state === 'on' ? [w.map(slim), g.map(slim), r.map(slim), os, box.err, wide() && sel, all, day(), m === 'phone' && [ch.pcOn(), !ch.pcOn() && ch.pcSeen()]] : state === 'steps' ? [box.step, pc.access, box.alive, box.err, trying, keyErr] : [pc.install, app.able()];
-    const changed = paint(list, [state, key], () => (state === 'wait' ? h('p.soft', { role: 'status' }, t('t_opening')) : state === 'steps' ? steps() : state === 'code' ? unlock() : state === 'away' ? away() : [err(), status(), outbox(os),
+    const key = state === 'on' ? [w.map(slim), g.map(slim), r.map(slim), os, box.err, wide() && sel, all, day(), m === 'phone' && [ch.pcOn(), !ch.pcOn() && ch.pcSeen()], box.rights, ch.proven()] : state === 'steps' ? [box.step, pc.access, box.alive, box.err, trying, keyErr] : [pc.install, app.able()];
+    const changed = paint(list, [state, key], () => (state === 'wait' ? h('p.soft', { role: 'status' }, t('t_opening')) : state === 'steps' ? steps() : state === 'code' ? unlock() : state === 'away' ? away() : [err(), status(), prove(), outbox(os),
       part('t_reply', w, 'one') || h('div.clear.left', null, h('h2', null, t('t_none')), h('p.soft', null, t('t_noneB'))), part('t_groups', g, 'group'), part('t_rest', r, 'rest', all ? 99 : 6),
       h('div.mfoot', null, m === 'pc' && link('again', t('t_check'), () => ch.check()), link('gear', t('t_manage'), connections))]));
     if (changed && at) (list.querySelector(`[data-id="${CSS.escape(at)}"]`)?.querySelectorAll('button')[nth] || list.querySelector('.mopen'))?.focus({ preventScroll: true });

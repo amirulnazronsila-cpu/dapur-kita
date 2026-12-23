@@ -10,7 +10,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = fileURLToPath(new URL('..', import.meta.url)), TYPE = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 export const server = http.createServer(async (q, r) => { try { const p = normalize(new URL(q.url, 'http://x').pathname).replace(/^\/$/, '/index.html'); const b = await readFile(join(ROOT, p)); r.writeHead(200, { 'content-type': TYPE[extname(p)] || 'text/plain' }); r.end(b); } catch { r.writeHead(404); r.end(); } });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
-export const URL0 = `http://127.0.0.1:${server.address().port}/`;
+export const URL0 = `http://0e6f8a2c-4b1d-4c3e-9f70-2a5b6c7d8e9f.localhost:${server.address().port}/`;
 export const browser = await chromium.launch();
 const at = (n) => Date.UTC(2026, 11, 20) + n * 60000;
 const task = (title, area, due, time, o = {}) => ({ title, area, due, time, note: '', goal: null, link: null, done: false, doneAt: null, created: at(1), ...o });

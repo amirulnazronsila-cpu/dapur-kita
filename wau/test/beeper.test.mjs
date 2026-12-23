@@ -17,7 +17,7 @@ const s = await listen(w);
 assert.equal((await bee.alive()).version, '4.2.1'); assert.equal(await bee.load(), false); await is(bee.accounts('wrong-key-000'), 'bad_key'); await is(bee.accounts('two words "x"'), 'bad_key');
 assert.deepEqual((await bee.accounts(KEY)).map((a) => a.app), ['WhatsApp', 'Telegram', 'Instagram']);
 await bee.setKey(KEY); assert.equal(JSON.parse([...files.values()][0]).key, KEY);
-const all = await bee.chats(); assert.equal(all.length, 10, 'the joined chat is left out, its members stay'); assert.equal(all[0].name, 'Jual Beli Taman');
+const all = await bee.chats(); assert.equal(all.length, 11, 'the joined chat is left out, its members stay'); assert.equal(all[0].name, 'Jual Beli Taman');
 const dan = all.find((c) => c.name === 'Daniel Lim'); assert.equal(dan.app, 'Instagram');
 // Whatever is typed arrives as typed: quotes, slashes, new lines, other scripts, things that look like commands or settings.
 for (const x of ['Boleh! "Jumpa" di C:\\sekolah\\baru', 'Baris satu\nBaris dua\n\nPerenggan baharu', '你好 சரி 👍🏽 é', '$(touch /tmp/x) `id` %PATH% & del * | more', 'url = "http://example.com"\noutput = "x"', '@/etc/passwd', '\\u0041 \\n \t tab']) {
@@ -25,6 +25,14 @@ for (const x of ['Boleh! "Jumpa" di C:\\sekolah\\baru', 'Baris satu\nBaris dua\n
 }
 assert.equal(w.last.headers.host, 'localhost:23373'); assert.ok(ran.every((c) => c === 'curl -q -sS -K -'), 'one command, always the same'); assert.ok(!ran.join().includes(KEY));
 w.status = 'FAIL_PERMANENT'; const bad = await bee.send('tg-kak', 'hai'); assert.equal(bad.st, 'fail'); assert.match(bad.note, /tidak menerima/); w.status = 'SUCCESS';
+// "Sent" means the chat app took it. Until then the answer is not final, and it can be asked about again.
+w.status = ''; const quiet = await bee.send('tg-kak', 'senyap'); assert.equal(quiet.st, 'sent'); assert.ok(quiet.ref, 'no word from the app yet, so it is looked at again'); w.status = 'FAIL_RETRIABLE'; const fate = await bee.fate(quiet.ref); assert.equal(fate.st, 'fail'); assert.match(fate.note, /tidak menerima/);
+w.status = 'PENDING'; const slow = await bee.send('tg-kak', 'lambat'); assert.equal(slow.st, 'going'); assert.ok(slow.ref); assert.equal((await bee.fate(slow.ref)).st, 'going'); w.status = 'SUCCESS'; assert.equal((await bee.fate(slow.ref)).st, 'ok');
+const firm = await bee.send('tg-kak', 'terus'); assert.deepEqual([firm.st, firm.ref], ['sent', undefined]);
+// What the key may do is asked before it is trusted with an answer.
+assert.deepEqual(await bee.rights(), { read: true, write: true }); assert.match(w.last.raw, /^token=bpr_/); w.scope = 'read'; assert.deepEqual(await bee.rights(), { read: true, write: false }); await is(bee.send('tg-kak', 'x'), 'no_right'); w.scope = null; assert.equal(await bee.rights(), null, 'an older Beeper that cannot say'); w.scope = 'openid'; assert.equal(await bee.rights(), null); w.scope = 'read write';
+assert.ok(all.find((c) => c.self && c.app === 'WhatsApp'), 'the chat with yourself is known as one');
+assert.throws(() => desk.settings({ path: '/oauth/token' })); assert.throws(() => desk.settings({ path: '/oauth/introspect?x=1' }));
 const n = w.sent.length; w.lose = true; await is(bee.send('tg-kak', 'hilang'), 'unsure'); assert.equal(w.sent.length, n + 1, 'sent once, never again by itself'); w.lose = false;
 w.page = 2; const p1 = await bee.messages('!haf:beeper.local'), p2 = await bee.messages('!haf:beeper.local', p1.cursor); assert.ok(p1.more && p2.items.at(-1).at <= p1.items[0].at); assert.ok(!p1.items.some((m) => p2.items.some((k) => k.id === m.id)));
 await is(bee.messages('nobody'), 'missing'); w.fail = 500; await is(bee.accounts(), 'trouble'); w.fail = '';

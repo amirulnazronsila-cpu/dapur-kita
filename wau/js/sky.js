@@ -395,10 +395,3 @@ export function letGo(host, id) {
   k.style.zIndex = 5;
   return k.animate([{ transform: 'none', opacity: 1 }, { transform: 'translate(14px,16px) rotate(-7deg)', opacity: 1, offset: 0.22 }, { transform: 'translate(70px,-420px) rotate(16deg)', opacity: 0.2 }], { duration: 950, easing: 'cubic-bezier(.5,0,.7,.4)', fill: 'forwards' }).finished.catch(() => {});
 }
-
-// The app's own picture: a wau in a morning sky, as an image the computer can show.
-export function picture(size) {
-  const k = wau('late', 100), box = S('svg', { xmlns: NS, viewBox: '0 0 128 128', width: size, height: size }, S('defs', {}, S('linearGradient', { id: 'g', x1: 0, y1: 0, x2: 0, y2: 1 }, S('stop', { offset: 0, 'stop-color': '#3fa8e4' }), S('stop', { offset: 1, 'stop-color': '#fdeccb' }))), S('rect', { width: 128, height: 128, rx: size > 100 ? 0 : 26, fill: 'url(#g)' }), S('path', { d: 'M0 108 Q40 94 74 106 T128 100 V128 H0Z', fill: '#1d6652' }), S('g', { transform: 'translate(15 8) scale(.98)' }, ...k.childNodes));
-  box.querySelectorAll('.bow').forEach((e) => e.setAttribute('stroke', '#7c4300'));
-  return new Promise((ok) => { const im = new Image(), c = document.createElement('canvas'); c.width = c.height = size; im.onload = () => { try { c.getContext('2d').drawImage(im, 0, 0, size, size); ok(c.toDataURL('image/png')); } catch { ok(null); } }; im.onerror = () => ok(null); im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(new XMLSerializer().serializeToString(box)); });
-}

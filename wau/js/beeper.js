@@ -39,17 +39,24 @@ export function tidyMsg(m) {
   if (!m?.id || m.isHidden || m.type === 'REACTION') return null;
   const a = (Array.isArray(m.attachments) ? m.attachments : [])[0], text = m.isDeleted ? '' : words(m.text), heard = m.isDeleted ? '' : words(a?.transcription?.transcription);
   const kind = m.isDeleted ? 'gone' : a?.isVoiceNote ? 'voice' : a?.isSticker ? 'sticker' : a?.isGif ? 'gif' : KIND[m.type] || (a ? { img: 'image', video: 'video', audio: 'audio' }[a.type] || 'file' : text ? '' : 'other');
-  return { id: String(m.id), key: String(m.sortKey ?? ''), me: !!m.isSender, who: one(m.senderName, 60), at: when(m.timestamp), text: text || heard, ...(kind && { kind }), ...(heard && !text && { heard: true }), ...(a?.fileName && kind === 'file' && { file: one(a.fileName, 80) }), ...(+a?.duration > 0 && { secs: Math.round(+a.duration) }), ...(/^FAIL/.test(m.sendStatus?.status) && { bad: true }), ...(m.type === 'NOTICE' && { notice: true }) };
+  return { id: String(m.id), key: String(m.sortKey ?? ''), me: !!m.isSender, who: one(m.senderName, 60), at: when(m.timestamp), text: text || heard, ...(kind && { kind }), ...(heard && !text && { heard: true }), ...(a?.fileName && kind === 'file' && { file: one(a.fileName, 80) }), ...(+a?.duration > 0 && { secs: Math.round(+a.duration) }), ...(/^FAIL/.test(m.sendStatus?.status) && { bad: true }), ...(m.sendStatus?.status === 'PENDING' && Date.now() - Date.parse(m.timestamp) < 6e5 && { going: true }), ...(m.type === 'NOTICE' && { notice: true }) };
 }
 const byTime = (a, b) => String(a.at).localeCompare(String(b.at)) || (+a.key || 0) - (+b.key || 0);
 export function tidyChat(c, apps = new Map()) {
-  const others = (c.participants?.items || []).filter((p) => !p.isSelf);
-  return { id: String(c.id), app: apps.get(c.accountID) || appOf(c.network, c.accountID), group: c.type === 'group', name: one(c.title, 80) || one(others[0]?.fullName, 80) || (c.type !== 'group' && c.participants?.items?.length === 1 && c.participants.items[0].isSelf ? t('t_self') : '…'), unread: Math.max(0, +c.unreadCount || 0), at: when(c.lastActivity), last: c.preview ? tidyMsg(c.preview) : null,
+  const people = c.participants?.items || [], others = people.filter((p) => !p.isSelf), self = c.type !== 'group' && people.length > 0 && !others.length; // the chat with yourself
+  return { id: String(c.id), app: apps.get(c.accountID) || appOf(c.network, c.accountID), group: c.type === 'group', name: one(c.title, 80) || one(others[0]?.fullName, 80) || (self ? t('t_self') : '…'), unread: Math.max(0, +c.unreadCount || 0), at: when(c.lastActivity), last: c.preview ? tidyMsg(c.preview) : null, ...(self && { self }),
     ...(c.isMuted && { muted: true }), ...((c.isLowPriority || c.isArchived || c.snooze) && { low: true }), ...(c.isReadOnly && { ro: true }), ...(+c.unreadMentionsCount > 0 && { named: true }), ...(c.type !== 'group' && others.length === 1 && others[0].isNetworkBot && { bot: true }) };
 }
 
 // ---------- asking ----------
 export const alive = async () => { const i = await api('GET', '/info', { key: '', wait: 6 }); return { version: one(i.app?.version, 20) }; };
+// What a key may do: {read, write}, or null when this Beeper does not say. Asked before the key is trusted with an answer.
+export async function rights(key = keep.key) {
+  for (const o of [{ method: 'POST', path: '/oauth/introspect', form: { token: key } }, { path: '/oauth/userinfo' }]) {
+    try { const w = String((await talk({ ...o, key, wait: 6 }))?.scope ?? '').toLowerCase().split(/[\s,]+/), r = { read: w.includes('read'), write: w.includes('write') }; if (r.read || r.write) return r; } catch { /* the next way */ }
+  }
+  return null;
+}
 let apps = new Map();
 export async function accounts(key) {
   const list = await api('GET', '/accounts', { key }), a = (Array.isArray(list) ? list : list?.items || []).filter((x) => x?.accountID && x.status !== 'disabled');
@@ -74,7 +81,8 @@ export async function messages(id, cursor) {
 export const markRead = (id) => api('POST', `/chats/${enc(id)}/read`, { body: {} });
 export const showIn = (id) => api('POST', '/focus', { body: { chatID: id } });
 
-// Sending. Beeper answers at once with a waiting number; the chat app's own yes or no comes a moment later.
+// Sending. Beeper answers at once with a waiting number; the chat app's own yes or no comes a moment later, sometimes much later.
+// Resolves to {st: 'sent'} once the app has it. With a ref the last word is not in yet: ask fate(ref) again.
 const flat = (s) => String(s).replace(/[\s*_~`\\]+/g, '').toLowerCase();
 export async function wasSent(id, text, since) { const { items } = await messages(id); return items.some((m) => m.me && !m.bad && Date.parse(m.at) >= since - 90000 && flat(m.text) === flat(text)); }
 export async function send(id, text) {
@@ -85,9 +93,16 @@ export async function send(id, text) {
     await nap(1500); if (await wasSent(id, text, since).catch(() => false)) return { st: 'sent' }; throw { code: 'unsure' };
   }
   const n = r?.pendingMessageID;
-  for (const ms of n ? [500, 900, 1600, 2600, 4400] : []) {
-    await nap(ms); let m; try { m = await api('GET', `/chats/${enc(r.chatID || id)}/messages/${enc(n)}`); } catch { continue; }
-    const st = m?.sendStatus?.status; if (st === 'SUCCESS' || (!st && m?.id && m.id !== n)) return { st: 'sent' }; if (/^FAIL/.test(st)) return { st: 'fail', note: one(m.sendStatus.message, 160) };
+  if (!n) return { st: 'going' }; const ref = { chat: r.chatID || id, n }; let quiet = 0;
+  for (const ms of [500, 900, 1600, 2600, 4400]) {
+    await nap(ms); let f; try { f = await fate(ref); } catch { continue; }
+    if (f.st === 'ok') return { st: 'sent' }; if (f.st === 'fail') return { ...f, ref }; if (f.st === 'taken' && ++quiet > 1) return { st: 'sent', ref };
   }
-  return { st: 'going' };
+  return { st: 'going', ref };
+}
+// ok: the chat app has it. taken: Beeper has it, the app has said nothing yet. going: Beeper is still at it. fail: it did not go out.
+export async function fate({ chat, n }) {
+  const m = await api('GET', `/chats/${enc(chat)}/messages/${enc(n)}`), s = m?.sendStatus, st = s?.status;
+  if (st === 'SUCCESS') return { st: 'ok' }; if (/^FAIL/.test(st)) return { st: 'fail', note: one(s.message, 160), why: `${st} ${one(s.reason, 60)}`.trim() };
+  return { st: !st && m?.id && m.id !== n ? 'taken' : 'going' };
 }

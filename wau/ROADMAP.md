@@ -19,7 +19,7 @@ Separate from Dapur Kita: nothing here is part of that app or its build.
 | 3 | Full email helper: sort the whole inbox into four piles, read, draft in batches, write new emails, archive, move to bin with undo | A full inbox can be cleared from one screen | Done |
 | 4 | Ask my files: questions answered from Google Drive, with a link to the file each answer came from | Every answer names its source | Done |
 | 5 | Weekly review: what was done, what slipped, what next week needs | One page each week, with goals moved on from it | Done |
-| 6 | Windows app plus Beeper on the computer, so WhatsApp, Telegram and Instagram messages can really be read and answered from Wau (computer must be on) | A real message is read and answered from Wau | Joined to a real Beeper, and chats are read. Waiting for the first real answer sent |
+| 6 | Windows app plus Beeper on the computer, so WhatsApp, Telegram and Instagram messages can really be read and answered from Wau (computer must be on) | A real message is read and answered from Wau | Joined to a real Beeper, and chats are read. The first real answer did not arrive, so sending was tightened and can now be tested with one press. Waiting for that test |
 | 7 | YouTube, Instagram and TikTok: comments and numbers for your own channels | New comments appear in the briefing | |
 
 ## Limits worth knowing
@@ -68,6 +68,9 @@ Separate from Dapur Kita: nothing here is part of that app or its build.
 - **The scene is a warung.** Whoever waits for an answer sits at the table, the longest wait first. The tea steams for a new message and goes cold for an old one. When everyone is answered, the cat sleeps on the counter.
 - **Who counts as waiting.** One person whose last message is still open, up to 14 days old. "Ok", "terima kasih", a thumbs up or a sticker closes a chat. Groups stand apart, those that name the owner first. Muted, archived and read-only chats never ask for an answer.
 - **Sending.** Only a press on Send sends, and it sends once. If the app refuses, the words stay in the box. If it is unclear whether it arrived, Wau says so and never tries again by itself.
+- **Sent means the app took it.** Beeper answers first, WhatsApp later. Wau follows an answer for up to ten minutes. One that fails late comes back under "Tidak sampai" with its words and the reason.
+- **Test sending.** One press sends one real message, to yourself by default, and ticks five steps: Beeper is open, the key can send, the app is connected, Beeper took it, the app accepted it. If the app never confirms, the person can say it arrived. The page asks for it until one message has got through. The result is kept in `prefs/trial` without any name, number, message or key.
+- **A key that can only read** is found out before it is trusted, and can be changed without starting over.
 - **Opening a chat in Wau does not mark it as read.** Answering does, and so does the button for it.
 - **What Claude sees.** Nothing, until Suggest, Tidy up or Sum it up is pressed, and then that one chat only. Chat words are never put in the briefing, in tasks or in Wau's store as plain text.
 - **The key** lives in one small file on the computer. It never goes to Claude, to Wau's store or into a command, is never shown again, and one press removes it.
@@ -79,6 +82,13 @@ Separate from Dapur Kita: nothing here is part of that app or its build.
 - **Answers from the phone** are locked the same way and sent by the computer. Each is taken by one open Wau, written down as taken, then sent once. One that waited more than 12 hours is not sent, and the phone says so. Something put in the store by anyone without the code is thrown away.
 - **Switching off** on either device deletes every copy.
 - **Limits.** The computer, Wau and Beeper have to be on. The app asks to be allowed again after each update of Wau. Pictures and voice messages are named, and open in Beeper.
+
+## On the Home Screen and the taskbar
+
+- **The icon** is a wau bulan of folded paper in front of the morning sun, drawn in `js/icon.js`. A simpler drawing, with fewer and larger petals, is used where it is tiny.
+- **Windows.** Installed from the Claude desktop app, Wau has its own window, this icon, and a small one beside the clock. A browser can also install it as an app, but then it cannot read WhatsApp.
+- **iPhone, two ways.** Safari's Add to Home Screen opens Wau full screen, with an icon that Claude draws. The Shortcuts app opens it with Wau's own icon, in Safari or the Claude app. A page inside Claude cannot choose its own Home Screen picture, so no way gives both.
+- The guide is on the Today page until it has been opened or waved away, and always in Settings.
 
 ## Working on it
 
@@ -96,6 +106,8 @@ node test/shots.mjs <dir>   pictures of every screen
 | --- | --- |
 | `js/app.js` | Screens and what the buttons do |
 | `js/sky.js` | The sky, the wau, the hours |
+| `js/icon.js` | The app's icon |
+| `js/place.js` | The guide to the Home Screen and the taskbar |
 | `js/ui.js` | The small parts every screen uses: icons, sheets, messages |
 | `js/mail.js` | The inbox: the piles, what is remembered, moving out and back |
 | `js/inbox.js` | The email screen |
@@ -104,7 +116,7 @@ node test/shots.mjs <dir>   pictures of every screen
 | `js/week.js` | The week: what was finished, what slipped, where there is room |
 | `js/review.js` | The week screen |
 | `js/talk.js` | The messages screen, its three steps and the phone's code |
-| `js/chats.js` | Who is waiting, sending, and passing chats to the phone |
+| `js/chats.js` | Who is waiting, sending and following an answer, the test, and passing chats to the phone |
 | `js/beeper.js` | Beeper: chats, messages, sending one |
 | `js/desk.js` | The Windows app: its one command, its one file, its permissions |
 | `js/seal.js` | The lock between computer and phone |
