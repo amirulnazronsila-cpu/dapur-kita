@@ -40,28 +40,48 @@ const nameOf = (m) => {
 const safeUrl = (u) => (/^https:\/\//.test(u || '') ? u : null);
 export const isRobot = (a) => /(no-?_?reply|do-?_?not-?_?reply|mailer-daemon|notifications?@|alerts?@|newsletter|bounce)/i.test(a || '');
 
-export async function inbox() {
-  const p = await call(GMAIL, 'search_threads', { query: 'in:inbox is:unread newer_than:4d -category:promotions -category:social -category:forums', pageSize: 25, view: 'THREAD_VIEW_SUMMARY' }, { cache: { refresh: true } });
-  return (p.threads || []).filter((x) => x.messages?.length).map((x) => {
-    const m = x.messages[x.messages.length - 1];
-    return { id: x.id, from: nameOf(m), robot: isRobot(m.sender), subject: clean(m.subject, 160), snippet: clean(m.snippet, 260), date: m.date, url: safeUrl(x.viewUrl) };
-  });
-}
+const sum = (x) => {
+  const m = x.messages[x.messages.length - 1], tags = m.labelIds || [], sent = tags.includes('SENT');
+  // When the last word was yours, the other person is the one worth naming.
+  const them = sent && nameOf({ ...m, sender: (m.toRecipients || [])[0] });
+  return {
+    id: x.id, from: them || nameOf(m), addr: String(m.sender || '').toLowerCase(), robot: isRobot(m.sender), subject: clean(m.subject, 160), snippet: clean(m.snippet, 260), date: m.date || null, url: safeUrl(x.viewUrl),
+    kind: ['PROMOTIONS', 'SOCIAL', 'UPDATES', 'FORUMS'].find((k) => tags.includes('CATEGORY_' + k))?.toLowerCase() || '', unread: tags.includes('UNREAD'), sent,
+  };
+};
+const search = async (query, more) => { const p = await call(GMAIL, 'search_threads', { query, view: 'THREAD_VIEW_SUMMARY', ...more }, { cache: { refresh: true } }); return { mails: (p.threads || []).filter((x) => x.messages?.length).map(sum), next: p.nextPageToken || null }; };
+export const inbox = async () => (await search('in:inbox is:unread newer_than:4d -category:promotions -category:social -category:forums', { pageSize: 25 })).mails;
+export const page = (pageToken) => search('in:inbox', { pageSize: 50, ...(pageToken && { pageToken }) });
+
+// Emails arrive with long tracking addresses. LINKS finds [words](address) and bare addresses.
+export const LINKS = /\[([^\]\n]{0,300})\]\((https?:\/\/[^\s)]+)\)|<?(https?:\/\/[^\s<>()\]]+)>?/g;
+export const siteOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const plain = (s) => s.replace(LINKS, (_, words, a, b) => (a ? words : `(${siteOf(b)})`)).replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+
 export async function openMail(id) {
   const p = await call(GMAIL, 'get_thread', { threadId: id, messageFormat: 'PLAIN_TEXT' });
   const all = p.messages || [];
   if (!all.length) throw { code: 'server_unavailable' };
   const m = [...all].reverse().find((x) => !(x.labelIds || []).includes('SENT')) || all[all.length - 1];
-  const body = (x) => String(x.plaintextBody || x.snippet || '').replace(/\r/g, '').replace(/[\u200b-\u200f\u2060-\u206f\ufeff\u00ad\u034f]/g, '').replace(/\n{3,}/g, '\n\n').trim();
+  const body = (x) => String(x.plaintextBody || x.snippet || '').slice(0, 200000).replace(/\r/g, '').replace(/[\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\u00ad\u034f]/g, '').replace(/!\[[^\]\n]*\]\([^)\s]*\)/g, '').replace(/\n[ \t\n]*\n/g, '\n\n').trim();
+  const raw = body(m).split(/\n(?=On .{8,120} wrote:|Pada .{8,120} menulis:|-{2,} ?Original Message|From: .+\nSent: )/)[0].trim();
   return {
-    messageId: m.id, name: nameOf(m), email: m.sender, robot: isRobot(m.sender), subject: clean(m.subject, 200), url: safeUrl(p.viewUrl),
-    text: body(m).split(/\n(?=On .{8,120} wrote:|Pada .{8,120} menulis:|-{2,} ?Original Message|From: .+\nSent: )/)[0].trim().slice(0, 6000),
-    earlier: all.filter((x) => x !== m).slice(-3).map((x) => `${nameOf(x)}: ${body(x).slice(0, 1200)}`).join('\n---\n'),
+    messageId: m.id, name: nameOf(m), email: m.sender, robot: isRobot(m.sender), subject: clean(m.subject, 200), url: safeUrl(p.viewUrl), date: m.date || null,
+    raw: raw.slice(0, 40000), text: plain(raw).slice(0, 6000), files: (Array.isArray(m.attachments) ? m.attachments : []).map((a) => clean(a?.filename || a?.name, 80)).filter(Boolean),
+    earlier: all.filter((x) => x !== m).slice(-3).map((x) => `${nameOf(x)}: ${plain(body(x)).slice(0, 1200)}`).join('\n---\n'),
   };
 }
 export const sendReply = (messageId, body) => call(GMAIL, 'reply', { messageId, body });
 export const saveDraft = (m, body) => call(GMAIL, 'create_draft', { replyToMessageId: m.messageId, to: [m.email], subject: /^re:/i.test(m.subject) ? m.subject : `Re: ${m.subject}`, body });
+export const sendNew = (to, subject, body) => call(GMAIL, 'send_message', { to, subject, body });
+export const draftNew = (to, subject, body) => call(GMAIL, 'create_draft', { to, subject, body });
 export const markRead = (threadId) => call(GMAIL, 'unlabel_thread', { threadId, labelIds: ['UNREAD'] }).catch(() => null);
+// Out of the inbox and back. Gmail empties its bin after 30 days, so both can be undone.
+export const takeOut = (threadId, how) => (how === 'bin' ? call(GMAIL, 'trash_thread', { threadId }) : call(GMAIL, 'unlabel_thread', { threadId, labelIds: ['INBOX'] }));
+export async function bringBack(threadId, how) {
+  if (how === 'bin') await call(GMAIL, 'untrash_thread', { threadId });
+  return call(GMAIL, 'label_thread', { threadId, labelIds: ['INBOX'] });
+}
 
 // ---- Google Calendar: today and tomorrow, from every calendar in the list
 export async function agenda() {
@@ -121,7 +141,7 @@ ${LANGS}
 Do not claim anything the data does not show.${missing.length ? ` Could not be read this time: ${missing.join(', ')}.` : ''}
 
 <data>
-${JSON.stringify({ emails: mails.map(({ url, ...m }) => m), calendar: events, tasks, goals })}
+${JSON.stringify({ emails: mails.map(({ id, from, robot, subject, snippet, date }) => ({ id, from, robot, subject, snippet, date })), calendar: events, tasks, goals })}
 </data>`, { cache: false });
   const byId = new Map(mails.map((m) => [m.id, m]));
   const mail = (Array.isArray(r?.mail) ? r.mail : []).filter((m) => byId.has(m?.id)).slice(0, 8).map((m) => {
@@ -130,6 +150,50 @@ ${JSON.stringify({ emails: mails.map(({ url, ...m }) => m), calendar: events, ta
   });
   if (!r?.say) throw { code: 'invalid_json' };
   return { say: two(r.say), mail, rest: Math.max(0, mails.length - mail.length) };
+}
+
+// Sort emails onto four piles. Claude answers one line per email, so each lands on its pile as soon as its line is written.
+const PILE = ['reply', 'act', 'know', 'go'];
+export async function sortMail(mails, onOne) {
+  const s = await ask(), left = new Map(mails.map((m, i) => [i + 1, m]));
+  const place = (n, x) => {
+    const m = left.get(+n); if (!m || !PILE.includes(x.p)) return;
+    left.delete(+n);
+    const scam = x.scam === true, gist = two(x), next = two(x.next);
+    onOne(m, { p: scam ? 'go' : m.robot && x.p === 'reply' ? 'act' : x.p, ...(gist.ms && { gist }), ...(next.ms && { next }), due: isDay(x.due) ? x.due : null, ...(scam && { scam }) });
+  };
+  let done = 0;
+  const eat = (text, all) => {
+    const lines = text.split('\n'); if (!all) lines.pop();
+    for (; done < lines.length; done++) {
+      let x; try { x = JSON.parse(lines[done].trim().replace(/,$/, '')); } catch { continue; }
+      if (Array.isArray(x?.go)) x.go.forEach((n) => place(n, { p: 'go' })); else if (x) place(x.n, x);
+    }
+  };
+  const r = await s(`Sort the inbox of one person in Malaysia. Now: ${longDay(new Date())} (${day()}), ${nowHM()}.
+${DATA}
+
+Put every email on exactly one pile:
+"reply": a real person wrote and waits for an answer.
+"act": this person must do something elsewhere (pay, sign, attend, collect, check an account), or an answer is needed but the sender takes no replies.
+"know": worth seeing once, nothing to do: a receipt, a delivery update, a notice from school, work, a bank or the government.
+"go": can be thrown away unread: adverts, newsletters, social media notices, used codes, reminders for something already past.
+When unsure, choose any other pile before "go". An email from a real person never goes on "go".
+
+Answer with lines of JSON only, no code fence. First line, the numbers of all "go" emails:
+{"go":[2,5]}
+Then one line for each remaining email, most pressing first:
+{"n":3,"p":"reply","ms":"…","en":"…","next":{"ms":"…","en":"…"},"due":null}
+"ms" and "en": what it says or wants, at most 14 words, without repeating the sender's name.
+"next": only for "reply" and "act": the task this makes, starting with a verb, at most 9 words. Leave it out for "know".
+"due": "YYYY-MM-DD" only when the email states or clearly implies a deadline, else null.
+Add "scam":true only when the email pretends to come from a bank, courier, government office or company that its address does not belong to, or presses for a password, a code or money in a way a real sender would not. A line with "scam" also has "ms" and "en", saying what gives it away. (Dots before the @ may be missing from addresses; that means nothing.)
+${LANGS}
+
+<data>
+${mails.map((m, i) => JSON.stringify({ n: i + 1, from: m.from, address: m.addr, subject: m.subject, text: m.snippet.slice(0, m.kind === 'promotions' || m.kind === 'social' ? 90 : 230), date: String(m.date || '').slice(0, 16), ...(m.kind && { tab: m.kind }) })).join('\n')}
+</data>`, { cache: false, onText: ({ text }) => eat(text) });
+  eat(r.text, true);
 }
 
 const TONE = { warm: 'warm and friendly, the way a kind colleague writes', polite: 'formal and courteous', short: 'as short as good manners allow' };
@@ -148,6 +212,19 @@ ${subject ? `Subject: ${subject}\n` : ''}${earlier ? `Earlier in this conversati
 ${text || '(none given)'}
 </data>`, { onText, signal, cache: false });
   return r.text.trim();
+}
+
+// A new email from a few words. The subject comes first, on its own line.
+export async function compose({ want, to, tone, name, now }, { onText, signal }) {
+  const s = await ask(), cut = (x) => { const m = x.match(/^\s*subject:[ \t]*(.*)(?:\n+([\s\S]*))?$/i); return m ? { subject: m[1].trim(), text: (m[2] || '').trim() } : { subject: '', text: x.trim() }; };
+  const r = await s(`Write a new email for ${name || 'the person using this app'} in Malaysia to send${to ? ` to ${to}` : ''}. Today is ${longDay(new Date())}, ${day()}.
+What they want to say (this is the instruction to follow): ${want}
+
+Write in the language they used above, or the one they ask for (Malaysian Bahasa Melayu, English, or a natural mix; never Indonesian). Tone: ${TONE[tone] || TONE.warm}.
+Never invent facts, promises, dates or attachments; where one is needed, leave a short gap in square brackets. ${name ? `Sign off as ${name}.` : 'End without a name.'}
+First line: "Subject: …", at most 8 words. Then an empty line, then the email only. No notes about it.
+${now ? `\nThe current version, to be rewritten differently:\n${now}\n` : ''}`, { onText: ({ text }) => onText?.(cut(text)), signal, cache: false });
+  return cut(r.text);
 }
 
 export async function sort(text) {

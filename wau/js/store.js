@@ -1,6 +1,6 @@
 // Your data. Inside Claude it lives in the page's private store (only you can read it, on every device).
 // Outside Claude it falls back to this browser.
-const LISTS = ['tasks', 'notes', 'goals', 'people', 'prefs', 'days', 'rems'];
+const LISTS = ['tasks', 'notes', 'goals', 'people', 'prefs', 'days', 'rems', 'mail'];
 export const S = Object.fromEntries(LISTS.map((l) => [l, new Map()]));
 export const state = { mode: 'opening', ready: false, slow: false, lost: false };
 export const hooks = { tasks: () => {} }; // told when this device changes a task

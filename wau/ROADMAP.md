@@ -15,8 +15,8 @@ Separate from Dapur Kita: nothing here is part of that app or its build.
 | Phase | What it adds | Done when | State |
 | --- | --- | --- | --- |
 | 1 | The app itself: sky, daily briefing from Gmail and Google Calendar, email replies to check and send, safe replies for WhatsApp, Telegram, Instagram and TikTok (Claude writes, you press send in the app), tasks, notes, goals, voice or typed capture | All flows pass in both languages, on phone and computer | Done |
-| 2 | Automation: the briefing is ready before you wake, and tasks remind you on the phone | A briefing is waiting at the chosen time without opening the app | Built, and the scheduled run has saved real briefings from Gmail and Google Calendar. Waiting for the owner's go-ahead |
-| 3 | Full email helper: sort the whole inbox, draft in batches, archive, move to bin with undo | A full inbox can be cleared from one screen | |
+| 2 | Automation: the briefing is ready before you wake, and tasks remind you on the phone | A briefing is waiting at the chosen time without opening the app | Done |
+| 3 | Full email helper: sort the whole inbox into four piles, read, draft in batches, write new emails, archive, move to bin with undo | A full inbox can be cleared from one screen | Built and tested with a made-up inbox. Waiting for the owner's go-ahead |
 | 4 | Ask my files: questions answered from Google Drive, with a link to the file each answer came from | Every answer names its source | |
 | 5 | Weekly review: what was done, what slipped, what next week needs | One page each week, with goals moved on from it | |
 | 6 | Windows app plus Beeper on the computer, so WhatsApp, Telegram and Instagram messages can really be read and answered from Wau (computer must be on) | A real message is read and answered from Wau | |
@@ -32,14 +32,23 @@ Separate from Dapur Kita: nothing here is part of that app or its build.
 - **Morning briefing.** A scheduled Claude task starts 12 minutes before the chosen time, reads Gmail and Google Calendar, saves the day's briefing in Wau and pings the phone. Its instructions are in `automation/morning.md`; the words in double braces are filled in when the task is made. The hour is changed in Wau's settings. If the run never comes, Wau prepares the briefing when it is opened. A run fails when the owner's Claude usage limit is used up at that hour.
 - **Phone reminders.** Off until switched on. Each unfinished task with a date and time gets a 15-minute private entry in Google Calendar with an alert, and Wau keeps it in step: moved when the task moves, removed when it is finished or deleted. Wau only touches entries it made, marked `wau:` in the description. The list `rems` remembers which entry belongs to which task.
 
+## The email screen
+
+- **Four piles.** Claude sorts each email once into Reply, Do, Know or Bin and writes one line about it. The piles stand under the sky; the wau climbs as the inbox empties. What was sorted is remembered (list `mail`), so only new emails are sent to Claude: one Claude call for every 50.
+- **Nothing moves by itself.** Every archive, bin, draft and send follows a press. Undo is on the message that appears, and later under "Recently cleared", which holds the last 80. Gmail keeps binned emails for 30 days.
+- **Drafts.** Each reply is written in its own Claude call from its own email only, so nothing from one person's email can reach another's. Each is shown for checking, with Skip, Save draft and Send. A saved draft is finished in Gmail.
+- **Safety.** A suspected scam goes on the Bin pile with a warning, its links do not work and it offers no reply. Every other link shows the site it really leads to. Instructions inside an email are never followed.
+- **Keep** takes an email off the Bin pile and keeps that sender off it from then on.
+- **Limits.** Gmail takes one email at a time, so a big pile takes a while and shows its count. Attachments are named, not opened. Emails opened in Wau stay unread in Gmail.
+
 ## Working on it
 
 Plain HTML, CSS and JavaScript modules; no build step. `index.html`, `css/` and `js/` are what gets published.
 
 ```
 node test/when.test.mjs     dates and words in both languages
-node test/flows.mjs         what a person does, with a made-up inbox
-node test/fit.mjs           every screen, size, theme and language
+node test/flows.mjs         what a person does, with a made-up inbox  [name part] [1/3]
+node test/fit.mjs           every screen, size, theme and language  [axe.min.js] [1/4]
 node test/shots.mjs <dir>   pictures of every screen
 ```
 
@@ -47,6 +56,9 @@ node test/shots.mjs <dir>   pictures of every screen
 | --- | --- |
 | `js/app.js` | Screens and what the buttons do |
 | `js/sky.js` | The sky, the wau, the hours |
+| `js/ui.js` | The small parts every screen uses: icons, sheets, messages |
+| `js/mail.js` | The inbox: the piles, what is remembered, moving out and back |
+| `js/inbox.js` | The email screen |
 | `js/brain.js` | Gmail, Calendar and Claude |
 | `js/auto.js` | The briefing's clock and the phone reminders |
 | `js/store.js` | Your data |

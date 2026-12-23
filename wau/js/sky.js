@@ -72,10 +72,10 @@ function house(x, y, k) {
   return g;
 }
 
-export function drawSky(host, items, { slim = false, onPick, now = new Date() } = {}) {
+export function drawSky(host, items, { slim = false, yard = false, onPick, now = new Date() } = {}) {
   const w = host.clientWidth || 390, H = host.clientHeight || 380, hour = now.getHours() + now.getMinutes() / 60, phase = part(hour);
   host.dataset.phase = phase;
-  const wide = w >= 900, pad = wide ? 56 : 24, rule = slim ? 0 : 34, base = H - rule - (slim ? 8 : 26);
+  const wide = w >= 900, pad = wide ? 56 : 24, rule = yard ? 62 : slim ? 0 : 34, base = H - rule - (slim ? 8 : 26); // the yard is a small sky with room on the ground for the letters
   const X = (h) => pad + ((Math.min(24, Math.max(FROM, h)) - FROM) / SPAN) * (w - pad * 2);
   const old = host.querySelector('.scene'); const scene = document.createElement('div'); scene.className = 'scene';
   const svg = S('svg', { viewBox: `0 0 ${w} ${H}`, width: w, height: H, 'aria-hidden': 'true' });
@@ -91,11 +91,11 @@ export function drawSky(host, items, { slim = false, onPick, now = new Date() } 
   // Sun from 7.00 to 19.15, moon for the rest.
   const nx = X(hour), dayFrac = (hour - 7) / 12.25, sun = dayFrac > 0 && dayFrac < 1;
   const lift = sun ? Math.sin(Math.PI * dayFrac) : 0.8;
-  const R = slim ? 20 : wide ? 34 : 28, sunTop = slim ? 44 : wide ? 190 : topY + R * 1.75 - 8, cy = base - 26 - lift * (base - 26 - sunTop - 8), cx = slim ? w * (0.56 + 0.3 * Math.max(0, Math.min(1, (hour - FROM) / SPAN))) : Math.min(w - pad - 20, Math.max(pad + 24, nx));
+  const R = slim ? 20 : wide ? 34 : 28, sunTop = yard ? (wide ? 74 : 122) : slim ? 44 : wide ? 190 : topY + R * 1.75 - 8, cy = base - 26 - lift * (base - 26 - sunTop - 8), cx = slim ? w * (0.56 + 0.3 * Math.max(0, Math.min(1, (hour - FROM) / SPAN))) : Math.min(w - pad - 20, Math.max(pad + 24, nx));
   if (sun) svg.append(S('circle', { cx, cy, r: R * 1.75, fill: 'var(--glow)', opacity: 0.35 }), S('circle', { cx, cy, r: R, fill: 'var(--sun)' }));
   else svg.append(S('circle', { cx, cy, r: R * 1.6, fill: 'var(--glow)', opacity: 0.18 }), S('path', { d: `M${cx + R * 0.3} ${cy - R} A${R} ${R} 0 1 0 ${cx + R} ${cy + R * 0.3} A${R * 0.8} ${R * 0.8} 0 1 1 ${cx + R * 0.3} ${cy - R}Z`, fill: 'var(--sun)' }));
 
-  const k = slim ? (wide ? 0.54 : 0.62) : wide ? 1.15 : 0.8;
+  const k = yard ? (wide ? 1 : 0.8) : slim ? (wide ? 0.54 : 0.62) : wide ? 1.15 : 0.8;
   svg.append(
     S('path', { d: karst(w, base, [[0.05, 70 * k, 74 * k], [0.2, 54 * k, 100 * k], [0.33, 60 * k, 62 * k], [0.62, 72 * k, 88 * k], [0.75, 50 * k, 116 * k], [0.93, 80 * k, 78 * k]]), fill: 'var(--far)' }),
     S('path', { d: karst(w, base - 5, [[-0.01, 60 * k, 60 * k], [0.13, 52 * k, 44 * k], [0.45, 90 * k, 34 * k], [0.69, 56 * k, 58 * k], [0.86, 60 * k, 40 * k], [1.02, 70 * k, 66 * k]]), fill: 'var(--mid)' }));
@@ -106,7 +106,7 @@ export function drawSky(host, items, { slim = false, onPick, now = new Date() } 
     const hx = w * (hour < 12.5 ? (wide ? 0.79 : 0.6) : wide ? 0.115 : 0.075);
     svg.append(palm(hx - (wide ? 16 : 10), gy, wide ? 84 : 58, -12, 'var(--leaf)'), house(hx, gy + 3, wide ? 1 : 0.72), palm(w * 0.9, gy, wide ? 104 : 74, 14, 'var(--leaf)'), palm(w * 0.955, gy + 2, wide ? 72 : 50, -9, 'var(--leaf)'));
     if (wide) svg.append(palm(w * 0.565, gy + 1, 58, 8, 'var(--leaf)'));
-  } else svg.append(palm(w * 0.93, gy + 2, 46, 10, 'var(--leaf)'), palm(w * 0.9, gy + 2, 32, -7, 'var(--leaf)'));
+  } else if (yard) { if (wide) svg.append(palm(w * 0.075, gy, 84, -12, 'var(--leaf)'), house(w * 0.095, gy + 3, 0.95), palm(w * 0.355, gy + 1, 62, 9, 'var(--leaf)')); } else svg.append(palm(w * 0.93, gy + 2, 46, 10, 'var(--leaf)'), palm(w * 0.9, gy + 2, 32, -7, 'var(--leaf)'));
 
   if (slim) { scene.append(svg); old ? old.replaceWith(scene) : host.prepend(scene); return; }
 
@@ -159,6 +159,59 @@ export function drawSky(host, items, { slim = false, onPick, now = new Date() } 
   scene.append(svg, kites);
   if (extra) { const m = document.createElement('span'); m.className = 'extra'; m.style.top = (wide ? topY : topY - 18) + 'px'; m.textContent = t('moreKites', { n: extra }); scene.append(m); }
   old ? old.replaceWith(scene) : host.prepend(scene);
+}
+
+// ---------- the yard: letters in four piles, held down by a wau that climbs as they go ----------
+const STAMP = { reply: '#d0213f', act: '#0f8096', know: '#f0a11f', go: '#8b97ab' };
+// The edges of a pile of envelopes, with one lying open to view on top.
+const layers = (n) => Math.min(15, Math.ceil(n <= 6 ? n : 6 + (n - 6) * 0.42));
+const wob = (i, k) => (((i * 7 + k * 5) % 9) - 4) * 0.7;
+export function envelope(kind, size = 46) {
+  const s = S('svg', { viewBox: '0 0 46 32', width: size, height: (size * 32) / 46, class: 'env', 'aria-hidden': 'true' });
+  s.append(S('rect', { x: 1, y: 1, width: 44, height: 30, rx: 3, fill: '#fffaf0', stroke: '#13203b', 'stroke-opacity': 0.28, 'stroke-width': 1 }), S('path', { d: 'M2 3 L23 18 L44 3', fill: 'none', stroke: '#13203b', 'stroke-opacity': 0.36, 'stroke-width': 1.3, 'stroke-linejoin': 'round' }), S('circle', { cx: 23, cy: 17.4, r: 5, fill: STAMP[kind] || STAMP.go }));
+  return s;
+}
+export function drawYard(host, piles, { picked, up, onPick }) {
+  let y = host.querySelector('.yard');
+  if (!y) {
+    y = document.createElement('div'); y.className = 'yard';
+    const lift = document.createElement('div'), cord = document.createElement('u'), row = document.createElement('div');
+    lift.className = 'lift'; lift.setAttribute('aria-hidden', 'true'); row.className = 'piles'; row.setAttribute('role', 'group');
+    const you = S('svg', { viewBox: '-9 -36 18 37', class: 'you' });
+    you.append(S('g', { 'stroke-linecap': 'round', fill: 'none' },
+      S('path', { d: 'M-2.4 -11 L-3 0 M2.4 -11 L3 0', stroke: 'var(--legs)', 'stroke-width': 3.6 }), S('path', { d: 'M3.4 -22 L5.5 -33 M-3.6 -22 L4.4 -29.5', stroke: '#b9794d', 'stroke-width': 2.5 }),
+      S('path', { d: 'M-4.6 -24 Q0 -26 4.6 -24 L5 -10.5 H-5Z', fill: '#d0213f', stroke: '#d0213f', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }), S('circle', { cx: 0, cy: -30, r: 4.5, fill: '#b9794d' }), S('path', { d: 'M-4.9 -29.5 A4.9 4.9 0 0 1 4.4 -32.2 Q0 -32.5 -2.4 -28 Q-3.6 -26.6 -4.9 -29.5Z', fill: 'var(--hair)' })));
+    const k = document.createElement('div'); k.className = 'kite'; k.append(wau('late', 62));
+    lift.append(cord, k, you); y.append(row, lift); host.append(y);
+  }
+  const row = y.lastChild.previousSibling, lift = y.lastChild;
+  requestAnimationFrame(() => lift.style.setProperty('--up', up));
+  row.setAttribute('aria-label', t('m_piles')); y.classList.toggle('idle', !piles.length);
+  for (const [i, p] of piles.entries()) {
+    let b = row.children[i];
+    if (!b) { b = document.createElement('button'); b.type = 'button'; b.className = 'pile'; b.append(...['stack', 'cap'].map((c) => { const e = document.createElement('span'); e.className = c; return e; })); row.append(b); }
+    b.dataset.pile = p.id; b.onclick = () => onPick(p.id); b.setAttribute('aria-pressed', String(p.id === picked));
+    const [stack, cap] = b.children, n = layers(p.n);
+    if (stack.dataset.n !== String(n)) {
+      stack.dataset.n = n; while (stack.children.length > n) stack.lastChild.remove();
+      while (stack.children.length < n) { const j = stack.children.length, e = document.createElement('i'); e.style.cssText = `--x:${wob(j, i)}px;--r:${wob(j + 3, i) * 0.5}deg`; stack.append(e); }
+      stack.querySelector('.env')?.remove(); const last = stack.lastChild; if (last) last.append(envelope(p.id));
+      for (const e of stack.children) if (e !== last) e.replaceChildren();
+    }
+    const num = document.createElement('b'); num.textContent = p.n; cap.replaceChildren(num, ' ', p.name);
+  }
+  while (row.children.length > piles.length) row.lastChild.remove();
+}
+// Letters leaving a pile: up and away into the archive, or down into the bin.
+export function sendOff(host, id, n, how) {
+  const from = host.querySelector(`.pile[data-pile="${id}"] .stack`);
+  if (!from || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const a = from.getBoundingClientRect(), o = host.getBoundingClientRect(), top = a.bottom - o.top - from.children.length * 5 - 16;
+  for (let i = 0; i < Math.min(n, 7); i++) {
+    const e = envelope(id, 40); e.classList.add('off'); e.style.cssText = `left:${a.left - o.left + a.width / 2 - 20}px;top:${top}px`; host.append(e);
+    const end = how === 'bin' ? [{ transform: 'none', opacity: 1 }, { transform: `translate(${-14 - i * 3}px,-34px) rotate(-24deg)`, opacity: 1, offset: 0.35 }, { transform: `translate(${-34 - i * 5}px,96px) rotate(-150deg)`, opacity: 0 }] : [{ transform: 'none', opacity: 1 }, { transform: `translate(${60 + i * 12}px,-${host.clientHeight * 0.9}px) rotate(${14 + i * 6}deg) scale(.6)`, opacity: 0.1 }];
+    e.animate(end, { duration: how === 'bin' ? 620 : 900, delay: i * 70, easing: how === 'bin' ? 'cubic-bezier(.4,.1,.7,1)' : 'cubic-bezier(.5,0,.7,.4)', fill: 'both' }).finished.catch(() => {}).then(() => e.remove());
+  }
 }
 
 // Let one go: it climbs out of the sky.
