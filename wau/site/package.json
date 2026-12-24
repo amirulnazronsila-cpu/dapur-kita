@@ -1,0 +1,13 @@
+{
+  "name": "wau-site",
+  "private": true,
+  "type": "module",
+  "description": "Wau on its own website. Separate from Dapur Kita: installed and built only from this folder.",
+  "scripts": { "icons": "node icons.mjs", "test": "node test/server.test.mjs", "deploy": "node deploy.mjs" },
+  "devDependencies": {
+    "@fontsource-variable/funnel-display": "^5.3.1",
+    "@fontsource-variable/funnel-sans": "^5.3.1",
+    "esbuild": "^0.28.2",
+    "miniflare": "^5.20261217.1"
+  }
+}

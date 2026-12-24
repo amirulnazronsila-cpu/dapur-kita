@@ -78,16 +78,17 @@ const person = (arms, a = {}) => S('g', { ...a, 'stroke-linecap': 'round', fill:
   S('path', { d: 'M-4.6 -24 Q0 -26 4.6 -24 L5 -10.5 H-5Z', fill: '#d0213f', stroke: '#d0213f', 'stroke-width': 1.4, 'stroke-linejoin': 'round' }), S('circle', { cx: 0, cy: -30, r: 4.5, fill: '#b9794d' }), S('path', { d: 'M-4.9 -29.5 A4.9 4.9 0 0 1 4.4 -32.2 Q0 -32.5 -2.4 -28 Q-3.6 -26.6 -4.9 -29.5Z', fill: 'var(--hair)' }));
 
 const sideOf = (host) => parseFloat(getComputedStyle(host.querySelector('.hello')).paddingLeft) || 20;
-export function drawSky(host, items, { slim = false, yard = false, onPick, now = new Date() } = {}) {
+export function drawSky(host, items, { slim = false, yard = false, door = false, onPick, now = new Date() } = {}) {
   const w = host.clientWidth || 390, H = host.clientHeight || 380, hour = now.getHours() + now.getMinutes() / 60, phase = part(hour);
   host.dataset.phase = phase;
+  const up = parseFloat(getComputedStyle(host).getPropertyValue('--inset')) || 0; // the phone's own clock lies over the top of the sky: everything starts below it
   const wide = w >= 900, pad = wide ? 56 : 24, rule = yard ? 62 : slim ? 0 : 34, base = H - rule - (slim ? 8 : 26); // the yard is a small sky with room on the ground for the letters
   const X = (h) => pad + ((Math.min(24, Math.max(FROM, h)) - FROM) / SPAN) * (w - pad * 2);
   const old = host.querySelector('.scene'); const scene = document.createElement('div'); scene.className = 'scene';
   const svg = S('svg', { viewBox: `0 0 ${w} ${H}`, width: w, height: H, 'aria-hidden': 'true' });
   // Kites keep clear of the words: these are the boxes the greeting takes up.
   const words = [...host.querySelectorAll('.hello > *')].filter((e) => e.textContent).map((e) => { const g = document.createRange(); g.selectNodeContents(e); const a = g.getBoundingClientRect(), o = host.getBoundingClientRect(); return { r: a.right - o.left + 14, b: a.bottom - o.top + 4 }; });
-  const topY = slim ? 26 : wide ? 82 : Math.max(168, ...words.map((x) => x.b));
+  const topY = slim ? 26 + up : wide ? 82 + up : Math.max(168 + up, ...words.map((x) => x.b));
 
   if (phase === 'night' || phase === 'dawn') {
     const stars = S('g', { fill: '#fff' });
@@ -97,7 +98,7 @@ export function drawSky(host, items, { slim = false, yard = false, onPick, now =
   // Sun from 7.00 to 19.15, moon for the rest.
   const nx = X(hour), dayFrac = (hour - 7) / 12.25, sun = dayFrac > 0 && dayFrac < 1;
   const lift = sun ? Math.sin(Math.PI * dayFrac) : 0.8;
-  const R = slim ? 20 : wide ? 34 : 28, sunTop = yard === 'week' && !wide ? 178 : yard ? (wide ? 74 : 122) : slim ? 44 : wide ? 190 : topY + R * 1.75 - 8, high = base - 26 - lift * (base - 26 - sunTop - 8), at = yard === 'week' ? Math.max(wide ? sideOf(host) + 390 : pad + 24, Math.min(nx, wide ? w - sideOf(host) - 380 : w * 0.5)) : slim ? w * (0.56 + 0.3 * Math.max(0, Math.min(1, (hour - FROM) / SPAN))) : Math.min(w - pad - 20, Math.max(pad + 24, nx)); // on the week, clear of the words and the coconut palm
+  const R = slim ? 20 : wide ? 34 : 28, sunTop = yard === 'week' && !wide ? 178 + up : yard ? (wide ? 74 : 122) + up : slim ? 44 + up : wide ? 190 + up : topY + R * 1.75 - 8, high = base - 26 - lift * (base - 26 - sunTop - 8), at = yard === 'week' ? Math.max(wide ? sideOf(host) + 390 : pad + 24, Math.min(nx, wide ? w - sideOf(host) - 380 : w * 0.5)) : slim ? w * (0.56 + 0.3 * Math.max(0, Math.min(1, (hour - FROM) / SPAN))) : Math.min(w - pad - 20, Math.max(pad + 24, nx)); // on the week, clear of the words and the coconut palm
   // Never behind the words: beside them on a low sky, a little under them on a tall one.
   const halo = R * (sun ? 1.75 : 1.6), low = slim && !yard, cx = low ? Math.min(w - halo, Math.max(at, ...words.filter((x) => x.b > high - halo).map((x) => x.r - 8 + halo))) : at;
   const cy = low || (yard && yard !== 'week') ? high : Math.max(high, ...words.filter((x) => x.r - 8 > cx - halo).map((x) => x.b + halo));
@@ -120,7 +121,7 @@ export function drawSky(host, items, { slim = false, yard = false, onPick, now =
   if (slim) { scene.append(svg); old ? old.replaceWith(scene) : host.prepend(scene); return; }
 
   // Hours along the ground
-  for (const h of [6, 9, 12, 15, 18, 21]) {
+  for (const h of door ? [] : [6, 9, 12, 15, 18, 21]) {
     svg.append(S('path', { d: `M${X(h)} ${H - rule + 1} v5`, stroke: '#fff', 'stroke-width': 1.5, opacity: 0.7 }));
     const tx = S('text', { x: X(h), y: H - 11, 'text-anchor': 'middle', class: 'hr' });
     tx.textContent = `${h % 12 || 12} ${t(h < 12 ? 'h_am' : h < 14 ? 'h_noon' : h < 19 ? 'h_pm' : 'h_nt')}`; svg.append(tx);
@@ -156,8 +157,8 @@ export function drawSky(host, items, { slim = false, yard = false, onPick, now =
   });
   // Nothing timed today: one wau is up anyway.
   if (!timed.length) {
-    const z = wide ? 104 : 78, left = wide ? w * 0.52 : w * 0.56, top = wide ? 128 : topY + 6, k = document.createElement('div');
-    k.className = 'kite'; k.style.cssText = `left:${left}px;top:${top}px;width:${z}px;--d:0s`; k.append(wau('late', z)); kites.append(k); tie(left + z / 2, top + z * 0.46);
+    const z = door ? Math.min(wide ? 250 : 176, base - topY - 96) : wide ? 104 : 78, left = door ? (wide ? w * 0.6 - z / 2 : Math.min(w * 0.6, w - z * 0.58 - 24) - z / 2) : wide ? w * 0.52 : w * 0.56, top = door ? topY + (wide ? 4 : 18) : wide ? 128 : topY + 6, k = document.createElement('div');
+    k.className = 'kite'; if (door) k.dataset.id = 'door'; k.style.cssText = `left:${left}px;top:${top}px;width:${z}px;--d:0s`; k.append(wau('late', z)); kites.append(k); tie(left + z / 2, top + z * 0.46);
   }
   svg.append(strings);
   // You

@@ -1,6 +1,6 @@
 # Wau
 
-A personal day planner and assistant that lives inside Claude, in Bahasa Melayu and English. The day is a sky from 6 am to midnight; every timed task or event is a wau flying at its hour. Finish one and it flies away.
+A personal day planner and assistant in Bahasa Melayu and English. It lives inside Claude, and has a website of its own. The day is a sky from 6 am to midnight; every timed task or event is a wau flying at its hour. Finish one and it flies away.
 
 Separate from Dapur Kita: nothing here is part of that app or its build.
 
@@ -101,9 +101,36 @@ A window can open with no store, no Claude and no Gmail, even though it runs ins
 - **If trying again does not help**, it shows steps and a list of which services answered.
 - **A note for finding the cause** is kept in the store as `prefs/link` once it is joined again: which services answered, how fast, and what mended it. No names and no words.
 
+## Wau's own website
+
+Asked for on 24 December 2026: inside Claude, an iPhone always shows Claude's own bar above Wau, and only a website of its own has none. The same app is therefore also built as a website (`site/`), beside the one inside Claude, which stays as it is.
+
+| Part | What it adds | Done when | State |
+| --- | --- | --- | --- |
+| 1 | The app itself: today, tasks, notes, goals and the week, on the whole screen with its own icon, working without a signal, on every device behind one password. Claude's morning briefing and weekly review are sent to it | It opens from the iPhone's Home Screen with no bar, and a real briefing arrives in it | Built and tested; the first real briefing is still to come |
+| 2 | Google: the full email screen, the calendar and Ask my files, with the owner's own Google sign-in | An email is answered from the website | Waits for a go-ahead |
+| 3 | Claude's answers inside the website, with a paid key | Capture sorts, and replies are written, without opening Claude | Waits, and only if the cost is accepted |
+
+- **One app, two homes.** `js/` and `css/` are shared. On the website `site/home.js` stands where Claude does (`own` in `js/store.js`), and what cannot work there is not shown.
+- **The store** is one small private database on the owner's own free Cloudflare account. Nothing else is there, and nobody else has an account: there is one person and one password.
+- **The door.** A one-time link makes the password, and works once. A forgotten password needs a new link (`deploy.mjs --link`); nothing is lost, and every device signs in again. After five wrong tries the wait begins at a minute and doubles.
+- **On the device** there is a copy, so Wau opens at once and without a signal. Changes wait there and are sent later. If the same thing was changed on two devices, the last one to arrive stays. Signing out clears the device.
+- **The morning key** is for Claude's scheduled task only. It can read the open tasks, the goals and the first name, and write one briefing or one review. It cannot read notes, delete anything, or see anything else. It is shown once and can be taken away in Settings. What the task sends is taken in as plain words, field by field.
+- **The top of the screen.** The phone's clock is white, so the sky deepens behind it, and a strip of the same colour stays there once the page has scrolled.
+- **Not there yet:** email, files, Google Calendar, WhatsApp and the phone reminders. They stay in Wau inside Claude.
+
+```
+cd site && npm install       once
+node test/server.test.mjs    what the server must refuse, here; with WORKERD=1 inside Cloudflare's own engine
+node test/site.test.mjs      what a person does on the website  [1/3]
+node test/fit.mjs            every screen, size, theme and language  [axe.min.js] [1/4]
+node serve.mjs               the website on this computer, with a link to come in
+node deploy.mjs --look       what would be sent, changing nothing; without --look it goes live
+```
+
 ## Working on it
 
-Plain HTML, CSS and JavaScript modules; no build step. `index.html`, `css/` and `js/` are what gets published.
+Plain HTML, CSS and JavaScript modules. Inside Claude there is no build step: `index.html`, `css/` and `js/` are what gets published. The website is put together from the same files by `site/build.mjs`.
 
 ```
 node test/when.test.mjs     dates and words in both languages
@@ -137,3 +164,6 @@ node test/shots.mjs <dir>   pictures of every screen
 | `js/store.js` | Your data, and moving what a device kept alone into it |
 | `js/when.js` | Dates and times in two languages |
 | `js/i18n.js` | Every word on screen |
+| `site/server.js` | The website's server: the door, the store, the morning key |
+| `site/home.js` | What Claude lends inside Claude, on the website: the store's copy on the device, sending and fetching, the voice |
+| `site/door.js`, `site/parts.js`, `site/words.js` | The password screen, the parts that differ on the website, and their words |

@@ -7,12 +7,13 @@ export const state = { mode: 'opening', ready: false, fresh: false, slow: false,
 // tasks: told when this device changes one. chats, outbox, prefs: told of any change, from any device. cut, back: see link.js
 export const hooks = { tasks: () => {}, cut: () => {}, back: () => {} };
 export const asked = {}; // what Claude answered when asked for each service: { ok, ms }
+export const own = window.wauHome || null; // Wau on its own website, where site/home.js takes Claude's place
 let root = null, tell = () => {}, oops = () => {}, late = 0;
 const chains = {}, mine = {}; // mine: what this device still holds alone, list by list
 
 export const use = async (name) => {
   const at = performance.now(); let got = null;
-  try { got = (await window.claude?.use?.(name)) || null; } catch { /* the same as not there */ }
+  try { got = (await (own || window.claude)?.use?.(name)) || null; } catch { /* the same as not there */ }
   asked[name] = { ok: !!got, ms: Math.round(performance.now() - at) }; return got;
 };
 export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -42,7 +43,7 @@ async function join(same) {
     q.onSnapshot((snap) => {
       const there = new Map(snap.docs.map((d) => [d.id, d.data()])), now = !snap.metadata.fromCache;
       S[l] = new Map([...mine[l], ...there]);
-      if (now || !snap.empty) heard.add(l);
+      if (now || !snap.empty || snap.metadata.whole) heard.add(l); // whole: a copy that is known to hold every list, so an empty one is really empty
       if (now) { settle(); if (!sure.has(l)) { sure.add(l); moves.push(bring(l)); if (sure.size === LISTS.length) { state.fresh = true; Promise.all(moves).then((n) => hooks.back(n.reduce((a, b) => a + b, 0), same)); } } }
       state.ready = heard.size === LISTS.length;
       tell(l); if (l !== 'tasks') hooks[l]?.();

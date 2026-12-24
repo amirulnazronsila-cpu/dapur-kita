@@ -19,14 +19,14 @@ main:focus{outline:0}
 [hidden]{display:none!important}
 
 /* ---------- sky ---------- */
-#sky{position:relative;isolation:isolate;overflow:hidden;height:clamp(396px,52vh,440px);color:var(--on);background:linear-gradient(var(--a),var(--b) 82%);
+#sky{position:relative;isolation:isolate;overflow:hidden;height:calc(clamp(396px,52vh,440px) + var(--inset,0px));color:var(--on);background:linear-gradient(var(--a),var(--b) 82%);
   --string:color-mix(in srgb,var(--on) 60%,transparent);--wood:color-mix(in srgb,var(--land) 70%,#000);--legs:#16294a;--hair:#22120e;--tag:#ffffffcc}
 #sky[data-phase=dawn]{--a:#2b3668;--b:#f4a792;--on:#fff;--sun:#fff3d6;--glow:#ffd9c0;--far:#8d7097;--mid:#544d7e;--land:#262a55;--leaf:#1d2049;--roof:#1a1c40;--wall:#3b3a6b;--lamp:#ffd27a;--legs:#8f9ccb;--hair:#120b1c;--tag:#2a2f61cc}
 #sky[data-phase=morning]{--a:#7cc8ec;--b:#fdeccb;--on:#0d2340;--sun:#ffcb3d;--glow:#fff2b8;--far:#a5cfcb;--mid:#5da48f;--land:#1d6652;--leaf:#175243;--roof:#7c3325;--wall:#d9a566;--lamp:#5b2b1c;}
 #sky[data-phase=noon]{--a:#3fa8e4;--b:#cdeffa;--on:#06203c;--sun:#ffe05c;--glow:#fff;--far:#92cbca;--mid:#43977f;--land:#175c49;--leaf:#124a3b;--roof:#7c3325;--wall:#e0ae6e;--lamp:#5b2b1c;}
 #sky[data-phase=evening]{--a:#f3815f;--b:#ffdc93;--on:#360f2a;--sun:#fff0b0;--glow:#fff;--far:#d57f78;--mid:#97466a;--land:#4d1f4c;--leaf:#3c173e;--roof:#34123a;--wall:#7a3560;--lamp:#ffd27a;--legs:#2c1030;--tag:#fff3dcd6}
 #sky[data-phase=night]{--a:#0c1738;--b:#3a5d9c;--on:#fff;--sun:#fdf3cf;--glow:#cfe0ff;--far:#2c4a80;--mid:#1b3264;--land:#0c1a3c;--leaf:#081330;--roof:#071029;--wall:#1a2b57;--lamp:#ffd27a;--legs:#7f93c6;--hair:#05070f;--tag:#0b1838cc}
-#sky.slim{height:148px}
+#sky.slim{height:calc(148px + var(--inset,0px))}
 .scene{position:absolute;inset:0;z-index:-1}.scene svg{display:block}
 .scene .hr{fill:#fff;font:500 13px var(--text);opacity:.9}
 .bar{display:flex;align-items:center;gap:8px;padding:max(12px,env(safe-area-inset-top,0px)) var(--side) 0}
@@ -138,7 +138,7 @@ textarea.field{min-height:150px;line-height:1.5;resize:vertical;display:block;fi
 .climb .rows>li{border:0}.climb .tick{height:44px}.climb .row{min-height:44px;padding:9px 0}.climb .row b{font-size:16px}
 
 /* ---------- email ---------- */
-#sky.yardsky{height:344px}
+#sky.yardsky{height:calc(344px + var(--inset,0px))}
 .yardsky #nextup{margin-top:1px}.yardsky .hello{padding-right:112px}
 .yard .kite{position:static}
 .lift{position:absolute;right:calc(var(--side) - 6px);top:66px;bottom:58px;width:70px;--up:0;--k:calc((1 - var(--up))*(100% - 148px))}
@@ -238,7 +238,7 @@ textarea.field{min-height:150px;line-height:1.5;resize:vertical;display:block;fi
 .finder{display:grid;gap:12px}
 
 /* ---------- the week ---------- */
-#sky.weeksky{height:366px}.weeksky .hello{padding-right:152px}.weeksky #date{font-size:16px}
+#sky.weeksky{height:calc(366px + var(--inset,0px))}.weeksky .hello{padding-right:152px}.weeksky #date{font-size:16px}
 .wscene,.wland{position:absolute;inset:0;pointer-events:none}.wland svg{display:block}.wscene button{pointer-events:auto}
 .wtrunk{fill:#7a5236}.wrings{fill:none;stroke:#4a2f1d;stroke-width:1.5;opacity:.6}.wfar,.wnear{fill:none;stroke-linecap:round}.wnear{stroke:var(--leaf)}.wfar{stroke:color-mix(in srgb,var(--leaf) 62%,var(--mid))}.wnut{fill:#9a5a24}
 [data-phase=morning] .wnear,[data-phase=noon] .wnear{stroke:#1d6b4c}[data-phase=morning] .wfar,[data-phase=noon] .wfar{stroke:#3f8f5f}
@@ -289,7 +289,7 @@ textarea.field{min-height:150px;line-height:1.5;resize:vertical;display:block;fi
 /* ---------- messages: the table at the warung ---------- */
 .duo{display:flex;width:fit-content;margin-bottom:20px}.duo a{display:flex;gap:7px;align-items:center;min-height:42px;padding:0 20px;border-radius:10px;font-weight:600;color:var(--soft);text-decoration:none}.duo a[aria-current]{background:light-dark(#fff,#2f3d6b);color:var(--ink);box-shadow:0 1px 3px #0a163026}
 .duo b{font:700 14px/1 var(--display);min-width:22px;padding:4px 5px;text-align:center;border-radius:8px;background:var(--red);color:#fff}
-#sky.stallsky{height:416px}.stallsky .hello{padding-right:var(--side)!important}.stallsky #nextup{max-width:none}
+#sky.stallsky{height:calc(416px + var(--inset,0px))}.stallsky .hello{padding-right:var(--side)!important}.stallsky #nextup{max-width:none}
 .stall{position:absolute;left:calc(var(--side) - 12px);right:calc(var(--side) - 12px);bottom:0;height:248px;color:#13203b}
 .back,.fore{position:absolute;left:0;right:0;bottom:0;pointer-events:none}.back svg,.front{display:block}
 .stall{--ar:#d0213f;--aw:#fffaf0;--wl:#c98d57;--pk:#a56c3e;--pt:#6d3f22;--tb:#8a5a35;--c1:#0f8096;--mt:#ffcb3d}
@@ -444,14 +444,14 @@ label.f>*{font-weight:450;font-size:16px}
   .top .go{min-height:44px;margin-left:10px;padding:0 18px}
   .top .go .ic{width:20px;height:20px}
   @media(max-width:1060px){.top a,.top .go{font-size:15px;flex:none}.top{margin-left:8px;gap:0}.top a{padding:0 7px;min-width:42px}.top .go{padding:0 11px;margin-left:5px}}
-  #sky{height:486px}#sky.slim{height:176px}
+  #sky{height:calc(486px + var(--inset,0px))}#sky.slim{height:calc(176px + var(--inset,0px))}
   #mailbtn{display:none}
-  #sky.yardsky{height:372px}.yardsky .hello{padding-right:0;max-width:calc(400px + var(--side))}
+  #sky.yardsky{height:calc(372px + var(--inset,0px))}.yardsky .hello{padding-right:0;max-width:calc(400px + var(--side))}
   .piles{left:calc(var(--side) + 38%);right:calc(var(--side) + 108px);max-width:520px}
   .pile{height:240px;padding-bottom:9px}.cap{min-width:84px}
   .lift{right:var(--side);top:84px;width:84px}
   #filebtn{display:none}
-  #sky.weeksky{height:404px}.weeksky .hello{padding-right:0;max-width:calc(380px + var(--side))}
+  #sky.weeksky{height:calc(404px + var(--inset,0px))}.weeksky .hello{padding-right:0;max-width:calc(380px + var(--side))}
   .wpile{height:190px}.wrack b{font-size:15.5px;padding-inline:9px}.wrack i{font-size:20px}.wrack li{padding-bottom:12px}.wpole{height:4.5px}
   .wgrid{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:72px}.wgrid>div{gap:46px}.wgrid.wend{margin-top:50px}
   .wcase{padding:22px 24px 20px}
@@ -462,7 +462,7 @@ label.f>*{font-weight:450;font-size:16px}
   .ampai li{flex-basis:128px;max-width:184px}.cloth{width:118px;height:146px;padding:15px 10px 10px 11px}.cloth b{font-size:14.5px;-webkit-line-clamp:5}
   .fgrid{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:72px;align-items:start}.fgrid>*{grid-column:1}.fgrid:not(.pair){grid-template-columns:minmax(0,760px)}
   .fgrid.pair .fsrc,.fgrid.pair.home .fpast{grid-column:2;grid-row:1/-1}
-  .duo{display:none}#sky.stallsky{height:376px}.stallsky .hello{max-width:calc(400px + var(--side))}
+  .duo{display:none}#sky.stallsky{height:calc(376px + var(--inset,0px))}.stallsky .hello{max-width:calc(400px + var(--side))}
   .stall{left:calc(var(--side) + 400px);right:var(--side);height:280px}.seats{bottom:54px;grid-template-columns:repeat(var(--n),minmax(0,116px))}.seat .guest{width:92px}.nm{font-size:15px}.bub{height:33px;min-width:40px;font-size:18px}.cat{width:148px}
   .tpane.talking{display:flex;flex-direction:column;max-height:none;overflow:hidden;gap:8px}.tpane.talking>*{flex:none}.tpane.talking>[role=status]:empty{display:none}.tpane .log{flex:1 1 auto;min-height:120px;border-top:1px solid var(--line);padding-top:10px}.thead{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline}.narrow{display:none}.hollow.know{justify-items:start;text-align:left;padding:30px 32px;gap:14px}.tsplit:has(.know){margin-top:4px}
   .setup.wide2 .steps{max-width:680px}
