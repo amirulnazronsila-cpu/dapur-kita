@@ -180,7 +180,7 @@ export class Home {
         me: { name: me.name || '', lang: me.lang === 'en' ? 'en' : 'ms', wstart: me.wstart === 0 ? 0 : 1 },
         tasks: this.all('tasks').filter((x) => !x.done || x.doneAt > from).slice(0, 400).map((x) => ({ id: x.id, title: x.title, area: x.area, due: x.due || null, time: x.time || null, done: !!x.done, doneAt: x.doneAt || null, moved: x.moved || 0, goal: x.goal || null })),
         goals: this.all('goals').filter((g) => !g.done).slice(0, 60).map((g) => ({ id: g.id, title: g.title, by: g.by || null, steps: arr(g.steps, 60).map((s) => ({ text: s.text, done: !!s.done, at: s.at || null })) })),
-        day: d ? { at: d.at, by: d.by || null } : null, week: w ? { closed: !!w.closed, fates: w.fates || {} } : null,
+        day: d ? { at: d.at, by: d.by || null } : null, week: w ? { closed: !!w.closed, fates: w.fates || {} } : null, key: { made: key.made },
       });
     }
     if (req.method !== 'PUT' || !m[1]) no(405, 'method');

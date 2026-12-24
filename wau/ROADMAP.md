@@ -107,7 +107,7 @@ Asked for on 24 December 2026: inside Claude, an iPhone always shows Claude's ow
 
 | Part | What it adds | Done when | State |
 | --- | --- | --- | --- |
-| 1 | The app itself: today, tasks, notes, goals and the week, on the whole screen with its own icon, working without a signal, on every device behind one password. Claude's morning briefing and weekly review are sent to it | It opens from the iPhone's Home Screen with no bar, and a real briefing arrives in it | Built and tested; the first real briefing is still to come |
+| 1 | The app itself: today, tasks, notes, goals and the week, on the whole screen with its own icon, working without a signal, on every device behind one password. Claude's morning briefing and weekly review are sent to it | It opens from the iPhone's Home Screen with no bar, and a real briefing arrives in it | It opens from the owner's iPhone with no bar (24 December 2026), and that morning's real briefing is in it. The daily task that sends it waits for Gmail and Google Calendar to be added to it by the owner |
 | 2 | Google: the full email screen, the calendar and Ask my files, with the owner's own Google sign-in | An email is answered from the website | Waits for a go-ahead |
 | 3 | Claude's answers inside the website, with a paid key | Capture sorts, and replies are written, without opening Claude | Waits, and only if the cost is accepted |
 
@@ -115,7 +115,7 @@ Asked for on 24 December 2026: inside Claude, an iPhone always shows Claude's ow
 - **The store** is one small private database on the owner's own free Cloudflare account. Nothing else is there, and nobody else has an account: there is one person and one password.
 - **The door.** A one-time link makes the password, and works once. A forgotten password needs a new link (`deploy.mjs --link`); nothing is lost, and every device signs in again. After five wrong tries the wait begins at a minute and doubles.
 - **On the device** there is a copy, so Wau opens at once and without a signal. Changes wait there and are sent later. If the same thing was changed on two devices, the last one to arrive stays. Signing out clears the device.
-- **The morning key** is for Claude's scheduled task only. It can read the open tasks, the goals and the first name, and write one briefing or one review. It cannot read notes, delete anything, or see anything else. It is shown once and can be taken away in Settings. What the task sends is taken in as plain words, field by field.
+- **The morning key** is for Claude's scheduled task only. It can read the open tasks, the goals and the first name, and write one briefing or one review. It cannot read notes, delete anything, or see anything else. It is shown once and can be taken away in Settings. It belongs in the safe form that Claude opens, never in the chat; the task sees when the key was made, not the key. What the task sends is taken in as plain words, field by field.
 - **The top of the screen.** The phone's clock is white, so the sky deepens behind it, and a strip of the same colour stays there once the page has scrolled.
 - **Not there yet:** email, files, Google Calendar, WhatsApp and the phone reminders. They stay in Wau inside Claude.
 
