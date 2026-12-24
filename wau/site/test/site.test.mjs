@@ -58,6 +58,11 @@ step('a password changed elsewhere brings this device back to the door, with not
 step('too many wrong tries: told how long to wait', async () => {
   const site = await serve(), p = await phone(site, START); await enter(p); site.ip = '9.9.9.9'; const q = await phone(site); for (let i = 0; i < 6; i++) { await q.fill('#door-pass', 'cubaan ' + i); await q.click('.gate .go'); await q.waitForTimeout(260); } assert.match(await text(q, '.gate .warn'), /Terlalu banyak cubaan/); return [site, p, q];
 });
+step('every timed task has its kite, however late or early', async () => {
+  const at = (time) => ({ title: 'Ujian ' + time, area: 'me', due: '2026-12-22', time, done: false, created: 1 }), ps = [], sites = [];
+  for (const times of [['23:45'], ['23:59', '23:30'], ['00:10'], ['06:00', '23:45']]) for (const width of [320, 390, 1280]) { const [site, p] = await ready({ tasks: Object.fromEntries(times.map((x, i) => ['t' + i, at(x)])) }, { width, app: width < 700, time: '2026-12-22T00:05:00+08:00' }); assert.equal(await p.locator('button.kite').count(), times.length, `${times} at ${width}`); assert.equal(await p.locator('.extra').count(), 0); ps.push(p); sites.push(site); }
+  for (const x of sites.slice(1)) x.close(); return [sites[0], ...ps];
+});
 step('both languages, and the choice is kept', async () => {
   const [site, p] = await ready(); await p.click('#langbtn'); await p.waitForTimeout(300); assert.match(await text(p, '#hi'), /Good morning/); assert.match(await text(p, '#view'), /is late/); await p.reload(); await p.waitForSelector('#tabs a'); await p.waitForTimeout(400); assert.match(await text(p, '#hi'), /Good morning/); assert.equal(items(site).find((x) => x.l === 'prefs')?.d.lang, 'en', 'the morning task knows which language'); return [site, p];
 });

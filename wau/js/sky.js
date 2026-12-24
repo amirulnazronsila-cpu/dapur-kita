@@ -137,7 +137,7 @@ export function drawSky(host, items, { slim = false, yard = false, door = false,
   const tie = (x, y) => strings.append(S('path', { d: `M${hand[0]} ${hand[1]} Q${hand[0] * 0.55 + x * 0.45} ${Math.max(hand[1] - 6, y + (hand[1] - y) * 0.8)} ${x} ${y}` }));
   const timed = items.filter((x) => x.time).sort((a, b) => a.time.localeCompare(b.time));
   timed.forEach((it, i) => {
-    const want = X(hours(it.time)) - unit / 2;
+    const want = Math.min(X(hours(it.time)) - unit / 2, w - unit - 4); // late at night there is less room to the right: pulled in, not left out
     const order = Array.from({ length: rows }, (_, r) => (r + i) % rows);
     let r = order.find((q) => ends[q] <= want);
     if (r === undefined) r = order.reduce((m, q) => (ends[q] < ends[m] ? q : m), order[0]);
