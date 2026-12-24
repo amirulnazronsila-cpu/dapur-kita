@@ -88,7 +88,7 @@ Separate from Dapur Kita: nothing here is part of that app or its build.
 
 - **The icon** is a wau bulan of folded paper in front of the morning sun, drawn in `js/icon.js`. A simpler drawing, with fewer and larger petals, is used where it is tiny.
 - **Windows.** Installed from the Claude desktop app, Wau has its own window, this icon, and a small one beside the clock. A browser can also install it as an app, but then it cannot read WhatsApp.
-- **iPhone, two ways.** Safari's Add to Home Screen opens Wau full screen, with an icon that Claude draws. The Shortcuts app opens it with Wau's own icon, in Safari or the Claude app. A page inside Claude cannot choose its own Home Screen picture, so no way gives both.
+- **iPhone, two ways.** Safari's Add to Home Screen opens Wau without Safari's bars, with an icon that Claude draws. Claude's own bar (Home, the name, the menu, the way back to the chat) stays above Wau, and no setting of Wau's removes it: `ui` with `claims: "all"` was tried in the viewer at phone size, and an iPhone lets only videos go full screen. Only a website of its own would have no bar. The Shortcuts app opens it with Wau's own icon, in Safari or the Claude app. A page inside Claude cannot choose its own Home Screen picture, so no way gives both.
 - The guide is on the Today page until it has been opened or waved away, and always in Settings.
 
 ## When Claude does not answer
