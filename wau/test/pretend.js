@@ -16,7 +16,7 @@
       async get() { await wait(5); const v = D[path]?.get(id); return { exists: !!v, data: () => v && structuredClone(v) }; },
       async acquire({ holder }) { await wait(5); const k = path + '/' + id; if (window.LEASE) return { acquired: await window.LEASE(k, holder) }; leases[k] ||= holder; return { acquired: leases[k] === holder }; },
     }),
-    onSnapshot(ok, no) { const s = { path, ord, lim, ok }; subs.add(s); setTimeout(() => send(s), 20); if (P.drop && sessionStorage.getItem('pretend.opened') === '1') setTimeout(() => { subs.delete(s); no?.(err('revoked')); }, P.drop); return () => subs.delete(s); },
+    onSnapshot(ok, no) { const s = { path, ord, lim, ok }; const old = P.cached?.[path.split('/').pop()]; if (old) { setTimeout(() => ok({ docs: Object.entries(old).map(([id, v]) => ({ id, exists: true, data: () => structuredClone(v) })), empty: !Object.keys(old).length, metadata: { fromCache: true } }), 5); setTimeout(() => { subs.add(s); send(s); }, 900); } else { subs.add(s); setTimeout(() => send(s), 20); } /* cached: a copy from last time comes first, the real one a moment later */ if (P.drop && sessionStorage.getItem('pretend.opened') === '1') setTimeout(() => { subs.delete(s); no?.(err('revoked')); }, P.drop); return () => subs.delete(s); },
   });
   const send = ({ path, ord, lim, ok }) => {
     let docs = [...(D[path] || new Map())].map(([id, v]) => ({ id, exists: true, data: () => Object.freeze(structuredClone(v)) }));

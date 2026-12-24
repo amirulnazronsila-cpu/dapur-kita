@@ -51,7 +51,7 @@ export function keepAlerts() {
 }
 
 async function pass() {
-  if (state.mode !== 'cloud' || !state.ready || !(await mcp())) return;
+  if (state.mode !== 'cloud' || !state.fresh || !(await mcp())) return; // an older copy does not know every task, nor every reminder already made
   const olds = list('rems').filter((r) => !wants(get('tasks', r.id)) || r.at < Date.now()), news = list('tasks').filter((x) => { const r = get('rems', x.id); return wants(x) && ahead(x) && !(r?.ev && r.sig === sig(x)); });
   job.err = '';
   if (!olds.length && !news.length) return;

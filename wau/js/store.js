@@ -2,7 +2,8 @@
 // Where that store cannot be reached it is kept in this browser, and moves into the store by itself once it answers.
 const LISTS = ['tasks', 'notes', 'goals', 'people', 'prefs', 'days', 'rems', 'mail', 'asks', 'weeks', 'chats', 'outbox'];
 export const S = Object.fromEntries(LISTS.map((l) => [l, new Map()]));
-export const state = { mode: 'opening', ready: false, slow: false, lost: false, cut: false }; // cut: opened in Claude, yet Claude gave no store
+// ready: enough to show. fresh: every list has come from the store itself, not from a copy kept since last time. cut: opened in Claude, yet Claude gave no store.
+export const state = { mode: 'opening', ready: false, fresh: false, slow: false, lost: false, cut: false };
 // tasks: told when this device changes one. chats, outbox, prefs: told of any change, from any device. cut, back: see link.js
 export const hooks = { tasks: () => {}, cut: () => {}, back: () => {} };
 export const asked = {}; // what Claude answered when asked for each service: { ok, ms }
@@ -42,7 +43,7 @@ async function join(same) {
       const there = new Map(snap.docs.map((d) => [d.id, d.data()])), now = !snap.metadata.fromCache;
       S[l] = new Map([...mine[l], ...there]);
       if (now || !snap.empty) heard.add(l);
-      if (now) { settle(); if (!sure.has(l)) { sure.add(l); moves.push(bring(l)); if (sure.size === LISTS.length) Promise.all(moves).then((n) => hooks.back(n.reduce((a, b) => a + b, 0), same)); } }
+      if (now) { settle(); if (!sure.has(l)) { sure.add(l); moves.push(bring(l)); if (sure.size === LISTS.length) { state.fresh = true; Promise.all(moves).then((n) => hooks.back(n.reduce((a, b) => a + b, 0), same)); } } }
       state.ready = heard.size === LISTS.length;
       tell(l); if (l !== 'tasks') hooks[l]?.();
     }, () => { settle(); state.lost = true; tell(); });

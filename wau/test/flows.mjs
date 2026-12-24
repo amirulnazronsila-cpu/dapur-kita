@@ -174,6 +174,11 @@ const T = {
   async 'alerts: a task that is minutes away rings on time'() {
     const p = await visit({ data: { ...ON, tasks: { b: { ...ON.tasks.b, time: '09:25' } }, prefs: { me: { ...ON.prefs.me, remind: { on: true, lead: 60 } } } } }); await nap(p, 500); assert.equal((await calls(p, 'create_event'))[0][3].overrideReminders[0].minutes, 0); assert.match(await p.getAttribute('.bell', 'aria-label'), /9:25 pagi/); return p;
   },
+  async 'alerts: an older copy on this device neither removes nor doubles one'() {
+    const me = { ...ON.prefs.me, remind: { on: true, lead: 30 } }, b = ON.tasks.b, at = +new Date('2026-12-22T11:30:00+08:00'), rem = { ev: 'ring9', sig: [b.due, b.time, 30, b.title].join('|'), at, due: b.due, min: 30 }, z = { id: 'z', title: 'Lama', done: true, due: null };
+    const data = { ...ON, tasks: { b }, rems: { b: rem }, prefs: { me } };
+    for (const cached of [{ tasks: { z } }, { rems: { z: { ev: 'ring1', sig: '', at: 1, due: '2026-12-01' } } }]) { const p = await visit({ data, cached }); await nap(p, 2500); assert.equal((await calls(p, 'delete_event')).length, 0, 'made on the phone, so it stays'); assert.equal((await calls(p, 'create_event')).length, 0, 'one is enough'); assert.equal(await p.locator('.bell').count(), 1); if (cached.tasks) await p.close(); else return p; }
+  },
   async 'morning run: its briefing is shown, and Gmail is asked for only on a press'() {
     const p = await visit({ data: { days: { '2026-12-22': AUTO }, prefs: { me: { sched: SCHED } } } }); await nap(p, 300); assert.equal((await log(p, 'json')).length, 0); assert.equal((await log(p, 'mcp')).length, 0);
     assert.match(await text(p), /Siap sendiri 5:52 pagi/); assert.equal(await p.locator('.mail li').count(), 2); assert.match(await text(p, '.warn'), /Kalendar tidak dapat dibaca/); assert.equal(await p.locator('a[href^="javascript"]').count(), 0);
@@ -627,6 +632,11 @@ const T = {
   async 'link: the store first, Gmail and Claude later, and the morning briefing is still made'() {
     const p = await visit({ data: ON, late: 'claude' }); await p.waitForSelector('main .apart'); assert.match(await text(p, 'main .apart'), /selamat/); await p.evaluate(() => WAKE()); await p.waitForFunction(() => !document.querySelector('.apart') && /Puan Rohani/.test(document.querySelector('main').innerText), null, { timeout: 24000 }); await p.waitForFunction(() => window.LOG.some((x) => x[0] === 'set' && x[1].endsWith('/days'))); return p;
   },
+  async 'brief: the one from the morning run is kept, even when an older copy comes first'() {
+    const made = (d, ms) => ({ date: d, at: '05:48', by: 'auto', say: { ms, en: ms }, mail: [], rest: 0, missing: [], events: [] }), was = { '2026-12-21': made('2026-12-21', 'Taklimat semalam.') };
+    const p = await visit({ data: { ...ON, days: { ...was, '2026-12-22': made('2026-12-22', 'Taklimat pagi yang asal.') } }, cached: { days: was } }); await p.waitForFunction(() => /Taklimat pagi yang asal/.test(document.querySelector('main').innerText)); await nap(p, 2500);
+    assert.match(await text(p, 'main'), /Taklimat pagi yang asal/); assert.ok((await saved(p, 'days')).every((d) => d.say.ms === 'Taklimat pagi yang asal.')); return p;
+  },
   async 'link: joining never writes over what is already there, and nothing is lost when it fails'() {
     const mine = { a: { title: 'Tajuk lama di komputer', area: 'me', done: false, created: 1 }, z1: { title: 'Baharu di komputer', area: 'me', done: false, created: 2 } }, kept = { 'wau.tasks': JSON.stringify(mine), 'wau.outbox': JSON.stringify({ o1: { st: 'wait', at: 1, box: 'x' } }), 'wau.days': JSON.stringify({ '2026-12-22': { date: '2026-12-22', say: null } }), 'wau.weeks': JSON.stringify({ '2026-12-21': { start: '2026-12-21', keep: 'Mula awal.' }, '2026-12-14': { start: '2026-12-14', keep: 'Tidur cukup.' } }) };
     const share = room({ ...structuredClone(ON), days: { '2026-12-22': { date: '2026-12-22', at: '05:52', by: 'auto', say: { ms: 'Taklimat asal.', en: 'The first one.' }, mail: [], rest: 0, missing: [], events: [] } }, weeks: { '2026-12-21': { start: '2026-12-21', say: { ms: 'Ulasan asal.', en: 'The review.' } }, '2026-12-14': { start: '2026-12-14', keep: 'Laporan pada Isnin.' } } }); const p = await visit({ share, kept }); await p.waitForFunction(() => localStorage.getItem('wau.tasks') === null, null, { timeout: 6000 });
@@ -688,6 +698,10 @@ const T = {
   },
   async 'phone: switched off on the phone, every copy is gone'() {
     const { share, pc, phone, join } = await paired(); await join(); await phone.click('text=Sambungan dan telefon'); await phone.click('dialog .go.quiet'); await nap(phone, 900); assert.deepEqual(Object.keys(share.data.chats), []); assert.equal(share.data.prefs.me.link, null); assert.equal(await phone.evaluate(() => localStorage.getItem('wau.link')), null); assert.equal(await count(phone, '.mrow.chat'), 0); await nap(pc, 600); assert.ok(!JSON.parse(JSON.parse(await pc.evaluate(() => localStorage.getItem('pretend.fs')))['~/AppData/Local/Wau/beeper.json']).link); assert.deepEqual(Object.keys(share.data.chats), []); await pc.close(); return phone;
+  },
+  async 'phone: an older copy on the computer does not switch it off'() {
+    const { share, pc, phone, join } = await paired(); await join(); const files = JSON.parse(await pc.evaluate(() => localStorage.getItem('pretend.fs'))), { link, ...me } = share.data.prefs.me, n = Object.keys(share.data.chats).length; assert.ok(link && n); await pc.close();
+    const two = await talked({ share, beeper: pc.beeper, desk: { files }, cached: { prefs: { me } } }); await nap(two, 2500); assert.deepEqual(share.data.prefs.me.link, link); assert.equal(Object.keys(share.data.chats).length, n); await openOne(phone, 'Hafiz'); await phone.fill('#tk-say', TEXT); await phone.click('.say2 .red'); await two.waitForFunction(() => window.LOG.some((x) => x[0] === 'set' && x[1].endsWith('/outbox') && x[3].st === 'sent'), null, { timeout: 12000 }); assert.equal(pc.beeper.sent.length, 1); await two.close(); return phone;
   },
   async 'phone: off by default, nothing is copied'() {
     const share = room(structuredClone(ON)), p = await talked({ share }); await nap(p, 800); assert.deepEqual(Object.keys(share.data.chats || {}), []); assert.deepEqual((await log(p, 'set')).filter((x) => /chats|outbox/.test(x[1])), []); return p;

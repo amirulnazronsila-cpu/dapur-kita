@@ -551,7 +551,8 @@ let tried = false, rung = false;
 async function settle() {
   // Once your data and the services are both known: refresh the calendar, or prepare the day's first briefing.
   // Nothing here counts as tried before what it needs has answered, since Claude can answer later than the store.
-  if (!able?.mcp || !state.ready || state.mode !== 'cloud') return;
+  // Nor before the store itself has answered: a copy from last time does not know this morning's briefing, and must not replace it.
+  if (!able?.mcp || !state.fresh || state.mode !== 'cloud') return;
   if (!rung) { rung = true; runAlerts(true); }
   if (tried) return;
   const none = !dayDoc()?.say, write = none && prefs().on && prefs().auto !== false && new Date().getHours() >= 4;

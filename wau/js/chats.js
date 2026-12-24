@@ -152,7 +152,7 @@ export async function linkUp(set) { const l = newLink(); await wipe(); await bee
 export async function unlink(set) { set?.({ link: null }); if (pc.here && bee.link()) await bee.setLink(null).catch(() => {}); held = null; try { localStorage.removeItem('wau.link'); } catch { /* fine */ } far = new Map(); await wipe(); tell(); }
 export const linkCode = () => mine()?.code || '';
 export async function passOn() {
-  if (!pc.here || box.step !== 'on' || !state.ready || state.mode !== 'cloud') return;
+  if (!pc.here || box.step !== 'on' || !state.fresh || state.mode !== 'cloud') return; // an older copy may not know that this is switched on
   if (bee.link() && !mine()) { await bee.setLink(null).catch(() => {}); told.clear(); if (!pref().link) await wipe(); return; } // switched off, or moved, from another device
   const l = mine(); if (!l) return; if (passing) { asked = true; return; } passing = true;
   try {
