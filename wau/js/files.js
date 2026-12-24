@@ -6,6 +6,7 @@ import * as brain from './brain.js';
 import * as drive from './drive.js';
 import { get, put, del } from './store.js';
 import { drawLine, wau } from './sky.js';
+import { stand } from './link.js';
 
 const { box } = drive, calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 let only = null; // the one file being asked about, or null for all of them
@@ -104,7 +105,7 @@ export function mountFiles(root, app) {
   }
 
   // ---------- before the first question ----------
-  const setup = (able) => h('div.setup', null, h('h2', null, t('f_setT')), h('p', null, t('f_setB')), h('button.go.red', { type: 'button', disabled: !able?.mcp || !able.claude, onclick: () => { app.pref({ files: true }); drive.recent(true); } }, t('f_setGo')), able && (!able.mcp || !able.claude) && h('p.warn', null, t(able.mcp ? 'e_brain' : 'deviceOnly')));
+  const setup = (able) => h('div.setup', null, h('h2', null, t('f_setT')), h('p', null, t('f_setB')), h('button.go.red', { type: 'button', disabled: !able?.mcp || !able.claude, onclick: () => { app.pref({ files: true }); drive.recent(true); } }, t('f_setGo')), able && (!able.mcp || !able.claude) && (able.mcp ? h('p.warn', null, t('e_brain')) : stand()));
   function starts() {
     const f = only || box.recent?.[0], eg = [f && [t('f_egFile', { title: short(f.title.replace(/\.\w{2,5}$/, ''), 48) }), f], ...(only ? [] : ['f_eg1', 'f_eg2', 'f_eg3'].map((k) => [t(k)]))].filter(Boolean);
     return [h('h2', null, t('f_eg')), h('ul.egs', null, eg.map(([q, f]) => h('li', null, h('button', { type: 'button', onclick: () => { if (f) return begin(q, { only: f }); text.value = q; mem.set('ask', q); text.focus(); text.select(); } }, q))))];

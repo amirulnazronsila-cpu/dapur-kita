@@ -70,7 +70,7 @@ export const gone = () => get('mail', 'gone')?.list || [];
 export const goneToday = () => { const g = get('mail', 'gone'); return g?.day === day() ? g.n : 0; };
 const jot = (list, by) => put('mail', 'gone', { list: list.slice(0, 80), day: day(), n: Math.max(0, goneToday() + by) });
 const nap = (ms) => new Promise((r) => setTimeout(r, ms));
-const STOP = ['needs_reauth', 'server_not_connected', 'server_not_found', 'selection_required', 'not_in_manifest', 'not_granted', 'blocked_by_policy', 'approval_required', 'consent_required', 'cancelled'];
+const STOP = ['cut', 'needs_reauth', 'server_not_connected', 'server_not_found', 'selection_required', 'not_in_manifest', 'not_granted', 'blocked_by_policy', 'approval_required', 'consent_required', 'cancelled'];
 
 // Gmail takes one email at a time. The first goes alone, so a question about permission is asked once; then four side by side.
 async function each(items, job, onDone) {

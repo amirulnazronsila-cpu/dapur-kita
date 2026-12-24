@@ -16,7 +16,7 @@
       async get() { await wait(5); const v = D[path]?.get(id); return { exists: !!v, data: () => v && structuredClone(v) }; },
       async acquire({ holder }) { await wait(5); const k = path + '/' + id; if (window.LEASE) return { acquired: await window.LEASE(k, holder) }; leases[k] ||= holder; return { acquired: leases[k] === holder }; },
     }),
-    onSnapshot(ok) { const s = { path, ord, lim, ok }; subs.add(s); setTimeout(() => send(s), 20); return () => subs.delete(s); },
+    onSnapshot(ok, no) { const s = { path, ord, lim, ok }; subs.add(s); setTimeout(() => send(s), 20); if (P.drop && sessionStorage.getItem('pretend.opened') === '1') setTimeout(() => { subs.delete(s); no?.(err('revoked')); }, P.drop); return () => subs.delete(s); },
   });
   const send = ({ path, ord, lim, ok }) => {
     let docs = [...(D[path] || new Map())].map(([id, v]) => ({ id, exists: true, data: () => Object.freeze(structuredClone(v)) }));
@@ -145,5 +145,7 @@
     } },
   };
   const all = { desktop, db: { collection: (p) => col(p) }, user: { id: async () => 'u1' }, sample, mcp, dictation, tts };
-  if (P.caps.length) window.claude = { use: async (n) => { await wait(10); return P.caps.includes(n) ? all[n] : null; } };
+  // Cut off from Claude, as an installed window can be: for its first openings (away: n) or until the test calls WAKE() (late: 'all', or 'claude' when only Claude and the connectors are late). The computer itself still answers.
+  const opened = +(sessionStorage.getItem('pretend.opened') || 0) + 1; sessionStorage.setItem('pretend.opened', opened); let late = P.late; window.WAKE = () => { late = null; };
+  if (P.caps.length) window.claude = { use: async (n) => { await wait(10); return P.caps.includes(n) && (n === 'desktop' || (late !== 'all' && opened > (P.away || 0) && !(late && ['sample', 'mcp'].includes(n)))) ? all[n] : null; } };
 })();

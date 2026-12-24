@@ -8,6 +8,8 @@ import { pc, install } from './desk.js';
 import { why } from './beeper.js';
 import { show, typed, isCode } from './seal.js';
 import { drawStall, leaveTable, seats, wau } from './sky.js';
+import { state } from './store.js';
+import { stand } from './link.js';
 
 const { box } = ch, wide = () => innerWidth >= 900, dayOf = (at) => day(new Date(at)), one = (s) => String(s).replace(/\s+/g, ' ').trim(), big = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const whenOf = (at) => (!at ? '' : dayOf(at) === day() ? clock(nowHM(new Date(at))) : dayOf(at) === plus(day(), -1) ? t('t_yest') : near(dayOf(at)));
@@ -133,7 +135,7 @@ export function mountTalk(root, app) {
       const r = await ch.trial(to, words, (k) => mark(k)); testing = false; mark(r.step, r.st === 'ok' ? 'ok' : r.st === 'fail' ? 'no' : 'now');
       const who = c.name, app = c.app, say = r.st === 'ok' ? [h('h3', null, t('x_ok', { app })), h('p', null, t(c.self ? 'x_okSelf' : 'x_okOther', { app, who }))] : r.st === 'slow' ? [h('h3', null, t('x_slow', { app })), h('p', null, t('x_slowB', { app }))]
         : [h('h3', null, t('x_bad')), h('p.warn', null, r.code === 'app_off' ? t('x_off', { app }) : r.code === 'fail' ? `${t('x_no', { app })} ${r.note || ''}`.trim() : r.code === 'unsure' ? t('t_unsure') : r.why)];
-      tail.replaceChildren(...say, h('div.tight', null, r.st === 'slow' && h('button.go.red', { type: 'button', onclick: () => { ch.arrived(); shut(); toast(t('x_gotOk')); } }, t('x_got')), r.code === 'no_right' && h('button.go.red', { type: 'button', onclick: newKey }, t('b_swap')), h('button.go.quiet', { type: 'button', onclick: () => ch.openIn(to) }, ic('out'), t('t_beeper')), h('button.go.quiet', { type: 'button', onclick: trial }, t('x_again'))), h('p.soft.small', null, t('x_kept'))); tail.scrollIntoView({ block: 'nearest' });
+      tail.replaceChildren(...say, h('div.tight', null, r.st === 'slow' && h('button.go.red', { type: 'button', onclick: () => { ch.arrived(); shut(); toast(t('x_gotOk')); } }, t('x_got')), r.code === 'no_right' && h('button.go.red', { type: 'button', onclick: newKey }, t('b_swap')), h('button.go.quiet', { type: 'button', onclick: () => ch.openIn(to) }, ic('out'), t('t_beeper')), h('button.go.quiet', { type: 'button', onclick: trial }, t('x_again'))), h('p.soft.small', null, t(state.mode === 'cloud' ? 'x_kept' : 'x_here'))); tail.scrollIntoView({ block: 'nearest' });
     };
     const intro = h('p', null, t('x_B', { text: words })), hint = !selves.length && h('p.soft.small', null, t('x_noself')); sheet(t('x_T'), intro, picks.length ? pick : h('p.soft', null, t('t_noneB')), hint, go, out);
   }
@@ -148,7 +150,7 @@ export function mountTalk(root, app) {
   // Anywhere else: where to go to set it up.
   function away() {
     const can = ['available', 'installed'].includes(pc.install), safe = h('div.offer', null, h('p', null, t('t_meanwhile')), h('button.pill.on', { type: 'button', onclick: app.safe }, ic('chat'), t('cTitle')));
-    if (app.able() && !app.able().mcp) return [h('div.setup', null, h('h2', null, t('d_T')), h('p', null, t('deviceOnly'))), safe];
+    if (app.able() && !app.able().mcp) return [h('div.setup', null, h('h2', null, t('d_T')), stand()), safe];
     const get = async () => { try { const r = await install(); if (['unavailable', 'failed'].includes(r?.state || r)) toast(t('d_no')); } catch { toast(t('d_no')); } update(); };
     return [h('div.setup.wide2', null, h('h2', null, t('d_T')), h('p', null, t(can ? 'd_goB' : 'd_B')), can ? h('button.go.red', { type: 'button', onclick: get }, t(pc.install === 'installed' ? 'd_open' : 'd_go')) : h('ol.steps', null, [1, 2, 3].map((n) => h('li', null, h('i', { 'aria-hidden': 'true' }, n), h('p', null, t('d_' + n)))))), safe];
   }

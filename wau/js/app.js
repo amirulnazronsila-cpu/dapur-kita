@@ -15,6 +15,7 @@ import * as week from './week.js';
 import * as review from './review.js';
 import * as chats from './chats.js';
 import * as table from './talk.js';
+import * as joint from './link.js';
 
 const prefs = () => get('prefs', 'me') || {};
 const setPref = (o) => put('prefs', 'me', { ...prefs(), ...o });
@@ -128,7 +129,7 @@ function mountToday(root) {
       const talk = tts && h('button.link', { type: 'button', onclick: () => { if (speaking) { tts.stop(); return; } speaking = true; paint(); tts.speak(both(d.say), { language: brain.speakLang() }).catch(() => {}).finally(() => { speaking = false; paint(); }); } }, ic(speaking ? 'stop' : 'sound'), t(speaking ? 'hush' : 'listen'));
       top = [h('p.say', null, both(d.say)), h('div.tools', null, talk, able?.claude && link('again', t('briefAgain'), makeBrief), d.at && h('span.soft.small', null, t(d.by === 'auto' ? 'briefAuto' : 'briefAt', { time: clock(d.at) }))), d.missing.length > 0 && h('p.warn', null, d.missing.map(both).join(' ')),
         !prefs().on && able?.mcp && h('div.offer', null, h('p', null, t('allowT')), h('button.pill.on', { type: 'button', onclick: allow }, t('allow')))];
-    } else if (able && !able.claude) top = h('p.soft', null, t('deviceOnly'));
+    } else if (state.cut || (able && !able.claude)) top = joint.apart();
     else if (prefs().on && auto.stillComing()) top = [h('p.say', null, t('briefSoon', { time: clock(auto.clockOf().at) })), able?.claude && h('div.tools', null, link('again', t('briefNow'), makeBrief))];
     else if (prefs().on) top = [h('p.say', null, t('briefNone')), h('div.tools', null, h('button.go', { type: 'button', onclick: makeBrief }, t('briefGo')))];
     else top = h('div.setup', null, h('h2', null, t('setupTitle')), h('p', null, t('setupBody')), h('button.go.red', { type: 'button', onclick: makeBrief, disabled: !state.ready || !able }, t('setupGo')));
@@ -143,7 +144,7 @@ function mountToday(root) {
     const rows = [...evs.map((e) => ({ k: e.time || '', el: h('li.cal', null, h('span.dot', null, wau('cal', 24)), h(e.url ? 'a.row' : 'div.row', e.url && { href: e.url, target: '_blank', rel: 'noopener', style: 'text-decoration:none' }, h('b', null, e.title), h('span.meta', null, h('span', null, e.time ? clock(e.time) : t('allDay')), h('span.tag', null, t('fromCal')), e.place && h('span', null, e.place)))) })),
       ...tasks.map((x) => ({ k: x.done ? '~' : x.due < now ? ' ' : x.time || '}', el: taskRow(x, { date: x.due < now && !x.done }) }))].sort((x, y) => x.k.localeCompare(y.k, 'en') || 0);
     rows.sort((x, y) => (x.k < y.k ? -1 : x.k > y.k ? 1 : 0));
-    b.replaceChildren(h('section', null, h('div.head', null, h('h2', null, t('todayList')), h('button.round', { type: 'button', 'aria-label': t('newTask'), onclick: () => editTask(null, { due: now }) }, ic('plus'))), status(), rows.length ? h('ul.rows', null, rows.map((r) => r.el)) : state.ready && h('p.soft', null, t('todayNone')),
+    b.replaceChildren(h('section', null, h('div.head', null, h('h2', null, t('todayList')), h('button.round', { type: 'button', 'aria-label': t('newTask'), onclick: () => editTask(null, { due: now }) }, ic('plus'))), !state.cut && status(), rows.length ? h('ul.rows', null, rows.map((r) => r.el)) : state.ready && h('p.soft', null, t('todayNone')),
       able?.mcp && prefs().on && auto.remind().on === undefined && tasks.some(auto.ahead) && h('div.offer', null, h('p', null, t('rem_ask')), h('div.acts', null, h('button.pill.on', { type: 'button', onclick: async () => { if (await alerts({ on: true, lead: 10 })) toast(t('rem_ok')); } }, ic('bell'), t('rem_yes')), h('button.pill.bare', { type: 'button', onclick: () => setPref({ remind: { on: false } }) }, t('rem_nah')))), weekCard(), placeCard(() => paint())));
   };
 }
@@ -174,7 +175,7 @@ async function runAlerts(quiet) {
 }
 async function alerts(o) { setPref({ remind: { ...auto.remind(), ...o } }); return runAlerts(); }
 hooks.tasks = () => { clearTimeout(alertT); alertT = setTimeout(runAlerts, 400); };
-const status = () => (state.lost ? h('p.warn', null, t('lost')) : state.slow ? h('p.warn', null, t('slow')) : !state.ready ? h('p.soft', null, t('loading')) : null);
+const status = () => (state.lost ? joint.strip('lost') : state.slow ? joint.strip('slow') : !state.ready ? h('p.soft', null, t('loading')) : state.cut ? joint.strip() : null);
 
 // ---------- replying ----------
 const INTENTS = ['i_yes', 'i_no', 'i_time', 'i_ask', 'i_thanks'];
@@ -390,7 +391,7 @@ function mountTasks(root) {
     const grp = (k, xs) => xs.length > 0 && h('div.group', { class: k === 'late' ? 'hot' : '' }, h('h2', null, t('g_' + k), h('span.count', null, xs.length)), h('ul.rows', null, xs.map((x) => taskRow(x, { date: k !== 'today' }))), k === 'late' && filter === 'all' && xs.length > 1 && link('week', t('w_one'), () => { location.hash = '#week'; }));
     const L = [grp('late', G.late), grp('today', G.today), grp('week', G.week)], R = [grp('later', G.later), grp('none', G.none), grp('done', done)];
     const st = status();
-    out.replaceChildren(...[st, all.length ? h('div.cols', null, L.some(Boolean) && h('div', null, L), R.some(Boolean) && h('div', null, R)) : !st && h('p.soft', { style: 'margin-top:20px;max-width:52ch' }, t('tasksNone'))].filter(Boolean));
+    out.replaceChildren(...[st, all.length ? h('div.cols', null, L.some(Boolean) && h('div', null, L), R.some(Boolean) && h('div', null, R)) : (!st || state.cut) && h('p.soft', { style: 'margin-top:20px;max-width:52ch' }, t('tasksNone'))].filter(Boolean));
   };
 }
 
@@ -411,7 +412,7 @@ function mountNotes(root) {
   return () => {
     const all = list('notes').sort((a, b) => b.pinned - a.pinned || b.updated - a.updated), hit = all.filter((n) => !q || n.text.toLowerCase().includes(q));
     const st = status();
-    out.replaceChildren(...[st, hit.length ? h('ul.notes', null, hit.map((n) => { const [a, ...rest] = n.text.split('\n'), long = a.length > 70; return h('li', { class: n.area }, h('button.paper', { type: 'button', onclick: () => editNote(n.id) }, !long && h('b', null, a), h('span.body', null, long ? n.text : rest.join('\n').trim()), h('span.small', null, h('span', null, near(day(new Date(n.updated)))), n.pinned && h('span', null, t('pinned'))))); })) : !st && h('p.soft', { style: 'margin-top:14px;max-width:52ch' }, t(all.length ? 'notesNoHit' : 'notesNone')), q.length > 2 && prefs().files && link('files', t('f_ask', { q: said }), () => { mem.set('ask', said); drive.box.show = ''; location.hash = '#files'; })].filter(Boolean));
+    out.replaceChildren(...[st, hit.length ? h('ul.notes', null, hit.map((n) => { const [a, ...rest] = n.text.split('\n'), long = a.length > 70; return h('li', { class: n.area }, h('button.paper', { type: 'button', onclick: () => editNote(n.id) }, !long && h('b', null, a), h('span.body', null, long ? n.text : rest.join('\n').trim()), h('span.small', null, h('span', null, near(day(new Date(n.updated)))), n.pinned && h('span', null, t('pinned'))))); })) : (!st || state.cut) && h('p.soft', { style: 'margin-top:14px;max-width:52ch' }, t(all.length ? 'notesNoHit' : 'notesNone')), q.length > 2 && prefs().files && link('files', t('f_ask', { q: said }), () => { mem.set('ask', said); drive.box.show = ''; location.hash = '#files'; })].filter(Boolean));
   };
 }
 
@@ -441,7 +442,7 @@ function mountGoals(root) {
       if (!air || air.dataset.area !== g.area) { air = h('div.air', { 'data-area': g.area, 'aria-hidden': 'true', style: `--up:${up}` }, h('u'), wau(g.area, 58)); } else requestAnimationFrame(() => air.style.setProperty('--up', up));
       return h('article.climb', { 'data-id': g.id, class: g.area }, air, h('div', null, h('button', { type: 'button', onclick: () => editGoal(g.id) }, h('h2', null, g.title)), h('p.meta', null, g.by && h('span', { class: g.by < day() && up < 1 ? 'hot' : '' }, t('by', { date: near(g.by) })), n > 0 && h('span', null, up === 1 ? t('goalTop') : t('stepsOf', { a: g.steps.filter((s) => s.done).length, b: n }))),
         n ? h('ul.rows', null, g.steps.map((s) => h('li', { class: `${g.area} ${s.done ? 'done' : ''}` }, h('button.tick', { type: 'button', role: 'checkbox', 'aria-checked': String(s.done), 'aria-label': s.text, onclick: () => week.tick(g.id, s.id) }, h('i')), h('span.row', null, h('b', null, s.text))))) : h('p.soft.small', { style: 'margin-top:8px' }, t('noSteps'))));
-    })) : !st && h('p.soft', { style: 'max-width:52ch' }, t('goalsNone'))].filter(Boolean));
+    })) : (!st || state.cut) && h('p.soft', { style: 'max-width:52ch' }, t('goalsNone'))].filter(Boolean));
   };
 }
 
@@ -487,10 +488,10 @@ function settings() {
   const p = prefs(), name = h('input.field', { id: 'st-name', value: p.name || '', maxlength: 40, autocomplete: 'given-name', onchange: () => { setPref({ name: name.value.trim() }); } });
   const conn = h('ul.conn'), row = (l, v) => h('li', null, h('span', null, l), h('span', { class: v === 'ok' ? 'ok' : v && v !== '…' ? 'no' : 'soft' }, v === 'ok' ? t('c_ok') : v === '…' ? t('c_wait') : v || t('c_unk')));
   const draw = (r = {}) => conn.replaceChildren(row('Gmail', r.mail), row('Google Calendar', r.cal), row('Google Drive', r.drive), row(t('c_brain'), r.brain), h('li', null, h('span', null, t('c_chats')), h('span', { class: chats.ready() && !chats.box.err ? 'ok' : 'soft' }, chats.box.err || t(chats.ready() ? 'c_ok' : 'c_later'))), h('li', null, h('span', null, t('c_store')), h('span', { class: state.mode === 'cloud' ? 'ok' : 'soft' }, t(state.mode === 'cloud' ? 'c_cloud' : 'c_device'))));
-  draw();
+  draw(able && !able.mcp ? { mail: t('c_no'), cal: t('c_no'), drive: t('c_no'), brain: able.claude ? 'ok' : t('c_no') } : {});
   sheet(t('settings'), placeRow(), automatic(), field(t('sName'), name), h('div.f', null, h('b', null, t('sLang')), h('div', { style: 'margin-top:5px' }, seg([['ms', 'Bahasa Melayu'], ['en', 'English']], lang(), (v) => { flip(v); settings(); }, t('sLang')))),
     h('div', null, h('b', null, t('sTone')), h('div', { style: 'margin-top:5px' }, seg(['warm', 'polite', 'short'].map((k) => [k, t('tone_' + k)]), p.tone || 'warm', (v) => setPref({ tone: v }), t('sTone')))),
-    h('div', null, h('b', null, t('sConn')), conn), h('button.go.quiet', { type: 'button', onclick: async () => { draw({ mail: '…', cal: '…', drive: '…', brain: '…' }); draw(await brain.check()); } }, t('sCheck')));
+    h('div', null, h('b', null, t('sConn')), state.cut && joint.strip(), conn), h('button.go.quiet', { type: 'button', onclick: async () => { draw({ mail: '…', cal: '…', drive: '…', brain: '…' }); draw(await brain.check()); } }, t('sCheck')));
 }
 
 // ---------- frame ----------
@@ -523,7 +524,7 @@ function frame() {
   $('nextup').textContent = line ? line[1] || '' : !state.ready ? '' : nx ? t('next', { time: clock(nx.time), what: nx.title.length > 46 ? nx.title.slice(0, 45) + '…' : nx.title }) : items.length ? '' : t(list('tasks').some((x) => x.done && x.due === day() && x.time) ? 'skyDone' : 'skyEmpty');
   // A longer greeting makes the sky taller, so the kites keep their room.
   const under = $('hi').parentNode.offsetTop + $('hi').parentNode.offsetHeight; sky.style.height = sky.clientWidth >= 900 ? '' : today ? Math.max(430, under + 268) + 'px' : view === 'chats' ? Math.max(392, under + 256) + 'px' : '';
-  const key = [view, sky.clientWidth, sky.clientHeight, Math.floor(hour * 12), lang(), JSON.stringify(items)].join();
+  const key = [view, sky.clientWidth, sky.clientHeight, wk ? wk.lines : under, Math.floor(hour * 12), lang(), JSON.stringify(items)].join();
   if (key !== frame.key) { frame.key = key; drawSky(sky, items, { slim: !today, yard: yard && view, now, onPick: (x) => x.go() }); }
 }
 function chrome() {
@@ -549,13 +550,16 @@ function flip(l) { setLang(l); if (prefs().on) setPref({ lang: l }); show(true);
 let tried = false, rung = false;
 async function settle() {
   // Once your data and the services are both known: refresh the calendar, or prepare the day's first briefing.
-  if (!able || !state.ready || state.mode !== 'cloud') return;
+  // Nothing here counts as tried before what it needs has answered, since Claude can answer later than the store.
+  if (!able?.mcp || !state.ready || state.mode !== 'cloud') return;
   if (!rung) { rung = true; runAlerts(true); }
   if (tried) return;
-  if (!dayDoc()?.say && auto.stillComing()) return; // the morning run is on its way; asked again every minute
+  const none = !dayDoc()?.say, write = none && prefs().on && prefs().auto !== false && new Date().getHours() >= 4;
+  if (none && auto.stillComing()) return; // the morning run is on its way; asked again every minute
+  if (write && !able.claude) return;
   tried = true;
-  if (!prefs().on || !able.mcp) return;
-  if (!dayDoc()?.say && prefs().auto !== false && new Date().getHours() >= 4) return makeBrief();
+  if (!prefs().on) return;
+  if (write) return makeBrief();
   try { const e = await brain.agenda(); events = e; const d = dayDoc(); if (d && JSON.stringify(d.events) !== JSON.stringify(e)) put('days', day(), { ...d, events: e }); else paint(); } catch { /* the saved copy stays on screen */ }
 }
 
@@ -569,6 +573,9 @@ setInterval(() => { if (!document.hidden) { paint(); settle(); } }, 60000);
 let seenDay = day();
 document.addEventListener('visibilitychange', () => { if (document.hidden) { if (alertT) runAlerts(true); } else { if (day() !== seenDay) { seenDay = day(); events = null; tried = false; settle(); } paint(); } });
 setLang(lang()); show();
+joint.start(paint, () => meet());
 open(() => { paint(); settle(); }, () => toast(t('notSaved')));
-Promise.all([brain.claude(), brain.mcp(), brain.voice(), brain.dictation()]).then(([claude, mcp, tts, dictation]) => { able = { claude, mcp, tts, dictation }; paint(); settle(); });
+// What Claude lends this page. Anything missing is asked for again for a while, since it can answer late.
+const meet = async (times) => { const [claude, mcp, tts, dictation] = await Promise.all([brain.claude(), brain.mcp(), brain.voice(), brain.dictation()]); able = { claude, mcp, tts, dictation }; joint.heard(!!(claude && mcp), times); paint(); settle(); return claude && mcp; };
+(async () => { for (const [i, s] of [4, 8, 18, 30, 0].entries()) { if (await meet(i + 1) || !joint.inside() || !s) return; await new Promise((r) => setTimeout(r, s * 1000)); } })();
 chats.start();

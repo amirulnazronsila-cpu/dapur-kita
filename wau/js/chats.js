@@ -126,7 +126,7 @@ const plain = (s) => (String(s || '').match(/\b[a-z]{2,20}\b/g) || []).slice(0, 
 export function arrived() { const { id, ...r } = list('prefs').find((x) => x.id === 'trial') || {}; put('prefs', 'trial', { ...r, st: 'ok', last: 'seen' }); prove(); tell(); } // the person saw it on the phone, though the app never said so
 export async function trial(id, text, on) {
   const c = find(id), at = now(), r = { at, self: !!c.self, app: c.app, step: '' }, go = (k) => { r.step = k; on(k); };
-  const end = async (st, o) => { await put('prefs', 'trial', { ...r, st, ms: now() - at }); check(); return { st, app: c.app, step: r.step, ...o }; };
+  const end = async (st, o) => { put('prefs', 'trial', { ...r, st, ms: now() - at }); check(); return { st, app: c.app, step: r.step, ...o }; };
   try {
     go('open'); r.beeper = (await bee.alive()).version;
     go('key'); const g = await bee.rights(); r.key = g ? (g.write ? 'write' : 'read') : 'unknown'; if (g) box.rights = g; if (g && !g.write) throw { code: 'no_right' };

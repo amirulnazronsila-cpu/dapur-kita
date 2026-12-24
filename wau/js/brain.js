@@ -4,13 +4,14 @@ import { t, has, lang } from './i18n.js';
 import { day, plus, longDay, nowHM, isDay, isTime, toDate } from './when.js';
 
 const GMAIL = 'Gmail', GCAL = 'Google Calendar', GDRIVE = 'Google Drive', MARK = 'wau:';
-const lazy = (name) => { let p; return () => (p ||= use(name)); };
+const lazy = (name) => { let p; return () => (p ||= use(name).then((x) => x || (p = null))); }; // nothing yet is asked for again, not remembered
 export const claude = lazy('sample'), mcp = lazy('mcp'), voice = lazy('tts'), dictation = lazy('dictation');
 
 // One sentence for the person, in their language, for any failure.
 export function why(e, server) {
   const c = e?.code || '';
   if (e?.say) return e.say;
+  if (c === 'cut') return t(window.claude?.use ? 'j_err' : 'deviceOnly');
   if (server) {
     if (['needs_reauth', 'server_not_connected', 'server_not_found', 'selection_required'].includes(c)) return t('e_conn', { s: server });
     if (['not_in_manifest', 'not_granted', 'blocked_by_policy', 'approval_required', 'consent_required', 'cancelled'].includes(c)) return t('e_perm', { s: server });
@@ -23,13 +24,13 @@ export function why(e, server) {
 
 export async function call(server, tool, input, opts) {
   const m = await mcp();
-  if (!m) throw { code: 'server_not_connected' };
+  if (!m) throw { code: 'cut' };
   const r = await m.callTool(server, tool, input, opts);
   let p = r?.payload ?? r?.content?.find((b) => b.type === 'text')?.text;
   if (typeof p === 'string') { try { p = JSON.parse(p); } catch { /* plain text answer */ } }
   return p || {};
 }
-const ask = async () => { const s = await claude(); if (!s) throw { code: 'not_granted' }; return s; };
+const ask = async () => { const s = await claude(); if (!s) throw { code: 'cut' }; return s; };
 
 // ---- Gmail
 const clean = (s, n) => String(s || '').replace(/[\u200b-\u200f\u2028-\u202e\u2060-\u206f\ufeff\u00ad\u034f]/g, '').replace(/\s+/g, ' ').trim().slice(0, n);
@@ -377,8 +378,8 @@ ${text.slice(0, 8000)}
 
 // Can each service be reached? For the settings sheet.
 export async function check() {
-  const test = async (server, tool, input) => { try { await call(server, tool, input); return 'ok'; } catch (e) { return why(e, server); } };
-  const [mail, cal, drive, brain] = await Promise.all([test(GMAIL, 'search_threads', { query: 'in:inbox', pageSize: 1, view: 'THREAD_VIEW_IDS_ONLY' }), test(GCAL, 'list_calendars', { pageSize: 1 }), test(GDRIVE, 'list_recent_files', { pageSize: 1, excludeContentSnippets: true }), claude().then((s) => (s ? 'ok' : t('e_brain')))]);
+  const test = async (server, tool, input) => { if (!(await mcp())) return t('c_no'); try { await call(server, tool, input); return 'ok'; } catch (e) { return why(e, server); } };
+  const [mail, cal, drive, brain] = await Promise.all([test(GMAIL, 'search_threads', { query: 'in:inbox', pageSize: 1, view: 'THREAD_VIEW_IDS_ONLY' }), test(GCAL, 'list_calendars', { pageSize: 1 }), test(GDRIVE, 'list_recent_files', { pageSize: 1, excludeContentSnippets: true }), claude().then(async (s) => (s ? 'ok' : t((await mcp()) ? 'e_brain' : 'c_no')))]);
   return { mail, cal, drive, brain };
 }
 export const speakLang = () => (lang() === 'en' ? 'en' : 'ms');

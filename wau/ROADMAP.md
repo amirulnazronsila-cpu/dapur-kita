@@ -19,7 +19,7 @@ Separate from Dapur Kita: nothing here is part of that app or its build.
 | 3 | Full email helper: sort the whole inbox into four piles, read, draft in batches, write new emails, archive, move to bin with undo | A full inbox can be cleared from one screen | Done |
 | 4 | Ask my files: questions answered from Google Drive, with a link to the file each answer came from | Every answer names its source | Done |
 | 5 | Weekly review: what was done, what slipped, what next week needs | One page each week, with goals moved on from it | Done |
-| 6 | Windows app plus Beeper on the computer, so WhatsApp, Telegram and Instagram messages can really be read and answered from Wau (computer must be on) | A real message is read and answered from Wau | Done: the owner reads real WhatsApp chats in Wau and says the sending test passed (23 December 2026). To check: that test left no record in Wau's store, so find out whether the Windows app saves there |
+| 6 | Windows app plus Beeper on the computer, so WhatsApp, Telegram and Instagram messages can really be read and answered from Wau (computer must be on) | A real message is read and answered from Wau | Done: the owner reads real WhatsApp chats in Wau and says the sending test passed (23 December 2026). Found the same day: Wau's installed Windows app had opened without Claude's services, so it kept everything on that computer only. Wau now says so, connects again and moves those things over; still to confirm on the owner's computer |
 | 7 | YouTube, Instagram and TikTok: comments and numbers for your own channels | New comments appear in the briefing | |
 
 ## Limits worth knowing
@@ -90,6 +90,16 @@ Separate from Dapur Kita: nothing here is part of that app or its build.
 - **iPhone, two ways.** Safari's Add to Home Screen opens Wau full screen, with an icon that Claude draws. The Shortcuts app opens it with Wau's own icon, in Safari or the Claude app. A page inside Claude cannot choose its own Home Screen picture, so no way gives both.
 - The guide is on the Today page until it has been opened or waved away, and always in Settings.
 
+## When Claude does not answer
+
+A window can open with no store, no Claude and no Gmail, even though it runs inside Claude and the computer's own part works. Claude does not say why. So:
+
+- **It is said plainly.** The Today page tells the person that things stay on this device for now, and every list has one line about it. "Outside Claude" is only said where that is true. When only Claude's answers are missing, it says that tasks and notes are safe.
+- **It keeps trying**, and joins by itself if the services answer late. "Sambung semula" opens the page again, which is the only way out when Claude has already said no. Where that has worked once on a device, Wau does it by itself the next time, once, and never while the person is doing something.
+- **Nothing is left behind.** What the device kept alone moves into the store once the store has answered. Nothing already there is written over (where both hold the same week, the two are put together), an item leaves the device only after it has been saved, and answers to people are never moved.
+- **If trying again does not help**, it shows steps and a list of which services answered.
+- **A note for finding the cause** is kept in the store as `prefs/link` once it is joined again: which services answered, how fast, and what mended it. No names and no words.
+
 ## Working on it
 
 Plain HTML, CSS and JavaScript modules; no build step. `index.html`, `css/` and `js/` are what gets published.
@@ -107,6 +117,7 @@ node test/shots.mjs <dir>   pictures of every screen
 | `js/app.js` | Screens and what the buttons do |
 | `js/sky.js` | The sky, the wau, the hours |
 | `js/icon.js` | The app's icon |
+| `js/link.js` | What happens when Wau is cut off from Claude |
 | `js/place.js` | The guide to the Home Screen and the taskbar |
 | `js/ui.js` | The small parts every screen uses: icons, sheets, messages |
 | `js/mail.js` | The inbox: the piles, what is remembered, moving out and back |
@@ -122,6 +133,6 @@ node test/shots.mjs <dir>   pictures of every screen
 | `js/seal.js` | The lock between computer and phone |
 | `js/brain.js` | Gmail, Calendar, Drive and Claude |
 | `js/auto.js` | The clocks of the briefing and the weekly review, and the phone reminders |
-| `js/store.js` | Your data |
+| `js/store.js` | Your data, and moving what a device kept alone into it |
 | `js/when.js` | Dates and times in two languages |
 | `js/i18n.js` | Every word on screen |

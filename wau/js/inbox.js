@@ -5,6 +5,7 @@ import { $, h, ic, link, toast, sheet, shut } from './ui.js';
 import * as brain from './brain.js';
 import * as post from './mail.js';
 import { drawYard, sendOff, wau } from './sky.js';
+import { stand } from './link.js';
 
 const { box } = post, calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches, wide = () => innerWidth >= 900;
 let picked = '', chosen = false, sel = null, held = false; // the pile on show, whether you chose it, the email open beside the list, a finger on a row
@@ -124,7 +125,7 @@ export function mountMail(root, app) {
     }; draw();
   }
   function setup() {
-    return h('div.setup', null, h('h2', null, t('m_setT')), h('p', null, t('m_setB')), h('button.go.red', { type: 'button', disabled: !app.able()?.mcp, onclick: () => { app.pref({ mail: true }); post.load(); } }, t('m_setGo')), app.able() && !app.able().mcp && h('p.warn', null, t('deviceOnly')));
+    return h('div.setup', null, h('h2', null, t('m_setT')), h('p', null, t('m_setB')), h('button.go.red', { type: 'button', disabled: !app.able()?.mcp, onclick: () => { app.pref({ mail: true }); post.load(); } }, t('m_setGo')), app.able() && !app.able().mcp && stand());
   }
   const bar = (k, ms) => {
     const open = ms.filter((m) => !post.stateOf(m)), n = ms.length, b = (cls, icon, text, onclick) => h('button.go', { type: 'button', class: cls, onclick }, ic(icon), text);

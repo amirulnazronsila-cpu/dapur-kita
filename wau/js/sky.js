@@ -86,7 +86,7 @@ export function drawSky(host, items, { slim = false, yard = false, onPick, now =
   const old = host.querySelector('.scene'); const scene = document.createElement('div'); scene.className = 'scene';
   const svg = S('svg', { viewBox: `0 0 ${w} ${H}`, width: w, height: H, 'aria-hidden': 'true' });
   // Kites keep clear of the words: these are the boxes the greeting takes up.
-  const words = slim ? [] : [...host.querySelectorAll('.hello > *')].filter((e) => e.textContent).map((e) => { const g = document.createRange(); g.selectNodeContents(e); const a = g.getBoundingClientRect(), o = host.getBoundingClientRect(); return { r: a.right - o.left + 14, b: a.bottom - o.top + 4 }; });
+  const words = [...host.querySelectorAll('.hello > *')].filter((e) => e.textContent).map((e) => { const g = document.createRange(); g.selectNodeContents(e); const a = g.getBoundingClientRect(), o = host.getBoundingClientRect(); return { r: a.right - o.left + 14, b: a.bottom - o.top + 4 }; });
   const topY = slim ? 26 : wide ? 82 : Math.max(168, ...words.map((x) => x.b));
 
   if (phase === 'night' || phase === 'dawn') {
@@ -97,9 +97,12 @@ export function drawSky(host, items, { slim = false, yard = false, onPick, now =
   // Sun from 7.00 to 19.15, moon for the rest.
   const nx = X(hour), dayFrac = (hour - 7) / 12.25, sun = dayFrac > 0 && dayFrac < 1;
   const lift = sun ? Math.sin(Math.PI * dayFrac) : 0.8;
-  const R = slim ? 20 : wide ? 34 : 28, sunTop = yard === 'week' && !wide ? 178 : yard ? (wide ? 74 : 122) : slim ? 44 : wide ? 190 : topY + R * 1.75 - 8, cy = base - 26 - lift * (base - 26 - sunTop - 8), cx = yard === 'week' ? Math.max(wide ? sideOf(host) + 390 : pad + 24, Math.min(nx, wide ? w - sideOf(host) - 380 : w * 0.5)) : slim ? w * (0.56 + 0.3 * Math.max(0, Math.min(1, (hour - FROM) / SPAN))) : Math.min(w - pad - 20, Math.max(pad + 24, nx)); // on the week, clear of the words and the coconut palm
-  if (sun) svg.append(S('circle', { cx, cy, r: R * 1.75, fill: 'var(--glow)', opacity: 0.35 }), S('circle', { cx, cy, r: R, fill: 'var(--sun)' }));
-  else svg.append(S('circle', { cx, cy, r: R * 1.6, fill: 'var(--glow)', opacity: 0.18 }), S('path', { d: `M${cx + R * 0.3} ${cy - R} A${R} ${R} 0 1 0 ${cx + R} ${cy + R * 0.3} A${R * 0.8} ${R * 0.8} 0 1 1 ${cx + R * 0.3} ${cy - R}Z`, fill: 'var(--sun)' }));
+  const R = slim ? 20 : wide ? 34 : 28, sunTop = yard === 'week' && !wide ? 178 : yard ? (wide ? 74 : 122) : slim ? 44 : wide ? 190 : topY + R * 1.75 - 8, high = base - 26 - lift * (base - 26 - sunTop - 8), at = yard === 'week' ? Math.max(wide ? sideOf(host) + 390 : pad + 24, Math.min(nx, wide ? w - sideOf(host) - 380 : w * 0.5)) : slim ? w * (0.56 + 0.3 * Math.max(0, Math.min(1, (hour - FROM) / SPAN))) : Math.min(w - pad - 20, Math.max(pad + 24, nx)); // on the week, clear of the words and the coconut palm
+  // Never behind the words: beside them on a low sky, a little under them on a tall one.
+  const halo = R * (sun ? 1.75 : 1.6), low = slim && !yard, cx = low ? Math.min(w - halo, Math.max(at, ...words.filter((x) => x.b > high - halo).map((x) => x.r - 8 + halo))) : at;
+  const cy = low || (yard && yard !== 'week') ? high : Math.max(high, ...words.filter((x) => x.r - 8 > cx - halo).map((x) => x.b + halo));
+  if (sun) svg.append(S('circle', { class: 'orb', cx, cy, r: halo, fill: 'var(--glow)', opacity: 0.35 }), S('circle', { cx, cy, r: R, fill: 'var(--sun)' }));
+  else svg.append(S('circle', { class: 'orb', cx, cy, r: halo, fill: 'var(--glow)', opacity: 0.18 }), S('path', { d: `M${cx + R * 0.3} ${cy - R} A${R} ${R} 0 1 0 ${cx + R} ${cy + R * 0.3} A${R * 0.8} ${R * 0.8} 0 1 1 ${cx + R * 0.3} ${cy - R}Z`, fill: 'var(--sun)' }));
 
   const k = yard ? (wide ? 1 : 0.8) : slim ? (wide ? 0.54 : 0.62) : wide ? 1.15 : 0.8;
   svg.append(
