@@ -1,0 +1,267 @@
+== ADEGAN 5 | Flat Aisyah | Februari 2027 | Tengah hari
+> Kavin di meja dengan borang penilaian. Rahman Tua tidur di sofa, seragamnya masih dipakai. Aisyah melipat kain sambil menjawab.
+KAVIN: Nama penuh?
+AISYAH: Rahman bin Osman. Enam puluh lima.
+KAVIN: Pekerjaan dulu?
+AISYAH: Pemandu bas mini. Lepas tu macam-macam. Jaga malam. Hantar tong gas. Dia tak pernah pegang stereng lagi lepas saya lahir.
+KAVIN: Kenapa?
+AISYAH: Saya tak pernah tanya. (sebentar) Itu jawapan untuk separuh borang ni, sebenarnya. "Saya tak pernah tanya."
+KAVIN: Apa yang buat dia gembira?
+AISYAH: Kosongkan dulu.
+KAVIN: Apa yang buat dia takut?
+AISYAH: Hujan. Bunyi brek. Dan hari lahir saya.
+> Kavin mengangkat muka.
+AISYAH: Tiga puluh Jun. Setiap tahun, bila saya tiup lilin, dia menangis. Masa kecil saya ingat dia terharu. Lama-lama saya kenal. Itu bukan muka orang terharu. Itu muka orang minta maaf.
+KAVIN: Cik ada adik-beradik?
+AISYAH: Tak ada. Mak meninggal masa saya dua puluh. Ada bekas tunang, tapi dia tak boleh dimasukkan dalam borang.
+KAVIN: Siapa jaga pak cik masa cik memandu?
+> Aisyah mengangkat telefonnya: gambar kamera ruang tamu. Kavin mengangguk. Dia tidak menghakimi. Itu yang membuat Aisyah hampir menangis.
+AISYAH: Encik rasa saya anak yang teruk?
+KAVIN: Saya jaga tiga puluh enam pesakit sebelum pak cik. Sembilan belas orang tak pernah dilawat. Cik pasang kamera supaya boleh tengok dia tidur. (sebentar) Saya tulis di sini: "Waris: hadir."
+KAVIN: Dia ada sebut nama sesiapa? Kadang-kadang nama lama membantu.
+AISYAH: Seorang je. Setiap hari. Selvam.
+> Pen Kavin berhenti.
+
+=== LAGU 5 | Nama Dalam Fail | KAVIN dan AISYAH
+!key A minor
+!bpm 84
+!feel rnb
+!suasana Bilik kecil, kipas berpusing, dua orang bercakap tentang perkara yang sama tanpa salah seorang daripadanya tahu.
+!gaya R&B perlahan. Rap Kavin seperti bisikan dalam kepala: rendah, laju, berbutir. Aisyah tidak boleh "mendengar" rap itu. Korus duet, dua melodi bertindih seperti dua orang mengisi borang yang sama.
+!nada Kavin: harapan, bukan marah. Dia baru jumpa orang yang mengenali ayahnya. Kalau penonton nampak dia curiga di sini, lagu ini gagal.
+!nafas Tekan suku kata akhir "fail" dan "kail" tanpa menolak. Pada korus, Kavin menyanyi nada bertulis dan Aisyah satu oktaf lebih tinggi; pada korus akhir Aisyah boleh mengambil harmoni.
+!sebut "Appa": dua p yang jelas, a kedua pendek. Itu perkataan paling lembut dalam lagu ini.
+!gerak Kavin menulis di udara; tulisannya diproyeksikan di dinding. Nama "SELVAM" ditulis, dan tidak dipadam sampai akhir persembahan.
+[Intro; bars=4; ch=Am9 | Fmaj7 | Dm7 | E7; lvl=1]
+[Rangkap 1: Borang; AISYAH; mel=A; ch=Am9 | Fmaj7 | Dm7 | E7; lvl=2]
+Tuliskan dia suka duduk dekat pintu,
+Tuliskan dia simpan syiling dalam baldi biru.
+Tuliskan dia tak pernah pukul, tak pernah garang,
+Cuma jauh, macam lampu di seberang.
+[Rap 1: Dalam kepala; KAVIN; rap; ch=Am9 | Fmaj7 | Dm7 | E7; lvl=2]
+Tulis: Selvam. Sekejap. Tangan, jangan menggigil.
+Bas dua puluh tujuh. Konduktor. Itu nama yang dipanggil
+Emak aku dalam tidur, {ta|என் அப்பா|en Appa|ayah aku}, muka yang aku tinggal
+Dalam satu gambar kabur, senyum lebar, gigi tanggal.
+{ta|திருடன் மகன், திருடன் மகன்|thirudan magan, thirudan magan|Anak pencuri, anak pencuri}, nama aku di sekolah,
+Aku balik, aku tanya. {ta|அம்மா|Amma|Emak} gosok beras, tak menoleh.
+{en|I wash other people's fathers for a living, every day},
+{en|Nobody ever asked me where my own one went away}.
+Tiga puluh tahun soalan itu tergantung di tekak aku.
+Dan lelaki ini, yang lupa anaknya, dia ingat Appa aku?
+[Korus; KAVIN & AISYAH; mel=K; ch=Fmaj7 | G | Am | Am/G | Fmaj7 | G | E7sus4 | E7; lvl=3; harm=1]
+Apa yang tinggal bila nama pun hilang?
+Satu lagu, satu bau, satu petang.
+Kalau dia pintu, dan ingatannya kunci,
+Biar aku duduk sampai pintu itu sudi.
+[Rangkap 2: Soalan terakhir; AISYAH; mel=A; ch=Am9 | Fmaj7 | Dm7 | E7; lvl=2]
+Tuliskan saya ini anak yang letih,
+Kadang-kadang saya harap cepat dia pulih,
+Kadang-kadang saya harap... jangan tulis itu.
+KAVIN: Semua yang datang sini, pernah rasa begitu.
+[Rap 2: Janji; KAVIN; rap; ch=Am9 | Fmaj7 | Dm7 | E7; lvl=2; cres=1]
+{en|Conflict of interest. I should say it, I should say it now},
+{en|Close the file, call the centre, let somebody else take the vow}.
+Tapi kalau aku pergi, siapa lagi yang tinggal
+Yang pernah dengar suara Appa sebelum semuanya tanggal?
+{ta|அப்பா எப்படி சிரிப்பாரு?|appa eppadi sirippaaru?|Macam mana Appa ketawa?} Itu saja aku tanya.
+{ta|என் பேர சொன்னாரா? என்ன பத்தி பேசினாரா?|en pera sonnaaraa? enna paththi pesinaaraa?|Dia sebut nama saya? Dia bercakap pasal saya?}
+Satu cerita pun cukup. {en|Just one}. Lepas tu aku pergi.
+Jadi aku tulis di ruang jururawat: Kavin. Mula hari ini.
+[Korus akhir; KAVIN & AISYAH; mel=K; ch=Fmaj7 | G | Am | Am/G | Fmaj7 | G | E7sus4 | Am; lvl=4; harm=1; tail=3]
+> Kavin menandatangani borang. Rahman Tua membuka mata dan memandang Kavin lama-lama.
+Apa yang tinggal bila nama pun hilang?
+Satu lagu, satu bau, satu petang.
+Kalau dia pintu, dan ingatannya kunci,
+Biar aku duduk sampai pintu itu sudi.
+%mel A
+0 5 5 5 5 4 3 4 | 5 5 4 3 4*2 0*2
+0 3 3 3 4 3 1 2 | 3 4 3 2 1 1 0*2
+0 4 4 4 4 6 5 4 | 5 4 4 3 4*2 0*2
+0 4 3 2 3 4 3 2 | 3 2 2 #7, 7,*2 0*2
+%mel K
+1' 1' 1' 7 6 5 6 7 | 7 6 5 7 5*2 0*2
+0 5 5 5 6 5 4 3 | 5 4 3 2 3*2 0*2
+1' 1' 1' 7 6 5 6 7 | 7 7 1' 2' 7*2 0*2
+0 2' 1' 7 1' 7 6 7 | 1' 7 7 #7 1'*2 0*2
+%tamat
+=== TAMAT LAGU
+RAHMAN TUA (kepada Kavin): Kau konduktor baru?
+KAVIN (teragak): Ya, pak cik. Baru mula hari ni.
+RAHMAN TUA: Tahu kerja?
+KAVIN: Belum. Pak cik ajarlah.
+> Rahman Tua mengetuk lengan sofa dua kali.
+RAHMAN TUA: Ni maksudnya?
+KAVIN: ... Jalan.
+RAHMAN TUA (mengetuk sekali): Ni?
+KAVIN: Berhenti.
+RAHMAN TUA (puas hati): Pandai. Siapa ajar?
+> Kavin tidak menjawab. Dia tahu siapa yang mengajarnya.
+
+== ADEGAN 6 | Depot syarikat bas | 27 Jun 1998 | 10.00 pagi
+> Kerusi bas disusun seperti dewan mesyuarat. Pemandu dan konduktor bersesak. ENCIK RAZIF di atas peti minyak. Dia memegang mikrofon karaoke; ia berdengung.
+ENCIK RAZIF: Saudara-saudara. Berkuat kuasa satu Julai, perkhidmatan bas mini di Kuala Lumpur ditamatkan.
+> Senyap. Kemudian semua bercakap serentak.
+ENCIK RAZIF: Duduk! Aku baca, korang dengar.
+
+=== LAGU 6 | Tamat Perkhidmatan | ENCIK RAZIF, RAHMAN MUDA, SELVAM dan SYARIKAT
+!key C minor
+!bpm 92
+!feel tempur
+!hentam 1
+!suasana Mesyuarat yang menjadi gelanggang. Dua pihak yang sama-sama takut hilang kerja, tetapi hanya seorang memegang mikrofon.
+!gaya Pertarungan rap (cabinet battle). Razif: rap korporat, tepat, dingin, konsonan seperti cop getah. Rahman: berat, lambat, setiap perkataan ditimbang. Selvam: pantas, melompat, bermain dengan dewan.
+!nada Razif bukan penjahat. Pada "I've got kids" biar topengnya retak satu saat, kemudian tutup balik. Rahman marah kerana malu, bukan kerana garang.
+!nafas Jangan jerit. Kuasa datang daripada tekanan perut dan jeda, bukan kelantangan. Korus "Tamat!" disebut pendek seperti pintu dihempas.
+!sebut Bahasa Inggeris Razif macam slaid pembentangan. Selvam memulangkan bahasa Inggeris yang sama dengan senyum.
+!gerak Mikrofon bertukar tangan. Rahman tidak menerima mikrofon; dia tidak memerlukannya.
+[Intro; bars=4; ch=Cm | Cm | Ab | G7; lvl=2]
+[Razif 1; ENCIK RAZIF; rap; ch=Cm | Cm | Ab | G7; lvl=2]
+{en|Gentlemen, modernisation}! Zaman dah bertukar,
+Bas besar, {en|air-con}, tiket mesin, bandar kita bandar besar!
+{en|Commonwealth Games in September, the whole world's coming to town},
+{en|We can't have a bus tied together with string, it's bringing the picture down}.
+{en|It's not personal, it's policy}. Surat dah sampai dari atas,
+Laluan kamu, nombor kamu, semua akan dilepas.
+Dua puluh tiga tahun, terima kasih, ini sijil, ini pen,
+Hari Selasa trip terakhir. Hari Rabu, {en|the end}.
+[Korus; SEMUA; mel=K; ch=Cm | Ab | Fm | G7; lvl=3; harm=1]
+Tamat! Tamat! Satu surat, habis cerita!
+Tamat! Tamat! Siapa tanya nasib kita?
+[Rahman 1; RAHMAN MUDA; rap; ch=Cm | Cm | Ab | G7; lvl=3]
+Encik cakap macam baca resit. Biar aku cakap macam manusia.
+Bas buruk ni bawa mak encik pergi klinik, masa encik di universiti sana.
+Bas buruk ni yang berhenti untuk orang tua yang jalan pun tak larat,
+Bas besar encik nanti, dia tunggu tak, atau dia tengok jadual, lepas tu berangkat?
+Isteri aku sarat. Sewa dua bulan aku hutang.
+Encik bagi aku sijil. Sijil tu boleh dibuat sup tulang?
+Dua puluh tiga tahun kota ni bangun atas belakang kami,
+Sekarang bila dah tinggi, korang malu nampak tapak kaki sendiri.
+[Korus; SEMUA; mel=K; ch=Cm | Ab | Fm | G7; lvl=3; harm=1]
+Tamat! Tamat! Satu surat, habis cerita!
+Tamat! Tamat! Siapa tanya nasib kita?
+[Selvam 1; SELVAM; rap; ch=Fm | Fm | Cm | G7; lvl=2]
+> Selvam merampas mikrofon karaoke. Dewan bersorak.
+{en|Excuse me, sir}! {en|May I speak, sir}? Saya konduktor saja, {en|sir}!
+{ta|படிக்கல, ஆனா கணக்கு தெரியும்|padikkala, aanaa kanakku theriyum|Tak bersekolah tinggi, tapi tahu mengira}, sen demi sen, {en|sir}!
+{en|Sixty sen times forty heads, times fourteen trips a day},
+Tolak minyak, tolak tol, tolak encik: tinggal apa untuk kami, {en|pray, do say}?
+{zh|头家吃鸡，我们喝汤|tóu jiā chī jī, wǒ men hē tāng|Tauke makan ayam, kami minum kuah}, tiap hari,
+Tapi tak apa, kami sabar, kami "aset organisasi"!
+{ta|எங்க வயிறு காயுது, உங்க மீட்டிங் போகுது|enga vayiru kaayudhu, unga meeting pogudhu|Perut kami lapar, mesyuarat encik jalan terus},
+{ta|பேப்பர் போதுமா? எங்க வாழ்க்கை எங்க போகுது|paper podhumaa? enga vaazhkkai enga pogudhu|Cukupkah sehelai kertas? Ke mana hidup kami pergi}?
+[Razif 2: Perenggan empat; ENCIK RAZIF; rap; ch=Fm | Fm | Ab | G7; lvl=1; g=soal]
+> Razif mengambil semula mikrofon, tetapi tidak menggunakannya. Dia bercakap perlahan.
+{en|You think I'm the enemy}, Selvam? Hari Rabu, meja aku pun kosong.
+{en|I've got kids, I've got debts, I've got orders}. Aku pun tak boleh tolong.
+Jadi dengar perenggan empat. Aku baca sekali, jangan bising:
+Trip terakhir hari Selasa tak habis, gaji tiga minggu hangus. Cagaran pun hilang.
+Satu bas, satu pemandu, ikut nama dalam jadual,
+Siapa lari, siapa ganti, aku potong. Itu soal akaun, bukan moral.
+[Korus akhir; SEMUA; mel=K; ch=Cm | Ab | Fm | G7; lvl=4; harm=1; tail=2]
+Tamat! Tamat! Satu surat, habis cerita!
+Tamat! Tamat! Siapa tanya nasib kita?
+Tamat! Tamat! Dua puluh tiga tahun kita,
+Tamat! Tamat! Tinggal tiga hari sahaja!
+%mel K
+5*2 1'*2 0 7 1' 7 | 5 4 3 4 5*2 0*2
+5*2 1'*2 0 7 1' 7 | 4 4 3 2 #7,*2 1*2
+%tamat
+=== TAMAT LAGU
+> Mesyuarat bersurai. SELVAM di pintu, menenangkan pemandu lain, keluar bersama mereka. Rahman Muda menunggu sampai Razif keseorangan.
+RAHMAN MUDA: Encik. Brek dua puluh tujuh dah lembut. Kena pam dua kali baru dia makan.
+ENCIK RAZIF: Tiga hari je lagi, Man. Takkan aku nak tukar brek bas yang nak jadi besi buruk.
+RAHMAN MUDA: Kalau orang lain yang bawa, dia tak tahu.
+ENCIK RAZIF: Siapa lagi yang bawa dua puluh tujuh? Kau seorang je.
+> Rahman Muda berfikir. Dia mengangguk. Itu masuk akal.
+RAHMAN MUDA (kepada diri sendiri): Pam dua kali. Ingat tu, Man. Pam dua kali.
+~ CAHAYA: di hujung pentas, Rahman Tua di sofa menggerakkan kaki kanannya. Dua kali.
+
+== ADEGAN 7 | Depot, selepas tengah malam | 27 Jun 1998
+> Bas nombor 14 di bawah satu lampu. Selvam di tempat pemandu, Rahman Muda berdiri memegang tiang, tempat biasa Selvam. Mereka sudah bertukar tempat, dan kedua-duanya suka.
+RAHMAN MUDA: Klac dulu. Baru gear.
+SELVAM: Aku tahu.
+RAHMAN MUDA: Kau tahu, tapi kaki kau tak tahu.
+> Bas tersengguk. Enjin mati. Rahman Muda ketawa sampai duduk.
+SELVAM: Ketawalah. Khamis ni aku ambil ujian. Lesen PSV. Lulus, aku pun pemandu.
+RAHMAN MUDA: Pemandu bas apa? Hari Rabu semua dah tak ada.
+> Selvam mengeluarkan sehelai kertas berlipat dari beg tiket. Dia membukanya seperti membuka surat khabar.
+SELVAM: Bas kita.
+
+=== LAGU 7 | Lesen | SELVAM dan RAHMAN MUDA
+!key G major
+!bpm 106
+!feel funk
+!hentam 1
+!suasana Dua lelaki dewasa menjadi budak-budak semula di dalam bas kosong. Lagu paling gembira dalam persembahan ini, dan sebab itu paling kejam.
+!gaya Funk-pop, rap berbalas. Selvam menjual impian macam jurujual pasar malam. Rahman menjawab kering, tepat selepas rentak. Korus dinyanyikan penuh dada, oktaf bersama, sedikit terlebih gembira.
+!nada Persahabatan, bukan lawak jenaka. Mereka saling mengusik kerana tidak tahu cara lain untuk berkata sayang. Rahman benar-benar mula percaya pada korus kedua; biar penonton nampak saat itu.
+!nafas Jaga "groove": jangan kejar rentak, biar rentak yang kejar kita. Rap laju Selvam dalam rangkap 2 perlu satu nafas dalam sebelum "No more hey you"; baris Tamil dilontar seperti sorakan stadium.
+!sebut "Ekspres" disebut besar dan megah setiap kali, seolah-olah ada papan tanda neon.
+!gerak Kerusi bas menjadi papan pancaragam. Pada jambatan, tarian klac-gear-brek-minyak: kiri, tangan, kanan, kanan.
+[Intro; bars=4; ch=G | Em | C | D; lvl=1; hook=H@elektrik; hv=70]
+[Rangkap 1; SELVAM; rap; ch=G | Em | C | D; lvl=2]
+Van terpakai, kawan sepupu aku jual murah,
+Empat belas kerusi, dua tayar botak, cat dah merekah!
+Kita gosok, kita cat, kita tampal, kita gam,
+Tulis besar-besar di tepi: SELVAM DAN RAHMAN!
+RAHMAN MUDA: Kejap. Kenapa nama kau yang depan sekali?
+SELVAM: Ikut abjad!
+RAHMAN MUDA: R dulu, baru S. Kau sekolah tak, tadi?
+SELVAM: {en|Okay, okay}! Rahman dan Selvam. Tapi muka aku di pintu,
+SELVAM: Sebab muka kau, Man, orang tengok terus nak tunggu bas lain lalu!
+[Korus; SELVAM & RAHMAN MUDA; mel=K; ch=G | C | D | G | Em | C | D | G; lvl=3; harm=1]
+Bagi aku lesen, bagi aku jalan,
+Satu stereng pun cukup untuk dua kawan!
+Rahman dan Selvam Ekspres, tepi sikit semua,
+Satu pintu tutup, kita bukalah dua!
+[Rangkap 2; SELVAM; rap; ch=G | Em | C | D; lvl=2]
+Pagi kita bawa budak sekolah, tengah hari bawa pengantin,
+Malam bawa orang balik kampung, {en|all the way to} Tapah, Bentong!
+Letchumi jahit langsir, Halimah kira untung,
+Mei jual kopi dalam van, {zh|发达了|fā dá le|kayalah kita}! Ini bukan cakap kosong!
+{en|No more "hey you", no more "boy", no more hanging by the door},
+{en|On Thursday I'm a driver, and a driver is something more}!
+{ta|நானும் ஒரு டிரைவர் டா, பாருங்க என்ன|naanum oru driver daa, paarunga enna|Aku pun pemandu, tengoklah aku}!
+{ta|கை நிறைய ஸ்டியரிங், கண்ணு நிறைய கனவு|kai niraiya steering, kannu niraiya kanavu|Tangan penuh stereng, mata penuh impian}!
+{ta|என் பையன் பாப்பான், அப்பா முன் சீட்ல|en paiyan paappaan, appa mun seatla|Anak aku akan nampak, Appa di kerusi depan},
+Bukan bergantung di pintu lagi. Duduk. Pegang. Jalan.
+[Korus 2; SELVAM & RAHMAN MUDA; mel=K; ch=G | C | D | G | Em | C | D | G; lvl=3; harm=1]
+Bagi aku lesen, bagi aku jalan,
+Satu stereng pun cukup untuk dua kawan!
+Rahman dan Selvam Ekspres, tepi sikit semua,
+Satu pintu tutup, kita bukalah dua!
+[Tarian klac; bars=8; ch=Em | C | G | D; lvl=3; hook=H@brass; hv=66]
+> Selvam berjaya. Bas bergerak satu pusingan penuh mengelilingi depot. Rahman Muda mengetuk badan bas dua kali; tugas Selvam, kini tugas dia.
+[Jambatan; RAHMAN MUDA; mel=J; ch=C | D | Bm | Em | Am | G/B | C | D; lvl=1; g=epik]
+Aku tak pandai cakap benda-benda macam ini,
+Sepuluh tahun kau ketuk, aku jalan ke sini.
+Kalau esok semua orang lupa siapa kami,
+Aku ingat. Sumpah, Vam. Aku ingat sampai mati.
+[Korus akhir; SELVAM & RAHMAN MUDA; mel=K; ch=G | C | D | G | Em | C | D | G; lvl=4; harm=1; tail=2]
+Bagi aku lesen, bagi aku jalan,
+Satu stereng pun cukup untuk dua kawan!
+Rahman dan Selvam Ekspres, tepi sikit semua,
+Satu pintu tutup, kita bukalah dua!
+%mel H
+1 0 1 3 5 0 6 5 | 6 0 5 3 1 0 2 1
+4 0 4 6 1' 0 6 5 | 2 0 3 4 5*2 0*2
+%mel K
+3 3 3 4 5*2 0 3 | 6 6 5 4 6*2 0*2
+0 2 2 3 4 4 3 2 | 5 4 3 2 3*2 0*2
+0 6 6 6 1' 1' 7 6 | 6 5 4 5 6*2 0*2
+0 2 2 3 4 5 6 7 | 1' 7 6 5 1'*2 0*2
+%mel J
+0 4 4 4 4 3 2 1 | 2 3 2 1 2*2 0*2
+0 3 3 3 5 4 3 2 | 3 4 5 4 3*2 0*2
+0 2 2 2 2 3 4 5 | 3 2 1 2 3*2 0*2
+0 4 5 6 0 4 5 6 | 7 6 5 4 5*4
+%tamat
+=== TAMAT LAGU
+> Mereka terduduk di tangga bas, termengah-mengah.
+SELVAM: Brek empat belas ni sedap, kan? Sentuh sikit dah makan.
+RAHMAN MUDA: Ha. Jangan harap dua puluh tujuh macam ni. Yang tu lain sikit, dia kena...
+> Selvam menekan hon panjang-panjang kerana seronok. Anjing depot menyalak. Kedua-duanya ketawa. Ayat itu tidak pernah dihabiskan.
+SELVAM: Dia kena apa?
+RAHMAN MUDA: Tak ada apa. Esok-esoklah.
+~ CAHAYA: Rahman Tua di sofa membuka mulut, seperti mahu menyambung ayat itu. Gelap.

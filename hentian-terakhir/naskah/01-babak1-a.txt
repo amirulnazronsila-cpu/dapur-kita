@@ -12,7 +12,7 @@
 %mel H
 5*3 4 3*2 1*2 | 2*3 3 4*4
 3*3 4 5*2 1'*2 | 5*6 0*2
-4*3 5 b6*2 5 4 | 5*2 3*2 1*4
+4*3 5 6*2 5 4 | 5*2 3*2 1*4
 2*2 3*2 4*2 3 2 | 1*6 0*2
 %mel N
 5 5 1' 1' 7 1' 7 5 | 4 5 5*2 0*4
@@ -32,10 +32,10 @@
 !hentam 1
 !suasana Pagi yang bising, lawak, sesak, penuh hidup. Enam puluh saat terakhir menukar semuanya.
 !gaya Rap teater di atas rentak kuthu dan kompang. Selvam merap seperti konduktor memanggil penumpang: kuat, ke depan, sedikit mendahului rentak. Korus dinyanyikan beramai-ramai macam satu bas penuh, suara dada, tidak perlu cantik sangat.
-!nada Mula dengan senyuman yang boleh didengar. Pada "Malam yang akhir" senyuman itu masih ada, tetapi suara turun separuh. Jangan menangis; Selvam sudah lama tahu jalan cerita ini. Penonton yang baru tahu.
+!nada Mula dengan senyuman yang boleh didengar. Pada "Hari yang akhir" senyuman itu masih ada, tetapi suara turun separuh. Jangan menangis; Selvam sudah lama tahu jalan cerita ini. Penonton yang baru tahu.
 !nafas Rangkap Selvam: curi nafas setiap dua baris, di hujung rima. Letak tekanan pada ketukan 1 dan 4. Korus: huruf hidup terbuka pada "naik" dan "lagi", potong bersih serentak.
 !sebut Tamil: "eeru" panjang di depan, lidah digulung pada r. Mandarin: "shàng chē" turun kemudian mendatar. Sebut macam orang jual di pasar, bukan macam kelas bahasa.
-!gerak Setiap baris menambah seorang penumpang, sampai dua belas orang berhimpit. Pada "Malam yang akhir" semua penumpang beku; hanya Selvam dan Rahman Tua bergerak.
+!gerak Setiap baris menambah seorang penumpang, sampai dua belas orang berhimpit. Pada "Hari yang akhir" semua penumpang beku; hanya Selvam dan Rahman Tua bergerak.
 [Intro; bars=8; ch=Dm | Dm | Bb | C; lvl=1; fx=enjin; hook=N@nadas; hv=80; cres=1]
 > Dua ketukan. Selvam turun dari bas dan memanggil penonton.
 [Rangkap 1; SELVAM; rap; ch=Dm | Dm | Bb | A7; lvl=2]
@@ -64,10 +64,12 @@ Siapa yang tertinggal, kita tunggu lagi!
 > Penumpang memperkenalkan diri, seorang dua baris, sambil bergantung pada tiang yang sama.
 MAK CIK PASAR: Aku bawa ikan, bawa petai, bawa gosip satu lorong,
 MAK CIK PASAR: Kalau bau, tahan nafas, uncle, jangan melolong!
-UNCLE LIM: {zh|我去半山芭|wǒ qù Bàn shān bā|Saya ke Pudu}, hari-hari duduk tepi,
-UNCLE LIM: Tiga puluh tahun kerja, {zh|没有请过假|méi yǒu qǐng guo jià|tak pernah minta cuti}!
-PELAJAR: {en|Late again}! Cikgu tunggu depan pagar dengan rotan,
-PELAJAR: {en|Please, uncle driver, faster}, saya sanggup bergantungan!
+UNCLE LIM: {zh|我去半山芭，每天坐旁边|wǒ qù Bàn shān bā, měi tiān zuò páng biān|Saya ke Pudu, setiap hari duduk di tepi},
+UNCLE LIM: {zh|做工三十年，没请过一天|zuò gōng sān shí nián, méi qǐng guo yì tiān|Kerja tiga puluh tahun, tak cuti walau sehari}!
+PAATTI: {ta|மெதுவா ஓட்டு பா, வயசான உடம்பு|medhuvaa ottu paa, vayasaana udambu|Bawa perlahan, nak, badan dah tua},
+PAATTI: {ta|கோயிலுக்கு போகணும், நேரம் ஆச்சு, கிளம்பு|koyilukku poganum, neram aachchu, kilambu|Nak ke kuil, dah lewat, jalanlah}!
+PELAJAR: {en|Late again! My teacher's at the gate with a cane},
+PELAJAR: {en|Please, uncle driver, faster, I can't be late again}!
 KAK KILANG: Kilang tutup, gaji potong, ringgit jatuh macam hujan,
 KAK KILANG: Sembilan puluh lapan ni, senyum pun kena catuan.
 SEMUA: Tapi bila bas ni sampai, entah kenapa rasa ringan,
@@ -87,7 +89,7 @@ Yang bancuh kopi tu Mei, mata dia tajam, mulut dia kunci,
 {zh|她什么都看见|tā shén me dōu kàn jiàn|Dia nampak semuanya}. Ingat baris ni nanti.
 {ta|என் பொண்டாட்டி|en pondaatti|Isteri aku} Letchumi, jahit baju, jahit luka, jahit hari,
 Anak aku Kavin, enam tahun, tunggu aku di sini setiap hari.
-[Malam yang akhir; RAHMAN TUA; mel=T; ch=Bb | F | Gm | Dm | Bb | F | A7sus4 | A7; lvl=1; g=balada; dyn=.9]
+[Hari yang akhir; RAHMAN TUA; mel=T; ch=Bb | F | Gm | Dm | Bb | F | A7sus4 | A7; lvl=1; g=balada; dyn=.9]
 > Muzik jatuh. Semua penumpang beku. Cahaya 2027 pada Rahman Tua. Dia memandang jam tangan yang sudah mati.
 Pukul enam, bas belum sampai,
 Kawan aku tak pernah lambat.
@@ -96,11 +98,13 @@ Kenapa jalan ni aku tak ingat?
 [Rangkap 4: Nama aku; SELVAM; rap; ch=Dm | Dm/C | Bb | A7; lvl=1; g=tempur; cres=1]
 > Selvam duduk di sebelah Rahman Tua. Rahman Tua tidak nampak dia.
 {ta|என் பேரு செல்வம்|en peru Selvam|Nama aku Selvam}. Konduktor. Tiga puluh empat tahun.
-Umur aku berhenti di situ. Tak pernah bertambah satu pun.
-Tiga puluh Jun, sembilan puluh lapan, malam bas mini yang akhir,
+{ta|என் வயசு அங்கேயே நின்னு போச்சு|en vayasu angeye ninnu pochchu|Umur aku berhenti di situ}. Tak bertambah satu pun.
+Tiga puluh Jun, sembilan puluh lapan, hari bas mini yang terakhir,
 Ada satu bas tak balik depot. Ada satu cerita yang tak habis ditaksir.
 Surat khabar tulis aku pencuri, dua perenggan, muka lapan belas,
 Dan lelaki yang tahu perkara sebenar, dia duduk di sini. Tunggu bas.
+{ta|நடந்தத நான் சொல்லல, அவன் தான் சொல்லணும்|nadandhadha naan sollala, avan dhaan sollanum|Bukan aku yang patut cerita, dia yang mesti},
+{ta|அவன் மறந்துட்டான், ஆனா மனசு மறக்கல இன்னும்|avan marandhuttaan, aanaa manasu marakkala innum|Dia sudah lupa, tapi hatinya belum lupa}.
 Dia dah lupa nama anak, lupa jalan, lupa hari,
 {en|But the one thing he prays to forget}, itulah yang tak nak pergi.
 [Korus akhir; SEMUA; mel=K; ch=Dm | Bb | F | C | Dm | Bb | C A7 | Dm; lvl=4; harm=1; tail=2]

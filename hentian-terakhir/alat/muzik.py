@@ -20,8 +20,8 @@ def kunci(s):
     a = s.split(); return akar(a[0]), (MIN if a[1] == 'minor' else MAJ), a
 
 # Suara pemandu melodi & julat setiap watak (MIDI)
-WATAK = {'SELVAM':(71,48,69),'RAHMAN MUDA':(66,48,67),'RAHMAN TUA':(42,45,64),'AISYAH':(73,55,74),'KAVIN':(68,47,67),
-         'MEI':(75,57,74),'LETCHUMI':(40,53,72),'HALIMAH':(69,57,74),'ENCIK RAZIF':(70,45,64),'KAVIN KECIL':(74,60,74),'SEMUA':(61,48,72)}
+WATAK = {'SELVAM':(71,45,69),'RAHMAN MUDA':(66,47,67),'RAHMAN TUA':(42,45,65),'AISYAH':(73,53,76),'KAVIN':(68,46,68),
+         'MEI':(75,57,74),'LETCHUMI':(40,52,73),'HALIMAH':(69,57,74),'ENCIK RAZIF':(70,45,64),'KAVIN KECIL':(74,60,74),'UNCLE LIM':(70,45,64),'SEMUA':(61,48,72)}
 
 INS = dict(piano=0,lembut=(8,0),honky=3,ep=4,fm=5,celesta=8,glock=9,muzikbox=10,vibes=11,marimba=12,loceng=14,organ=16,reed=20,akordion=21,
   nylon=24,gitar=25,elektrik=27,palm=28,od=29,dist=30,kontrabas=32,bes=33,fretless=35,slap=36,popbes=37,synbes=38,synbes2=39,
@@ -80,6 +80,7 @@ RENTAK = {
  'marah': G(kit=16, L=[
    (1,9,'ost','piano','1.1.1.1.1.1.1.1.',64),(2,9,'808','x..x......x..x..',100),(2,9,'dr','K','X..x......x..x..',100),(2,9,'dr','S','....X.......X...',100),(2,9,'dr','H','xxx.xxx.xxx.xxxx',50),
    (3,9,'stab','dist','x-------x---x---',58),(3,9,'ost','str','2.2.1.1.2.2.1.1.',56),(4,9,'pad','choir',52),(4,9,'stab','brass','x..x......x.....',76),(4,9,'dr','X','x...............',70)]),
+ 'buaibayi': G(kit=40, L=[(1,9,'arp','muzikbox','1.3.2.4.3.2.4.3.',46),(1,9,'pad','strl',38)]),
  'epik': G(kit=16, L=[
    (1,9,'arp','piano','0.1.2.4.3.4.2.4.',64),(1,9,'pad','strl',44),(2,9,'bas','bes','x-------x-----x-',80),(2,9,'dr','K','x.......x.x.....',82),(2,9,'dr','R','....x.......x...',62),(2,9,'dr','H','x.x.x.x.x.x.x.x.',40),
    (3,9,'pad','str',50),(3,9,'dr','S','....X.......X...',94),(3,9,'stab','gitar','x...x.x.x...x.x.',50),(3,9,'dr','D','x...x...x...x...',46),(4,9,'pad','choir',52),(4,9,'stab','horn','x-------x-------',62),(4,9,'taiko','x.......x.......',68)]),
@@ -267,7 +268,7 @@ class Susun:
                         s.add(('G', ins), s.t+x, l*.25*.96, p, 96, True); ps = [p]
                         if harm:
                             q = next(p-i for i in range(3, 9) if (p-i) % 12 in k['pc']); s.add(('G', 52), s.t+x, l*.25*.96, q, 74, True); ps = [q, p]
-                        for ww in w.split(' & '): 
+                        for ww in w.split(' & ')[:1]:
                             a, c = s.julat.get(ww, (127, 0)); s.julat[ww] = (min(a, p), max(c, p))
                         nts.append((ps, l, sk)); x += l*.25
                 else:

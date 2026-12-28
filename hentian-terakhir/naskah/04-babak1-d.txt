@@ -1,0 +1,418 @@
+== ADEGAN 8 | Rumah sewa Selvam, Kampung Pandan | 29 Jun 1998 | 9.30 malam
+> Satu mesin jahit, satu tikar, satu lampu. KAVIN KECIL duduk di atas tikar memakai kasut baharu, walaupun sudah waktu tidur. LETCHUMI menjahit.
+KAVIN KECIL: Shh, Amma tengah rahsia dengan Aunty Halimah.
+> HALIMAH duduk bersandar di dinding, kaki bengkak di atas bantal. Letchumi menggigit putus benang dan membuka hasil jahitannya: sehelai selimut bayi, kain perca pelbagai warna, bertepi merah jambu.
+LETCHUMI: Siap. Kain ni dari baju Selvam, langsir Mei, dan seluar uniform Rahman yang koyak tu.
+HALIMAH: Letchu. Cantiknya. Berapa saya kena bayar?
+LETCHUMI: Bayar dengan anak perempuan. Kavin perlu orang untuk digaduh.
+HALIMAH: Kalau lelaki?
+LETCHUMI: Saya potong tepi merah jambu ni, ganti biru. Lima minit.
+> Halimah memegang selimut itu di perutnya. Dia tidak bergurau lagi.
+HALIMAH: Kalau jadi apa-apa pada saya...
+LETCHUMI: {ta|சும்மா இரு|summaa iru|Diamlah}.
+HALIMAH: Kalau jadi apa-apa, awak tengokkan dia. Rahman tu pandai bawa bas je. Kalau hati dia rosak, dia tak tahu nak bawa ke bengkel mana.
+LETCHUMI: Dan kalau jadi apa-apa pada saya, awak tengokkan dua budak saya. Yang kecil tu, dan yang besar tu.
+> Mereka berjabat tangan seperti dua ahli perniagaan, kemudian berpelukan seperti dua adik-beradik. Halimah keluar. SELVAM masuk dari bilik.
+KAVIN KECIL: Appa, esok betul-betul bas yang akhir?
+SELVAM: Betul-betul akhir.
+KAVIN KECIL: Lepas tu semua bas mini mati?
+SELVAM: Mana ada mati. Dia pencen. Duduk kampung, tanam cili.
+KAVIN KECIL: Saya nak naik yang akhir.
+SELVAM: Esok, pukul enam petang, Kavin tunggu di hentian. Pakai kasut ni. Appa sampai, Appa buka pintu, dan kali ini bukan Appa yang ketuk.
+KAVIN KECIL: Siapa?
+> Selvam mengetuk dahi anaknya perlahan, dua kali.
+SELVAM: Kavin.
+> Kavin Kecil terlalu gembira untuk bercakap.
+LETCHUMI: Dan hari Khamis?
+SELVAM: Hari Khamis Appa jadi pemandu.
+=== LAGU 7b | Hari Khamis | SELVAM, LETCHUMI dan KAVIN KECIL
+!key E minor
+!bpm 112
+!feel kuthu
+!hentam 1
+!suasana Satu rumah sewa kecil meraikan kejayaan yang belum berlaku. Riuh, nakal, penuh kasih.
+!gaya Kuthu dan rap Tamil, gaya pesta kampung. Selvam dan Letchumi berbalas seperti bergaduh, tetapi tangan mereka tidak lepas. Jambatan tiba-tiba menjadi melodi lembut milik Letchumi seorang.
+!nada Letchumi mengejek kerana dia bangga. Pada jambatan, ejekan berhenti: itulah satu-satunya permintaan yang dia pernah buat dalam hidupnya.
+!nafas Rentak kuthu duduk di lutut, bukan di bahu; nafas pendek di perut. Jambatan: tarik satu nafas panjang, turun ke suara kepala, dan biarkan rentak di belakang kita terus menari.
+!sebut "Viyaazhakkizhamai": pecahkan vi-yaa-zhak-ki-zha-mai. Bunyi zh ialah lidah digulung ke belakang, antara r dan l. Minta penutur Tamil mendengar pada latihan pertama.
+!gerak Periuk, pembaris kain dan lantai menjadi gendang. Kavin Kecil berdiri di atas kerusi sebagai konduktor.
+[Intro; bars=4; ch=Em | Em | C | D; lvl=2; hook=N@nadas; hv=84]
+[Korus; SELVAM; mel=K; ch=Em | C | D | Em | Em | C | D | Em; lvl=3; harm=1]
+{ta|வியாழக்கிழமை, வியாழக்கிழமை|viyaazhakkizhamai, viyaazhakkizhamai|Hari Khamis, hari Khamis}!
+{ta|நம்ம வாழ்க்கை மாறும் நாள் டா|namma vaazhkkai maarum naal daa|Hari hidup kita berubah}!
+Hari Khamis, hari Khamis, dua hari lagi saja,
+{ta|கை தட்டு, கை தட்டு|kai thattu, kai thattu|Tepuk tangan, tepuk tangan}, satu rumah bergembira!
+[Rangkap 1; SELVAM; rap; ch=Em | C | D | B7; lvl=2]
+{ta|பத்து வருஷம் வாசல்ல தொங்கிட்டு வந்தேன்|paththu varusham vaasalla thongittu vandhen|Sepuluh tahun aku bergantung di pintu},
+{ta|இப்போ சீட்ல உக்காந்து ஓட்ட போறேன்|ippo seatla ukkaandhu otta poren|Sekarang aku akan duduk dan memandu}!
+{ta|லெட்சு, மூஞ்சிய ஏன் இப்படி வெச்சிருக்க|Letchu, moonjiya en ippadi vechchirukka|Letchu, kenapa buat muka macam bil elektrik},
+{ta|சிரிச்சா தான் நீ அழகா இருக்க|sirichchaa dhaan nee azhagaa irukka|Bila kau senyum barulah cantik}!
+[Rangkap 2; LETCHUMI; rap; ch=Em | C | D | B7; lvl=2]
+{ta|பேச்சு பெரிசு, பர்ஸ் சின்னது|pechchu perisu, purse chinnadhu|Cakap besar, dompet kecil},
+{ta|போன மாசம் வாடகை இன்னும் பாக்கி இருக்குது|pona maasam vaadagai innum baakki irukkudhu|Sewa bulan lepas pun masih tertunggak}!
+Tapi bila abang ketawa, saya lupa nak marah,
+{ta|அது தான் என் பிரச்சனை|adhu dhaan en prachchanai|Itulah masalah saya}, sejak kita berumah!
+[Rangkap 3; KAVIN KECIL; rap; ch=Em | C | D | B7; lvl=2]
+{ta|டிங் டிங்! ரைட் ரைட்!|ting ting! right right!|Ting ting! Jalan, jalan!} Naik satu-satu!
+Saya konduktor paling kecil, tapi paling laju!
+{ta|டிக்கெட் இல்லாதவங்க இறங்குங்க|ticket illaadhavanga irangunga|Yang tiada tiket, turun},
+Amma bayar satu cium, Appa bayar dua, {ta|சீக்கிரம்|seekkiram|cepat}!
+[Korus 2; SELVAM; mel=K; ch=Em | C | D | Em | Em | C | D | Em; lvl=4; harm=1]
+{ta|வியாழக்கிழமை, வியாழக்கிழமை|viyaazhakkizhamai, viyaazhakkizhamai|Hari Khamis, hari Khamis}!
+{ta|நம்ம வாழ்க்கை மாறும் நாள் டா|namma vaazhkkai maarum naal daa|Hari hidup kita berubah}!
+Hari Khamis, hari Khamis, dua hari lagi saja,
+{ta|கை தட்டு, கை தட்டு|kai thattu, kai thattu|Tepuk tangan, tepuk tangan}, satu rumah bergembira!
+[Jambatan; LETCHUMI; mel=J; ch=C | G | Am | Em | C | G | Am | B7; lvl=1; g=desa; bpm=96]
+> Selvam menarik Letchumi menari. Dia mengelak, kemudian mengalah. Kepalanya di dada suaminya.
+{ta|கொஞ்சம் பயம், கொஞ்சம் ஆசை|konjam bayam, konjam aasai|Sedikit takut, sedikit harapan},
+{ta|உன் கை பிடிச்சா போதும் எனக்கு|un kai pidichchaa podhum enakku|Dapat pegang tangan abang, cukuplah bagi saya}.
+{ta|பெரிய வீடு வேணாம், காரும் வேணாம்|periya veedu venaam, kaarum venaam|Tak perlu rumah besar, tak perlu kereta},
+{ta|ராத்திரி நீ வீட்டுக்கு வந்தா போதும்|raaththiri nee veettukku vandhaa podhum|Cukup kalau malam abang pulang ke rumah}.
+[Tarian; bars=8; ch=Em | C | D | B7; lvl=3; hook=N@nadas; hv=88]
+[Korus akhir; SELVAM; mel=K; ch=Em | C | D | Em | Em | C | D | Em; lvl=4; harm=1; tail=2]
+{ta|வியாழக்கிழமை, வியாழக்கிழமை|viyaazhakkizhamai, viyaazhakkizhamai|Hari Khamis, hari Khamis}!
+{ta|நம்ம வாழ்க்கை மாறும் நாள் டா|namma vaazhkkai maarum naal daa|Hari hidup kita berubah}!
+Hari Khamis, hari Khamis, dua hari lagi saja,
+{ta|கை தட்டு, கை தட்டு|kai thattu, kai thattu|Tepuk tangan, tepuk tangan}, satu rumah bergembira!
+%mel N
+1' 1' 7 5 1' 7 5 4 | 5 4 3 1 4 5*2 0
+1' 1' 7 5 1' 7 5 4 | 3 4 5 4 3 1*2 0
+%mel K
+1' 1' 1' 7 1' 5 0 5 | 6 6 5 6 5*2 0*2
+0 4 4 4 7 7 6 7 | 5 5 5*2 0*4
+1' 1' 1' 7 1' 1' 7 5 | 6 6 5 6 5 3 3*2
+0 4 4 4 7 7 6 5 | 4 3 4 #7, 1 1 1*2
+%mel J
+0 3 3 4 5*2 0*2 | 0 2 2 3 4 5*3
+0 4 4 3 2 1 2 3 | 5 4 3 2 1*2 0*2
+0 3 3 4 5 5 6 5 | 4 3 2 3 5*2 0*2
+0 4 4 4 6 5 4 3 | 4 5 4 #3 5*2 0*2
+%tamat
+=== TAMAT LAGU
+> Mereka jatuh bertindih di atas tikar. Jiran mengetuk dinding. Mereka ketawa lagi, lebih perlahan.
+LETCHUMI (perlahan, supaya anaknya tidak dengar): {ta|பயமா இருக்கு|bayamaa irukku|Saya takut}. Awak bawa bas malam-malam di depot tu. Kalau kena tangkap? Tak ada lesen, tak ada insurans, tak ada siapa-siapa.
+SELVAM: Dua hari lagi, ma. Dua hari je. Lepas tu aku sah.
+LETCHUMI: Orang macam kita, "sikit lagi" tu selalu yang paling jauh.
+KAVIN KECIL: Amma, nyanyi.
+
+=== LAGU 8 | Tidurlah, Kanna | LETCHUMI dan SELVAM
+!key C major
+!meter 3/4
+!bpm 80
+!feel buai
+!suasana Lagu tidur di rumah sempit. Malam terakhir keluarga ini lengkap, dan tidak ada sesiapa di dalam bilik itu yang tahu.
+!gaya Lagu buaian Tamil (thaalaattu) dalam rentak 3/4. Suara kepala yang lembut, hampir tanpa vibrato, lenggok kecil (gamakam) hanya di hujung baris. Selvam menyanyi separuh suara, seperti orang yang takut membangunkan anak.
+!nada Letchumi menidurkan dirinya sendiri juga. Ketakutan disorokkan di bawah kelembutan. Jangan beri petunjuk kepada penonton; mereka sudah tahu daripada lagu pertama.
+!nafas Satu nafas untuk setiap baris empat bar. "Aaraaro" ialah bunyi buaian: mulut separuh tertutup, nada bersambung tanpa putus.
+!sebut "Kanna": n berganda, tekan lembut. "Urangu": g hampir tidak kedengaran.
+!gerak Letchumi menepuk bahu anaknya mengikut kiraan 1. Tepukan itu akan kembali dalam Lagu 17.
+[Intro; bars=4; ch=C | F/C | C | G7; lvl=1]
+[Rangkap 1; LETCHUMI; mel=A; ch=C | F | C | G7 | Am | F | G7 | C | F | C/E | Dm7 | G7 | Am | F | G7 | C; lvl=1]
+{ta|ஆராரோ ஆரிரரோ, கண்ணா நீ உறங்கு|aaraaro aariraro, kannaa nee urangu|(bunyi buaian) Sayang, tidurlah},
+{ta|நிலா வந்தாச்சு, ஊரும் உறங்குது, கண்ணா நீ உறங்கு|nilaa vandhaachchu, oorum urangudhu, kannaa nee urangu|Bulan sudah muncul, kampung pun tidur, sayang, tidurlah}.
+{ta|நாளைக்கு புது சூரியன், புது செருப்பு|naalaikku pudhu sooriyan, pudhu seruppu|Esok matahari baru, kasut baru},
+{ta|புது பாதை, புது நாளு, நீ உறங்கு|pudhu paadhai, pudhu naalu, nee urangu|Jalan baru, hari baru, tidurlah}.
+[Korus; LETCHUMI; mel=K; ch=F | G7 | Em | Am | Dm7 | G7 | C | C7 | F | G7 | Em | Am | Dm7 | G7 | C | C; lvl=2]
+{ta|அப்பா வருவாரு|appa varuvaaru|Appa akan datang}, tunggu di tepi jalan,
+{ta|மணி அடிக்கும், மணி அடிக்கும்|mani adikkum, mani adikkum|Loceng akan berbunyi, akan berbunyi}, bas pun berjalan.
+Kalau lambat sikit, jangan risau, jangan risau,
+Orang yang sayang kita, pasti cari engkau.
+[Rangkap 2; SELVAM; mel=A; ch=C | F | C | G7 | Am | F | G7 | C | F | C/E | Dm7 | G7 | Am | F | G7 | C; lvl=2]
+> Selvam mengambil alih. Kavin Kecil sudah separuh tidur.
+{ta|கனவுல பயணம் போ|kanavula payanam po|Pergilah mengembara dalam mimpi}, {ta|டிக்கெட் வேணாம்|ticket venaam|tak perlu tiket},
+{ta|முன் சீட்ல உக்காரு, நட்சத்திரம் பாரு, கண்ணா பாரு|mun seatla ukkaaru, natchaththiram paaru, kannaa paaru|Duduk di kerusi depan, tengok bintang, tengoklah, sayang}.
+Kau nak jadi apa, kau jadilah, Kanna,
+Asal jangan lupa siapa pegang tanganmu.
+[Jambatan; LETCHUMI; mel=J; ch=Am | Em | F | C | Dm7 | G7 | E7 | E7; lvl=3]
+{ta|சாமி, கேளுங்க, தங்கம் வேணாம், பணமும் வேணாம்|saami, kelunga, thangam venaam, panamum venaam|Tuhan, dengarlah, saya tak minta emas, tak minta wang},
+Saya minta esok sama macam semalam.
+[Korus akhir; LETCHUMI & SELVAM; mel=K; ch=F | G7 | Em | Am | Dm7 | G7 | C | C7 | F | G7 | Em | Am | Dm7 | G7 | F | C; lvl=2; harm=1; dim=1; tail=4]
+> Lampu mengecil. Di seberang pentas, tahun 2027, Kavin dewasa duduk di tepi katil pesakitnya, menepuk bahu Rahman Tua mengikut kiraan yang sama tanpa sedar.
+{ta|அப்பா வருவாரு, கைய புடிப்பாரு, கண்ணா உறங்கு|appa varuvaaru, kaiya pudippaaru, kannaa urangu|Appa akan datang, dia akan pegang tanganmu, tidurlah, sayang},
+{ta|மணி அடிக்கும், மணி அடிக்கும், பஸ்ஸும் போகும்|mani adikkum, mani adikkum, bussum pogum|Loceng akan berbunyi, akan berbunyi, bas pun jalan},
+{ta|லேட்டா வந்தாலும், கவலை படாதே, கண்ணா நீ அழாதே|lateaa vandhaalum, kavalai padaadhe, kannaa nee azhaadhe|Walaupun lambat, jangan risau, jangan menangis},
+Orang yang sayang kita, pasti cari engkau.
+%mel A
+5*2 5 6 5 3 | 4*2 3 4 6 4 | 3*2 3 2 1 2 | 2*4 0*2
+5 5 5 6 1' 7 | 6*2 6 5 4 6 | 5*2 4 3 2 4 | 3*4 0*2
+6*2 6 5 4*2 | 3*2 3 4 5*2 | 4*2 3 2 1 2 | 2*4 0*2
+2*2 3 4 3 2 | 1*2 6, 1 2*2 | 2 2 3 2 7, 2 | 1*4 0*2
+%mel K
+6 6 1' 1' 6 5 | 5 4 2*2 4 5 | 5*2 5 3 1 3 | 2*4 0*2
+4 4 5 6*2 4 | 5 5 6 5 4*2 | 3*2 3 4 5 3 | 1'*4 0*2
+6 6 1' 1' 6 5 | 5*2 4 2 4 5 | 5*2 3 1 3 5 | 6*4 0*2
+4 4 5 6*2 4 | 5*2 6 5 4 2 | 1*2 1 2 3 2 | 1*4 0*2
+%mel J
+6*2 6 7 1'*2 | 5 5 5 4 3 3 | 4*2 4 5 6 4 | 5*4 0*2
+4*2 4 5 6*2 | 5 5 6 5 4 5 | #1'*2 7 6 5 6 | 5*4 0*2
+%tamat
+=== TAMAT LAGU
+
+== ADEGAN 9 | Kereta Aisyah, kemudian halaman flat | Jun 2027 | Pagi
+> Hon panjang. Aisyah tersentak di stereng, di lampu isyarat yang sudah hijau. Dia tertidur. Berapa lama, dia tidak tahu. Tangannya menggeletar. Telefon berbunyi.
+AISYAH (menjawab): Ya, saya. ... Lagi? ... Dah kali kelima minggu ni.
+> Halaman flat. Rahman Tua memegang pagar, seragamnya basah. Kavin menahan dari jarak dua langkah, tidak menyentuhnya.
+RAHMAN TUA: Lepaskan aku! Pukul enam nanti dia sampai!
+KAVIN: Pak cik, saya tak pegang pun.
+> Rahman Tua memandang tangannya sendiri yang mencengkam pagar. Perlahan-lahan dia melepaskannya.
+AISYAH (masuk, masih menggeletar): Saya tak boleh dah. Saya hampir langgar orang tadi. Saya tertidur, Kavin. Dengan mata terbuka.
+> Kavin memandangnya lama.
+KAVIN: Cik Aisyah dengar sini. Jangan bawa kereta kalau letih. Jangan sekali pun.
+AISYAH: Kalau tak bawa, tak makan.
+KAVIN (lebih keras daripada yang dia niatkan): Jangan sekali pun.
+> Senyap. Kavin mengeluarkan telefon dan menunjukkan sekeping gambar.
+KAVIN: Di Jerman, ada rumah orang tua letak hentian bas di depan pintu. Hentian betul, tiang betul, bangku betul. Cuma bas tak pernah lalu.
+AISYAH: Buat apa?
+KAVIN: Sebab mereka semua nak balik. Bila ada tempat untuk menunggu, mereka duduk. Lepas sekejap, mereka lupa ke mana nak pergi. Ada orang datang kata, "Bas lambat hari ni. Jom minum kopi dulu."
+AISYAH: Itu menipu.
+KAVIN: Ada orang memang kata begitu. Saya pun selalu fikir.
+AISYAH: Jadi?
+KAVIN: Kita tak akan cakap bas tu akan datang. Kita cuma bagi dia tempat untuk percaya.
+> Aisyah memandang ayahnya. Rahman Tua sedang mengelap pagar dengan sapu tangan, seolah-olah ia tiang bas.
+AISYAH: Berapa harga sebatang tiang?
+
+=== LAGU 9 | Hentian Palsu | AISYAH, KAVIN, MEI dan SYARIKAT
+!key D major
+!bpm 122
+!feel bina
+!hentam 1
+!suasana Gotong-royong. Satu flat yang jarang bertegur sapa membina satu benda yang tidak berguna untuk sesiapa, kecuali untuk seorang.
+!gaya Lagu pop himpunan yang membina lapis demi lapis: mula dengan satu suara dan bunyi tukul, tamat dengan seluruh syarikat. Rangkap penduduk ialah rap santai bergilir-gilir.
+!nada Aisyah mula ragu, kemudian malu, kemudian ketawa buat kali pertama. Korus akhir mesti membuat penonton mahu bangun menolong.
+!nafas Korus: suara dada campuran, letak bunyi di hadapan muka. Tiga lapis harmoni masuk satu demi satu (alto, tenor, soprano) setiap kali korus berulang.
+!sebut "Palsu" jangan disebut dengan hina. Sebut dengan sayang.
+!gerak Hentian dibina betul-betul di atas pentas dalam masa lagu ini: tiang, bumbung zink, bangku, papan tanda. Tukul dan gergaji ikut rentak. Papan tanda dipasang paling akhir.
+[Intro: bunyi tukul; bars=8; ch=D | D | G | A; lvl=1; cres=1]
+[Rangkap 1; AISYAH; mel=A; ch=D | D | G | D | Bm | A | G | A; lvl=1]
+Sebatang tiang, sebiji bangku,
+Sekeping zink, sebaldi paku.
+Orang tanya, "Bas apa lalu di sini?"
+Saya kata, "Tak ada. Tolong pegang sini."
+[Korus; AISYAH; mel=K; ch=G | A | Bm | F#m | G | A | D | D; lvl=2]
+Kita bina hentian yang palsu,
+Untuk hati yang masih betul.
+Kalau dunia dia dah jadi satu waktu,
+Biar kita yang pergi ke situ.
+[Rangkap 2: Penduduk; SEMUA; rap; ch=D | G | Bm | A; lvl=2]
+> Penduduk keluar satu demi satu. UNCLE LIM kini 79; KAK KILANG kini 58. Mereka penumpang dari lagu pertama.
+UNCLE LIM: {zh|等一下，等一下，柱子歪了|děng yí xià, děng yí xià, zhù zi wāi le|Tunggu, tunggu, tiang senget}!
+UNCLE LIM: {zh|左边高一点，好，对了，对了|zuǒ biān gāo yì diǎn, hǎo, duì le, duì le|Kiri tinggi sikit, ha, betul, betul}!
+PAATTI: {ta|நான் பலகாரம் கொண்டு வந்தேன்|naan palagaaram kondu vandhen|Saya bawa kuih},
+PAATTI: {ta|இந்த பஸ்ல தான் நானும் போனேன்|indha busla dhaan naanum ponen|Bas inilah yang saya pun pernah naik}!
+KAK KILANG: Aku ada cat merah jambu, lebihan bilik cucu,
+KAK KILANG: Dulu aku naik bas ni juga! Encik Rahman, ingat aku?
+PELAJAR: {en|I can print the timetable, laminate it too},
+PELAJAR: {en|Just one line: six p.m. Every day. For him, and for you}.
+SEMUA: Tingkat tiga bawa kopi, tingkat lima bawa kipas,
+SEMUA: Sepuluh tahun jadi jiran, hari ni baru tahu nama, dan ikhlas!
+[Korus; SEMUA; mel=K; ch=G | A | Bm | F#m | G | A | D | D; lvl=3; harm=1]
+Kita bina hentian yang palsu,
+Untuk hati yang masih betul.
+Kalau dunia dia dah jadi satu waktu,
+Biar kita yang pergi ke situ.
+[Mei datang; MEI; mel=A; ch=Bm | Bm | G | D | Em7 | F#m | G | A7sus4; lvl=1]
+> MEI (51) masuk menolak troli. Di atasnya, bangku kayu lama dan papan tanda bulat yang berkarat: HENTIAN BAS MINI. 27.
+{zh|推土机来那天，我把它藏起来|tuī tǔ jī lái nà tiān, wǒ bǎ tā cáng qǐ lái|Hari jentolak datang, aku sembunyikannya},
+{zh|二十九年了，我等谁回来|èr shí jiǔ nián le, wǒ děng shéi huí lái|Dua puluh sembilan tahun, aku tunggu siapa pulang}?
+Aku pun tak tahu nak bagi pada siapa,
+Mungkin bangku pun menunggu, macam kita.
+[Dialog atas muzik; cakap; bars=16; ch=Bm | G | Em7 | F#m; lvl=1; g=hening]
+> Kavin membantu mengangkat bangku itu dari troli. Mei memandang mukanya.
+MEI: Adik nama siapa?
+KAVIN: Kavin.
+MEI: Kavin... apa?
+KAVIN: Kavin anak Selvam.
+> Cawan di tangan Mei jatuh dan pecah. Semua memandangnya. Cawan kedua.
+MEI: Tak apa. Tangan aku licin. Cawan lama.
+> Dia mengutip kaca, sekeping demi sekeping, seperti dahulu.
+[Korus 3; KAVIN & AISYAH; mel=K; ch=G | A | Bm | F#m | G | A | D | D; lvl=2]
+Kita bina hentian yang palsu,
+Untuk hati yang masih betul.
+Kalau dunia dia dah jadi satu waktu,
+Biar kita yang pergi ke situ.
+[Pusingan akhir; SEMUA; mel=P; ch=G | A | Bm | D/F# | G | A | Bm | A; lvl=4; harm=1; cres=1]
+Ketuk paku, ketuk paku, dua kali!
+{en|One more nail and one more neighbour}, sini, sini!
+{ta|வாங்க, வாங்க|vaanga, vaanga|Mari, mari}! {zh|来，来，来|lái, lái, lái|Mari, mari, mari}!
+Orang asing datang, keluarga yang berdiri!
+[Korus akhir; SEMUA; mel=K; ch=G | A | Bm | F#m | G | A | D | D; lvl=4; harm=1; tail=4]
+> Papan tanda dipasang. Rahman Tua berjalan keluar. Semua senyap. Dia menyentuh bangku itu, dengan tapak tangan, seperti menyentuh dahi seseorang. Dia duduk. Lututnya berhenti menggeletar.
+Kita bina hentian yang palsu,
+Untuk hati yang masih betul.
+Kalau dunia dia dah jadi satu waktu,
+Biar kita yang pergi ke situ.
+%mel A
+0 1 1 1 3 2 1 2 | 3 5 3*2 0*4
+0 4 4 4 6 5 4 3 | 2 3 3*2 0*4
+0 2 2 2 3 4 5 4 | 3 4 3 2 2 1 2*2
+0 4 4 4 6 5 4 3 | 4 4 5 6 5*2 0*2
+%mel K
+6 6 7 1'*2 7 6 5 | 7*2 5*2 0*4
+0 6 6 7 1' 2' 1' 7 | 6*4 0*4
+6 6 7 1'*2 1' 7 6 | 5 6 7 1' 2'*2 1'*2
+0 5 5 6 5 3 2 1 | 1*4 0*4
+%mel P
+4 4 4 4 6 6 5 4 | 5 5 5 6 5*2 0*2
+6 6 6 7 1' 7 6 5 | 6 6 5 5 6*2 0*2
+4 4 4*2 6 6 6*2 | 5*2 6*2 7*2 0*2
+2' 1' 7 6 1' 7 6 5 | 6 6 7 1' 2'*2 0*2
+%tamat
+=== TAMAT LAGU
+RAHMAN TUA: Bas lambat hari ni.
+> Semua menahan nafas.
+KAVIN: Hujan agaknya, pak cik. Jom minum kopi dulu.
+> Rahman Tua berfikir panjang.
+RAHMAN TUA: Kopi O. Kurang bayar.
+> Mei, dari jauh, berpaling supaya tidak ada sesiapa nampak mukanya.
+> Hari-hari berlalu dalam cahaya. Pagi: Rahman Tua dan Uncle Lim di bangku.
+UNCLE LIM: Bas lambat.
+RAHMAN TUA: Bas lambat.
+UNCLE LIM: Awak nak ke mana?
+RAHMAN TUA: Tak ingat. Awak?
+UNCLE LIM: {zh|我也不记得|wǒ yě bú jì de|Saya pun tak ingat}. Baguslah. Kita tak rugi apa-apa.
+> Petang lain: Rahman Tua dan PELAJAR dengan buku sekolah.
+RAHMAN TUA: Belajar apa?
+PELAJAR: Sejarah, pak cik. Tarikh-tarikh.
+RAHMAN TUA: Susah ke?
+PELAJAR: Susah nak ingat benda yang saya tak pernah lalu.
+RAHMAN TUA: Aku pula susah nak ingat benda yang aku dah lalu. Kita tukar, nak?
+> Petang lain lagi: Aisyah dan Kavin melihat dari tangga flat. Ini kali pertama dalam setahun Aisyah tidur enam jam.
+AISYAH: Dah sembilan hari dia tak lari.
+KAVIN: Sebab ada orang yang duduk.
+AISYAH: Saya bayar pusat jagaan untuk lapan jam sehari. Encik ada di sini sebelas jam.
+KAVIN: Kopi Aunty Mei sedap.
+AISYAH: Encik bukan datang untuk kopi.
+> Kavin lama memandang lelaki tua itu.
+KAVIN: Ayah saya konduktor. Dia meninggal masa saya enam tahun. Saya suka dengar pak cik cerita pasal bas. Rasa macam... ada orang tolong simpankan sesuatu untuk saya.
+AISYAH: Kenapa tak pernah cakap?
+KAVIN: Nanti saya cakap. Tunggu hari yang elok.
+~ CAHAYA: awan pertama melintasi bangku.
+
+== ADEGAN 10 | Hentian | 30 Jun 1998 dan 30 Jun 2027 serentak | 4.55 petang
+> 2027: Rahman Tua di bangku. Aisyah dan Kavin menggantung belon. Hari lahir Aisyah yang ke-29. Sebiji kek dalam kotak. Awan gelap berkumpul.
+AISYAH: Tahun ni saya nak tiup lilin di sini. Dengan dia. Kalau dia menangis pun, biar dia menangis di tempat yang dia suka.
+RAHMAN TUA (memandang langit): Dia tak biasa hujan.
+KAVIN: Siapa, pak cik?
+> Guruh. Cahaya merah jambu membanjiri separuh pentas. 1998: gerai Mei. Rahman Muda berlari masuk, baju basah peluh; dia sudah memandu sejak pukul lima pagi, enam belas hari tanpa cuti. Halimah di kerusi, memegang perut.
+HALIMAH: Abang... air dah pecah.
+~ BUNYI: hujan. Muzik masuk tanpa henti.
+
+=== LAGU 10 | Pam Dua Kali | RAHMAN MUDA, SELVAM, MEI dan SYARIKAT
+!key D minor
+!bpm 144
+!feel ribut
+!hentam 1
+!suasana Satu keputusan kecil, dibuat dalam masa kurang seminit, oleh orang yang baik. Enam minit yang memusnahkan tiga keluarga.
+!gaya Penutup babak: rap dramatik, nyanyian bertindih, koir. Tempo hanya berhenti dua kali: ketika kunci bertukar tangan, dan ketika bas berhenti.
+!nada Rahman merayu, bukan mengarah. Selvam bersetuju kerana kasih, dan sedikit kerana bangga. Jangan mainkan Selvam sebagai mangsa: dia gembira ketika memegang stereng itu.
+!nafas "Satu trip je" dinyanyikan hampir tanpa nafas, kerana Rahman memang tidak sempat bernafas. Koir "Pam dua kali" bermula sebagai bisikan dan menjadi jeritan; jaga tekak, guna sokongan perut, letak jeritan di rongga hadapan.
+!sebut "Pam, dua, kali": tiga pukulan yang sama berat, seperti kaki menekan brek.
+!gerak Lima ruang serentak: Halimah di hospital, Kavin Kecil di bangku, Letchumi di mesin jahit, Rahman di teksi, Selvam di stereng. Rangka bas berpusing buat pertama kali dengan kelajuan penuh.
+!elak Jangan tunjukkan kemalangan. Hanya bunyi, kemudian satu ketukan, kemudian senyap.
+[Intro: hujan; bars=8; ch=Dm | Dm | Bb | A7; lvl=1; fx=hujan; cres=1]
+[Merayu; RAHMAN MUDA; rap; rapbars=2; ch=Dm | Dm | Bb | Bb | Gm | Gm | A7 | A7; lvl=2; fx=hujan]
+Vam! Halimah! Air dah pecah! Aku kena pergi {en|now}!
+SELVAM: Pergilah! Apa tunggu lagi?
+RAHMAN MUDA: Trip akhir, Vam, belum habis lagi!
+RAHMAN MUDA: Kalau tak jalan, gaji hangus, cagaran hangus, tiga minggu,
+RAHMAN MUDA: Bil hospital siapa bayar? Mata aku dah kabur, Vam, aku tak mampu!
+SELVAM: Man, aku belum ada lesen. Khamis. Khamis, Man. Dua hari lagi.
+RAHMAN MUDA: Aku tahu! Aku tahu. Sekali ni. Aku tak pernah minta apa-apa lagi.
+SELVAM: Kalau polis tahan, habis semua, nama aku, ujian aku...
+[Satu trip je; RAHMAN MUDA; mel=S; ch=Bb | F | Gm | Dm | Bb | F | A7sus4 | A7; lvl=2; bpm=108; g=balada; fx=hujan]
+Satu trip je, Vam, satu trip je,
+Chow Kit dan balik, sebelum gelap.
+Pukul enam nanti di hentian ini,
+Aku ambil balik semuanya, siap.
+[Selvam menjawab; SELVAM; mel=S; ch=Bb | F | Gm | Dm | Bb | C | Dm | Dm; lvl=1; bpm=100; g=balada; fx=hujan]
+> Senyap di antara dua orang kawan. Selvam memandang Halimah. Selvam memandang Rahman, yang menggeletar kerana letih.
+{ta|பத்து வருஷம் நீ கேட்டதே இல்ல|paththu varusham nee kettadhe illa|Sepuluh tahun kau tak pernah minta apa-apa},
+{ta|நண்பன்டா நீ|nanbandaa nee|Kawanlah kau ini}, bukan orang lain.
+Pergi tengok anak kau buka mata,
+Bagi aku kunci. Aku yang pandu.
+[Kunci; cakap; bars=6; ch=Dm; lvl=1; g=hening; bpm=72; dyn=.8]
+> Rahman Muda meletakkan kunci di tapak tangan Selvam. Di belakang kaunter, Mei berhenti mengelap cawan. Dia nampak.
+RAHMAN MUDA: Pukul enam.
+SELVAM: Pukul enam. Aku janji dengan Kavin juga.
+> Dua ketukan.
+[Bas berjalan; SELVAM; rap; rapbars=2; ch=Dm | Dm | Bb | Bb | C | C | A7 | A7; lvl=3; g=ribut; fx=enjin]
+{ta|பாரு, பாரு, முன் சீட்டு, நான் தான் டிரைவர்|paaru, paaru, mun seattu, naan dhaan driver|Tengok, tengok, kerusi depan, akulah pemandu}!
+Tiga puluh empat tahun tunggu, rupa-rupanya jalan ni lebar!
+{ta|தள்ளு, தள்ளு, வழி விடு, செல்வம் வரான்|thallu, thallu, vazhi vidu, Selvam varaan|Tepi, tepi, beri laluan, Selvam datang}!
+Tujuh orang penumpang aku, tujuh nyawa, jangan hairan!
+{en|First gear, second gear, hands on the wheel, eyes on the road},
+{en|Never knew my own two hands could carry this kind of load}!
+Hujan turun, wiper satu, tak apa, aku ada mata,
+Uncle Lim tanya, {zh|司机换人啊？|sī jī huàn rén a?|Pemandu dah tukar ke?} Aku kata, {en|"New management, sir"}, tertawa!
+Pukul lima setengah, turun bukit, lampu merah di bawah sana,
+Aku tekan brek. Aku tekan brek. Kenapa brek tak ada apa-apa?
+UNCLE LIM: {zh|司机！司机！前面有人|sī jī! sī jī! qián miàn yǒu rén|Pemandu! Pemandu! Di depan ada orang}!
+SELVAM: Semua pegang! {ta|புடிங்க, புடிங்க|pudinga, pudinga|Pegang, pegang}! {en|Hold on, hold on}, kawan!
+[Teksi; RAHMAN MUDA; rap; rapbars=2; ch=Dm | Dm | Bb | Bb | Gm | Gm | A7 | A7; lvl=3; g=ribut; fx=hujan]
+> Rahman Muda di dalam teksi, memegang tangan Halimah. Kaki kanannya menekan lantai teksi, tabiat pemandu. Sekali. Dua kali. Dia membeku.
+Tekan sekali, kosong. Tekan dua kali, baru dia makan.
+Aku tahu. Aku tahu. Aku tahu, dan aku tak beritahu dia, Tuhan!
+{en|Stop the car! Turn around}! Halimah menjerit nama aku,
+Kiri isteri aku. Kanan kawan aku. Dan jalan semua beku!
+[Pam dua kali; SEMUA; mel=P; ch=Dm | Bb | Gm | A7; lvl=4; harm=1; g=ribut]
+Pam dua kali! Pam dua kali!
+Vam, dengar aku, pam dua kali!
+Pam dua kali! Pam dua kali!
+Siapa beritahu dia, pam dua kali!
+[Semua serentak; SEMUA; mel=P; ch=Dm | Bb | Gm | A7; lvl=4; harm=1; g=ribut; bpm=152; cres=1]
+> Lima ruang serentak. Kavin Kecil berdiri di atas bangku, mencari bas. Letchumi mengangkat muka dari mesin jahit. Halimah menjerit. Selvam memusing stereng ke arah dirinya sendiri, ke arah tembok, bukan ke arah orang.
+Pam dua kali! Pam dua kali!
+{ta|பிரேக்கு|breakku|Brek}! {zh|刹车|shā chē|Brek}! {en|Pump it twice}! Dua kali!
+Pam dua kali! Pam dua kali!
+Kenapa kau tak cakap, pam dua kali!
+[Berhenti; cakap; bars=4; ch=D5; lvl=1; g=hening; bpm=60; dyn=.35; fx=ketuk1]
+> Bunyi brek. Putus. SATU KETUKAN. Senyap.
+> Senyap sepuluh saat penuh. Hanya hujan.
+[Tangisan bayi; HALIMAH; mel=B; ch=Bb | F/A | Gm | F | Bb | F/A | Gm | A7; lvl=1; g=buaibayi; bpm=66; fx=hujan]
+> Tangisan bayi. Halimah memegang Aisyah yang baru lahir. Kerusi di sebelahnya kosong.
+Selamat datang, sayang, ke dunia,
+Ayahmu tadi ada, entah ke mana.
+Malam ini satu bandar pun hujan,
+Aisyah, nama yang bermaksud: kehidupan.
+[Di bangku; RAHMAN MUDA; mel=E; ch=Bb | C | F | Dm | Bb | C | Dm | Dm; lvl=1; g=balada; bpm=66; fx=hujan]
+> Hentian, 1998. Kavin Kecil di bangku, kasut baharunya basah. Rahman Muda sampai, basah kuyup. Dia sudah tahu. Budak itu belum. Rahman duduk di sebelahnya.
+KAVIN KECIL: Pukul enam petang, dia janji,
+KAVIN KECIL: Pak cik Man, Appa mana? Lambat lagi?
+RAHMAN MUDA: Tunggu sini, sekejap lagi, sekejap lagi,
+RAHMAN MUDA: Aku tak boleh... aku tak boleh di sini.
+[Dua zaman; cakap; bars=12; ch=Dm | Bb | Gm | A7; lvl=2; g=desa; bpm=72; fx=hujan; cres=1]
+> Rahman Muda bangun dan berjalan pergi, meninggalkan budak itu dalam hujan. Pada saat yang sama, 2027: Rahman Tua bangun dari bangku yang sama dan mencengkam lengan Kavin dewasa.
+RAHMAN TUA: Vam! Brek dia lembut! Kena pam dua kali!
+KAVIN: Pak cik...
+RAHMAN TUA: Aku lupa cakap. Aku lupa cakap, Vam! Aku yang suruh kau bawa. Kau tak nak. Aku yang bagi kunci!
+> Kavin tidak bergerak. Kek di tangan Aisyah.
+KAVIN (sangat perlahan): Siapa yang bagi kunci?
+RAHMAN TUA (memegang muka Kavin, lembut): Lepas tu aku cakap kau yang curi.
+[Penutup; SEMUA; mel=P; ch=Dm | Bb | Gm | A7; lvl=4; harm=1; g=ribut; bpm=144; tail=2; cres=1]
+> Kavin melepaskan tangan Rahman Tua. Dia berjalan ke dalam hujan. Di bangku yang sama, Kavin Kecil masih menunggu. Gelap pada ketukan akhir.
+Pam dua kali! Pam dua kali!
+Dua puluh sembilan tahun, dua kali!
+Pam dua kali! Pam dua kali!
+Satu yang mati, dan satu yang tak pernah berhenti!
+%mel S
+0 5 5 5 3' 2' 1' 7 | 1'*2 1'*2 0*4
+0 4 4 5 7 7 6 5 | 5 5 4*2 0*4
+0 5 5 5 3' 2' 1' 7 | 1' 1' 2' 1' 1'*2 0*2
+0 4 4 5 5 5 6 5 | 5 #7 5*2 0*4
+%mel P
+1'*2 1' 1' 2' 1' 0*2 | 1'*2 1' 1' 7 1' 0*2
+0 3' 3' 2' 1' 1' 7 1' | 2' 1' 7 6 5*2 0*2
+%mel B
+0 5 5 6 5 4 3 4 | 5 3 4*2 0*4
+0 4 4 5 4 3 2 3 | 3 3 2 1 3*2 0*2
+0 5 5 6 5 4 3 4 | 5 5 4 3 3*2 0*2
+0 4 4 5 5 4 3 2 | 2 3 4 #3 5*2 0*2
+%mel E
+0 6 6 6 1' 1' 7 6 | 7 1' 7*2 0*4
+0 5 5 6 5 3 4 5 | 5 4 3*2 0*4
+0 6 6 6 1' 1' 7 6 | 7 1' 7*2 0*4
+0 5 5 4 3 4 3 2 | 1 2 1 1*3 0*2
+%tamat
+=== TAMAT LAGU
+> TAMAT BABAK SATU.
+> REHAT, 15 MINIT.

@@ -1,0 +1,288 @@
+== ADEGAN 2 | Flat dua bilik, Kampung Pandan | Januari 2027 | 4.40 pagi
+> Rangka bas berpusing menjadi flat: kerusi bas menjadi sofa, tiang pegangan menjadi tiang pintu. Telefon AISYAH (28) terpacak di atas meja, menunjukkan gambar kamera ruang tamu. Dia baru balik dari memandu e-hailing, kunci kereta masih di jari.
+> RAHMAN TUA berdiri di tengah ruang tamu, sudah siap berpakaian seragam.
+AISYAH: Ayah. Baru pukul empat setengah.
+RAHMAN TUA: Bagus kau dah bangun. Mana beg syiling aku?
+AISYAH: Ayah, hari ni ayah cuti.
+RAHMAN TUA: Bas mini mana ada cuti. (dia meraba poket) Selvam dah sampai?
+AISYAH (biasa dengan soalan ini): Belum, ayah.
+RAHMAN TUA: Dia tak pernah lambat.
+AISYAH: Saya tahu. Ayah dah makan ubat?
+RAHMAN TUA: Ubat apa?
+AISYAH: Yang putih untuk darah. Yang kuning untuk ingat.
+RAHMAN TUA: Yang kuning tu aku lupa nak makan.
+> Aisyah hampir ketawa. Rahman Tua tidak berjenaka; atau mungkin ya. Dengan dia, sekarang, susah hendak tahu.
+AISYAH: Sini, ayah. (membetulkan butang baju ayahnya, satu demi satu) Butang ayah silap satu. Tengok. Kalau yang atas salah, sampai bawah semua salah.
+> Rahman Tua merenung tangan Aisyah.
+RAHMAN TUA: Cik ni jururawat baru ke?
+> Senyap. Aisyah meneruskan butang yang akhir.
+AISYAH: Saya Aisyah, ayah.
+RAHMAN TUA: Aisyah. (dia mencuba nama itu macam mencuba kunci) Sedap nama tu. Anak siapa?
+AISYAH: Anak pemandu bas.
+RAHMAN TUA (ketawa kecil): Kesian. Mesti ayah dia tak pernah ada di rumah.
+AISYAH: Sekarang dia ada. Setiap hari.
+> Telefon berbunyi: tempahan baru. Aisyah memandang skrin, memandang ayahnya, memandang jam. RM14.50. Dia menutup mata tiga saat. Dia menekan "Terima".
+AISYAH: Ayah duduk sini. Jangan buka pintu. Saya ada dalam telefon ni, boleh nampak ayah. Saya pergi sekejap je.
+RAHMAN TUA: Semua orang cakap sekejap.
+
+=== LAGU 2 | Lima Bintang | AISYAH
+!key G minor
+!bpm 132
+!feel trap
+!suasana Kereta sewa pada pukul lima pagi. Letih yang dibungkus dengan senyuman perkhidmatan pelanggan.
+!gaya Rap moden rentak separuh (rasa 66 bpm), rapat dengan mikrofon, hampir macam mesej suara kepada kawan. Korus dinyanyikan pop: suara campuran, bersih, tanpa hiasan.
+!nada Dua suara: suara "pemandu lima bintang" yang ceria dan suara Aisyah yang sebenar. Tukar antara dua itu di tengah ayat. Jarak antara keduanya ialah lawaknya, dan juga sakitnya.
+!nafas Rangkap: biar ada ruang selepas setiap baris, muzik yang akan bernafas untuk kita. "Syurga tak bagi cuti sakit" disebut kering, jangan dilagukan. Nota akhir jambatan ditahan tanpa vibrato sampai hampir putus.
+!sebut Baris Inggeris disebut seperti notifikasi telefon: rata, sopan, tanpa perasaan.
+!gerak Empat kerusi menjadi kereta. Penumpang bertukar setiap empat baris; Aisyah tidak pernah turun. Rahman Tua kelihatan di dalam bingkai telefon di sebelah kanan pentas.
+[Intro; bars=8; ch=Gm | Gm | Eb | F; lvl=1; hook=C@ep; hv=52]
+[Rangkap 1; AISYAH; rap; rapbars=2; ch=Gm | Gm | Eb | Eb | Bb | Bb | F | F; lvl=2]
+Pukul lima pagi, KLIA, Terminal Dua,
+Penumpang aku tidur. Ayah aku, moga tidur juga.
+Kamera dalam rumah, telefon di papan pemuka,
+Sebelah mata tengok jalan, sebelah mata tengok dia.
+{en|"Hi, are you coming? I'm standing at the door."}
+{en|"Yes, Miss, two minutes!" I haven't slept since Monday, who's keeping score}?
+Lampin dewasa, ubat, sewa, minyak naik lagi,
+Bintang aku empat perpuluhan sembilan. Akaun aku tinggal sembilan, perpuluhan kosong tiga.
+[Korus; AISYAH; mel=C; ch=Gm | Bb | Eb | Eb | Bb | F | Cm | D7; lvl=3]
+Lima bintang, lima bintang untuk saya,
+Senyum sikit, walau mata tinggal suku nyala.
+Lima bintang, tapi tak ada yang tanya:
+Dah makan? Dah tidur? Dah bahagia?
+[Rangkap 2; AISYAH; rap; rapbars=2; ch=Gm | Gm | Eb | Eb | Bb | Bb | F | F; lvl=2]
+{zh|小妹，你吃饱了吗？开车小心啊|xiǎo mèi, nǐ chī bǎo le ma? kāi chē xiǎo xīn a|Adik, dah makan? Hati-hati memandu ya},
+Aku jawab {zh|谢谢|xiè xie|terima kasih}, dalam hati nak menangis sebab baik sangat dia.
+Orang kata jaga ayah, balasannya syurga,
+Betul. Tapi syurga tak bagi cuti sakit, tak bagi gaji dua.
+{en|I know every shortcut, every speed trap, every song},
+{en|I know how to say "no problem" when the whole thing is wrong}.
+Bekas tunang aku kata, {en|"Call me when it's over."}
+{en|I said, "When what is over?" He went quiet. I blocked the number}.
+Aku tak marah ayah lupa aku, betul, aku tak marah.
+Aku cuma nak tahu kenapa nama Selvam dia tak pernah salah.
+[Korus; AISYAH; mel=C; ch=Gm | Bb | Eb | Eb | Bb | F | Cm | D7; lvl=3]
+Lima bintang, lima bintang untuk saya,
+Senyum sikit, walau mata tinggal suku nyala.
+Lima bintang, tapi tak ada yang tanya:
+Dah makan? Dah tidur? Dah bahagia?
+[Jambatan; AISYAH; mel=J; ch=Eb | Eb | Bb | Bb | Cm | Cm | D7sus4 | D7; lvl=1; tail=4]
+> Aisyah berhenti di lampu merah. Kali pertama malam itu dia tidak tersenyum.
+Ayah tanya nama saya tiga kali sehari,
+Saya jawab macam baru pertama kali.
+Dulu ayah pegang basikal saya berlari,
+Bila tiba giliran saya, dia lepas jari.
+[Korus akhir; AISYAH; mel=C; ch=Gm | Bb | Eb | Eb | Bb | F | Cm | D7; lvl=4; tail=6]
+> Pada baris akhir, Aisyah memandang telefon. Bingkai itu kosong. Pintu rumah terbuka.
+Lima bintang, lima bintang untuk saya,
+Senyum sikit, walau mata tinggal suku nyala.
+Lima bintang, ada sesiapa nak tanya?
+Dah makan? Dah tidur? ... Ayah? Ayah?
+%mel C
+5 5 5*2 5 4 3 4 | 5*2 1'*2 7*2 5*2
+6 6 6*2 6 5 4 5 | 6 6 5*2 4 5 4*2
+3 4 5*2 5 1' 7 1' | 2'*2 1'*2 7*4
+0*2 5 5 5 0 6 5 | 5 0 4 4 3 2 1*2
+%mel J
+3 3 3 2 3 4 5 3 | 5 4 3 2 3*4
+2 2 2 1 2 3 5 2 | 3 2 1 7, 2*4
+1 1 1 2 3 4 3 1 | 4 3 3 2 1*4
+1 1 1 2 4 4 3 4 | 5 4 4 #3 2*4
+%tamat
+=== TAMAT LAGU
+~ CAHAYA: potong serta-merta. Hanya skrin telefon menyala.
+
+== ADEGAN 3 | Tapak pembinaan kondominium, dahulu hentian bas | Hari yang sama | 6.00 petang
+> Papan pagar projek: "THE STOP RESIDENCES. DARI RM890,000." Rahman Tua berdiri betul-betul di hadapan papan itu, tangan di belakang, sabar. Lutut kirinya menggeletar kerana sudah lama berdiri.
+> KAVIN (35) masuk, beg galas, uniform jururawat biru, telefon di telinga.
+KAVIN (ke telefon): Cik Aisyah, saya Kavin dari pusat jagaan. Saya dah di depan flat. Tak ada orang. ... Cik Aisyah, tarik nafas. Ayah cik pakai baju apa? ... (dia ternampak Rahman Tua) Seragam pemandu bas.
+> Kavin menurunkan telefon. Dia tidak menerpa. Dia menghampiri perlahan, lalu berdiri di sebelah Rahman Tua, menghadap arah yang sama.
+KAVIN: Pak cik tunggu apa?
+RAHMAN TUA: Bas.
+KAVIN: Nombor berapa?
+RAHMAN TUA: Dua puluh tujuh.
+> Kavin menoleh. Hanya sesaat.
+KAVIN: Dua puluh tujuh. Lama dah saya tak dengar nombor tu.
+RAHMAN TUA: Kejap lagi sampai. Kawan aku yang bawa hari ni. (tiba-tiba resah) Dia tak biasa bawa.
+KAVIN: Saya tunggu sekali, boleh?
+RAHMAN TUA: Kau nak ke mana?
+KAVIN: Tak ke mana. Saya memang kerja menunggu, pak cik.
+> Kavin membentangkan jaketnya di atas penghadang konkrit. Rahman Tua duduk. Untuk pertama kali lututnya berhenti menggeletar.
+
+=== LAGU 3 | Enam Petang | RAHMAN TUA dan KAVIN
+!key F major
+!bpm 72
+!feel balada
+!suasana Senja di tepi jalan sibuk. Seorang lelaki yang kehilangan hampir semuanya, kecuali satu janji.
+!gaya Balada piano. Rahman Tua hampir bercakap pada rangkap, dan hanya betul-betul menyanyi pada korus. Suara dada rendah, sedikit serak dibenarkan. Kavin masuk lembut, satu nada lebih terang.
+!nada Jangan mainkan sedih. Mainkan sabar. Dia yakin bas itu akan datang; penontonlah yang sedih untuk dia.
+!nafas Ambil nafas di tempat yang salah pada rangkap 2 (sebelum "bangunan"), seperti orang yang lupa ayat seterusnya. Pada korus, frasa panjang satu nafas penuh. "Menanti" ditahan empat ketukan, mengecil sampai jadi udara.
+!sebut "Appa varuvaaru": sebut seperti kanak-kanak enam tahun, bukan seperti jururawat.
+!gerak Dua lelaki duduk bersebelahan, tidak bersentuhan. Di belakang, dalam cahaya merah jambu, KAVIN KECIL (6) duduk di hujung bangku yang satu lagi dengan kasut baharu.
+[Intro; bars=4; ch=F | Bb | F/A | C; lvl=1; hook=I@klarinet; hv=62]
+[Rangkap 1; RAHMAN TUA; mel=A; ch=F | F | Bb | F | Gm | F/A | Bb | C; lvl=1]
+Nama jalan gugur satu-satu,
+Macam syiling jatuh dari saku.
+Aku tunduk, aku cari, aku tahu,
+Ada hutang, tapi bukan syiling itu.
+[Korus; RAHMAN TUA; mel=K; ch=Bb | C | F | Dm | Bb | C | Gm7 C7 | F; lvl=2]
+Pukul enam petang, kau janji,
+Pukul enam petang, di sini.
+Kalau aku pergi, dan kau sampai nanti,
+Siapa nak beritahu kau aku menanti?
+[Rangkap 2; RAHMAN TUA; mel=A; ch=F | F | Bb | F | Gm | F/A | Bb | C; lvl=2]
+Orang kata tempat ini dah jadi
+Bangunan kaca setinggi mimpi.
+Tapi lutut aku masih kenal lagi
+Tinggi bangku yang tak ada di sini.
+[Rangkap 3; KAVIN; mel=A; ch=Dm | Dm | Bb | F | Gm | F/A | Bb | C; lvl=2]
+> Kavin tidak merancang untuk bercerita. Ia keluar begitu sahaja.
+Saya pun pernah tunggu, masa kecil,
+{ta|அப்பா வருவாரு|appa varuvaaru|Appa akan datang}, tangan kecil.
+{ta|மழையில நனைஞ்சேன், யாரும் வரல|mazhaiyila nananjen, yaarum varala|Saya basah dalam hujan, tiada siapa datang},
+Sejak itu pukul enam jam yang salah.
+[Korus bersama; RAHMAN TUA & KAVIN; mel=K; ch=Bb | C | F | Dm | Bb | C | Gm7 C7 | F; lvl=3; harm=1]
+Pukul enam petang, kau janji,
+Pukul enam petang, di sini.
+Kalau aku pergi, dan kau sampai nanti,
+Siapa nak beritahu kau aku menanti?
+[Jambatan; RAHMAN TUA; mel=J; ch=Bbmaj7 | Am7 | Gm7 | C | Bbmaj7 | Am7 | Gm7 | C7sus4; lvl=2; dim=1]
+Dulu ada budak duduk di sebelah,
+Tangan dia sejuk, baju dia basah.
+Aku kata, "tunggu", lalu aku berpaling arah.
+Budak itu, dia balik dengan siapa?
+[Korus akhir; RAHMAN TUA; mel=K; ch=Bb | C | F | Dm | Bb | C | Gm7 C7 | F; lvl=1; tail=3; dyn=.85]
+> Kavin terpaku. Dia tidak faham mengapa dadanya sesak. Lampu jalan menyala.
+Pukul enam petang, kau janji,
+Pukul enam petang, di sini.
+Kalau aku pergi, dan kau sampai nanti,
+Siapa nak beritahu kau aku menanti?
+%mel I
+5*3 6 5*2 3*2 | 4*3 3 2*4
+1'*2 7 6 5*2 3 4 | 2*6 0*2
+%mel A
+0 5, 1 2 3*2 3 2 | 1 2 1*2 0*4
+0 1 2 3 4*2 4 3 | 2 1 1*2 0*4
+0 2 2 3 4 3 2 1 | 3 2 1*2 0*4
+0 1 2 3 4 3 4 5 | 4 3 2*4 0*2
+%mel K
+4 4 4 6 5*2 0 5 | 5 4 5*4 0*2
+5 5 5 1' 7*2 6 5 | 6*4 0*4
+0 4 4 5 6 6 5 4 | 5 5 5 6 5*2 0*2
+0 4 4 3 4 5 4 3 | 2 3 2*2 1*4
+%mel J
+3 3 4 5 3 3 2 1 | 2 3 3*4 0*2
+2 2 3 4 2 2 1 7, | 1 2 2*4 0*2
+3 3 4 5*2 3 2 1 | 2 3 5 3 3*2 0*2
+2 2 3 4*2 2 1 2 | 4 3 4 2 2*4
+%tamat
+=== TAMAT LAGU
+> AISYAH berlari masuk, tercungap-cungap. Dia berhenti apabila melihat ayahnya duduk tenang di sebelah orang yang tidak dikenali.
+AISYAH: Ayah! (memeluk) Ayah, saya cakap jangan buka pintu.
+RAHMAN TUA (kepada Kavin): Jururawat aku. Garang sikit.
+KAVIN: Yang ini memang garang, pak cik. Saya pun takut.
+> Aisyah ketawa sambil menangis, dan malu kerana kedua-duanya.
+AISYAH: Saya Aisyah. Yang telefon tadi. Yang menjerit tadi.
+KAVIN: Saya Kavin. Yang disuruh tarik nafas tapi lupa tarik nafas sendiri.
+AISYAH: Encik memang selalu macam ni dengan pesakit? Duduk tepi jalan, tunggu bas yang tak ada?
+KAVIN: Hari pertama je. Hari kedua saya pakai topi.
+> Aisyah memandang papan pagar projek itu, kemudian jam.
+AISYAH: Kenapa encik tak bawa dia balik terus?
+KAVIN: Sebab dia belum habis menunggu.
+
+== ADEGAN 4 | Gerai kopi Mei, tepi hentian Kampung Pandan | 27 Jun 1998 | 6.30 pagi
+> Papan pagar projek diterbalikkan: di belakangnya, gerai kopi. Zink, meja marmar, radio kecil. MEI (22) membancuh kopi dengan sebelah tangan dan mengira duit dengan sebelah lagi. RAHMAN MUDA (36), SELVAM dan HALIMAH (28, sarat mengandung) di meja depan. LETCHUMI (28) menjahit butang baju Selvam sementara Selvam masih memakainya. KAVIN KECIL menggulung tiket bas di bawah meja.
+RADIO (suara): Ringgit ditutup pada empat ringgit lima belas sen berbanding dolar...
+MEI: {zh|哎呀|āi yā|Aduh}, tutup radio tu. Ringgit jatuh, gula aku pun ikut jatuh.
+SELVAM: Mei, kopi aku mana?
+MEI: Kopi kau semalam belum bayar.
+SELVAM: Aku bayar dengan persahabatan.
+MEI: Persahabatan kau tolak lima puluh sen, baki hutang seringgit.
+LETCHUMI: Diam, jangan gerak. Nanti saya jahit butang ni terus ke kulit.
+SELVAM: {ta|பாத்தியா|paathiyaa|Nampak tak}? Sepuluh tahun kahwin, masih nak ikat aku.
+HALIMAH (memegang perut): Abang, budak ni menendang ikut rentak enjin bas.
+RAHMAN MUDA: Anak pemandu. Lahir nanti terus tanya lesen.
+MEI: Lahir bila?
+HALIMAH: Doktor kata minggu depan. Tapi yang ni degil. Ikut ayah dia.
+
+=== LAGU 4 | Kopi O | MEI, SELVAM, RAHMAN MUDA, HALIMAH, LETCHUMI dan SYARIKAT
+!key F major
+!bpm 126
+!feel joget
+!hentam 1
+!suasana Sarapan paling bahagia dalam cerita ini. Penonton mesti jatuh cinta dengan meja ini, kerana meja ini akan kosong.
+!gaya Joget bertemu swing, lagu ramai-ramai. Mei menyanyi dengan suara hadapan yang nyaring dan tajam, macam memanggil pesanan. Selvam dan Rahman menyambut seperti dondang sayang: usik, balas, usik.
+!nada Pantas, nakal, ringan. Rangkap akhir Mei sahaja yang berubah: senyum yang sama, tetapi mata tidak ikut.
+!nafas Pada tempo ini konsonan mesti di hujung lidah. Bernafas selepas perkataan "kau" pada korus. Ketawa boleh masuk ke dalam nota, jangan dibuang.
+!sebut Mandarin Mei cepat dan rata, gaya kopitiam. "Kā fēi": dua-dua nada tinggi mendatar.
+!gerak Cawan dan sudu jadi perkusi (kira 1-2-3, 1-2-3, 1-2). Cawan bertukar tangan tanpa henti; tiada satu pun cawan jatuh, kecuali yang akhir.
+[Intro; bars=8; ch=F | Bb | C | F; lvl=1; hook=H@akordion; hv=76]
+[Rangkap 1; MEI; mel=A; ch=F | F | Bb | F | Gm | C | F | F; lvl=2]
+{zh|早安，早安，快来坐一坐|zǎo ān, zǎo ān, kuài lái zuò yi zuò|Selamat pagi, mari duduk},
+{zh|有苦有甜，你要喝什么|yǒu kǔ yǒu tián, nǐ yào hē shén me|Ada pahit ada manis, nak minum apa}?
+Kopi O untuk yang patah hati,
+Kopi C untuk yang baru naik gaji!
+[Pesanan; SEMUA; mel=B; ch=Bb | Bb | F | F | G7 | G7 | C | C; lvl=2]
+SELVAM: Mei, aku nak kopi kurang bayar!
+MEI: Selvam, kau nak penampar lebih besar?
+RAHMAN MUDA: Teh tarik satu, tarik panjang sikit,
+MEI: Panjang macam hutang kau, naik bukit!
+[Korus; SEMUA; mel=K; ch=F | Bb | C | F | F | Bb | C7 | F; lvl=3; harm=1]
+Kopi O, kopi O, pahit pun tak apa,
+Asal ada kau, ada aku, satu meja!
+Kopi O, kopi O, dunia nak runtuh,
+Biar runtuh, tunggu cawan aku penuh!
+[Rangkap 2: Halimah dan Letchumi; HALIMAH; mel=A; ch=F | F | Bb | F | Gm | C | F | F; lvl=2]
+HALIMAH: Suami aku kahwin dengan bas merah,
+HALIMAH: Balik rumah pun masih cari gear, alah!
+LETCHUMI: {ta|என் புருஷன் பாக்கெட்டுல டிக்கெட் மட்டும்|en purushan pocketula ticket mattum|Dalam poket suami saya cuma ada tiket},
+LETCHUMI: {ta|காசு இல்ல, வாய் மட்டும் ஓயாது|kaasu illa, vaai mattum oyaadhu|Duit tiada, cuma mulut tak berhenti}!
+[Pesanan 2; SEMUA; mel=B; ch=Bb | Bb | F | F | G7 | G7 | C | C; lvl=3]
+SELVAM: {ta|சும்மா இரு, பெரிய பிளான் இருக்கு|summaa iru, periya plan irukku|Diamlah, aku ada rancangan besar}!
+LETCHUMI: {ta|உன் பிளான் எல்லாம் கனவுல தான் இருக்கு|un plan ellaam kanavula dhaan irukku|Semua rancangan abang dalam mimpi saja}!
+RAHMAN MUDA: Yang ini betul, Letchu, dia dah berlatih,
+SELVAM: Sssh, Man! Rahsia! Jangan cakap lebih-lebih!
+[Korus; SEMUA; mel=K; ch=F | Bb | C | F | F | Bb | C7 | F; lvl=3; harm=1]
+Kopi O, kopi O, pahit pun tak apa,
+Asal ada kau, ada aku, satu meja!
+{zh|干杯，干杯，天塌下来|gān bēi, gān bēi, tiān tā xià lái|Minum, minum, biar langit runtuh},
+Biar runtuh, tunggu cawan aku penuh!
+[Tarian cawan; bars=16; ch=F | Bb | C | F | Dm | Bb | G7 | C7; lvl=3; hook=H@biola; hv=88]
+> Tarian cawan. Kavin Kecil berjalan di bawah meja dan muncul di tempat lain setiap kali.
+[Rahsia; MEI; mel=A; ch=Dm | Dm | Bb | F | Gm | Gm | C7sus4 | C7; lvl=1; tanpa=bas]
+> Muzik mengecil. Mei mengelap meja, bercakap hanya dengan kita.
+{zh|人来人往，没人看见我|rén lái rén wǎng, méi rén kàn jiàn wǒ|Orang datang dan pergi, tiada siapa nampak aku},
+{zh|我都听见，我都不说|wǒ dōu tīng jiàn, wǒ dōu bù shuō|Aku dengar semuanya, aku tak kata apa-apa}.
+Lima puluh rahsia dalam satu gerai,
+Belum pernah lagi satu pun aku lerai.
+[Korus akhir; SEMUA; mel=K; ch=F | Bb | C | F | F | Bb | C7 | F; lvl=4; harm=1; tail=4]
+Kopi O, kopi O, pahit pun tak apa,
+Asal ada kau, ada aku, satu meja!
+{zh|干杯，干杯，天塌下来|gān bēi, gān bēi, tiān tā xià lái|Minum, minum, biar langit runtuh},
+Biar runtuh, tunggu cawan aku penuh!
+%mel H
+5 6 5 3 1*2 3*2 | 4 5 4 2 1*4
+2 3 4 6 5*2 4*2 | 3 2 3 7, 1*4
+%mel A
+5, 1 1 2 3*2 1*2 | 3 5 4 3 1*2 0*2
+0 4 4 5 6 6 5 4 | 3 2 3*2 1*2 0*2
+0 2 2 3 4 4 3 2 | 2 3 4*2 2*2 0*2
+0 7, 1 2 3 5 4 2 | 3 2 1 7, 1*2 0*2
+%mel B
+0 1 1 1 4 4 3 4 | 5 4 4*2 0*4
+0 5 5 5 5 3 2 3 | 5 3 3*2 0*4
+0 #1 #1 2 3 3 2 3 | 5 5 3*2 0*4
+0 2 2 2 4 4 3 2 | 5 6 5*2 0*4
+%mel K
+5 5 5*2 5 4 3*2 | 6 6 5 4 4*2 0*2
+0 2 2 4 6 5 4 2 | 4 3 3 2 3*2 0*2
+5 5 5*2 5 4 3*2 | 6 6 5 6 1'*2 0*2
+0 7 6 5 4 5 4 2 | 7, 1 2 2 1*2 0*2
+%tamat
+=== TAMAT LAGU
+> Ketawa. ENCIK RAZIF (45), penyelia syarikat, masuk dengan fail. Sebiji cawan jatuh dari tangan Selvam dan pecah. Semua memandangnya.
+ENCIK RAZIF: Mesyuarat di depot. Pukul sepuluh. Semua pemandu, semua konduktor.
+SELVAM: Pasal apa, encik?
+ENCIK RAZIF: Pasal hari Rabu.
+> Dia keluar. Mei mengutip kaca, sekeping demi sekeping.
+MEI: Hari Rabu satu Julai. Ada apa hari Rabu?

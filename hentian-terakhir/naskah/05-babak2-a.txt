@@ -1,0 +1,442 @@
+# BABAK DUA
+=== LAGU 10b | Selepas Rehat | ORKESTRA
+!key D minor
+!bpm 72
+!feel balada
+!vokal tiada
+!muzik Muzik peralihan tanpa vokal. Tema Tidurlah, Kanna dimainkan kotak muzik di atas bunyi hujan yang belum berhenti sejak babak satu.
+!gerak Penonton masuk ke dalam dewan yang masih hujan. Kavin Kecil masih di bangku. Seorang demi seorang, penumpang melaluinya tanpa menoleh. Akhirnya LETCHUMI datang dengan payung dan membawanya pulang.
+[Hujan; bars=4; ch=Dm | Bb | F | C; lvl=1; fx=hujan]
+[Tema; bars=8; ch=Dm | Bb | F | C | Gm | Dm | A7sus4 | A7; lvl=2; fx=hujan; hook=H@cello; hv=80]
+[Tema, penuh; bars=8; ch=Dm | Bb | F | C | Gm | Dm/F | A7 | Dm; lvl=3; fx=hujan; hook=H@biola; hv=84; dim=1]
+%mel H
+5*3 4 3*2 1*2 | 2*3 3 4*4
+3*3 4 5*2 1'*2 | 5*6 0*2
+4*3 5 6*2 5 4 | 5*2 3*2 1*4
+2*2 3*2 4*2 3 2 | 1*6 0*2
+%tamat
+=== TAMAT LAGU
+
+== ADEGAN 1 | Balai polis, Kuala Lumpur | 1 Julai 1998 | 3.10 pagi
+> Satu meja, satu mesin taip, satu lampu. RAHMAN MUDA, masih basah, memegang sehelai selimut bayi hospital. INSPEKTOR di meja. ENCIK RAZIF berdiri di belakang Rahman, tangan di bahunya. Tangan itu nampak seperti simpati.
+ENCIK RAZIF (perlahan, di telinga Rahman): Dengar, Man. Orang yang dah mati tak boleh masuk penjara. Kau boleh.
+RAHMAN MUDA: Dia ada isteri. Dia ada anak.
+ENCIK RAZIF: Kau pun ada. Umur dia tiga jam.
+INSPEKTOR: Encik Rahman bin Osman. Saya tanya, encik jawab, saya taip. Mudah saja.
+
+=== LAGU 11 | Dia Yang Ambil | RAHMAN MUDA, INSPEKTOR, ENCIK RAZIF dan SELVAM
+!key E minor
+!bpm 88
+!feel soal
+!suasana Bilik tanpa jam. Satu ayat pendek dilatih sampai menjadi kebenaran.
+!gaya Rap soal jawab bertingkat di atas bunyi mesin taip dan detik jam. Inspektor: rata, tanpa rima yang ditekankan. Rahman menjawab lewat setengah ketukan. Selvam ialah suara dalam kepala, dekat dan hangat.
+!nada Tiga kali Rahman menyebut "Dia yang ambil". Kali pertama tersekat. Kali kedua datar. Kali ketiga lancar, dan itulah yang paling menakutkan.
+!nafas Korus dinyanyikan hampir tanpa udara, suara separuh berbisik di nada rendah. Naikkan kelantangan hanya pada "Tuhan pun tahu".
+!sebut "Saya tak tahu": huruf h akhir dibiarkan keluar seperti keluhan.
+!gerak Setiap jawapan, seorang lagi ahli syarikat duduk di belakang Rahman sebagai saksi yang diam. Akhirnya seluruh pentas penuh dengan orang yang memandang.
+[Intro: mesin taip; bars=4; ch=Em | Em | C | B7; lvl=1]
+[Soalan 1; SEMUA; rap; ch=Em | Em | C | B7; lvl=1]
+INSPEKTOR: Nama? Rahman. Kerja? Pemandu. Bas siapa? Dua puluh tujuh.
+INSPEKTOR: Pukul lima petang tadi, siapa pegang kunci? Jawab satu-satu.
+RAHMAN MUDA: Kunci... kunci di kaunter. Kedai kopi. Saya letak.
+INSPEKTOR: Siapa ambil? Encik nampak? Encik dengar enjin bergerak?
+SELVAM: Man, cakap saja: aku yang bagi. Lepas tu kita balik.
+SELVAM: Aku tak marah, Man. Betul. Tapi cakaplah baik-baik.
+ENCIK RAZIF: {en|"No licence, no insurance, that's the law"}, Man, kau faham?
+ENCIK RAZIF: Kalau kau suruh, kau yang salah. Kalau dia curi, kes pun padam.
+[Korus 1; RAHMAN MUDA; mel=K; ch=Em | C | Am | B7; lvl=2]
+Dia yang ambil. Saya... saya tak tahu.
+Dia yang ambil. Saya sibuk waktu itu.
+[Soalan 2; SEMUA; rap; ch=Em | Em | C | B7; lvl=2]
+INSPEKTOR: Dia ada lesen? Tak ada. Dia pernah bawa? Tak ada.
+INSPEKTOR: Jadi dia ambil tanpa izin. Itu perkataannya, ya?
+SELVAM: Malam-malam di depot, siapa ajar aku klac, ajar aku gear?
+SELVAM: {ta|நீதானே|needhaane|Bukankah kau}, Man? Kau ketawa sampai duduk, sampai menangis air!
+SELVAM: {ta|உண்மைய சொல்லு, ஒரே ஒரு வார்த்தை|unmaiya sollu, ore oru vaarththai|Cakaplah benar, satu perkataan saja},
+SELVAM: {ta|நான் கோவிச்சுக்க மாட்டேன், நண்பா, நீ சொல்லு|naan kovichchukka maatten, nanbaa, nee sollu|Aku takkan marah, kawan, cakaplah}.
+RAHMAN MUDA: Dia kawan saya. Dia baik. Tulis dia baik, boleh?
+INSPEKTOR: "Baik" tak ada dalam borang, encik. Ada: curi, atau dipinjam, atau tak boleh.
+ENCIK RAZIF: {en|The baby needs her father, and the company needs this closed},
+ENCIK RAZIF: {en|Sign it, hold your daughter, and nobody gets exposed}.
+ENCIK RAZIF: Anak kau perlu ayah. Anak dia dah tak ada.
+ENCIK RAZIF: Satu ayat, Man. Lepas tu kau boleh dukung dia.
+[Korus 2; RAHMAN MUDA; mel=K; ch=Em | C | Am | B7; lvl=3]
+Dia yang ambil. Saya tak tahu.
+Dia yang ambil, tanpa izin aku.
+[Mei ditanya; cakap; bars=12; ch=Em | C | Am | B7; lvl=1; dyn=.8]
+> Lampu pada MEI di kerusi saksi. Dia masih memakai apron.
+INSPEKTOR: Cik nampak siapa ambil kunci dari kaunter cik?
+> Mei memandang Rahman. Rahman memandang selimut bayi. Di luar tingkap, lesen gerai Mei tergantung di tangan Encik Razif.
+MEI (lama): Saya sibuk. Tak nampak.
+[Selvam; SELVAM; mel=S; ch=C | G | Am | Em | C | G | B7sus4 | B7; lvl=2; g=balada]
+Tak apa, Mei. Tak apa, Man.
+Orang takut memang cari dinding.
+{ta|என் பையன் மட்டும் மழையில நிக்கிறான்|en paiyan mattum mazhaiyila nikkiraan|Cuma anak aku masih berdiri dalam hujan},
+Siapa nak beritahu dia aku tak curi?
+[Korus 3: Tandatangan; RAHMAN MUDA; mel=K; ch=Em | C | Am | B7 | Em | C | Am B7 | Em; lvl=4; cres=1; tail=2]
+> Rahman menandatangani. Dia menyebutnya lancar. Mesin taip menjadi tembakan.
+Dia yang ambil. Saya tak tahu.
+Dia yang ambil. Catat begitu.
+Dia yang ambil, Tuhan pun tahu
+Siapa sebenarnya pencuri itu.
+%mel K
+0 5, 5, 5, 1*2 0 3 | 3 2 1 2 1*2 0*2
+0 5, 5, 5, 1*2 0 4 | 3 2 1 #7, 7,*2 0*2
+%mel S
+0 3 3 3 5*2 0*2 | 0 5 5 4 3*2 0*2
+0 2 3 5 5 4 3 2 | 3 2 1*2 0*4
+0 3 3 3 5 5 4 3 | 2 3 2*2 0*4
+0 1 1 2 3 4 3 2 | 1 2 1 2 #7,*2 0*2
+%tamat
+=== TAMAT LAGU
+INSPEKTOR: Terima kasih, Encik Rahman. Tahniah, dapat anak.
+> Inspektor keluar. Razif keluar. Rahman Muda seorang diri dengan selimut perca. Dia menjumpai secebis kain di tepinya: kain baju Selvam. Dia mengetuk meja dua kali, perlahan. Tiada siapa yang berjalan.
+> Hospital. HALIMAH dengan bayi. Rahman masuk dan berdiri di hujung katil. Dia tidak berani mendekat.
+HALIMAH: Abang ke mana? Selvam dah tengok budak ni?
+> Rahman membuka mulut. Tiada bunyi.
+HALIMAH: Abang?
+RAHMAN MUDA: Selvam... ambil bas.
+HALIMAH: Ambil bas ke mana?
+RAHMAN MUDA: Dia yang ambil.
+> Halimah memandangnya lama. Dia menarik selimut perca itu rapat ke badan bayi.
+HALIMAH: Abang tak pandai menipu. Tapi malam ni saya letih. Saya tanya esok.
+> Dia tidak pernah bertanya. Itu pun satu hukuman.
+
+== ADEGAN 2 | Rumah pangsa Letchumi, Pudu | 30 Jun 2027 | 11.30 malam
+> LETCHUMI (57) di mesin jahit yang sama. Kavin masuk, basah, masih beruniform. Dia berdiri di atas tikar dan tidak menanggalkan kasut. Letchumi memandang kasut itu dahulu, kemudian mukanya.
+LETCHUMI: Kenapa ni?
+KAVIN: Amma. Appa bukan pencuri.
+> Letchumi meneruskan jahitan sampai ke hujung baris. Dia memotong benang.
+LETCHUMI: Amma tahu.
+KAVIN: Amma tahu?
+LETCHUMI: Dia berhutang seringgit dengan Mei pun tak boleh tidur. Orang macam itu nak curi bas? Bas sebesar itu, nak letak di mana? Bawah katil?
+> Dia hampir ketawa. Tidak jadi.
+KAVIN: Kenapa Amma tak pernah cakap dengan saya? Saya balik sekolah dengan bibir pecah. Saya tanya. Amma gosok beras.
+LETCHUMI: Sebab kalau Amma cakap "Appa tak curi", awak akan tanya, "Jadi siapa yang tipu?" Dan Amma tak ada jawapan. Umur awak enam tahun. Amma tak nak awak besar sambil mencari muka orang untuk dibenci.
+KAVIN: Saya dah jumpa muka itu.
+> Senyap.
+KAVIN: Dia pesakit saya. Lima bulan saya mandikan dia. Lima bulan saya suap dia. Rahman.
+> Letchumi duduk perlahan-lahan. Kemudian dia berdiri semula, membuka almari, dan mengeluarkan sebuah tin biskut besar. Tin itu berat. Dia menuangnya ke atas tikar: beratus-ratus sampul surat putih, semuanya masih bergam.
+KAVIN: Ini apa?
+LETCHUMI: Setiap bulan. Bawah pintu. Tak ada nama. Mula bulan Ogos, sembilan puluh lapan.
+KAVIN: Amma tak pernah buka?
+LETCHUMI: Yang pertama Amma buka. Lima puluh ringgit. (sebentar) Amma kira harga Appa awak. Lima puluh sebulan. Amma gam balik.
+
+=== LAGU 12 | Sampul Tanpa Nama | LETCHUMI
+!key G minor
+!bpm 70
+!feel desa
+!suasana Tengah malam, lantai penuh sampul surat. Seorang perempuan yang sudah selesai menangis dua puluh tahun lalu.
+!gaya Balada pop dengan warna Karnatik: sitar, seruling, piano. Melodi rapat dengan pertuturan pada rangkap; pada korus, lenggok (gamakam) naik ke nada dan bukan terus mendarat. Suara dada sederhana, padat, tanpa tangisan.
+!nada Kemarahan yang sangat tenang. Dia mengira, bukan mengadu. Ledakan hanya sekali: jambatan. Selepas itu dia kembali melipat.
+!nafas Simpan udara untuk "tiga ratus sebelas": satu nafas, tidak dipecahkan. Selepas jambatan, tunggu dua ketukan penuh sebelum korus akhir. Biar penonton tidak selesa dengan senyap itu.
+!sebut "Thirudan illa": th gigi, bukan t. Itu tiga perkataan yang ditunggunya dua puluh sembilan tahun.
+!gerak Letchumi menyusun sampul mengikut tahun, menjadi sebuah jalan kecil di atas lantai. Kavin tidak dibenarkan memijaknya.
+[Intro; bars=4; ch=Gm | Eb | Cm | D7; lvl=1; hook=I@sitar; hv=70]
+[Rangkap 1; LETCHUMI; mel=A; ch=Gm | Gm | Eb | Bb | Cm | Gm/Bb | Am7b5 | D7; lvl=1]
+Bulan satu, bulan dua, bulan tiga,
+Bunyi tapak kaki, lepas itu tiada.
+Lima puluh ringgit dalam kertas putih,
+Tak ada nama, tak ada kata: "Saya bersedih."
+[Rangkap 2; LETCHUMI; mel=A; ch=Gm | Gm | Eb | Bb | Cm | Gm/Bb | Am7b5 | D7; lvl=2]
+Bil lampu merah, beras tinggal segenggam,
+Saya pandang tin itu setiap malam.
+Kalau saya buka, kita boleh makan ikan,
+Siapa yang sanggup makan harga suami, Tuhan?
+[Korus; LETCHUMI; mel=K; ch=Eb | F | Bb | Gm | Cm | F | D7sus4 | D7; lvl=3]
+Tiga ratus sebelas sampul tanpa nama,
+{ta|திருடன் இல்ல|thirudan illa|Bukan pencuri}, itu saja saya minta.
+{ta|பணம் வேணாம், பூ வேணாம்|panam venaam, poo venaam|Tak mahu duit, tak mahu bunga}, saya tak minta,
+Satu ayat saja: "Dia tak bersalah."
+[Rangkap 3; LETCHUMI; mel=A; ch=Gm | Gm | Eb | Bb | Cm | Gm/Bb | Am7b5 | D7; lvl=2]
+Pagi itu dia kata {ta|போயிட்டு வரேன்|poyittu varen|Saya pergi dan akan balik},
+{ta|"போறேன்"னு சொல்ல மாட்டோம்|"poren"nu solla maattom|Kami tak pernah sebut "saya pergi"}, takut tak balik.
+Pergi dan balik. Itu dia janji.
+Saya tutup periuk. Nasi itu masih menanti.
+[Rangkap 4; LETCHUMI; mel=A; ch=Gm | Gm | Eb | Bb | Cm | Gm/Bb | Am7b5 | D7; lvl=3]
+{ta|ஊர் முழுக்க திருடன்னு சொன்னாங்க|oor muzhukka thirudannu sonnaanga|Satu kampung kata dia pencuri},
+{ta|நான் மட்டும் இல்லன்னு சொன்னேன்|naan mattum illannu sonnen|Saya seorang saja kata bukan}.
+{ta|யாரும் கேக்கல, யாரும் கேக்கல|yaarum kekkala, yaarum kekkala|Tiada siapa dengar, tiada siapa dengar},
+{ta|பாத்திரம் கழுவி புள்ளைய வளத்தேன்|paaththiram kazhuvi pullaiya valaththen|Saya basuh pinggan orang, saya besarkan anak}.
+[Jambatan; LETCHUMI; mel=J; ch=Eb | F | Gm | Gm | Eb | F | D | D7; lvl=4; g=epik; cres=1]
+> Inilah satu-satunya kali dia meninggikan suara.
+{ta|யார் நீ? யார் நீ?|yaar nee? yaar nee?|Siapa kau? Siapa kau?} Kenapa kau sorok muka?
+Kau bagi saya duit, saya minta suara!
+Anak saya dipukul kerana satu perkataan,
+{ta|பேசு! பேசு!|pesu! pesu!|Cakap! Cakap!} Kau dengar, dan kau jalan!
+[Korus akhir; LETCHUMI; mel=K; ch=Eb | F | Bb | Gm | Cm | F | D7 | Gm; lvl=1; tail=3; dyn=.85]
+> Dia mengutip sampul pertama yang pernah dibuka, dan melicinkannya di atas lutut.
+Tiga ratus sebelas sampul tanpa nama,
+{ta|திருடன் இல்ல|thirudan illa|Bukan pencuri}, itu saja saya minta.
+Dan yang tahu semua, sekarang dia lupa,
+Jadi siapa nak kata: "Dia tak bersalah"?
+%mel I
+1'*2 7 5 4 5*3 | 6*2 5 4 3*2 2*2
+1 2 3 5 4 3*3 | 2*2 #7, 2 1*4
+%mel A
+0 1 1 1 5 5 4 3 | 4 3 2 1 1*2 0*2
+0 3 3 3 5 4 3 4 | 3 2 1 3 2*2 0*2
+0 4 4 4 6 5 4 3 | 4 3 1 1 1*2 0*2
+0 2 2 3 4 3 2 1 | 2 1 #7, 1 2*2 0*2
+%mel K
+1' 1' 1' 7 1' 2' 1' 7 | 6 5 7 1' 7*2 0*2
+0 5 5 7 1' 7 6 5 | 4 5 6 5 5*2 0*2
+0 4 4 5 6 6 5 4 | 5 5 7 1' 7*2 0*2
+0 5 5 4 4 5 6 5 | 4 3 2 #7, 1*2 0*2
+%mel J
+1' 1' 1' 0 2' 2' 2' 0 | 1' 7 1' 2' 2'*2 0*2
+0 1' 1' 2' 3' 2' 1' 7 | 1' 1' 7 6 5*2 0*2
+0 1' 1' 1' 2' 1' 7 6 | 7 7 1' 2' 2'*2 0*2
+0 2' 2' 1' 1' 7 6 6 | 5 6 5 #3 5*2 0*2
+%tamat
+=== TAMAT LAGU
+KAVIN: Dia tak ingat, Amma. Itu yang saya tak tahan. Dia pecahkan hidup kita, dan dia tak ingat pun.
+LETCHUMI: Dia ingat nama Appa awak?
+KAVIN: ... Setiap hari.
+> Letchumi menutup tin.
+LETCHUMI: Kalau begitu dia ingat.
+
+== ADEGAN 3 | Kopi Mei, kedai kopi moden | 1 Julai 2027 | 7.15 pagi
+> Tempat yang sama, tiga puluh tahun kemudian: dinding bata, mesin espreso, kerusi rotan yang mahal. Hanya meja marmar yang sama. UNCLE LIM dengan surat khabar. Mei mengelap kaunter yang sudah bersih. AISYAH dan KAVIN masuk dari pintu yang berlainan. Mereka tidak bercakap sejak semalam.
+MEI: Kita belum buka.
+KAVIN: Puan kenal ayah saya.
+> Mei meneruskan mengelap.
+AISYAH: Ayah saya cakap dia bagi kunci. Dia cakap dia tipu. Doktor kata orang macam ayah kadang-kadang mereka-reka cerita. Jadi saya datang tanya orang yang ada di situ.
+KAVIN: Laporan polis tahun sembilan puluh lapan. Saya baca semalam. (membentangkan kertas) "Saksi, Tan Mei Ling, dua puluh dua tahun, pemilik gerai. Tidak nampak."
+MEI: Tulisan orang.
+KAVIN: Tandatangan puan.
+> Mei berhenti mengelap. Dia menanggalkan apron, melipatnya empat, meletakkannya di atas kaunter. Tanpa apron dia nampak kecil.
+MEI: Duduk. Aku bancuh kopi.
+KAVIN: Saya tak datang nak minum.
+MEI: Aku yang nak pegang sesuatu.
+
+=== LAGU 13 | Kunci | MEI
+!key A minor
+!bpm 78
+!feel teh
+!suasana Pengakuan di hadapan dua orang anak. Air mendidih, kemudian air tumpah.
+!gaya Balada rap: rangkap separuh cakap, separuh rap, dalam Bahasa Melayu bercampur Mandarin. Korus gaya Mandopop: garis panjang, bersih, dengan geseran erhu. Suara campuran ringan, nada tinggi yang dibiarkan nipis.
+!nada Mei tidak meminta simpati. Dia menceritakan fakta seperti membaca pesanan. Apabila bahasa Melayunya tidak cukup, dia jatuh ke dalam Mandarin; di situlah dia tidak dapat berlakon.
+!nafas "Wǒ kàn jiàn le" di korus: satu nafas, tanpa vibrato sampai suku kata akhir. Jangan tolak nada tinggi; biar suara pecah jika mahu pecah.
+!sebut "Kàn jiàn le" bermaksud "aku nampak". Kedua-dua suku kata pertama jatuh ke bawah. Kalau dinaikkan, bunyinya jadi soalan, dan ini bukan soalan.
+!gerak Mei membancuh tiga cawan kopi sepanjang lagu. Cawan ketiga dipenuhkan sehingga melimpah dan dia tidak berhenti menuang.
+[Intro; bars=4; ch=Am | F | C | G; lvl=1; hook=H@erhu; hv=66]
+[Rangkap 1; MEI; rap; ch=Am | F | Dm | E7; lvl=1]
+Pukul lima kurang lima. Hujan. Aku lap cawan nombor tiga.
+{zh|一个在发抖，一个在笑|yí ge zài fā dǒu, yí ge zài xiào|Seorang menggeletar, seorang tersenyum}. Dua-dua aku kenal lama.
+Tangan ke tangan. {zh|一把钥匙|yì bǎ yào shi|Sebatang kunci}. Kecil. Berkarat. Tali rafia merah.
+Dia kata, "Bagi aku. Aku yang pandu." Dia tak rampas. Dia terima.
+{zh|警察问我：你看见什么|jǐng chá wèn wǒ: nǐ kàn jiàn shén me|Polis tanya: apa awak nampak}?
+Aku tengok ayah kau pegang selimut bayi. Aku kata: tak ada.
+[Korus; MEI; mel=K; ch=F | G | Am | C | F | G | E7sus4 | E7; lvl=3]
+{zh|我看见了，我看见了|wǒ kàn jiàn le, wǒ kàn jiàn le|Aku nampak, aku nampak},
+Satu kunci, satu nama yang rosak.
+{zh|一句话，压了二十九年|yí jù huà, yā le èr shí jiǔ nián|Satu ayat, menindih dua puluh sembilan tahun},
+Aku simpan sampai jadi batu di badan.
+[Rangkap 2; MEI; rap; ch=Am | F | Dm | E7; lvl=2]
+{zh|那年我二十二，摊子没有执照|nà nián wǒ èr shí èr, tān zi méi yǒu zhí zhào|Tahun itu umur aku dua puluh dua, gerai aku tiada lesen},
+Orang syarikat kata, {en|"One word and this place is gone, just like that"}. {zh|我知道|wǒ zhī dào|Aku tahu}.
+Itu alasan. Aku ada banyak alasan. Aku susun macam cawan.
+{zh|我怕|wǒ pà|Aku takut}. Itu saja. Yang lain semua hiasan.
+{zh|后来你妈来买糖，你的鞋还湿着|hòu lái nǐ mā lái mǎi táng, nǐ de xié hái shī zhe|Lepas itu emak kau datang beli gula, kasut kau masih basah},
+Kau tanya, "Aunty, ada nampak Appa?" Aku bagi kau gula-gula. {zh|对不起|duì bu qǐ|Maaf}. Itu lagi susah.
+[Korus; MEI; mel=K; ch=F | G | Am | C | F | G | E7sus4 | E7; lvl=3]
+{zh|我看见了，我看见了|wǒ kàn jiàn le, wǒ kàn jiàn le|Aku nampak, aku nampak},
+Satu kunci, satu nama yang rosak.
+{zh|一句话，压了二十九年|yí jù huà, yā le èr shí jiǔ nián|Satu ayat, menindih dua puluh sembilan tahun},
+Aku simpan sampai jadi batu di badan.
+[Jambatan; MEI; mel=J; ch=Dm | Am | Bb | F | Dm | Am | E7sus4 | E7; lvl=2; cres=1]
+> Kopi melimpah. Dia terus menuang.
+{zh|我收着他的板凳，收着那块牌|wǒ shōu zhe tā de bǎn dèng, shōu zhe nà kuài pái|Aku simpan bangku dia, simpan papan tanda itu},
+{zh|以为守着东西，他就会回来|yǐ wéi shǒu zhe dōng xi, tā jiù huì huí lái|Sangka kalau aku jaga barang, dia akan pulang}.
+{zh|现在我说，现在我说|xiàn zài wǒ shuō, xiàn zài wǒ shuō|Sekarang aku cakap, sekarang aku cakap},
+Dah lambat, aku tahu, tapi dengarlah juga.
+[Korus akhir; MEI; mel=K; ch=F | G | Am | C | F | G | Dm E7 | Am; lvl=4; tail=4]
+{zh|我看见了，我看见了|wǒ kàn jiàn le, wǒ kàn jiàn le|Aku nampak, aku nampak},
+Dia tak curi. Dia tak rampas. Aku nampak.
+{zh|一句话，压了二十九年|yí jù huà, yā le èr shí jiǔ nián|Satu ayat, menindih dua puluh sembilan tahun},
+Bawa aku ke balai, kali ini aku jawab.
+%mel H
+5*3 6 5*2 3*2 | 2*2 3 5 3*4
+1'*3 7 5*2 4*2 | 3*2 2 1 2*4
+%mel K
+5 1' 1' 7 0 5 1' 1' | 7*4 0*4
+0 5 5 6 7 1' 7 5 | 5 4 5*2 0*4
+5 3' 3' 2' 1' 7 1' 7 | 1' 7*3 0*4
+0 5 5 4 5 6 5 4 | 5 4 5 5 7*2 0*2
+%mel J
+0 4 4 4 3 4 5 4 | 5 4 3 1 1*2 0*2
+0 6 6 6 5 6 5 4 | 5 3 1 1 3*2 0*2
+1' 1' 1' 7 0 1' 1' 1' | 7*4 0*4
+0 4 4 5 5 4 5 6 | 7 7 1' #7 2'*2 0*2
+%tamat
+=== TAMAT LAGU
+> Senyap. Uncle Lim menurunkan surat khabarnya.
+UNCLE LIM: Aku ada dalam bas itu.
+> Semua menoleh.
+MEI: {zh|林叔？|Lín shū?|Pak cik Lim?} Tiga puluh tahun awak minum kopi di sini. Awak tak pernah cakap.
+UNCLE LIM: Kau pun tak pernah cakap. Kita berdua duduk semeja dengan perkara yang sama, dan kita berbual pasal harga ikan.
+
+=== LAGU 13b | Kerusi Nombor Tiga | UNCLE LIM dan SYARIKAT
+!key D major
+!bpm 70
+!feel balada
+!suasana Kopitiam yang senyap. Seorang tukang kayu tua akhirnya meletakkan sesuatu yang dipikulnya.
+!gaya Balada Mandarin klasik gaya lagu kopitiam lama, diiringi erhu dan piano. Bahagian tengah dituturkan mengikut rentak. Suara tua dibiarkan tua: rendah, kering, sedikit bergetar di hujung.
+!nada Tanpa drama. Dia menceritakan orang terbaik yang pernah dia jumpa, selama empat saat. Pada "aku hidup percuma" biar ada senyuman kecil yang malu.
+!nafas Frasa pendek, nafas di setiap koma. Baris Mandarin ikut turun naik nada bahasa: "qiáng" naik, "rén" naik. Korus akhir bersama syarikat, bibir hampir tertutup.
+!sebut "Ēn rén" bermaksud orang yang kita terhutang nyawa. Perkataan paling berat dalam lagu ini; jangan ditergesakan.
+!gerak Tujuh kerusi disusun menjadi bas. Tujuh orang duduk. Selvam di hadapan. Uncle Lim duduk di kerusi nombor tiga, dan untuk satu lagu dia berumur lima puluh tahun semula.
+[Intro; bars=4; ch=D | Bm | G | A; lvl=1; hook=H@erhu; hv=70]
+[Rangkap 1; UNCLE LIM; mel=A; ch=D | D | G | D | Bm | F#m | Em7 | A; lvl=1]
+{zh|三号座位，靠着窗|sān hào zuò wèi, kào zhe chuāng|Kerusi nombor tiga, di tepi tingkap},
+{zh|那天下雨，路很长|nà tiān xià yǔ, lù hěn cháng|Hari itu hujan, jalan panjang}.
+{zh|新司机一边开，一边唱歌|xīn sī jī yì biān kāi, yì biān chàng gē|Pemandu baru memandu sambil menyanyi},
+{zh|声音大过收音机，还笑着|shēng yīn dà guò shōu yīn jī, hái xiào zhe|Suaranya lebih kuat daripada radio, sambil ketawa}.
+[Bukit; UNCLE LIM; rap; rapbars=2; ch=Bm | Bm | G | G | Em7 | Em7 | A | A; lvl=2; g=soal; cres=1]
+Turun bukit. Brek dia tekan. Kosong. Dia tak tahu.
+{zh|下面有个孩子，背着书包过马路|xià miàn yǒu ge hái zi, bēi zhe shū bāo guò mǎ lù|Di bawah ada budak, menggalas beg, melintas jalan}.
+{zh|他看孩子，他看我们，他笑了一下|tā kàn hái zi, tā kàn wǒ men, tā xiào le yí xià|Dia tengok budak itu, dia tengok kami, dia tersenyum sekejap},
+Dia pusing stereng, {zh|往他那边|wǎng tā nà biān|ke sebelah dia}. Ke tembok. Itu saja.
+[Korus; UNCLE LIM; mel=K; ch=G | A | F#m | Bm | Em7 | A | D | D; lvl=3]
+{zh|他用一面墙，换了八个人|tā yòng yí miàn qiáng, huàn le bā ge rén|Dia guna satu tembok, ditukar dengan lapan nyawa},
+{zh|报纸写小偷，我知道是恩人|bào zhǐ xiě xiǎo tōu, wǒ zhī dào shì ēn rén|Surat khabar tulis pencuri, aku tahu dia penyelamat}.
+Dua puluh sembilan tahun aku hidup percuma,
+Tambang aku, dia yang bayar semua.
+[Rangkap 2; UNCLE LIM; mel=A; ch=D | D | G | D | Bm | F#m | Em7 | A; lvl=2]
+Aku ke balai, polis pun tulis,
+Esok di akhbar, sebaris pun habis.
+{zh|我说了三次，没有人要听|wǒ shuō le sān cì, méi yǒu rén yào tīng|Aku cakap tiga kali, tiada siapa mahu dengar},
+{zh|后来我也就，没有了声音|hòu lái wǒ yě jiù, méi yǒu le shēng yīn|Akhirnya aku pun tiada suara lagi}.
+[Jambatan; UNCLE LIM; mel=J; ch=G | A | F#m | Bm | G | A | Em7 | A7; lvl=1]
+{zh|每年清明，我去那面墙|měi nián qīng míng, wǒ qù nà miàn qiáng|Setiap Qingming, aku pergi ke tembok itu},
+{zh|放一杯咖啡，点一支香|fàng yì bēi kā fēi, diǎn yì zhī xiāng|Letak secawan kopi, nyalakan sebatang colok}.
+Kopi O, kurang bayar, dia mesti ketawa,
+Aku kata: adik, hari ini aku masih ada.
+[Korus akhir; UNCLE LIM; mel=K; ch=G | A | F#m | Bm | Em7 | A | D | D; lvl=3; harm=1; tail=3]
+> Tujuh penumpang bangun seorang demi seorang dan meninggalkan bas. Selvam seorang yang tinggal di kerusinya. Dia melambai.
+{zh|他用一面墙，换了八个人|tā yòng yí miàn qiáng, huàn le bā ge rén|Dia guna satu tembok, ditukar dengan lapan nyawa},
+{zh|报纸写小偷，我知道是恩人|bào zhǐ xiě xiǎo tōu, wǒ zhī dào shì ēn rén|Surat khabar tulis pencuri, aku tahu dia penyelamat}.
+Dua puluh sembilan tahun aku hidup percuma,
+Tambang aku, dia yang bayar semua.
+%mel H
+5*3 6 5*2 3*2 | 2*3 3 5*4
+6*3 5 3*2 2*2 | 1*2 2*2 2*4
+%mel A
+0 5, 1 2 3*3 0 | 5 3 2*4 0*2
+0 1 2 3 5*3 0 | 3 2 1*4 0*2
+0 6, 1 2 3 3 2 1 | 2 3 5 3 3*2 0*2
+0 2 2 3 5 3 2 1 | 2 1 6, 1 2*2 0*2
+%mel K
+6 6 5 6 1'*3 0 | 7 6 5 6 5*3 0
+5 5 3 5 6*3 0 | 5 5 3 5 6*3 0
+0 4 4 5 6 1' 6 5 | 5 3 2 3 5*2 0*2
+0 6 5 3 2 3 5 3 | 2 1*3 0*4
+%mel J
+4 4 6 6 0 4 5 6 | 5 6 5*4 0*2
+3 3 5 5 6 0 5 3 | 2 3 6,*4 0*2
+0 4 4 5 6 1' 7 6 | 5 6 5 3 2*2 0*2
+0 2 2 3 5 5 3 2 | 3 5 6 5 5*2 0*2
+%tamat
+=== TAMAT LAGU
+> Kavin berdiri. Dia menunjuk ke kerusi hadapan yang kosong.
+KAVIN: Dia pilih?
+UNCLE LIM: Tujuh orang turun bas itu dengan kaki sendiri. Lapan, campur budak sekolah. Itu bukan nasib, nak. Itu pilihan.
+KAVIN: Kenapa Uncle tak cari kami?
+UNCLE LIM: Aku cari. Aku sampai di depan pintu Pudu itu. Aku dengar mesin jahit. (sebentar) Apa aku nak kata pada seorang balu? "Terima kasih, suami awak mati, saya sihat"?
+> Kavin keluar. Aisyah mahu mengejarnya. Mei menahan.
+MEI: Bagi dia jalan dulu.
+
+== ADEGAN 4 | Kereta Aisyah, tepi Jalan Pudu | 1 Julai 2027 | 8.30 pagi
+> Kavin berjalan di bahu jalan. Kereta Aisyah mengekorinya perlahan, lampu kecemasan berkelip. Tingkap diturunkan. Orang membunyikan hon.
+AISYAH: Kavin. Masuk.
+KAVIN: Saya nak jalan.
+AISYAH: Pudu lapan kilometer.
+KAVIN: Ayah saya pernah sampai lebih jauh dengan brek yang rosak.
+> Aisyah memberhentikan kereta di tengah lorong. Hon bertambah. Dia keluar dan berdiri di hadapannya.
+AISYAH: Berapa lama awak tahu?
+KAVIN: Tahu apa? Yang dia kawan Appa saya? Sejak hari pertama. Yang dia bunuh Appa saya? Sejak semalam.
+AISYAH: Dia tak bunuh...
+KAVIN: Jangan. Jangan habiskan ayat itu.
+> Aisyah tidak menghabiskannya.
+KAVIN: Awak tahu apa yang paling teruk? Saya sayang dia. Saya masuk rumah awak dengan niat nak curi satu cerita. Satu je. Lepas tu dia ajar saya ketuk. Dia panggil saya konduktor. Tiga puluh tahun saya tak ada ayah, dan orang yang ambil ayah saya, dialah yang paling dekat dengan rasa ada ayah.
+AISYAH: Saya minta maaf.
+KAVIN: Awak lahir malam itu. Awak tak salah apa-apa.
+AISYAH: Sebab itulah. {en|I'm the only one left who can say it and remember that I said it}. Jadi saya minta maaf. Untuk dia. Bagi pihak dia. Walaupun tak cukup.
+> Senyap di antara bunyi hon. Kavin menanggalkan tanda nama jururawatnya dan meletakkannya di atas bonet kereta.
+KAVIN: Telefon pusat jagaan. Minta orang lain.
+AISYAH: Dia akan tanya mana konduktor dia.
+KAVIN: Cakap dengan dia, bas lambat.
+> Kavin berjalan. Aisyah memegang tanda nama itu. Trafik mula bergerak di sekelilingnya seperti air di sekeliling batu.
+
+== ADEGAN 5 | Hentian, di halaman flat | 1 Julai 2027 | 4.00 petang
+> Rahman Tua di bangku. Kek semalam di atas ribanya, masih dalam kotak, belonnya sudah kecut. Aisyah berdiri di hadapannya.
+AISYAH: Ayah. Pandang saya. Ayah bagi kunci pada Selvam?
+RAHMAN TUA (sopan): Cik nak naik bas?
+AISYAH: Ayah cakap dengan polis dia curi?
+RAHMAN TUA: Bas lambat hari ni.
+AISYAH: Ayah! (dia mencangkung, suaranya pecah) Saya perlukan ayah lima minit. Lima minit je. Datang balik sekejap, marah saya ke, tipu saya ke, apa-apa. Saya tak boleh marah pada orang yang tak ada.
+> Rahman Tua membuka kotak kek. Dia memandang tulisan di atasnya.
+RAHMAN TUA (membaca): "Selamat hari lahir Aisyah." (gembira) Siapa Aisyah?
+
+=== LAGU 14 | Selamat Hari Lahir | AISYAH
+!key Bb major
+!bpm 76
+!feel hening
+!suasana Petang selepas hujan. Kek yang tidak sempat dimakan. Seorang anak memahami dua puluh sembilan tahun sekali gus.
+!gaya Balada pop kontemporari. Bermula hampir a cappella, seperti menyanyi lagu hari lahir kepada diri sendiri. Suara kepala nipis menjadi "belt" campuran pada korus kedua, kemudian jatuh semula.
+!nada Tiga peringkat: kebas, marah, kemudian belas. Marahnya bukan kerana ayahnya jahat, tetapi kerana ayahnya baik dan masih berbuat begitu.
+!nafas "Ada orang lain yang padam": tolak nafas keluar pada "padam" seolah-olah meniup lilin. Nota tinggi "maaf" jangan dipegang lama; ia putus, bukan pudar.
+!sebut Bahasa Melayu perbualan. Jangan bulatkan vokal seperti lagu patriotik.
+!gerak Dia menyalakan sebatang lilin. Selvam berdiri di belakangnya, tidak dilihat, melindungi api itu daripada angin dengan tapak tangan.
+[Intro; bars=4; ch=Bb | F/A | Gm | Eb; lvl=1]
+[Rangkap 1; AISYAH; mel=A; ch=Bb | Bb | Eb | Bb | Gm | F | Eb | F; lvl=1]
+Umur satu, ayah beli belon merah,
+Umur lima, ayah dukung, muka basah.
+Umur sepuluh, saya tanya, "Kenapa?"
+Ayah kata, "Asap lilin. Tak ada apa-apa."
+[Korus; AISYAH; mel=K; ch=Eb | F | Bb | Gm | Eb | F | Cm7 | F; lvl=2]
+Selamat hari lahir, hari yang sama
+Seorang datang, seorang tak pulang.
+Setiap lilin yang saya tiup selama ini,
+Ada orang lain yang padam.
+[Rangkap 2; AISYAH; mel=A; ch=Bb | Bb | Eb | Bb | Gm | F | Eb | F; lvl=2]
+{en|You never raised your hand, you never raised your voice},
+{en|You just looked at me like I was somebody's choice}.
+Saya fikir saya anak yang tak diminta,
+Rupanya saya resit. Bukti. Tarikh. Dan harga.
+[Korus 2; AISYAH; mel=K; ch=Eb | F | Bb | Gm | Eb | F | Cm7 | F; lvl=4; g=epik]
+Selamat hari lahir, hari yang sama
+Seorang datang, seorang tak pulang.
+Setiap lilin yang saya tiup selama ini,
+Ada orang lain yang padam!
+[Jambatan; AISYAH; mel=J; ch=Gm | Dm | Eb | Bb | Gm | Dm | Eb | F; lvl=4; g=epik; cres=1]
+{en|I wanted to hate you, I had the words ready},
+{en|Then you asked for my name, and your hands were unsteady}.
+Macam mana nak marah pada pintu yang terbuka,
+Rumahnya kosong, dan tuannya dah tak ada?
+[Korus akhir; AISYAH; mel=K; ch=Eb | F | Bb | Gm | Eb | F | Eb F | Bb; lvl=1; tail=3]
+> Rahman Tua, dengan sopan, menolong menepuk tangan. Kemudian dia menghulurkan potongan kek pertama kepadanya, seperti kepada orang asing yang nampak sedih.
+Selamat hari lahir, hari yang sama,
+Saya ada kerana dia tiada.
+Saya tiup lilin ini perlahan-lahan,
+Kali ini, untuk seorang kawan.
+%mel A
+0 5, 1 1 2 3 2 1 | 2 3 5 3 3*2 0*2
+0 5, 1 1 4 3 2 1 | 2 3 2 1 1*2 0*2
+0 3 3 3 5 4 3 2 | 3 4 3 2 2*2 0*2
+0 1 1 1 4 3 2 1 | 2 2 3 1 2*2 0*2
+%mel K
+4 4 4 6 6 5 4 5 | 5 6 5 4 5*2 0*2
+0 5 5 6 5*2 0 3 | 3 3 5 5 3*2 0*2
+4 4 6 1' 1' 7 6 5 | 6 6 5 4 5*2 0*2
+0 4 4 3 4 5 4 3 | 2 2*3 0*4
+%mel J
+6 6 6 5 6 1' 7 6 | 5 6 5 3 5*2 0*2
+4 4 4 3 4 6 5 4 | 3 5 3 2 3*2 0*2
+6 6 6 5 6 1' 1' 7 | 6 5 6 7 5*2 0*2
+4 6 1' 1' 2' 1' 7 6 | 1' 7 1' 1' 2'*2 0*2
+%tamat
+=== TAMAT LAGU
+RAHMAN TUA: Makanlah, cik. Hari lahir siapa pun, kek kena habis.
+> Aisyah makan. Dia menangis dan makan.
