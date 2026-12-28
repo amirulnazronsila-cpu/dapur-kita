@@ -45,7 +45,7 @@ Hari Khamis, hari Khamis, dua hari lagi saja,
 {ta|கை தட்டு, கை தட்டு|kai thattu, kai thattu|Tepuk tangan, tepuk tangan}, satu rumah bergembira!
 [Rangkap 1; SELVAM; rap; ch=Em | C | D | B7; lvl=2]
 {ta|பத்து வருஷம் வாசல்ல தொங்கிட்டு வந்தேன்|paththu varusham vaasalla thongittu vandhen|Sepuluh tahun aku bergantung di pintu},
-{ta|இப்போ சீட்ல உக்காந்து ஓட்ட போறேன்|ippo seatla ukkaandhu otta poren|Sekarang aku akan duduk dan memandu}!
+{ta|இப்போ சீட்ல உக்காந்து ஓட்ட போறேன்|ippo seettla ukkaandhu otta poren|Sekarang aku akan duduk dan memandu}!
 {ta|லெட்சு, மூஞ்சிய ஏன் இப்படி வெச்சிருக்க|Letchu, moonjiya en ippadi vechchirukka|Letchu, kenapa buat muka macam bil elektrik},
 {ta|சிரிச்சா தான் நீ அழகா இருக்க|sirichchaa dhaan nee azhagaa irukka|Bila kau senyum barulah cantik}!
 [Rangkap 2; LETCHUMI; rap; ch=Em | C | D | B7; lvl=2]
@@ -121,7 +121,7 @@ Orang yang sayang kita, pasti cari engkau.
 [Rangkap 2; SELVAM; mel=A; ch=C | F | C | G7 | Am | F | G7 | C | F | C/E | Dm7 | G7 | Am | F | G7 | C; lvl=2]
 > Selvam mengambil alih. Kavin Kecil sudah separuh tidur.
 {ta|கனவுல பயணம் போ|kanavula payanam po|Pergilah mengembara dalam mimpi}, {ta|டிக்கெட் வேணாம்|ticket venaam|tak perlu tiket},
-{ta|முன் சீட்ல உக்காரு, நட்சத்திரம் பாரு, கண்ணா பாரு|mun seatla ukkaaru, natchaththiram paaru, kannaa paaru|Duduk di kerusi depan, tengok bintang, tengoklah, sayang}.
+{ta|முன் சீட்ல உக்காரு, நட்சத்திரம் பாரு, கண்ணா பாரு|mun seettla ukkaaru, natchaththiram paaru, kannaa paaru|Duduk di kerusi depan, tengok bintang, tengoklah, sayang}.
 Kau nak jadi apa, kau jadilah, Kanna,
 Asal jangan lupa siapa pegang tanganmu.
 [Jambatan; LETCHUMI; mel=J; ch=Am | Em | F | C | Dm7 | G7 | E7 | E7; lvl=3]
@@ -131,7 +131,7 @@ Saya minta esok sama macam semalam.
 > Lampu mengecil. Di seberang pentas, tahun 2027, Kavin dewasa duduk di tepi katil pesakitnya, menepuk bahu Rahman Tua mengikut kiraan yang sama tanpa sedar.
 {ta|அப்பா வருவாரு, கைய புடிப்பாரு, கண்ணா உறங்கு|appa varuvaaru, kaiya pudippaaru, kannaa urangu|Appa akan datang, dia akan pegang tanganmu, tidurlah, sayang},
 {ta|மணி அடிக்கும், மணி அடிக்கும், பஸ்ஸும் போகும்|mani adikkum, mani adikkum, bussum pogum|Loceng akan berbunyi, akan berbunyi, bas pun jalan},
-{ta|லேட்டா வந்தாலும், கவலை படாதே, கண்ணா நீ அழாதே|lateaa vandhaalum, kavalai padaadhe, kannaa nee azhaadhe|Walaupun lambat, jangan risau, jangan menangis},
+{ta|லேட்டா வந்தாலும், கவலை படாதே, கண்ணா நீ அழாதே|lettaa vandhaalum, kavalai padaadhe, kannaa nee azhaadhe|Walaupun lambat, jangan risau, jangan menangis},
 Orang yang sayang kita, pasti cari engkau.
 %mel A
 5*2 5 6 5 3 | 4*2 3 4 6 4 | 3*2 3 2 1 2 | 2*4 0*2
@@ -337,7 +337,7 @@ RAHMAN MUDA: Pukul enam.
 SELVAM: Pukul enam. Aku janji dengan Kavin juga.
 > Dua ketukan.
 [Bas berjalan; SELVAM; rap; rapbars=2; ch=Dm | Dm | Bb | Bb | C | C | A7 | A7; lvl=3; g=ribut; fx=enjin]
-{ta|பாரு, பாரு, முன் சீட்டு, நான் தான் டிரைவர்|paaru, paaru, mun seattu, naan dhaan driver|Tengok, tengok, kerusi depan, akulah pemandu}!
+{ta|பாரு, பாரு, முன் சீட்டு, நான் தான் டிரைவர்|paaru, paaru, mun seettu, naan dhaan driver|Tengok, tengok, kerusi depan, akulah pemandu}!
 Tiga puluh empat tahun tunggu, rupa-rupanya jalan ni lebar!
 {ta|தள்ளு, தள்ளு, வழி விடு, செல்வம் வரான்|thallu, thallu, vazhi vidu, Selvam varaan|Tepi, tepi, beri laluan, Selvam datang}!
 Tujuh orang penumpang aku, tujuh nyawa, jangan hairan!

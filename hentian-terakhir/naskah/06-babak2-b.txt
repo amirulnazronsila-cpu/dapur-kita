@@ -365,7 +365,7 @@ RAHMAN TUA: Haa. Sampai pun.
 [Rangkap 1; SELVAM; mel=A; ch=F | F | Bb | F | Gm | F/A | Bb | C; lvl=1]
 {ta|டேய் ரஹ்மான், எவ்வளவு நேரம் டா|dey Rahman, evvalavu neram daa|Hoi Rahman, lama betul kau tunggu},
 Rambut dah putih, kau masih di sana.
-{ta|கொஞ்சம் லேட்டாச்சு, ரோடு ஜாம்|konjam lateaachchu, roadu jam|Lambat sikit, jalan sesak},
+{ta|கொஞ்சம் லேட்டாச்சு, ரோடு ஜாம்|konjam lettaachchu, roodu jam|Lambat sikit, jalan sesak},
 Dua puluh sembilan tahun, {en|sorry}.
 [Rangkap 2; RAHMAN TUA; mel=A; ch=Dm | Dm | Bb | F | Gm | F/A | Bb | C; lvl=2]
 Vam, ada benda aku nak cakap,

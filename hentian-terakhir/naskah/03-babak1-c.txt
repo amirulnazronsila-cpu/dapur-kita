@@ -224,7 +224,7 @@ Mei jual kopi dalam van, {zh|发达了|fā dá le|kayalah kita}! Ini bukan cakap
 {en|On Thursday I'm a driver, and a driver is something more}!
 {ta|நானும் ஒரு டிரைவர் டா, பாருங்க என்ன|naanum oru driver daa, paarunga enna|Aku pun pemandu, tengoklah aku}!
 {ta|கை நிறைய ஸ்டியரிங், கண்ணு நிறைய கனவு|kai niraiya steering, kannu niraiya kanavu|Tangan penuh stereng, mata penuh impian}!
-{ta|என் பையன் பாப்பான், அப்பா முன் சீட்ல|en paiyan paappaan, appa mun seatla|Anak aku akan nampak, Appa di kerusi depan},
+{ta|என் பையன் பாப்பான், அப்பா முன் சீட்ல|en paiyan paappaan, appa mun seettla|Anak aku akan nampak, Appa di kerusi depan},
 Bukan bergantung di pintu lagi. Duduk. Pegang. Jalan.
 [Korus 2; SELVAM & RAHMAN MUDA; mel=K; ch=G | C | D | G | Em | C | D | G; lvl=3; harm=1]
 Bagi aku lesen, bagi aku jalan,
