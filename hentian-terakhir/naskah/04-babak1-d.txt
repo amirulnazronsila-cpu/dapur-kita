@@ -1,6 +1,7 @@
 == ADEGAN 8 | Rumah sewa Selvam, Kampung Pandan | 29 Jun 1998 | 9.30 malam
 > Satu mesin jahit, satu tikar, satu lampu. KAVIN KECIL duduk di atas tikar memakai kasut baharu, walaupun sudah waktu tidur. LETCHUMI menjahit.
-KAVIN KECIL: Shh, Amma tengah rahsia dengan Aunty Halimah.
+SELVAM (dari dalam bilik): Kavin! Siapa kat depan tu?
+KAVIN KECIL: Shh, Appa! Amma tengah rahsia dengan Aunty Halimah.
 > HALIMAH duduk bersandar di dinding, kaki bengkak di atas bantal. Letchumi menggigit putus benang dan membuka hasil jahitannya: sehelai selimut bayi, kain perca pelbagai warna, bertepi merah jambu.
 LETCHUMI: Siap. Kain ni dari baju Selvam, langsir Mei, dan seluar uniform Rahman yang koyak tu.
 HALIMAH: Letchu. Cantiknya. Berapa saya kena bayar?
@@ -25,7 +26,7 @@ SELVAM: Kavin.
 > Kavin Kecil terlalu gembira untuk bercakap.
 LETCHUMI: Dan hari Khamis?
 SELVAM: Hari Khamis Appa jadi pemandu.
-=== LAGU 7b | Hari Khamis | SELVAM, LETCHUMI dan KAVIN KECIL
+=== LAGU 8 | Hari Khamis | SELVAM, LETCHUMI dan KAVIN KECIL
 !key E minor
 !bpm 112
 !feel kuthu
@@ -95,7 +96,7 @@ SELVAM: Dua hari lagi, ma. Dua hari je. Lepas tu aku sah.
 LETCHUMI: Orang macam kita, "sikit lagi" tu selalu yang paling jauh.
 KAVIN KECIL: Amma, nyanyi.
 
-=== LAGU 8 | Tidurlah, Kanna | LETCHUMI dan SELVAM
+=== LAGU 9 | Tidurlah, Kanna | LETCHUMI dan SELVAM
 !key C major
 !meter 3/4
 !bpm 80
@@ -105,7 +106,7 @@ KAVIN KECIL: Amma, nyanyi.
 !nada Letchumi menidurkan dirinya sendiri juga. Ketakutan disorokkan di bawah kelembutan. Jangan beri petunjuk kepada penonton; mereka sudah tahu daripada lagu pertama.
 !nafas Satu nafas untuk setiap baris empat bar. "Aaraaro" ialah bunyi buaian: mulut separuh tertutup, nada bersambung tanpa putus.
 !sebut "Kanna": n berganda, tekan lembut. "Urangu": g hampir tidak kedengaran.
-!gerak Letchumi menepuk bahu anaknya mengikut kiraan 1. Tepukan itu akan kembali dalam Lagu 17.
+!gerak Letchumi menepuk bahu anaknya mengikut kiraan 1. Tepukan itu akan kembali dalam Lagu 20.
 [Intro; bars=4; ch=C | F/C | C | G7; lvl=1]
 [Rangkap 1; LETCHUMI; mel=A; ch=C | F | C | G7 | Am | F | G7 | C | F | C/E | Dm7 | G7 | Am | F | G7 | C; lvl=1]
 {ta|ஆராரோ ஆரிரரோ, கண்ணா நீ உறங்கு|aaraaro aariraro, kannaa nee urangu|(bunyi buaian) Sayang, tidurlah},
@@ -171,7 +172,7 @@ KAVIN: Kita tak akan cakap bas tu akan datang. Kita cuma bagi dia tempat untuk p
 > Aisyah memandang ayahnya. Rahman Tua sedang mengelap pagar dengan sapu tangan, seolah-olah ia tiang bas.
 AISYAH: Berapa harga sebatang tiang?
 
-=== LAGU 9 | Hentian Palsu | AISYAH, KAVIN, MEI dan SYARIKAT
+=== LAGU 10 | Hentian Palsu | AISYAH, KAVIN, MEI dan SYARIKAT
 !key D major
 !bpm 122
 !feel bina
@@ -297,7 +298,7 @@ KAVIN: Siapa, pak cik?
 HALIMAH: Abang... air dah pecah.
 ~ BUNYI: hujan. Muzik masuk tanpa henti.
 
-=== LAGU 10 | Pam Dua Kali | RAHMAN MUDA, SELVAM, MEI dan SYARIKAT
+=== LAGU 11 | Pam Dua Kali | RAHMAN MUDA, SELVAM, MEI dan SYARIKAT
 !key D minor
 !bpm 144
 !feel ribut

@@ -1,5 +1,5 @@
 # BABAK DUA
-=== LAGU 10b | Selepas Rehat | ORKESTRA
+=== LAGU 12 | Selepas Rehat | ORKESTRA
 !key D minor
 !bpm 72
 !feel balada
@@ -18,13 +18,13 @@
 === TAMAT LAGU
 
 == ADEGAN 1 | Balai polis, Kuala Lumpur | 1 Julai 1998 | 3.10 pagi
-> Satu meja, satu mesin taip, satu lampu. RAHMAN MUDA, masih basah, memegang sehelai selimut bayi hospital. INSPEKTOR di meja. ENCIK RAZIF berdiri di belakang Rahman, tangan di bahunya. Tangan itu nampak seperti simpati.
+> Satu meja, satu mesin taip, satu lampu. RAHMAN MUDA, masih basah, memegang selimut perca yang Letchumi jahit untuk bayinya. INSPEKTOR di meja. ENCIK RAZIF berdiri di belakang Rahman, tangan di bahunya. Tangan itu nampak seperti simpati.
 ENCIK RAZIF (perlahan, di telinga Rahman): Dengar, Man. Orang yang dah mati tak boleh masuk penjara. Kau boleh.
 RAHMAN MUDA: Dia ada isteri. Dia ada anak.
 ENCIK RAZIF: Kau pun ada. Umur dia tiga jam.
 INSPEKTOR: Encik Rahman bin Osman. Saya tanya, encik jawab, saya taip. Mudah saja.
 
-=== LAGU 11 | Dia Yang Ambil | RAHMAN MUDA, INSPEKTOR, ENCIK RAZIF dan SELVAM
+=== LAGU 13 | Dia Yang Ambil | RAHMAN MUDA, INSPEKTOR, ENCIK RAZIF dan SELVAM
 !key E minor
 !bpm 88
 !feel soal
@@ -122,7 +122,7 @@ LETCHUMI: Setiap bulan. Bawah pintu. Tak ada nama. Mula bulan Ogos, sembilan pul
 KAVIN: Amma tak pernah buka?
 LETCHUMI: Yang pertama Amma buka. Lima puluh ringgit. (sebentar) Amma kira harga Appa awak. Lima puluh sebulan. Amma gam balik.
 
-=== LAGU 12 | Sampul Tanpa Nama | LETCHUMI
+=== LAGU 14 | Sampul Tanpa Nama | LETCHUMI
 !key G minor
 !bpm 70
 !feel desa
@@ -210,7 +210,7 @@ MEI: Duduk. Aku bancuh kopi.
 KAVIN: Saya tak datang nak minum.
 MEI: Aku yang nak pegang sesuatu.
 
-=== LAGU 13 | Kunci | MEI
+=== LAGU 15 | Kunci | MEI
 !key A minor
 !bpm 78
 !feel teh
@@ -277,7 +277,7 @@ UNCLE LIM: Aku ada dalam bas itu.
 MEI: {zh|林叔？|Lín shū?|Pak cik Lim?} Tiga puluh tahun awak minum kopi di sini. Awak tak pernah cakap.
 UNCLE LIM: Kau pun tak pernah cakap. Kita berdua duduk semeja dengan perkara yang sama, dan kita berbual pasal harga ikan.
 
-=== LAGU 13b | Kerusi Nombor Tiga | UNCLE LIM dan SYARIKAT
+=== LAGU 16 | Kerusi Nombor Tiga | UNCLE LIM dan SYARIKAT
 !key D major
 !bpm 70
 !feel balada
@@ -379,7 +379,7 @@ AISYAH: Ayah! (dia mencangkung, suaranya pecah) Saya perlukan ayah lima minit. L
 > Rahman Tua membuka kotak kek. Dia memandang tulisan di atasnya.
 RAHMAN TUA (membaca): "Selamat hari lahir Aisyah." (gembira) Siapa Aisyah?
 
-=== LAGU 14 | Selamat Hari Lahir | AISYAH
+=== LAGU 17 | Selamat Hari Lahir | AISYAH
 !key Bb major
 !bpm 76
 !feel hening

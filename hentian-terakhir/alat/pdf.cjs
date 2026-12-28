@@ -1,0 +1,2 @@
+const {chromium}=require('playwright');(async()=>{const [,,i,o]=process.argv;const b=await chromium.launch();const p=await b.newPage();await p.goto('file://'+i);await p.evaluate(()=>document.fonts.ready);
+await p.pdf({path:o,preferCSSPageSize:true,printBackground:true,tagged:true,outline:true,displayHeaderFooter:true,headerTemplate:'<span></span>',footerTemplate:'<div style="width:100%;font:8px Noto Sans;color:#555;padding:0 18mm 0 22mm;display:flex;justify-content:space-between"><span>Hentian Terakhir</span><span class="pageNumber"></span></div>'});await b.close()})()

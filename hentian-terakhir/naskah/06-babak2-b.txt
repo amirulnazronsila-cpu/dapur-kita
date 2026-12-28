@@ -10,7 +10,7 @@ KAVIN: Pak cik betul-betul tak tahu?
 RAHMAN TUA: Vam?
 > Kavin menutup mata.
 
-=== LAGU 15 | Aku Jaga Dia | KAVIN
+=== LAGU 18 | Aku Jaga Dia | KAVIN
 !key F minor
 !bpm 84
 !feel marah
@@ -94,7 +94,7 @@ RAHMAN MUDA: Kau tak beritahu sesiapa.
 RAHMAN TUA: Penakut.
 RAHMAN MUDA: Ya.
 
-=== LAGU 16 | Kalau Aku Lupa | RAHMAN TUA dan RAHMAN MUDA
+=== LAGU 19 | Kalau Aku Lupa | RAHMAN TUA dan RAHMAN MUDA
 !key D minor
 !bpm 72
 !feel epik
@@ -182,7 +182,7 @@ Pam dua kali... sebelum aku lupa.
 > Rahman Tua di bangku. LETCHUMI berdiri di jauh, memegang beg kain. Kavin di sebelahnya.
 KAVIN: Amma tak perlu buat ini.
 LETCHUMI: Amma tahu apa yang Amma tak perlu. (sebentar) Awak kerja di sini lagi?
-KAVIN: Saya ambil balik tanda nama. Minggu lepas.
+KAVIN: Saya ambil balik tanda nama. Malam dia jatuh dulu.
 LETCHUMI: Kenapa?
 KAVIN: Dia lap kasut saya, Amma.
 > Letchumi tidak bertanya lagi. AISYAH turun tangga flat dengan sehelai selimut perca yang pudar untuk lutut ayahnya. Dia ternampak Letchumi dan berhenti.
@@ -225,7 +225,7 @@ RAHMAN TUA: Patutlah.
 LETCHUMI: Tapi hari ini dia boleh duduk.
 > Letchumi duduk. Di hujung bangku yang satu lagi. Dua beg, dua kasut, satu hentian.
 
-=== LAGU 17 | Esok, Aku Maafkan Lagi | LETCHUMI, RAHMAN TUA, KAVIN, AISYAH dan SYARIKAT
+=== LAGU 20 | Esok, Aku Maafkan Lagi | LETCHUMI, RAHMAN TUA, KAVIN, AISYAH dan SYARIKAT
 !key G major
 !bpm 80
 !feel desa
@@ -351,7 +351,7 @@ AISYAH: Tak lambat, ayah. Tak lambat.
 RAHMAN TUA: Haa. Sampai pun.
 ~ CAHAYA: merah jambu, dari kiri, perlahan. Rangka bas berpusing masuk tanpa bunyi enjin. Ini ingatan Rahman, bukan hantu: hanya dia yang nampak, kerana hanya dia yang ingat.
 
-=== LAGU 18 | Satu Ketukan | SELVAM dan RAHMAN TUA
+=== LAGU 21 | Satu Ketukan | SELVAM dan RAHMAN TUA
 !key F major
 !bpm 66
 !feel hening
@@ -429,7 +429,7 @@ AISYAH: Ikut... abjad. R dulu, baru S.
 LETCHUMI: Biarlah. Dia memang suka duduk di pintu.
 ~ BUNYI: enjin menghampiri. Kali ini bukan ingatan. Lampu sebenar menyapu muka mereka.
 
-=== LAGU 19 | Hentian Terakhir | SYARIKAT PENUH
+=== LAGU 22 | Hentian Terakhir | SYARIKAT PENUH
 !key D major
 !bpm 92
 !feel epik
@@ -540,7 +540,7 @@ SELVAM: Kali ini bukan Appa yang ketuk.
 === TAMAT LAGU
 > GELAP. TAMAT.
 
-=== LAGU 20 | Tunduk Hormat: Naik, Naik! | SYARIKAT PENUH
+=== LAGU 23 | Tunduk Hormat: Naik, Naik! | SYARIKAT PENUH
 !key D minor
 !bpm 104
 !feel kuthu

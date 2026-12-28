@@ -58,7 +58,7 @@ def lagu_ly(lg):
                 else:
                     if ps == 'x':
                         if x is not True: mel.append('\\xNotesOn'); x = True
-                        nn = 'b' if clef == 'treble_8' else "b'"
+                        nn = ('bes' if (10-s.tonik) % 12 in s.skala else 'b') + ('' if clef == 'treble_8' else "'")
                     else:
                         if x: mel.append('\\xNotesOff'); x = False
                         nn = not_ly(ps[0], e) if len(ps) == 1 else '<' + ' '.join(not_ly(z, e) for z in ps) + '>'

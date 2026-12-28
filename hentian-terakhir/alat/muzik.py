@@ -339,7 +339,7 @@ class Susun:
             au[0] += s.sintetik(N)
             if simpan_midi: s.midi(s.ev+s.ev2 if len({e[0] for e in s.ev+s.ev2 if not (isinstance(e[0], tuple) and e[0][0]=='D')}) <= 15 else s.ev, f'{simpan_midi}/{nm}.mid')
             pre = lambda a: a/ (np.sqrt(np.mean(a**2))+1e-9)
-            b = pre(au[0])*.1; g = au[1]; act = np.sqrt(np.mean(g[np.abs(g).max(1) > 1e-3]**2)) if s.ev2 else 1
+            b = pre(angkat(pre(au[0])))*.1; g = au[1]; act = np.sqrt(np.mean(g[np.abs(g).max(1) > 1e-3]**2)) if s.ev2 else 1
             mix = {'iringan': b}
             if s.ev2: mix['panduan'] = b*.72 + g/act*.105
             pp = []
@@ -369,6 +369,12 @@ class Susun:
                     z = i+int(q*.28*SR); x = np.arange(int(.25*SR))/SR; k = (np.sin(2*np.pi*190*x)*np.exp(-x/.035)+.6*np.sin(2*np.pi*430*x)*np.exp(-x/.018)+.4*rng.normal(size=len(x))*np.exp(-x/.004))*.34; m = min(len(k), N-z); st[z:z+m] += k[:m, None].astype(np.float32)
         return st
 
+def angkat(a, tetingkap=2.5):
+    """Naikkan bahagian yang terlalu lembut (paling banyak 9 dB) supaya masih boleh didengar semasa berlatih."""
+    h = SR//10; n = len(a)//h; r = np.sqrt((a[:n*h]**2).mean(1).reshape(n, h).mean(1)); w = int(tetingkap*10); k = np.hanning(w); k /= k.sum()
+    db = 20*np.log10(np.sqrt(np.convolve(r**2, k, 'same'))+1e-6); kurang = np.percentile(db, 90) - 9 - db
+    g = np.where(kurang < 40, np.clip(kurang*.55, 0, 9), 0); g = np.convolve(np.pad(g, w, 'edge'), k, 'same')[w:-w]
+    return a*(10**(np.interp(np.arange(len(a)), np.arange(n)*h+h/2, g)/20))[:, None].astype(np.float32)
 def fail_lagu(lg): return f"{int(re.sub(r'[^0-9]','',lg.no) or 0):02d}{re.sub(r'[0-9]','',lg.no).lower()}-" + re.sub(r'[^a-z0-9]+', '-', lg.tajuk.lower()).strip('-')
 
 def kerja(a):

@@ -70,6 +70,7 @@ def baca_lagu(baris, kepala):
         if s.startswith('>'): sek.isi.append(('a', s[1:].strip())); continue
         m = re.match(r"^([A-Z][A-Z &,'()]+?):\s+(.*)$", s)
         if m: sek.isi.append(('b', Baris(m.group(2), m.group(1))))
+        elif sek.jenis == 'cakap' and (m := re.match(r"^([A-Z][A-Z &,']+?)\s*(\([^)]*\)):\s+(.*)$", s)): sek.isi.append(('b', Baris(m.group(2)+' '+m.group(3), m.group(1))))
         else: sek.isi.append(('b', Baris(s)))
     return lg
 
@@ -121,7 +122,7 @@ def _suku(w, tamil=False):
     pot.append(n)
     return [w[x:y] for x, y in zip(pot, pot[1:])]
 
-EN = {}
+EN = {w.replace('-', ''): w for w in '''daugh-ter fa-ther fa-thers neigh-bour peo-ple's peo-ple short-cut some-thing teach-er's thurs-day to-geth-er ev-ery min-utes time-ta-ble oth-er keep-ing bring-ing hang-ing stand-ing want-ed some-bo-dy some-bo-dy's man-age-ment some-times com-ing driv-er num-bers brav-er un-stead-y read-y sec-ond in-ter-est liv-ing nev-er hav-en't in-sur-ance laugh-ing no-thing them-selves'''.split()}
 def _en(w):
     lo = re.sub(r"[^a-z']", '', w.lower())
     if lo in EN: return EN[lo].split('-')
