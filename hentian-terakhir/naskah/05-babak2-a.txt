@@ -19,10 +19,10 @@
 
 == ADEGAN 1 | Balai polis, Kuala Lumpur | 1 Julai 1998 | 3.10 pagi
 > Satu meja, satu mesin taip, satu lampu. RAHMAN MUDA, masih basah, memegang selimut perca yang Letchumi jahit untuk bayinya. INSPEKTOR di meja. ENCIK RAZIF berdiri di belakang Rahman, tangan di bahunya. Tangan itu nampak seperti simpati.
-ENCIK RAZIF (perlahan, di telinga Rahman): Dengar, Man. Orang yang dah mati tak boleh masuk penjara. Kau boleh.
+ENCIK RAZIF (perlahan, di telinga Rahman): {en|Listen to me, Man.} Orang yang dah mati tak boleh masuk penjara. Kau boleh.
 RAHMAN MUDA: Dia ada isteri. Dia ada anak.
-ENCIK RAZIF: Kau pun ada. Umur dia tiga jam.
-INSPEKTOR: Encik Rahman bin Osman. Saya tanya, encik jawab, saya taip. Mudah saja.
+ENCIK RAZIF: Kau pun ada. {en|She's three hours old.}
+INSPEKTOR: Encik Rahman bin Osman. {en|I ask, you answer, I type.} Mudah saja.
 
 === LAGU 13 | Dia Yang Ambil | RAHMAN MUDA, INSPEKTOR, ENCIK RAZIF dan SELVAM
 !key E minor
@@ -89,7 +89,7 @@ Siapa sebenarnya pencuri itu.
 0 1 1 2 3 4 3 2 | 1 2 1 2 #7,*2 0*2
 %tamat
 === TAMAT LAGU
-INSPEKTOR: Terima kasih, Encik Rahman. Tahniah, dapat anak.
+INSPEKTOR: Terima kasih, Encik Rahman. {en|And congratulations on the baby.}
 > Inspektor keluar. Razif keluar. Rahman Muda seorang diri dengan selimut perca. Dia menjumpai secebis kain di tepinya: kain baju Selvam. Dia mengetuk meja dua kali, perlahan. Tiada siapa yang berjalan.
 > Hospital. HALIMAH dengan bayi. Rahman masuk dan berdiri di hujung katil. Dia tidak berani mendekat.
 HALIMAH: Abang ke mana? Selvam dah tengok budak ni?
@@ -104,23 +104,23 @@ HALIMAH: Abang tak pandai menipu. Tapi malam ni saya letih. Saya tanya esok.
 
 == ADEGAN 2 | Rumah pangsa Letchumi, Pudu | 30 Jun 2027 | 11.30 malam
 > LETCHUMI (57) di mesin jahit yang sama. Kavin masuk, basah, masih beruniform. Dia berdiri di atas tikar dan tidak menanggalkan kasut. Letchumi memandang kasut itu dahulu, kemudian mukanya.
-LETCHUMI: Kenapa ni?
-KAVIN: Amma. Appa bukan pencuri.
+LETCHUMI: {ta|என்ன டா ஆச்சு? முழுசா நனைஞ்சிருக்க|enna daa aachchu? muzhusaa nananjirukka|Kenapa ni, nak? Basah kuyup}.
+KAVIN: {ta|அம்மா. அப்பா திருடன் இல்ல|Amma. Appa thirudan illa|Amma. Appa bukan pencuri}.
 > Letchumi meneruskan jahitan sampai ke hujung baris. Dia memotong benang.
-LETCHUMI: Amma tahu.
-KAVIN: Amma tahu?
-LETCHUMI: Dia berhutang seringgit dengan Mei pun tak boleh tidur. Orang macam itu nak curi bas? Bas sebesar itu, nak letak di mana? Bawah katil?
+LETCHUMI: {ta|தெரியும்|theriyum|Amma tahu}.
+KAVIN: {ta|தெரியுமா?|theriyumaa?|Amma tahu?}
+LETCHUMI: {ta|ஒரு ரிங்கிட் கடன் இருந்தா கூட அவருக்கு தூக்கம் வராது|oru ringgit kadan irundhaa kooda avarukku thookkam varaadhu|Berhutang seringgit pun dia tak boleh tidur}. Orang macam itu nak curi bas? {ta|அவ்வளவு பெரிய பஸ்ஸ எங்க வெப்பாரு? கட்டிலுக்கு அடியிலயா?|avvalavu periya bussa enga veppaaru? kattilukku adiyilayaa?|Bas sebesar itu, nak letak di mana? Bawah katil?}
 > Dia hampir ketawa. Tidak jadi.
-KAVIN: Kenapa Amma tak pernah cakap dengan saya? Saya balik sekolah dengan bibir pecah. Saya tanya. Amma gosok beras.
-LETCHUMI: Sebab kalau Amma cakap "Appa tak curi", awak akan tanya, "Jadi siapa yang tipu?" Dan Amma tak ada jawapan. Umur awak enam tahun. Amma tak nak awak besar sambil mencari muka orang untuk dibenci.
-KAVIN: Saya dah jumpa muka itu.
+KAVIN: {ta|ஏன் மா என்கிட்ட சொல்லல?|en maa enkitta sollala?|Kenapa Amma tak pernah beritahu saya?} Saya balik sekolah dengan bibir pecah. Saya tanya. Amma gosok beras.
+LETCHUMI: Sebab kalau Amma cakap "Appa tak curi", awak akan tanya, {ta|"அப்போ பொய் சொன்னது யாரு?"|"appo poi sonnadhu yaaru?"|"Jadi siapa yang tipu?"} Dan Amma tak ada jawapan. {ta|உனக்கு ஆறு வயசு டா|unakku aaru vayasu daa|Umur awak enam tahun, nak}. Amma tak nak awak besar sambil mencari muka orang untuk dibenci.
+KAVIN: {ta|அந்த மூஞ்சிய பாத்துட்டேன் மா|andha moonjiya paaththutten maa|Saya dah jumpa muka itu, Amma}.
 > Senyap.
-KAVIN: Dia pesakit saya. Lima bulan saya mandikan dia. Lima bulan saya suap dia. Rahman.
+KAVIN: {ta|என் பேஷண்ட் மா. அஞ்சு மாசம் குளிப்பாட்டினேன். அஞ்சு மாசம் ஊட்டி விட்டேன்|en patient maa. anju maasam kulippaattinen. anju maasam ootti vitten|Pesakit saya, Amma. Lima bulan saya mandikan dia. Lima bulan saya suap dia}. Nama yang saya kata saya tak ingat. Rahman.
 > Letchumi duduk perlahan-lahan. Kemudian dia berdiri semula, membuka almari, dan mengeluarkan sebuah tin biskut besar. Tin itu berat. Dia menuangnya ke atas tikar: beratus-ratus sampul surat putih, semuanya masih bergam.
-KAVIN: Ini apa?
-LETCHUMI: Setiap bulan. Bawah pintu. Tak ada nama. Mula bulan Ogos, sembilan puluh lapan.
-KAVIN: Amma tak pernah buka?
-LETCHUMI: Yang pertama Amma buka. Lima puluh ringgit. (sebentar) Amma kira harga Appa awak. Lima puluh sebulan. Amma gam balik.
+KAVIN: {ta|இது என்ன?|idhu enna?|Ini apa?}
+LETCHUMI: {ta|மாசா மாசம் வரும். கதவுக்கு கீழ. பேரு இல்ல|maasaa maasam varum. kadhavukku keezha. peru illa|Setiap bulan sampai. Bawah pintu. Tak ada nama}. Mula bulan Ogos, sembilan puluh lapan.
+KAVIN: {ta|நீங்க திறக்கவே இல்லயா?|neenga thirakkave illayaa?|Amma tak pernah buka?}
+LETCHUMI: Yang pertama Amma buka. Lima puluh ringgit. (sebentar) {ta|உங்க அப்பாவோட விலை|unga appaavoda vilai|Harga Appa awak}. Lima puluh sebulan. Amma gam balik.
 
 === LAGU 14 | Sampul Tanpa Nama | LETCHUMI
 !key G minor
@@ -190,25 +190,29 @@ Jadi siapa nak kata: "Dia tak bersalah"?
 0 2' 2' 1' 1' 7 6 6 | 5 6 5 #3 5*2 0*2
 %tamat
 === TAMAT LAGU
-KAVIN: Dia tak ingat, Amma. Itu yang saya tak tahan. Dia pecahkan hidup kita, dan dia tak ingat pun.
-LETCHUMI: Dia ingat nama Appa awak?
-KAVIN: ... Setiap hari.
+KAVIN: {ta|அவருக்கு ஞாபகம் இல்ல மா|avarukku gnaabagam illa maa|Dia tak ingat, Amma}. Itu yang saya tak tahan. {ta|நம்ம வாழ்க்கைய உடைச்சுட்டு, அதுவே ஞாபகம் இல்ல|namma vaazhkkaiya udaichchuttu, adhuve gnaabagam illa|Dia pecahkan hidup kita, dan itu pun dia tak ingat}.
+LETCHUMI: {ta|அப்பா பேரு ஞாபகம் இருக்கா?|Appa peru gnaabagam irukkaa?|Nama Appa, dia ingat?}
+KAVIN: ... {ta|தினமும்|dhinamum|Setiap hari}.
 > Letchumi menutup tin.
-LETCHUMI: Kalau begitu dia ingat.
+LETCHUMI: {ta|அப்போ ஞாபகம் இருக்கு|appo gnaabagam irukku|Kalau begitu, dia ingat}.
 
 == ADEGAN 3 | Kopi Mei, kedai kopi moden | 1 Julai 2027 | 7.15 pagi
-> Tempat yang sama, tiga puluh tahun kemudian: dinding bata, mesin espreso, kerusi rotan yang mahal. Hanya meja marmar yang sama. UNCLE LIM dengan surat khabar. Mei mengelap kaunter yang sudah bersih. AISYAH dan KAVIN masuk dari pintu yang berlainan. Mereka tidak bercakap sejak semalam.
-MEI: Kita belum buka.
+> Tempat yang sama, tiga puluh tahun kemudian: dinding bata, mesin espreso, kerusi rotan yang mahal. Hanya meja marmar yang sama. UNCLE LIM dengan surat khabar. Mei mengelap meja marmar yang sudah bersih.
+UNCLE LIM: {zh|阿妹，这张桌子你擦了三次了|ā mèi, zhè zhāng zhuō zi nǐ cā le sān cì le|Mei, meja ni dah tiga kali kau lap}.
+MEI: {zh|还有印子|hái yǒu yìn zi|Masih ada kesan}.
+UNCLE LIM: {zh|三十年的印子，擦不掉的|sān shí nián de yìn zi, cā bú diào de|Kesan tiga puluh tahun, lap pun tak hilang}.
+> AISYAH dan KAVIN masuk dari pintu yang berlainan. Mereka tidak bercakap sejak semalam.
+MEI: {zh|还没开门|hái méi kāi mén|Belum buka}. Kita belum buka.
 KAVIN: Puan kenal ayah saya.
 > Mei meneruskan mengelap.
-AISYAH: Ayah saya cakap dia bagi kunci. Dia cakap dia tipu. Doktor kata orang macam ayah kadang-kadang mereka-reka cerita. Jadi saya datang tanya orang yang ada di situ.
+AISYAH: Ayah saya cakap dia bagi kunci. Dia cakap dia tipu. {en|The doctor says people like him make up stories sometimes.} Jadi saya datang tanya orang yang ada di situ.
 KAVIN: Laporan polis tahun sembilan puluh lapan. Saya baca semalam. (membentangkan kertas) "Saksi, Tan Mei Ling, dua puluh dua tahun, pemilik gerai. Tidak nampak."
-MEI: Tulisan orang.
+MEI: {zh|那是别人写的|nà shì bié rén xiě de|Itu orang lain yang tulis}.
 KAVIN: Tandatangan puan.
 > Mei berhenti mengelap. Dia menanggalkan apron, melipatnya empat, meletakkannya di atas kaunter. Tanpa apron dia nampak kecil.
-MEI: Duduk. Aku bancuh kopi.
+MEI: Duduk. {zh|我泡咖啡|wǒ pào kā fēi|Aku bancuh kopi}.
 KAVIN: Saya tak datang nak minum.
-MEI: Aku yang nak pegang sesuatu.
+MEI: {zh|我手里要有东西|wǒ shǒu lǐ yào yǒu dōng xi|Tangan aku perlu pegang sesuatu}.
 
 === LAGU 15 | Kunci | MEI
 !key A minor
@@ -272,10 +276,11 @@ Bawa aku ke balai, kali ini aku jawab.
 %tamat
 === TAMAT LAGU
 > Senyap. Uncle Lim menurunkan surat khabarnya.
-UNCLE LIM: Aku ada dalam bas itu.
-> Semua menoleh.
-MEI: {zh|林叔？|Lín shū?|Pak cik Lim?} Tiga puluh tahun awak minum kopi di sini. Awak tak pernah cakap.
-UNCLE LIM: Kau pun tak pernah cakap. Kita berdua duduk semeja dengan perkara yang sama, dan kita berbual pasal harga ikan.
+UNCLE LIM: {zh|那辆巴士，我在上面|nà liàng bā shì, wǒ zài shàng miàn|Bas itu, aku ada di dalamnya}.
+> Mei berpusing perlahan-lahan. Aisyah dan Kavin memandang muka Mei, menunggu maksudnya.
+UNCLE LIM (kepada Kavin): Aku ada dalam bas itu.
+MEI: {zh|林叔？|Lín shū?|Pak cik Lim?} {zh|三十年了，你在这里喝咖啡|sān shí nián le, nǐ zài zhè lǐ hē kā fēi|Tiga puluh tahun awak minum kopi di sini}. Awak tak pernah cakap.
+UNCLE LIM: {zh|你也没讲过|nǐ yě méi jiǎng guo|Kau pun tak pernah cakap}. {zh|我们坐同一张桌子，只讲鱼的价钱|wǒ men zuò tóng yì zhāng zhuō zi, zhǐ jiǎng yú de jià qián|Kita duduk semeja dengan perkara yang sama, tapi cuma berbual pasal harga ikan}.
 
 === LAGU 16 | Kerusi Nombor Tiga | UNCLE LIM dan SYARIKAT
 !key D major
@@ -341,25 +346,31 @@ Tambang aku, dia yang bayar semua.
 === TAMAT LAGU
 > Kavin berdiri. Dia menunjuk ke kerusi hadapan yang kosong.
 KAVIN: Dia pilih?
-UNCLE LIM: Tujuh orang turun bas itu dengan kaki sendiri. Lapan, campur budak sekolah. Itu bukan nasib, nak. Itu pilihan.
+UNCLE LIM: Tujuh orang turun bas itu dengan kaki sendiri. Lapan, campur budak sekolah. Itu bukan nasib, nak. {zh|是他选的|shì tā xuǎn de|Dia yang pilih}. {zh|你爸爸救了我们|nǐ bà ba jiù le wǒ men|Ayah kau selamatkan kami}.
 KAVIN: Kenapa Uncle tak cari kami?
-UNCLE LIM: Aku cari. Aku sampai di depan pintu Pudu itu. Aku dengar mesin jahit. (sebentar) Apa aku nak kata pada seorang balu? "Terima kasih, suami awak mati, saya sihat"?
+UNCLE LIM: {zh|我找过|wǒ zhǎo guo|Aku cari}. Aku sampai di depan pintu Pudu itu. Aku dengar mesin jahit. (sebentar) Apa aku nak kata pada seorang balu? {zh|"谢谢，你先生死了，我很好"|"xiè xie, nǐ xiān sheng sǐ le, wǒ hěn hǎo"|"Terima kasih, suami awak mati, saya sihat"}?
 > Kavin keluar. Aisyah mahu mengejarnya. Mei menahan.
 MEI: Bagi dia jalan dulu.
+> Aisyah keluar juga. Tinggal Mei dan Uncle Lim, seperti setiap pagi.
+MEI: {zh|林叔，你为什么不跟我讲|Lín shū, nǐ wèi shén me bù gēn wǒ jiǎng|Pak cik Lim, kenapa tak beritahu saya}?
+UNCLE LIM: {zh|我以为你不知道。怕你难过|wǒ yǐ wéi nǐ bù zhī dào. pà nǐ nán guò|Aku sangka kau tak tahu. Takut kau sedih}.
+MEI: {zh|我以为你不知道。怕你看不起我|wǒ yǐ wéi nǐ bù zhī dào. pà nǐ kàn bù qǐ wǒ|Saya sangka awak tak tahu. Takut awak pandang hina pada saya}.
+> Uncle Lim menolak cawannya ke arah Mei.
+UNCLE LIM: {zh|咖啡凉了，再泡吧|kā fēi liáng le, zài pào ba|Kopi dah sejuk. Bancuh lagi}.
 
 == ADEGAN 4 | Kereta Aisyah, tepi Jalan Pudu | 1 Julai 2027 | 8.30 pagi
 > Kavin berjalan di bahu jalan. Kereta Aisyah mengekorinya perlahan, lampu kecemasan berkelip. Tingkap diturunkan. Orang membunyikan hon.
-AISYAH: Kavin. Masuk.
+AISYAH: Kavin. {en|Get in.}
 KAVIN: Saya nak jalan.
 AISYAH: Pudu lapan kilometer.
 KAVIN: Ayah saya pernah sampai lebih jauh dengan brek yang rosak.
 > Aisyah memberhentikan kereta di tengah lorong. Hon bertambah. Dia keluar dan berdiri di hadapannya.
-AISYAH: Berapa lama awak tahu?
-KAVIN: Tahu apa? Yang dia kawan Appa saya? Sejak hari pertama. Yang dia bunuh Appa saya? Sejak semalam.
+AISYAH: {en|How long have you known?}
+KAVIN: {en|Known what?} Yang dia kawan Appa saya? Sejak hari pertama. Yang dia bunuh Appa saya? Sejak semalam.
 AISYAH: Dia tak bunuh...
 KAVIN: Jangan. Jangan habiskan ayat itu.
 > Aisyah tidak menghabiskannya.
-KAVIN: Awak tahu apa yang paling teruk? Saya sayang dia. Saya masuk rumah awak dengan niat nak curi satu cerita. Satu je. Lepas tu dia ajar saya ketuk. Dia panggil saya konduktor. Tiga puluh tahun saya tak ada ayah, dan orang yang ambil ayah saya, dialah yang paling dekat dengan rasa ada ayah.
+KAVIN: Awak tahu apa yang paling teruk? Saya sayang dia. Saya masuk rumah awak dengan niat nak curi satu cerita. {en|One story. That's all.} Lepas tu dia ajar saya ketuk. Dia panggil saya konduktor. Tiga puluh tahun saya tak ada ayah, dan orang yang ambil ayah saya, dialah yang paling dekat dengan rasa ada ayah.
 AISYAH: Saya minta maaf.
 KAVIN: Awak lahir malam itu. Awak tak salah apa-apa.
 AISYAH: Sebab itulah. {en|I'm the only one left who can say it and remember that I said it}. Jadi saya minta maaf. Untuk dia. Bagi pihak dia. Walaupun tak cukup.

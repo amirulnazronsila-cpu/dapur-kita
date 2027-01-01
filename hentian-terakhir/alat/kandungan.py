@@ -16,13 +16,13 @@ WATAK = [
 ("UNCLE LIM", "50 dan 79", "Tukang kayu, penumpang kerusi nombor tiga. Terselamat.", "Bariton tua, suara kering"),
 ("ENCIK RAZIF", "40-an", "Wakil syarikat bas. Tidak jahat; dia cuma tahu cara menutup fail.", "Rap korporat, bariton"),
 ("KAVIN KECIL", "6", "Kavin pada tahun 1998. Kasutnya basah. Dua pelakon kanak-kanak bergilir.", "Suara kanak-kanak"),
-("SYARIKAT", "", "MAK CIK PASAR, PAATTI, KAK KILANG, PELAJAR, INSPEKTOR, suara RADIO, penumpang, buruh, penduduk flat, polis.", "SATB, empat hingga enam suara")]
-GANDA = ["Selvam", "Rahman Tua", "Rahman Muda / Syarikat 2027", "Aisyah / Syarikat 1998", "Kavin / Syarikat 1998", "Letchumi", "Mei", "Halimah / Syarikat 2027", "Uncle Lim", "Encik Razif / Syarikat 2027", "Inspektor / buruh / Radio", "Kak Kilang / Mak Cik Pasar / Paatti", "Pelajar / penumpang", "Kavin Kecil (dua kanak-kanak bergilir)"]
+("SYARIKAT", "", "MAK CIK PASAR, PAATTI, KAK KILANG, PELAJAR, PEMANDU TUA, INSPEKTOR, suara RADIO, penumpang, buruh, penduduk flat, polis.", "SATB, empat hingga enam suara")]
+GANDA = ["Selvam", "Rahman Tua", "Rahman Muda / Syarikat 2027", "Aisyah / Syarikat 1998", "Kavin / Syarikat 1998", "Letchumi", "Mei", "Halimah / Syarikat 2027", "Uncle Lim", "Encik Razif / Syarikat 2027", "Inspektor / Pemandu Tua / buruh / Radio", "Kak Kilang / Mak Cik Pasar / Paatti", "Pelajar / penumpang", "Kavin Kecil (dua kanak-kanak bergilir)"]
 LATAR = [
 ("Satu set, dua masa", "Bangku kayu, tiang papan tanda dan rangka bas tanpa dinding (dua belas kerusi, satu stereng, satu tiang pegangan) tidak pernah keluar dari pentas. Semua tempat lain dibina daripada kerusi bas yang diubah susunannya."),
 ("Cahaya ialah kalendar", "Merah jambu hangat dari kiri: 1998. Biru sejuk dari kanan: 2027. Apabila dua-dua menyala, dua masa berlaku serentak dan pelakon boleh bersilang tanpa saling nampak."),
 ("Siapa nampak Selvam", "Hanya orang yang sedang mengingatinya. Rahman Tua mencarinya sepanjang malam dan hanya bertemu dengannya dalam adegan kesembilan Babak Dua."),
-("Bahasa di pentas", "Watak bertukar bahasa seperti orang Kuala Lumpur bertukar bahasa. Sari kata Bahasa Melayu dan Inggeris dipancarkan pada papan tanda destinasi bas."),
+("Bahasa di pentas", "Watak bertukar bahasa seperti orang Kuala Lumpur bertukar bahasa. Sari kata Bahasa Melayu dan Inggeris dipancarkan pada papan tanda destinasi bas. Dalam adegan: keluarga Selvam bercakap Tamil sesama sendiri, Mei dan Uncle Lim bercakap Mandarin, Razif menggunakan Inggeris apabila mahu berkuasa, Aisyah dan Kavin apabila terlalu penat untuk berlapik. Rahman belajar Tamil daripada Selvam; sebutannya mesti meniru loghat pelakon Selvam."),
 ("Adegan bas", "Kemalangan tidak ditunjukkan dengan kesan khas. Ia ditunjukkan dengan tujuh orang yang berhenti menyanyi.")]
 ORKESTRA = ["Papan kekunci 1: piano, organ", "Papan kekunci 2: synth, 808, bunyi enjin dan hujan", "Gitar akustik dan elektrik", "Bas", "Dram kit dan pad", "Perkusi: kompang, rebana, thavil atau parai, tabla", "Biola", "Erhu (boleh diganti biola kedua)", "Cello", "Nadaswaram atau klarinet, seruling", "Trompet", "Trombon"]
 PROP = [

@@ -16,11 +16,14 @@ def asal(t):
     for b, a, r, m in potong(t): o += E(a) if b == 'ms' else f'<span lang="{b}" class="{b}">{E(a)}</span>'
     return o
 def dialog(t):
-    o = ''
-    for b, a, r, m in potong(t):
+    o = ''; P = potong(t)
+    for i, (b, a, r, m) in enumerate(P):
         if b == 'ms': o += E(a)
         elif b == 'en': o += f'<span lang="en">{E(a)}</span>'
-        else: o += f'<span lang="{b}" class="{b}">{E(a)}</span> <span class="rm">({E(r)}: {E(m)})</span>'
+        else:
+            tanda = ''                     # tanda baca selepas frasa diletakkan sebelum sebutan
+            if i+1 < len(P) and P[i+1][0] == 'ms' and (k := re.match(r'[.,!?]+', P[i+1][1])): tanda = k[0]; P[i+1] = ('ms', P[i+1][1][k.end():], '', '')
+            o += f'<span lang="{b}" class="{b}">{E(a)}</span>{tanda} <span class="rm">(<i>{E(r)}</i> = {E(m)})</span>'
     return o
 def lirik(t):
     P = [p for p in potong(t) if p[0] in ('ta', 'zh')]; o = f'<p class="l">{asal(t)}'
@@ -105,12 +108,12 @@ def buku():
         if x[0] == 'lagu':
             r = LG[x[1].no]; isyarat.append((ad or '1', f'<b>MUZIK {x[1].no}</b>, {E(x[1].tajuk)} ({mmss(r["saat"])}), fail <code>{r["fail"]}</code>'))
     lg = [x[1] for x in DATA if x[0] == 'lagu']
-    depan = f'''<div class="kulit"><h1>Hentian Terakhir</h1><p>Sebuah teater muzikal dalam dua babak</p>{lukisan()}<div class="bawah"><p>Naskah penuh, lirik dan arahan nyanyian</p><p>Bahasa Melayu, Tamil, Mandarin dan Inggeris</p><p>Draf latihan 1, Disember 2026</p></div></div>
+    depan = f'''<div class="kulit"><h1>Hentian Terakhir</h1><p>Sebuah teater muzikal dalam dua babak</p>{lukisan()}<div class="bawah"><p>Naskah penuh, lirik dan arahan nyanyian</p><p>Bahasa Melayu, Tamil, Mandarin dan Inggeris</p><p>Draf latihan 2, Januari 2027</p></div></div>
 <div class="hal"><h2>Tentang persembahan</h2>{''.join(f"<p>{p}</p>" for p in SINOPSIS)}<h3>Tempoh</h3><p>Kira-kira 1 jam 55 minit, tidak termasuk rehat 15 minit. Muzik {round(muz)} minit; dialog, aksi dan pertukaran adegan kira-kira 30 minit (anggaran, untuk disahkan dalam latihan).</p><h3>Fiksyen dan fakta</h3><p>Bas mini Kuala Lumpur memang wujud. Perkhidmatannya bermula pada 1975 dan tamat pada 1 Julai 1998. Laluan 27, kemalangan, syarikat, akhbar dan semua watak dalam naskah ini direka. Hentian bas palsu untuk pesakit demensia juga wujud di beberapa tempat, termasuk di Jerman, dan masih diperdebatkan dari segi etika; naskah ini memasukkan perdebatan itu.</p></div>
 <div class="hal"><h2>Kandungan</h2><ol class="toc">{t}</ol></div>
 <div class="hal padat"><h2>Watak</h2>{tb([(f"<b>{a}</b>", b, c, f"{d}{'<br>'+jl(a.split(' (')[0]) if jl(a.split(' (')[0]) else ''}") for a, b, c, d in WATAK], ("Watak", "Umur", "Siapa dia", "Suara dan julat"))}<p class="kecil">C4 ialah nota C tengah pada piano.</p><h3>Pembahagian pelakon: 14 orang</h3><ol class="kol">{''.join(f"<li>{x}</li>" for x in GANDA)}</ol></div>
 <div class="hal"><h2>Latar dan gaya pementasan</h2>{''.join(f"<h3>{a}</h3><p>{b}</p>" for a, b in LATAR)}<h3>Orkestra: 12 pemain</h3><ol class="kol">{''.join(f"<li>{x}</li>" for x in ORKESTRA)}</ol></div>
-<div class="hal"><h2>Cara membaca naskah ini</h2><p class="dlg"><b>NAMA WATAK</b> <i>(cara menyebut)</i> Dialog ditulis selepas nama watak.</p><p class="arah">Arahan pentas ditulis condong dan menjorok seperti ini.</p><p class="isyarat">BUNYI dan CAHAYA: isyarat teknikal untuk pengurus pentas.</p><p>Setiap lagu bermula dengan arahan nyanyian, diikuti lirik mengikut bahagian. Tajuk bahagian menunjukkan <b>masa pada trek muzik</b>, cara (rap, nyanyi atau dialog atas muzik) dan tahap kekuatan. Baris kecil di bawahnya ialah kord, satu ruang satu bar.</p><p>Lirik Tamil dan Mandarin ditulis dalam tulisan asal, diikuti sebutan rumi dan maksudnya. Melodi setiap lagu ada dalam <b>Buku Vokal</b> yang berasingan, dan boleh didengar dalam trek “panduan”.</p>
+<div class="hal"><h2>Cara membaca naskah ini</h2><p class="dlg"><b>NAMA WATAK</b> <i>(cara menyebut)</i> Dialog ditulis selepas nama watak.</p><p class="arah">Arahan pentas ditulis condong dan menjorok seperti ini.</p><p class="isyarat">BUNYI dan CAHAYA: isyarat teknikal untuk pengurus pentas.</p><p>Setiap lagu bermula dengan arahan nyanyian, diikuti lirik mengikut bahagian. Tajuk bahagian menunjukkan <b>masa pada trek muzik</b>, cara (rap, nyanyi atau dialog atas muzik) dan tahap kekuatan. Baris kecil di bawahnya ialah kord, satu ruang satu bar.</p><p>Lirik dan dialog Tamil dan Mandarin ditulis dalam tulisan asal, diikuti sebutan rumi dan maksudnya. Melodi setiap lagu ada dalam <b>Buku Vokal</b> yang berasingan, dan boleh didengar dalam trek “panduan”.</p>
 <h2 class="atas">Panduan nyanyian am</h2>{''.join(f"<p><b>{a}.</b> {b}</p>" for a, b in UMUM)}</div>'''
     belakang = f'''<div class="hal" lang="en"><h2>Singing guide in English</h2>{tb([(l.no, f"<b>{E(l.tajuk)}</b><br>{E(l.penyanyi)}", E(INGGERIS[l.no][0]), E(INGGERIS[l.no][1]), E(INGGERIS[l.no][2])) for l in lg if l.no in INGGERIS], ("No.", "Song", "Style", "Tone", "How to sing it"))}</div>
 <div class="hal"><h2>Senarai isyarat bunyi, cahaya dan muzik</h2>{tb([(i+1, a, b) for i, (a, b) in enumerate(isyarat)], ("No.", "Babak.Adegan", "Isyarat"))}</div>

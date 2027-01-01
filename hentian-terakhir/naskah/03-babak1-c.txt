@@ -5,10 +5,10 @@ AISYAH: Rahman bin Osman. Enam puluh lima.
 KAVIN: Pekerjaan dulu?
 AISYAH: Pemandu bas mini. Lepas tu macam-macam. Jaga malam. Hantar tong gas. Dia tak pernah pegang stereng lagi lepas saya lahir.
 KAVIN: Kenapa?
-AISYAH: Saya tak pernah tanya. (sebentar) Itu jawapan untuk separuh borang ni, sebenarnya. "Saya tak pernah tanya."
-KAVIN: Apa yang buat dia gembira?
+AISYAH: Saya tak pernah tanya. (sebentar) {en|That's the answer to half this form, actually.} "Saya tak pernah tanya."
+KAVIN (membaca borang): {en|"What makes the patient happy?"}
 AISYAH: Kosongkan dulu.
-KAVIN: Apa yang buat dia takut?
+KAVIN: {en|"What makes him afraid?"}
 AISYAH: Hujan. Bunyi brek. Dan hari lahir saya.
 > Kavin mengangkat muka.
 AISYAH: Tiga puluh Jun. Setiap tahun, bila saya tiup lilin, dia menangis. Masa kecil saya ingat dia terharu. Lama-lama saya kenal. Itu bukan muka orang terharu. Itu muka orang minta maaf.
@@ -16,8 +16,9 @@ KAVIN: Cik ada adik-beradik?
 AISYAH: Tak ada. Mak meninggal masa saya dua puluh. Ada bekas tunang, tapi dia tak boleh dimasukkan dalam borang.
 KAVIN: Siapa jaga pak cik masa cik memandu?
 > Aisyah mengangkat telefonnya: gambar kamera ruang tamu. Kavin mengangguk. Dia tidak menghakimi. Itu yang membuat Aisyah hampir menangis.
-AISYAH: Encik rasa saya anak yang teruk?
-KAVIN: Saya jaga tiga puluh enam pesakit sebelum pak cik. Sembilan belas orang tak pernah dilawat. Cik pasang kamera supaya boleh tengok dia tidur. (sebentar) Saya tulis di sini: "Waris: hadir."
+AISYAH: {en|Do you think I'm a terrible daughter?}
+KAVIN: Saya jaga tiga puluh enam pesakit sebelum pak cik. Sembilan belas orang tak pernah dilawat. Cik pasang kamera supaya boleh tengok dia tidur. (sebentar) Saya tulis di sini: {en|"Next of kin: present."}
+> Aisyah mengesat mata dengan hujung kain yang dilipatnya.
 KAVIN: Dia ada sebut nama sesiapa? Kadang-kadang nama lama membantu.
 AISYAH: Seorang je. Setiap hari. Selvam.
 > Pen Kavin berhenti.
@@ -95,12 +96,14 @@ RAHMAN TUA: Ni maksudnya?
 KAVIN: ... Jalan.
 RAHMAN TUA (mengetuk sekali): Ni?
 KAVIN: Berhenti.
-RAHMAN TUA (puas hati): Pandai. Siapa ajar?
-> Kavin tidak menjawab. Dia tahu siapa yang mengajarnya.
+RAHMAN TUA (puas hati): Pandai. {ta|யாரு சொல்லி குடுத்தா?|yaaru solli kuduththaa?|Siapa yang ajar?}
+> Kavin terdiam. Lelaki Melayu tua ini bercakap Tamil dengan loghat ayahnya. Dia tidak menjawab. Dia tahu siapa yang mengajar mereka berdua.
 
 == ADEGAN 6 | Depot syarikat bas | 27 Jun 1998 | 10.00 pagi
 > Kerusi bas disusun seperti dewan mesyuarat. Pemandu dan konduktor bersesak. ENCIK RAZIF di atas peti minyak. Dia memegang mikrofon karaoke; ia berdengung.
-ENCIK RAZIF: Saudara-saudara. Berkuat kuasa satu Julai, perkhidmatan bas mini di Kuala Lumpur ditamatkan.
+ENCIK RAZIF: Saudara-saudara. {en|Effective the first of July, all minibus services in Kuala Lumpur will cease.} (tiada siapa bergerak) Ditamatkan. Semua bas mini, ditamatkan.
+SELVAM: {ta|என்ன சொல்றான்? முடிஞ்சு போச்சா?|enna solraan? mudinju pochchaa?|Apa dia kata? Dah habis ke?}
+PEMANDU TUA: {zh|我开了二十年，就这样完了|wǒ kāi le èr shí nián, jiù zhè yàng wán le|Dua puluh tahun aku pandu, habis begini saja}?
 > Senyap. Kemudian semua bercakap serentak.
 ENCIK RAZIF: Duduk! Aku baca, korang dengar.
 
@@ -168,9 +171,11 @@ Tamat! Tamat! Tinggal tiga hari sahaja!
 5*2 1'*2 0 7 1' 7 | 4 4 3 2 #7,*2 1*2
 %tamat
 === TAMAT LAGU
-> Mesyuarat bersurai. SELVAM di pintu, menenangkan pemandu lain, keluar bersama mereka. Rahman Muda menunggu sampai Razif keseorangan.
+> Mesyuarat bersurai. SELVAM di pintu, menenangkan pemandu lain.
+SELVAM: {ta|வாங்க, வாங்க. டீ குடிச்சிட்டு யோசிக்கலாம்|vaanga, vaanga. tea kudichchittu yosikkalaam|Mari, mari. Minum teh dulu, baru kita fikir}.
+> Dia keluar bersama mereka. Rahman Muda menunggu sampai Razif keseorangan.
 RAHMAN MUDA: Encik. Brek dua puluh tujuh dah lembut. Kena pam dua kali baru dia makan.
-ENCIK RAZIF: Tiga hari je lagi, Man. Takkan aku nak tukar brek bas yang nak jadi besi buruk.
+ENCIK RAZIF: {en|Three more days, Man. Three days.} Takkan aku nak tukar brek bas yang nak jadi besi buruk.
 RAHMAN MUDA: Kalau orang lain yang bawa, dia tak tahu.
 ENCIK RAZIF: Siapa lagi yang bawa dua puluh tujuh? Kau seorang je.
 > Rahman Muda berfikir. Dia mengangguk. Itu masuk akal.
@@ -180,13 +185,13 @@ RAHMAN MUDA (kepada diri sendiri): Pam dua kali. Ingat tu, Man. Pam dua kali.
 == ADEGAN 7 | Depot, selepas tengah malam | 27 Jun 1998
 > Bas nombor 14 di bawah satu lampu. Selvam di tempat pemandu, Rahman Muda berdiri memegang tiang, tempat biasa Selvam. Mereka sudah bertukar tempat, dan kedua-duanya suka.
 RAHMAN MUDA: Klac dulu. Baru gear.
-SELVAM: Aku tahu.
+SELVAM: {ta|தெரியும் டா|theriyum daa|Aku tahulah}.
 RAHMAN MUDA: Kau tahu, tapi kaki kau tak tahu.
 > Bas tersengguk. Enjin mati. Rahman Muda ketawa sampai duduk.
-SELVAM: Ketawalah. Khamis ni aku ambil ujian. Lesen PSV. Lulus, aku pun pemandu.
+SELVAM: {ta|சிரி, சிரி|siri, siri|Ketawalah, ketawa}. Khamis ni aku ambil ujian. Lesen PSV. Lulus, {ta|நானும் டிரைவர் தான்|naanum driver dhaan|aku pun pemandu}.
 RAHMAN MUDA: Pemandu bas apa? Hari Rabu semua dah tak ada.
 > Selvam mengeluarkan sehelai kertas berlipat dari beg tiket. Dia membukanya seperti membuka surat khabar.
-SELVAM: Bas kita.
+SELVAM: {ta|நம்ம பஸ் டா|namma bus daa|Bas kita}. Bas kita.
 
 === LAGU 7 | Lesen | SELVAM dan RAHMAN MUDA
 !key G major
@@ -259,9 +264,9 @@ Satu pintu tutup, kita bukalah dua!
 %tamat
 === TAMAT LAGU
 > Mereka terduduk di tangga bas, termengah-mengah.
-SELVAM: Brek empat belas ni sedap, kan? Sentuh sikit dah makan.
+SELVAM: Brek empat belas ni {ta|சூப்பர் டா|super daa|hebat}! Sentuh sikit dah makan.
 RAHMAN MUDA: Ha. Jangan harap dua puluh tujuh macam ni. Yang tu lain sikit, dia kena...
 > Selvam menekan hon panjang-panjang kerana seronok. Anjing depot menyalak. Kedua-duanya ketawa. Ayat itu tidak pernah dihabiskan.
-SELVAM: Dia kena apa?
-RAHMAN MUDA: Tak ada apa. Esok-esoklah.
+SELVAM: {ta|என்ன? சொல்லு டா|enna? sollu daa|Apa? Cakaplah}. Dia kena apa?
+RAHMAN MUDA: {ta|ஒண்ணும் இல்ல|onnum illa|Tak ada apa}. Esok-esoklah.
 ~ CAHAYA: Rahman Tua di sofa membuka mulut, seperti mahu menyambung ayat itu. Gelap.

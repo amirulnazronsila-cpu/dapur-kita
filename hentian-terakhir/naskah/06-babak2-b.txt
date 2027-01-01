@@ -7,7 +7,7 @@ KAVIN: Cik Aisyah telefon saya. Kamera nampak pak cik jatuh. Dia empat puluh min
 RAHMAN TUA: Kau siapa?
 KAVIN: Pak cik betul-betul tak tahu?
 > Rahman Tua cuba bangun. Tergelincir. Kavin tidak bergerak. Satu saat. Dua saat. Tiga. Penonton mesti sempat bertanya sama ada dia akan menolong.
-RAHMAN TUA: Vam?
+RAHMAN TUA: Vam? {ta|வந்துட்டியா டா?|vandhuttiyaa daa?|Dah sampai ke?}
 > Kavin menutup mata.
 
 === LAGU 18 | Aku Jaga Dia | KAVIN
@@ -179,29 +179,35 @@ Pam dua kali... sebelum aku lupa.
 === TAMAT LAGU
 
 == ADEGAN 8 | Hentian, di halaman flat | Ogos 2027 | Khamis, 5.40 petang
-> Rahman Tua di bangku. LETCHUMI berdiri di jauh, memegang beg kain. Kavin di sebelahnya.
-KAVIN: Amma tak perlu buat ini.
-LETCHUMI: Amma tahu apa yang Amma tak perlu. (sebentar) Awak kerja di sini lagi?
+> Rahman Tua di bangku. LETCHUMI berdiri di jauh, memegang beg kain. Kavin di sebelahnya. MEI dan UNCLE LIM di tepi halaman, dengan dulang cawan.
+MEI: {zh|她来了|tā lái le|Dia datang}.
+UNCLE LIM: {zh|谁|shéi|Siapa}?
+MEI: {zh|他太太|tā tài tai|Isteri dia}.
+> Uncle Lim mematikan radio kecil di atas dulang itu.
+KAVIN: {ta|அம்மா, நீங்க இத பண்ண வேண்டாம்|Amma, neenga idha panna vendaam|Amma tak perlu buat ini}.
+LETCHUMI: {ta|எது வேண்டாம்னு எனக்கு தெரியும்|edhu vendaamnu enakku theriyum|Amma tahu apa yang Amma tak perlu}. (sebentar) {ta|இன்னும் இங்க தான் வேலையா?|innum inga dhaan velaiyaa?|Masih kerja di sini?}
 KAVIN: Saya ambil balik tanda nama. Malam dia jatuh dulu.
-LETCHUMI: Kenapa?
-KAVIN: Dia lap kasut saya, Amma.
+LETCHUMI: {ta|ஏன்?|en?|Kenapa?}
+KAVIN: Dia lap kasut saya, Amma. {ta|அப்பா மாதிரி|appa maadhiri|Macam Appa}.
 > Letchumi tidak bertanya lagi. AISYAH turun tangga flat dengan sehelai selimut perca yang pudar untuk lutut ayahnya. Dia ternampak Letchumi dan berhenti.
-AISYAH: Puan... saya...
+AISYAH: Puan... {en|I don't know what to say.}
 LETCHUMI (memandang selimut itu): Mana awak dapat kain ini?
 AISYAH: Selimut saya masa bayi. Mak simpan. Mak kata, kawan dia yang jahit. Mak tak pernah beritahu siapa. Dia cuma kata, "Satu hari nanti awak pulangkan."
 > Letchumi mengambilnya. Jarinya mencari tepi merah jambu itu, jahitan demi jahitan. Jarinya kenal jalan.
-LETCHUMI: Yang ini langsir Mei. Yang ini seluar uniform ayah awak. Yang ini... (dia berhenti pada secebis kain biru berjalur) Yang ini baju dia.
+LETCHUMI: Yang ini langsir Mei. Yang ini seluar uniform ayah awak. Yang ini... (dia berhenti pada secebis kain biru berjalur) {ta|இது அவரோட சட்ட|idhu avaroda satta|Yang ini baju dia}.
 > Dia menekan kain itu ke mukanya. Dua puluh sembilan tahun: masih ada.
-AISYAH: Ambillah, puan. Itu hak puan.
+AISYAH: Ambillah, puan. {en|It belongs to you.}
 > Letchumi lama memegangnya. Kemudian dia melipatnya empat dan meletakkannya semula di tangan Aisyah.
-LETCHUMI: Halimah minta saya tengokkan awak kalau jadi apa-apa. Saya dah berjabat tangan. Saya lambat dua puluh sembilan tahun. (sebentar) Awak dah makan?
+LETCHUMI: Halimah minta saya tengokkan awak kalau jadi apa-apa. Saya dah berjabat tangan. Saya lambat dua puluh sembilan tahun. (sebentar) {ta|சாப்டியா மா?|saaptiyaa maa?|Dah makan, nak?} Awak dah makan?
 > Aisyah tidak mampu menjawab. Tidak pernah ada orang bertanya. Dia menggeleng.
-LETCHUMI: Lepas ni makan. Sekarang, biar saya jumpa dia.
+LETCHUMI: {ta|அப்புறம் சாப்பிடலாம்|appuram saappidalaam|Lepas ni kita makan}. Sekarang, biar saya jumpa dia.
 > Dia berjalan seorang diri ke hentian. Kavin tinggal di belakang bersama Aisyah. Letchumi berdiri di hadapan Rahman Tua. Lelaki ini tua, kecil, dan butang bajunya silap satu lubang.
-RAHMAN TUA (beralih memberi tempat): Duduklah, kak. Bas lambat hari ni.
-> Letchumi tidak duduk.
+RAHMAN TUA (beralih memberi tempat): {ta|உக்காருங்க அக்கா|ukkaarunga akkaa|Duduklah, kakak}. Bas lambat hari ni.
+> Letchumi tersentak. Itu Tamil suaminya: loghatnya, lagunya, keluar dari mulut lelaki ini. Dia tidak duduk.
+LETCHUMI: {ta|தமிழ் யாரு சொல்லி குடுத்தா?|thamizh yaaru solli kuduththaa?|Siapa yang ajar encik Tamil?}
+RAHMAN TUA: Kawan.
 LETCHUMI: Encik tunggu siapa?
-RAHMAN TUA: Kawan. Kakak?
+RAHMAN TUA: Kawan itulah. Kakak?
 LETCHUMI: Suami saya.
 RAHMAN TUA: Dia naik bas nombor berapa?
 LETCHUMI: Dua puluh tujuh.
@@ -324,7 +330,12 @@ Esok, aku maafkan lagi.
 === TAMAT LAGU
 
 == ADEGAN 9 | Hentian | 31 Disember 2027 | 5.50 petang
-> Mercun jauh, lebih awal daripada tengah malam. Rahman Tua di bangku, berselimut. Kavin menyemak nadinya, kemudian menyimpan stetoskop. Dia tahu. Aisyah duduk di sebelah ayahnya.
+> Mercun jauh, lebih awal daripada tengah malam. Rahman Tua di bangku, berselimut, antara Uncle Lim dan secawan kopi O yang masih berasap.
+UNCLE LIM: {zh|老兄，巴士快到了|lǎo xiōng, bā shì kuài dào le|Kawan, bas dah nak sampai}.
+RAHMAN TUA: Kopi ni kurang bayar.
+MEI: {zh|不用还了|bú yòng huán le|Tak payah bayar lagi}. {zh|慢慢喝|màn màn hē|Minum perlahan-lahan}.
+UNCLE LIM: {zh|我先走，你慢慢来|wǒ xiān zǒu, nǐ màn màn lái|Aku jalan dulu, kau perlahan-lahan}.
+> Mei membetulkan selimut Rahman Tua, lalu membawa Uncle Lim pulang. Kavin menyemak nadi Rahman Tua, kemudian menyimpan stetoskop. Dia tahu. Aisyah duduk di sebelah ayahnya.
 RAHMAN TUA (sangat perlahan): Konduktor.
 KAVIN: Ya, pak cik.
 RAHMAN TUA: Kau pandai kerja sekarang?
@@ -335,7 +346,7 @@ RAHMAN TUA: Satu?
 > Kavin cuba menjawab. Suaranya tidak keluar. Aisyah yang menjawab untuknya.
 AISYAH: Berhenti, ayah.
 RAHMAN TUA (puas hati): Haa. Dua-dua pun pandai.
-KAVIN (perlahan, kepada Aisyah): Tangan dia dah sejuk. Tak lama lagi. Kalau nak panggil ambulans...
+KAVIN (perlahan, kepada Aisyah): Tangan dia dah sejuk. {en|It won't be long now. If you want me to call an ambulance}...
 AISYAH: Dia nak apa, kalau dia boleh cakap?
 > Kavin memandang tiang, papan tanda, jalan yang kosong.
 KAVIN: Dia nak tunggu.
@@ -348,7 +359,7 @@ RAHMAN TUA: Aku tahulah. (membuka mata, memandangnya, benar-benar memandangnya) 
 RAHMAN TUA: Selamat hari lahir, sayang. Ayah lambat.
 AISYAH: Tak lambat, ayah. Tak lambat.
 > Rahman Tua mendengar sesuatu. Tidak ada orang lain mendengarnya. Dia tersenyum dan membetulkan kolar.
-RAHMAN TUA: Haa. Sampai pun.
+RAHMAN TUA: Haa. {ta|வந்துட்டான்|vandhuttaan|Dia dah sampai}. Sampai pun.
 ~ CAHAYA: merah jambu, dari kiri, perlahan. Rangka bas berpusing masuk tanpa bunyi enjin. Ini ingatan Rahman, bukan hantu: hanya dia yang nampak, kerana hanya dia yang ingat.
 
 === LAGU 21 | Satu Ketukan | SELVAM dan RAHMAN TUA
@@ -417,16 +428,18 @@ AISYAH: Tak silap satu pun, ayah.
 
 == ADEGAN 10 | Hentian | 2028, sebuah pagi | Dan semua masa serentak
 > Bangku kosong. Tiang masih ada. Penduduk flat berkumpul; ada yang membawa tukul. Aisyah memegang papan tanda baharu yang dibungkus kain. Sebuah jadual betul sudah dilekatkan pada tiang.
-UNCLE LIM: Tak jadi buka? Aku bawa tukul.
+UNCLE LIM: {zh|还不开吗？我带了锤子|hái bù kāi ma? wǒ dài le chuí zi|Belum nak buka lagi? Aku bawa tukul}.
 KAK KILANG: Majlis bandaran dah lulus. Van penumpang lalu di sini mulai hari ni. Hentian betul. Bas betul.
+PELAJAR: {en|It's a real timetable. I checked. Twice.}
 MEI: {zh|假的变成真的|jiǎ de biàn chéng zhēn de|Yang palsu menjadi betul}.
-AISYAH: Tapi nama dia, saya tak tahu nak susun macam mana.
+UNCLE LIM: {zh|三号位还是我的|sān hào wèi hái shì wǒ de|Kerusi nombor tiga tetap aku punya}.
+AISYAH: Tapi nama dia, {en|I didn't know whose name to put first}.
 > Dia membuka kain. HENTIAN RAHMAN & SELVAM. Kavin merenungnya lama.
 KAVIN: Kenapa nama ayah cik yang depan?
 > Senyap yang menakutkan.
 AISYAH: Ikut... abjad. R dulu, baru S.
 > Kavin ketawa. Kemudian Letchumi. Kemudian semua orang. Di atas bas, Selvam dan Rahman Muda berpandangan: "Aku dah kata."
-LETCHUMI: Biarlah. Dia memang suka duduk di pintu.
+LETCHUMI: {ta|விடு டா. அவருக்கு வாசல் தான் பிடிக்கும்|vidu daa. avarukku vaasal dhaan pidikkum|Biarlah. Dia memang sukakan pintu}. Dia memang suka duduk di pintu.
 ~ BUNYI: enjin menghampiri. Kali ini bukan ingatan. Lampu sebenar menyapu muka mereka.
 
 === LAGU 22 | Hentian Terakhir | SYARIKAT PENUH

@@ -1,7 +1,7 @@
 == ADEGAN 8 | Rumah sewa Selvam, Kampung Pandan | 29 Jun 1998 | 9.30 malam
 > Satu mesin jahit, satu tikar, satu lampu. KAVIN KECIL duduk di atas tikar memakai kasut baharu, walaupun sudah waktu tidur. LETCHUMI menjahit.
-SELVAM (dari dalam bilik): Kavin! Siapa kat depan tu?
-KAVIN KECIL: Shh, Appa! Amma tengah rahsia dengan Aunty Halimah.
+SELVAM (dari dalam bilik): {ta|கவின்! யாரு டா வாசல்ல?|Kavin! yaaru daa vaasalla?|Kavin! Siapa di pintu tu?}
+KAVIN KECIL: {ta|ஷ்ஷ், அப்பா! அம்மா ஆன்ட்டி கூட ரகசியம் பேசுறாங்க!|shh, Appa! Amma aunty kooda ragasiyam pesuraanga!|Shh, Appa! Amma tengah cerita rahsia dengan aunty!}
 > HALIMAH duduk bersandar di dinding, kaki bengkak di atas bantal. Letchumi menggigit putus benang dan membuka hasil jahitannya: sehelai selimut bayi, kain perca pelbagai warna, bertepi merah jambu.
 LETCHUMI: Siap. Kain ni dari baju Selvam, langsir Mei, dan seluar uniform Rahman yang koyak tu.
 HALIMAH: Letchu. Cantiknya. Berapa saya kena bayar?
@@ -10,22 +10,24 @@ HALIMAH: Kalau lelaki?
 LETCHUMI: Saya potong tepi merah jambu ni, ganti biru. Lima minit.
 > Halimah memegang selimut itu di perutnya. Dia tidak bergurau lagi.
 HALIMAH: Kalau jadi apa-apa pada saya...
-LETCHUMI: {ta|சும்மா இரு|summaa iru|Diamlah}.
+LETCHUMI: {ta|சும்மா இரு. அப்படி எல்லாம் பேசாத|summaa iru. appadi ellaam pesaadha|Diamlah. Jangan cakap macam tu}.
 HALIMAH: Kalau jadi apa-apa, awak tengokkan dia. Rahman tu pandai bawa bas je. Kalau hati dia rosak, dia tak tahu nak bawa ke bengkel mana.
 LETCHUMI: Dan kalau jadi apa-apa pada saya, awak tengokkan dua budak saya. Yang kecil tu, dan yang besar tu.
 > Mereka berjabat tangan seperti dua ahli perniagaan, kemudian berpelukan seperti dua adik-beradik. Halimah keluar. SELVAM masuk dari bilik.
-KAVIN KECIL: Appa, esok betul-betul bas yang akhir?
-SELVAM: Betul-betul akhir.
-KAVIN KECIL: Lepas tu semua bas mini mati?
-SELVAM: Mana ada mati. Dia pencen. Duduk kampung, tanam cili.
-KAVIN KECIL: Saya nak naik yang akhir.
-SELVAM: Esok, pukul enam petang, Kavin tunggu di hentian. Pakai kasut ni. Appa sampai, Appa buka pintu, dan kali ini bukan Appa yang ketuk.
-KAVIN KECIL: Siapa?
+KAVIN KECIL: {ta|அப்பா, நாளைக்கு தான் கடைசி பஸ்ஸா?|Appa, naalaikku dhaan kadaisi bussaa?|Appa, esok betul-betul bas yang akhir?}
+SELVAM: {ta|ஆமா கண்ணா. கடைசி பஸ்|aamaa kannaa. kadaisi bus|Ya, sayang. Bas yang akhir}.
+KAVIN KECIL: {ta|அப்புறம் எல்லா மினி பஸ்ஸும் செத்து போயிடுமா?|appuram ellaa mini bussum seththu poyidumaa?|Lepas tu semua bas mini mati?}
+SELVAM: {ta|சாகாது டா. பென்ஷன் வாங்கிட்டு, ஊருல மிளகா நடும்|saagaadhu daa. pension vaangittu, oorula milagaa nadum|Mana ada mati. Dia pencen, duduk kampung, tanam cili}.
+KAVIN KECIL: {ta|எனக்கு கடைசி பஸ்ல ஏறணும்|enakku kadaisi busla eranum|Saya nak naik bas yang akhir}.
+SELVAM: {ta|சரி. நல்லா கேளு|seri. nallaa kelu|Baik. Dengar elok-elok}. Esok, pukul enam petang, Kavin tunggu di hentian. Pakai kasut ni. {ta|அப்பா வருவேன், கதவ திறப்பேன்|appa varuven, kadhava thirappen|Appa sampai, Appa buka pintu}, dan kali ini bukan Appa yang ketuk.
+KAVIN KECIL: {ta|அப்புறம் யாரு?|appuram yaaru?|Habis tu siapa?}
 > Selvam mengetuk dahi anaknya perlahan, dua kali.
 SELVAM: Kavin.
 > Kavin Kecil terlalu gembira untuk bercakap.
-LETCHUMI: Dan hari Khamis?
-SELVAM: Hari Khamis Appa jadi pemandu.
+LETCHUMI: {ta|போ, தூங்கு. ஷூவ கழட்டு|po, thoongu. shoova kazhattu|Pergi tidur. Tanggal kasut tu}.
+KAVIN KECIL: {ta|மாட்டேன்! போட்டுக்கிட்டே தூங்குவேன்|maatten! pottukkitte thoonguven|Tak nak! Saya nak tidur pakai kasut}!
+LETCHUMI: {ta|அப்போ வியாழக்கிழமை?|appo viyaazhakkizhamai?|Dan hari Khamis?}
+SELVAM: {ta|வியாழக்கிழமை அப்பா டிரைவர்|viyaazhakkizhamai appa driver|Hari Khamis Appa jadi pemandu}!
 === LAGU 8 | Hari Khamis | SELVAM, LETCHUMI dan KAVIN KECIL
 !key E minor
 !bpm 112
@@ -91,10 +93,10 @@ Hari Khamis, hari Khamis, dua hari lagi saja,
 %tamat
 === TAMAT LAGU
 > Mereka jatuh bertindih di atas tikar. Jiran mengetuk dinding. Mereka ketawa lagi, lebih perlahan.
-LETCHUMI (perlahan, supaya anaknya tidak dengar): {ta|பயமா இருக்கு|bayamaa irukku|Saya takut}. Awak bawa bas malam-malam di depot tu. Kalau kena tangkap? Tak ada lesen, tak ada insurans, tak ada siapa-siapa.
-SELVAM: Dua hari lagi, ma. Dua hari je. Lepas tu aku sah.
-LETCHUMI: Orang macam kita, "sikit lagi" tu selalu yang paling jauh.
-KAVIN KECIL: Amma, nyanyi.
+LETCHUMI (perlahan, supaya anaknya tidak dengar): {ta|பயமா இருக்கு|bayamaa irukku|Saya takut}. Awak bawa bas malam-malam di depot tu. {ta|போலீஸ் பிடிச்சா என்ன பண்ணுவ?|police pidichchaa enna pannuva?|Kalau polis tangkap, nak buat apa?} Tak ada lesen, tak ada insurans, tak ada siapa-siapa.
+SELVAM: {ta|இன்னும் ரெண்டு நாள் தான் மா|innum rendu naal dhaan maa|Dua hari saja lagi, sayang}. Dua hari je. Lepas tu aku sah.
+LETCHUMI: {ta|நம்ம மாதிரி ஆளுங்களுக்கு|namma maadhiri aalungalukku|Untuk orang macam kita}, "sikit lagi" tu selalu yang paling jauh.
+KAVIN KECIL: {ta|அம்மா, பாடு மா|Amma, paadu maa|Amma, nyanyilah}.
 
 === LAGU 9 | Tidurlah, Kanna | LETCHUMI dan SELVAM
 !key C major
@@ -151,18 +153,18 @@ Orang yang sayang kita, pasti cari engkau.
 
 == ADEGAN 9 | Kereta Aisyah, kemudian halaman flat | Jun 2027 | Pagi
 > Hon panjang. Aisyah tersentak di stereng, di lampu isyarat yang sudah hijau. Dia tertidur. Berapa lama, dia tidak tahu. Tangannya menggeletar. Telefon berbunyi.
-AISYAH (menjawab): Ya, saya. ... Lagi? ... Dah kali kelima minggu ni.
+AISYAH (menjawab): {en|Yes, this is his daughter.} ... {en|Again?} ... Dah kali kelima minggu ni.
 > Halaman flat. Rahman Tua memegang pagar, seragamnya basah. Kavin menahan dari jarak dua langkah, tidak menyentuhnya.
 RAHMAN TUA: Lepaskan aku! Pukul enam nanti dia sampai!
 KAVIN: Pak cik, saya tak pegang pun.
 > Rahman Tua memandang tangannya sendiri yang mencengkam pagar. Perlahan-lahan dia melepaskannya.
-AISYAH (masuk, masih menggeletar): Saya tak boleh dah. Saya hampir langgar orang tadi. Saya tertidur, Kavin. Dengan mata terbuka.
+AISYAH (masuk, masih menggeletar): Saya tak boleh dah. {en|I almost hit someone. I fell asleep, Kavin. With my eyes open.}
 > Kavin memandangnya lama.
 KAVIN: Cik Aisyah dengar sini. Jangan bawa kereta kalau letih. Jangan sekali pun.
 AISYAH: Kalau tak bawa, tak makan.
 KAVIN (lebih keras daripada yang dia niatkan): Jangan sekali pun.
 > Senyap. Kavin mengeluarkan telefon dan menunjukkan sekeping gambar.
-KAVIN: Di Jerman, ada rumah orang tua letak hentian bas di depan pintu. Hentian betul, tiang betul, bangku betul. Cuma bas tak pernah lalu.
+KAVIN: {en|There's a nursing home in Germany. They built a bus stop outside the front door.} Hentian betul, tiang betul, bangku betul. Cuma bas tak pernah lalu.
 AISYAH: Buat apa?
 KAVIN: Sebab mereka semua nak balik. Bila ada tempat untuk menunggu, mereka duduk. Lepas sekejap, mereka lupa ke mana nak pergi. Ada orang datang kata, "Bas lambat hari ni. Jom minum kopi dulu."
 AISYAH: Itu menipu.
@@ -264,37 +266,47 @@ RAHMAN TUA: Bas lambat hari ni.
 KAVIN: Hujan agaknya, pak cik. Jom minum kopi dulu.
 > Rahman Tua berfikir panjang.
 RAHMAN TUA: Kopi O. Kurang bayar.
-> Mei, dari jauh, berpaling supaya tidak ada sesiapa nampak mukanya.
-> Hari-hari berlalu dalam cahaya. Pagi: Rahman Tua dan Uncle Lim di bangku.
-UNCLE LIM: Bas lambat.
+> Mei, dari jauh, berpaling supaya tidak ada sesiapa nampak mukanya. Uncle Lim di sebelahnya, mengetuk tiang itu dengan buku jari seorang tukang kayu.
+UNCLE LIM: {zh|这个站，是假的吧|zhè ge zhàn, shì jiǎ de ba|Hentian ini palsu, kan}?
+MEI: {zh|假的。咖啡是真的|jiǎ de. kā fēi shì zhēn de|Palsu. Kopinya betul}.
+> Hari-hari berlalu dalam cahaya. Pagi: Rahman Tua dan Uncle Lim di bangku. Dua bahasa, satu perbualan. Mei menghulur kopi sambil lalu.
+MEI: {zh|林叔，少糖，医生讲的|Lín shū, shǎo táng, yī shēng jiǎng de|Pak cik Lim, kurang gula, doktor kata}.
+UNCLE LIM: {zh|医生又不喝我的咖啡|yī shēng yòu bù hē wǒ de kā fēi|Bukan doktor yang minum kopi saya}. (memandang jalan) {zh|巴士又迟到|bā shì yòu chí dào|Bas lambat lagi}.
 RAHMAN TUA: Bas lambat.
-UNCLE LIM: Awak nak ke mana?
+UNCLE LIM: {zh|你要去哪里|nǐ yào qù nǎ lǐ|Awak nak ke mana}?
 RAHMAN TUA: Tak ingat. Awak?
-UNCLE LIM: {zh|我也不记得|wǒ yě bú jì de|Saya pun tak ingat}. Baguslah. Kita tak rugi apa-apa.
+UNCLE LIM: {zh|我也不记得|wǒ yě bú jì de|Saya pun tak ingat}. Baguslah. {zh|大家都不吃亏|dà jiā dōu bù chī kuī|Kita tak rugi apa-apa}. {zh|再坐一下|zài zuò yí xià|Duduk lagi sekejap}.
 > Petang lain: Rahman Tua dan PELAJAR dengan buku sekolah.
 RAHMAN TUA: Belajar apa?
-PELAJAR: Sejarah, pak cik. Tarikh-tarikh.
+PELAJAR: Sejarah, pak cik. {en|Just dates, dates and more dates.}
 RAHMAN TUA: Susah ke?
 PELAJAR: Susah nak ingat benda yang saya tak pernah lalu.
 RAHMAN TUA: Aku pula susah nak ingat benda yang aku dah lalu. Kita tukar, nak?
 > Petang lain lagi: Aisyah dan Kavin melihat dari tangga flat. Ini kali pertama dalam setahun Aisyah tidur enam jam.
 AISYAH: Dah sembilan hari dia tak lari.
 KAVIN: Sebab ada orang yang duduk.
-AISYAH: Saya bayar pusat jagaan untuk lapan jam sehari. Encik ada di sini sebelas jam.
+AISYAH: {en|I pay the centre for eight hours a day. You're here for eleven.}
 KAVIN: Kopi Aunty Mei sedap.
 AISYAH: Encik bukan datang untuk kopi.
 > Kavin lama memandang lelaki tua itu.
 KAVIN: Ayah saya konduktor. Dia meninggal masa saya enam tahun. Saya suka dengar pak cik cerita pasal bas. Rasa macam... ada orang tolong simpankan sesuatu untuk saya.
 AISYAH: Kenapa tak pernah cakap?
 KAVIN: Nanti saya cakap. Tunggu hari yang elok.
+> Telefon Kavin bergetar. Dia turun beberapa anak tangga untuk menjawab.
+KAVIN (ke telefon): {ta|அம்மா. சாப்டேன் மா. வேலை தான். ஒரு வயசான பேஷண்ட்|Amma. saapten maa. velai dhaan. oru vayasaana patient|Amma. Dah makan, Amma. Kerja saja. Seorang pesakit tua}. ... {ta|பேரா? பேரு... ஞாபகம் இல்ல மா|peraa? peru... gnaabagam illa maa|Nama? Nama dia... saya tak ingat, Amma}.
+> Itu kali pertama dia menipu ibunya.
 ~ CAHAYA: awan pertama melintasi bangku.
 
 == ADEGAN 10 | Hentian | 30 Jun 1998 dan 30 Jun 2027 serentak | 4.55 petang
 > 2027: Rahman Tua di bangku. Aisyah dan Kavin menggantung belon. Hari lahir Aisyah yang ke-29. Sebiji kek dalam kotak. Awan gelap berkumpul.
-AISYAH: Tahun ni saya nak tiup lilin di sini. Dengan dia. Kalau dia menangis pun, biar dia menangis di tempat yang dia suka.
+AISYAH: Tahun ni saya nak tiup lilin di sini. {en|Right here, with him.} Kalau dia menangis pun, biar dia menangis di tempat yang dia suka.
 RAHMAN TUA (memandang langit): Dia tak biasa hujan.
 KAVIN: Siapa, pak cik?
-> Guruh. Cahaya merah jambu membanjiri separuh pentas. 1998: gerai Mei. Rahman Muda berlari masuk, baju basah peluh; dia sudah memandu sejak pukul lima pagi, enam belas hari tanpa cuti. Halimah di kerusi, memegang perut.
+> Guruh. Cahaya merah jambu membanjiri separuh pentas. 1998: gerai Mei. Halimah di kerusi, memegang perut. UNCLE LIM mengeluarkan duit syiling.
+UNCLE LIM: {zh|小妹，最后一天了，咖啡我请|xiǎo mèi, zuì hòu yì tiān le, kā fēi wǒ qǐng|Adik, hari ini hari terakhir, kopi saya belanja}.
+MEI: {zh|等你回来再喝|děng nǐ huí lái zài hē|Tunggu uncle balik, baru kita minum}.
+UNCLE LIM: {zh|好，六点见|hǎo, liù diǎn jiàn|Baik, jumpa pukul enam}.
+> Uncle Lim naik ke bas yang sedang menunggu dan duduk di kerusi nombor tiga. Rahman Muda berlari masuk, baju basah peluh; dia sudah memandu sejak pukul lima pagi, enam belas hari tanpa cuti.
 HALIMAH: Abang... air dah pecah.
 ~ BUNYI: hujan. Muzik masuk tanpa henti.
 
